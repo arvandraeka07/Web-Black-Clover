@@ -162,7 +162,7 @@ Kolom: Instruksi | Tahap implementasi | Status | Cara implementasi | Cara penguj
 | 2 | Konsistensi usia: seangkatan Asta/Yuno; romance hanya dengan NPC dewasa saat pemain dewasa; anak bisa jadi karakter utama | Tahap 1 (romance/anak ditunda) | Jelas | Karakter mulai usia 6, usia 15 di Chapter 1; tidak ada konten romance atau pernikahan/anak di Tahap 1. | `createNewGame` age 6 dan transisi 15 diuji di unit test; tidak ada UI romance (tidak diuji karena tidak ada). |
 | 3 | Konsistensi grimoire: 3 daun umum, 4 daun What If langka, 5 daun & Anti-Magic hanya Asta | Tahap 1 | Jelas | `rollGrimoire`: 4 daun hanya bila `nextFloat < 0,01` (1%), selain itu 3 daun. Tidak ada grimoire 5 daun, anti-magic, atau jurus khas Asta. What If hanya Jalur langka + teks cerita. | `logic.test.ts` (distribusi roll 3 vs 4 daun ±99%/1%); uji browser menunjukkan "Tiga Daun · 99%" dan "Kitab Angin Zamrud". Varian 4 daun belum diuji manual di browser. |
 | 4 | Konsistensi chapter: Chapter 1–11 rencana penuh; Tahap 1 hanya Chapter 1; chapter terkunci jangan tampil bisa dimainkan | Tahap 1 | Jelas | Chapter 1 5 adegan penuh. Chapter 2–11 hanya daftar kartu non-interaktif berlabel `Tahap berikutnya` + ikon kunci di dasbor. | `reducer.test.ts` alur Chapter 1; uji browser alur penuh + tangkapan layar dasbor. |
-| 5 | Konsistensi pertarungan: Tahap 1 hanya 1v1 Fire/Water/Wind; party, status, boss multi-fase, chemistry, Spirit Dive, Devil Union ditunda | Tahap 1 | Jelas | `combat.ts` hanya duel 1v1 `exam-duel`; atribut dibatasi `STAGE1_ATTRIBUTES`. Tidak ada kode/UI party, status, boss, combo, Spirit Dive, Devil Union. | `combat.test.ts` (26 tes) + uji browser duel melawan Kael sampai menang. Cabang kalah & kabur diuji di unit test, belum di browser. |
+| 5 | Konsistensi pertarungan: Tahap 1 hanya 1v1 Fire/Water/Wind; party, status, boss multi-fase, chemistry, Spirit Dive, Devil Union ditunda | Tahap 1 (diperluas sesuai revisi konten 95 atribut) | Jelas | `combat.ts` hanya duel 1v1 `exam-duel`. Setelah revisi konten, seluruh 95 atribut yang dapat dipilih pemain didukung (bukan hanya Api/Air/Angin); bagan elemen 95 atribut konsisten. Tidak ada kode/UI party, status, boss, combo, Spirit Dive, Devil Union. | `combat.test.ts` (26 tes, termasuk konsistensi bagan elemen) + `logic.test.ts` (bagan 95 atribut) + uji browser duel melawan Kael sampai menang. Cabang kalah & kabur diuji di unit test, belum di browser. |
 | 6 | Konsistensi warisan: pewarisan atribut/harta berbatas; anak tidak mewarisi semua kemampuan orang tua | Ditunda (Tahap 4) | Ditunda | Di Tahap 1 hanya ada garis keturunan awal berbobot (bonus stat) dengan satu entri tersembunyi; belum ada sistem generasi/anak/pusaka. | `logic.test.ts` untuk tabel bobot & efek garis keturunan. Sistem warisan tidak ada sehingga tidak diuji. |
 | 7 | Konsistensi roh & iblis: Spirit Dive butuh roh & ikatan; Devil Union butuh kontrak, durasi, cooldown, risiko | Ditunda (Tahap 5) | Ditunda | Tidak diimplementasikan; tidak ada tombol atau UI yang menampilkannya. | — (tidak ada fitur). |
 | 8 | Konsistensi Sandbox: mode terpisah dengan save sendiri | Ditunda (tahap lanjut) | Ditunda | Beranda menampilkan kartu Sandbox `aria-disabled` "Tahap berikutnya — belum tersedia di Tahap 1"; tidak ada penyimpanan sandbox. | Uji browser: kartu Sandbox tidak bisa diklik. |
@@ -183,7 +183,7 @@ Kolom: Instruksi | Tahap implementasi | Status | Cara implementasi | Cara penguj
 | Chapter 1: 5 scene, narasi, dialog, 2–4 pilihan, konsekuensi | Selesai | `StoryScreen` + `chapter1.json` (c1s1–c1s5) | Browser: lewati/pilih/lanjut seluruh 5 adegan; unit test `STORY_*` |
 | Ujian masuk 5 bagian (4 praktik + duel), total 100, duel 40 | Selesai | `ExamScreen`, `BattleScreen`, `exam.ts`, `combat.ts` | Browser: 4 ujian praktik + duel; unit test skor 0–15, total clamp 0–100, skor duel |
 | Tawaran 9 pasukan (asal, nilai, sifat, pilihan), Black Bulls fallback | Selesai | `computeSquadOffers`, `SquadScreen` | Browser: 4 tawaran (Golden Dawn, Crimson Lion Kings, Green Praying Mantises, Black Bulls) → pilih Black Bulls; unit test aturan & fallback |
-| Battle 1v1 Fire/Water/Wind, rumus damage, crit, elemen, mana regen, urutan Speed | Selesai | `combat.ts`, `BattleScreen` | `combat.test.ts` 26 tes; browser: ultimate mengalahkan Kael di ronde 1 (129 damage, ×1,3) |
+| Battle 1v1 (95 atribut, bagan elemen), rumus damage, crit, elemen, mana regen, urutan Speed | Selesai | `combat.ts`, `BattleScreen` | `combat.test.ts` 26 tes; browser: ultimate mengalahkan Kael di ronde 1 (129 damage, ×1,3) |
 | Jurnal Takdir | Selesai | `JournalModal`, `addJournal` di reducer | Browser: 20 catatan setelah flow; unit test entri jurnal |
 | Autosave, 3 slot manual, versi, ekspor/impor JSON, save rusak tidak crash | Selesai | `storage.ts`, `save.ts`, `SaveModal` | `save.test.ts`; browser: simpan slot, impor rusak, reload, Lanjutkan, Muat slot |
 | Beranda: Continue, New Game, Load Game, Settings (+ Credits, Sandbox terkunci) | Selesai | `HomeScreen` | Browser: tombol Lanjutkan nonaktif saat kosong lalu aktif setelah main; modal Muat, Pengaturan, Kredit, Sandbox disabled |
@@ -213,8 +213,8 @@ Catatan: seluruh gaya visual diambil sebagai *inspirasi arah* (panel gelap, gari
 
 | Isu | Keputusan |
 |---|---|
-| Atribut untuk Tahap 1 | Hanya Api, Air, Angin yang dapat dipilih dan ada di `attributes.json`; tipe `AttributeId` menyiapkan 12 atribut untuk tahap lanjut. |
-| Nama jurus, grimoire, musuh, dan isi cerita tidak ditentukan spesifikasi | Dibuat orisinal: Kitab Bara Merah / Kitab Samudra Biru / Kitab Angin Zamrud; ultimate Mahkota Bara / Gelombang Ratu Air / Pusaran Langit; musuh Kael (Rival Ujian); dialog baru untuk Asta, Yuno, Yami, Kael. |
+| Atribut untuk Tahap 1 | Sesuai revisi konten: **95 atribut** dapat dipilih pemain — 35 dari daftar referensi gambar + 60 atribut kanon anime/manga — semuanya ada di `attributes.json` dan tercakup tipe `AttributeId`. 14 grimoire khusus kanon (Anti-Sihir, 5 bentuk iblis, 8 "True Magic") hanya tampil di Ensiklopedia dan tidak dapat dipilih/dimiliki pada Tahap 1. Rincian di §11. |
+| Nama jurus, grimoire, musuh, dan isi cerita tidak ditentukan spesifikasi | Dibuat orisinal untuk setiap atribut (nama grimoire, 6 jurus + ultimate; lihat `attributes.json`/§11): mis. Kitab Bara Merah, Kitab Angin Zamrud, Kitab Samudra Biru; ultimate Mahkota Bara, Pusaran Langit, Gelombang Ratu Air; musuh Kael (Rival Ujian); dialog baru untuk Asta, Yuno, Yami, Kael. |
 | Kapan grimoire diundi | Saat `NEW_GAME` (`rollGrimoire`), bukan saat membuka buku di layar upacara; `GRIMOIRE_OPEN` hanya mengungkap dan menandai flag `grimoireOpened`. |
 | Apa arti "What If" 4 daun di Tahap 1 | Jalur langka 1% dengan teks cerita khusus dan catatan jurnal; belum ada cabang cerita berbeda (ditunda). |
 | Bonus asal & sifat | Kerajaan: Magic Power ×1,15, Max Mana ×1,15, Yul 300, Reputasi +10; Bangsawan: Yul 180, Reputasi +5; Rakyat Biasa: Yul 60, EXP latihan +10%; Daerah Terbuang: Strength ×1,15, Defense ×1,15, Max Mana ×0,85, Yul 40, Reputasi −5. Sifat: Pemberani Strength +2/Max HP +6; Tenang Intelligence +2/Defense +2; Ambisius Magic Power +2/Luck +1; Penyayang Reputasi +3/Max Mana +4. |
@@ -223,7 +223,7 @@ Catatan: seluruh gaya visual diambil sebagai *inspirasi arah* (panel gelap, gari
 | Nilai duel | Menang 40; kabur 5; kalah `min(25, 10 + round(15 × damage / maxHP musuh))`; total ujian di-clamp 0–100. |
 | Tawaran pasukan | Hitung kelayakan tiap pasukan dari total nilai, asal, sifat, stat, flag; ambil maksimal 3 non-Black Bulls berdasarkan `prestige`; Black Bulls selalu ditambahkan terakhir; bila tidak ada yang layak, pakai fallback sesuai sifat; jumlah tawaran 2–4. |
 | Rumus pertarungan | Damage `max(1, round(MP × kekuatan − Defense × 0,5))`; serangan dasar kekuatan 0,85 tanpa mana; crit `min(50%, 3% + 0,4% × Luck)` ×1,5; elemen ×1,3/×0,7; mana pulih `max(1, floor(5% × maxMana))` di awal giliran; Bertahan memotong 50% hingga awal giliran pemain berikutnya; urutan giliran dari Speed (seri diacak RNG); AI musuh: HP <30% → 22% Bertahan, 15% Ultimate bila memungkinkan, 72% jurus acak yang mampu, sisanya serangan dasar; Ultimate sekali per duel. |
-| Level musuh | Sama dengan level pemain; atribut musuh dipilih acak dari Api/Air/Angin dengan RNG tersimpan. |
+| Level musuh | Sama dengan level pemain; atribut musuh (Kael) dipilih acak dari daftar 95 atribut di `enemies.json` dengan RNG tersimpan. |
 | EXP & level | `expToNext = round(50 × level^1,5)`; naik level +3 poin atribut, +1 poin skill; batas level 60; stat yang bisa dialokasikan: Max HP (+8), Max Mana (+5), Magic Power, Strength, Defense, Speed, Intelligence, Luck. |
 | Cooldown event masa kecil | 5 giliran; bila kandidat habis, cooldown dilonggarkan lalu semua event dipakai ulang; EXP latihan dikali bonus asal. |
 | Autosave | Disimpan setiap state berubah hanya jika `phase !== 'create'`; state placeholder tidak pernah disimpan; `peekAutosave` mengembalikan `null` untuk data rusak/kosong. |
@@ -283,8 +283,8 @@ Catatan: seluruh gaya visual diambil sebagai *inspirasi arah* (panel gelap, gari
 | Perintah | Hasil | Bukti |
 |---|---|---|
 | `npx tsc -b` | **exit 0** | Tanpa error tipe (strict, `noUnusedLocals`, `noUnusedParameters`). |
-| `npm test -- --reporter=dot` | **exit 0** | 4 berkas lulus, **79 tes lulus**: `save.test.ts` 12, `reducer.test.ts` 7, `combat.test.ts` 26, `logic.test.ts` 34. |
-| `npm run build` | **exit 0** | `dist/index.html` 1,07 kB; `dist/assets/index-CBj1Hb9l.css` 57,48 kB (gzip 10,06 kB); `dist/assets/index-DbpNuA3K.js` 378,35 kB (gzip 109,56 kB); 80 modul. |
+| `npm test -- --reporter=dot` | **exit 0** | 4 berkas lulus, **83 tes lulus**: `save.test.ts` 12, `reducer.test.ts` 7, `combat.test.ts` 26, `logic.test.ts` 38. |
+| `npm run build` | **exit 0** | `dist/index.html` 1,07 kB; `dist/assets/index-D1fy27YR.css` 57,96 kB (gzip 10,17 kB); `dist/assets/index-CCJt-aJU.js` 568,60 kB (gzip 141,42 kB); 82 modul. Vite mengeluarkan peringatan ukuran chunk >500 kB (bukan error) karena data 95 atribut + jurus; belum dipecah dengan dynamic import. |
 | `npm run preview -- --port 4173 --strictPort` | Server aktif selama uji browser, dihentikan setelah selesai | — |
 
 Cakupan unit test: RNG deterministik, pengali elemen, EXP/level-up/alokasi, validasi input, roll garis keturunan & grimoire (≈99%/1%), pemilihan event & cooldown, syarat pilihan, resolusi ujian & rentang 0–15, total ujian clamp 0–100, tawaran pasukan (termasuk Black Bulls selalu ada & fallback), rumus damage, crit, elemen, bertahan, regen mana, urutan giliran, AI musuh, hasil akhir menang/kalah/kabur/ultimate, serialisasi & validasi simpan (JSON rusak, versi salah, bentuk salah), slot/autosave/pengaturan, alur reducer Tahap 1 lengkap.
@@ -310,6 +310,9 @@ Alur yang dijalankan pada build produksi:
 15. Dari profil → Beranda → Muat Game → slot 1 ("Aria · Usia 15 · Lv 3 · ...") → Muat → dasbor termuat, modal tertutup.
 16. Mobile 500×844: tidak ada overflow horizontal (`scrollWidth 490 ≤ innerWidth 500`); tombol hamburger membuka drawer menu; pilih "Grimoire & Skills" → panel berisi "Pusaran Langit" → tutup; ikon profil membuka drawer profil → Beranda.
 17. Tinjauan tangkapan layar: beranda, buat karakter, masa kecil, cerita, grimoire, ujian, duel (awal & kemenangan), pasukan, dasbor, dasbor setelah perbaikan label stat, mobile.
+18. Putaran baru (nama "Aria", atribut Api, sifat Pemberani, asal Rakyat Biasa): grimoire "Kitab Bara Merah" dengan chip "Tiga Daun · 99%"; 4 ujian praktik dijawab; duel memilih **Kabur** → banner "Mundur dari Duel" ("Nilai duel kecil, tetapi nyawamu utuh", Ronde 1, Damage 0, Sisa HP 146) → Lihat Hasil Ujian → pasukan Black Bulls → dasbor.
+19. Dasbor desktop 1440×900: sidebar "Life" menutup panel dan kembali ke tampilan utama; Relationships, Character, Status, Grimoire & Skills, Squad, Local, Jurnal Takdir, Lineage, Goals, dan Pengaturan membuka modal berisi konten; Actions, Equipment, Career, Kingdom, Market tampil terkunci.
+20. Simpan & Muat lanjutan: simpan slot 1 → "Timpa" → konfirmasi "Ya, timpa"; "Hapus Slot 1" → "Ya, hapus" → "Slot 1 dihapus." dan kunci `bcktk:slot:1` hilang; "Unduh berkas JSON" → "Berkas JSON simpanan diunduh."; "Salin JSON" → "Teks JSON disalin ke papan klip."; unggah berkas rusak → isi masuk ke textarea lalu impor ditolak "Data simpan rusak atau bukan JSON yang valid."; impor JSON bentuk state tidak valid → "Versi state game tidak cocok."; impor JSON simpanan yang diubah menjadi grimoire 4 daun (`whatIf: true`) lewat textarea → dasbor menampilkan "4 daun" + "What If 1%", panel Grimoire & Skills menampilkan "Kitab Bara Merah · 4 daun" + chip "Empat daun" + "What If".
 
 ### 9.3 Bug yang ditemukan saat review dan sudah diperbaiki
 
@@ -326,16 +329,18 @@ Alur yang dijalankan pada build produksi:
 ### 9.4 Yang sudah diuji vs belum diuji
 
 **Sudah terverifikasi**
-- Typecheck, 79 unit test, build produksi.
+- Typecheck, 83 unit test, build produksi.
 - Alur utama penuh di browser build produksi: beranda → buat karakter → 9 tahun masa kecil → Chapter 1 adegan 1 → grimoire → adegan 2–3 → 4 ujian praktik → adegan 4 → duel (menang via Ultimate) → adegan 5 → rapor → tawaran → Black Bulls → dasbor.
 - Alokasi poin atribut, Jurnal Takdir, simpan slot 1, penolakan impor JSON rusak, pengaturan (kurangi animasi, suara) dan `data-reduce`, muat ulang + Lanjutkan, Muat Game dari beranda, drawer mobile + panel sidebar di lebar 500 px.
 - Tidak ada overflow horizontal di lebar 500 px.
+- Duel **kabur** lewat UI (banner "Mundur dari Duel", Ronde 1, Damage 0) pada putaran kedua.
+- Panel desktop Relationships, Character, Status, Grimoire & Skills, Squad, Local, Jurnal Takdir, Lineage, Goals, Pengaturan dibuka dan berisi; "Life" kembali ke tampilan utama; menu tahap lanjut tampil terkunci.
+- Timpa slot ("Ya, timpa"), hapus slot ("Ya, hapus"), tombol "Unduh berkas JSON" dan "Salin JSON" (pesan sukses tampil), impor teks rusak/bentuk salah, unggah berkas rusak (via `DataTransfer`), dan impor simpanan 4 daun (`whatIf: true`) lewat textarea hingga chip "What If 1%" serta panel "4 daun" tampil.
 
 **Belum diuji (atau hanya diuji sebagian)**
-- Cabang duel **kalah** dan **kabur** lewat UI (rumus & status diuji unit test `combat.test.ts`); perilaku Bertahan dan jurus non-ultimate lewat UI; pemakaian Ultimate kedua kali (tombol harus nonaktif).
-- Grimoire **4 daun (What If 1%)** di UI (distribusi diuji unit test, tampilan khusus belum dilihat langsung).
+- Cabang duel **kalah** lewat UI (rumus & status diuji unit test `combat.test.ts`); perilaku Bertahan dan jurus non-ultimate lewat UI; pemakaian Ultimate kedua kali (tombol harus nonaktif).
 - Pilihan peristiwa yang **terkunci syarat** di UI, pemilihan event dengan cooldown di UI (logika diuji unit test).
-- Timpa slot & hapus slot dengan konfirmasi, unduh berkas JSON, salin ke papan klip, impor berkas `.json` valid lewat UI (impor teks rusak & simpan/muat slot sudah).
+- Isi papan klip dan berkas hasil unduhan tidak diperiksa di luar pesan UI; pemilih berkas asli OS tidak diuji (berkas disuntik via `DataTransfer`).
 - Pesan error bila LocalStorage tidak tersedia/penuh; kuota penuh.
 - Animasi & efek visual tidak teramati langsung dalam gerak (hanya tangkapan layar diam): angka damage melayang, label KRITIS/×1,3/×0,7, shake, `pageOpen`, ember; bara & shimmer mungkin tidak muncul di tangkapan layar tertentu.
 - Suara Web Audio benar-benar terdengar dan tombol mute memengaruhi bunyi (diverifikasi hanya bahwa pengaturan tersimpan & `sound` false mematikan pemanggilan `playSfx`; lingkungan otomatis tanpa audio).
@@ -343,7 +348,7 @@ Alur yang dijalankan pada build produksi:
 - Browser selain Chrome (Firefox, Safari), perangkat fisik mobile/tablet, dan zoom 200%.
 - Tampilan layar cerita/pasukan setelah pengurangan tinggi panggung (edit terakhir) belum diambil tangkapan layar ulang; hanya lolos typecheck & build.
 - Sesi sangat panjang, banyak simpan/muat berulang, dan penyimpanan mendekati kuota.
-- Panel Status, Character, Squad, Lineage, Local, Goals, Relationships di desktop (yang diuji di mobile: drawer + Grimoire & Skills; Relationships/Lineage diuji unit test logikanya).
+- Tinjauan visual detail tiap panel desktop (baru dipastikan terbuka dan berisi; yang diuji di mobile: drawer + Grimoire & Skills).
 - Akurasi kanon dari teks berpenanda `CEK KANON` (`chapter1.json`, `lineages.json`) — perlu ditinjau manusia.
 
 ---
@@ -352,5 +357,249 @@ Alur yang dijalankan pada build produksi:
 
 - **Kriteria selesai Tahap 1:** terpenuhi. Pemain dapat membuat karakter, mencapai usia 15, menerima grimoire, mengikuti ujian (4 praktik + duel), masuk pasukan (Black Bulls terverifikasi; tawaran lain tampil), menutup/memuat ulang browser, lalu melanjutkan dari titik yang sama melalui autosave (terverifikasi di browser) maupun slot manual.
 - **Kepatuhan aturan:** tidak ada klaim fitur yang belum diuji; tidak ada tombol mati (menu tahap lanjut dan Sandbox berstatus `disabled` dengan label jelas); Chapter 2–11 hanya kartu terkunci; semua ekonomi memakai Yul dalam game; tidak ada aset resmi; tidak ada backend.
-- **Yang tetap terbuka:** item-item pada §9.4 (terutama cabang kalah/kabur, 4 daun, impor berkas/unduh, audit aksesibilitas formal, penampilan ulang layar cerita setelah penyesuaian tinggi). Ini tidak menghalangi kriteria Tahap 1, tetapi wajib dicatat sebelum tahap berikutnya.
+- **Yang tetap terbuka:** item-item pada §9.4 (terutama cabang duel kalah, perilaku Bertahan/jurus non-ultimate/Ultimate kedua, pilihan terkunci syarat, audit aksesibilitas formal, penampilan ulang layar cerita setelah penyesuaian tinggi). Ini tidak menghalangi kriteria Tahap 1, tetapi wajib dicatat sebelum tahap berikutnya.
 - **Instruksi pengguna:** setelah Tahap 1 selesai, berhenti dan tunggu instruksi. Tahap 2 tidak dimulai.
+
+---
+
+## 11. Rincian konten sifat, grimoire, dan garis keturunan
+
+Semua data di bagian ini berasal dari `src/data/*.json` (dibangkitkan oleh `scripts/generate-content.mjs`) dan dibaca langsung oleh game serta **Ensiklopedia Takdir**. Peluang = bobot dibagi total bobot, dibulatkan seperti di game (1 desimal untuk >=10%, 2 desimal untuk >=1%, 3 desimal di bawah 1%). Kolom Bobot adalah bobot relatif apa adanya dari JSON.
+
+### 11.1 Atribut grimoire (95)
+
+Atribut yang dapat dipilih pemain berjumlah 95: 35 dari daftar referensi gambar (kolom Sumber = R) dan 60 atribut kanon anime/manga (K). Anti-Sihir dan grimoire bentuk iblis/"True Magic" tidak termasuk dan hanya tampil di Ensiklopedia (lihat 11.1.2).
+
+| Kelangkaan | Jumlah | Total bobot | Peluang kelangkaan | Pengali kekuatan |
+|---|---|---|---|---|
+| Umum | 30 | 651 | 57,9% | x1,00 |
+| Tidak Biasa | 28 | 314 | 27,9% | x1,03 |
+| Langka | 26 | 127 | 11,3% | x1,06 |
+| Epik | 8 | 29 | 2,58% | x1,10 |
+| Legendaris | 3 | 3,7 | 0,329% | x1,15 |
+| **Total** | **95** | **1.124,7** | **100%** | — |
+
+#### 11.1.1 Daftar 95 atribut
+
+Kolom Gaya = `style` di JSON; Ultimate = `ultimate.name`. Daftar `strengths`/`weaknesses` dan 6 jurus (nama, kekuatan, biaya mana, syarat level, deskripsi) ada di `src/data/attributes.json` dan tampil di panel detail pemilihan atribut serta Ensiklopedia.
+
+| No | Nama (id) | Grimoire | Gaya | Ultimate | Kelangkaan | Sumber | Bobot | Peluang | Pengali |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Api (fire) | Kitab Bara Merah | Penyerang ledakan: damage besar, mana lebih cepat habis. | Mahkota Bara | Umum | R | 72 | 6,4% | x1,00 |
+| 2 | Angin (wind) | Kitab Angin Zamrud | Cepat dan tajam: menyerang lebih dulu, damage konsisten. | Pusaran Langit | Umum | R | 72 | 6,4% | x1,00 |
+| 3 | Tanah (earth) | Kitab Karang Bumi | Pondasi kokoh: hantaman tanah yang berat dan sulit ditembus. | Gempita Benua | Umum | R | 72 | 6,4% | x1,00 |
+| 4 | Air (water) | Kitab Samudra Biru | Seimbang dan mengalir: damage stabil, hemat mana. | Gelombang Ratu Air | Umum | R | 72 | 6,4% | x1,00 |
+| 5 | Tanaman (plant) | Kitab Sulur Hijau | Tumbuh cepat dan menjerat: mengendalikan medan dengan akar dan sulur. | Rimba Menelan | Umum | R | 65 | 5,78% | x1,00 |
+| 6 | Es (ice) | Kitab Kristal Salju | Dingin dan presisi: membekukan gerakan lalu menghancurkannya. | Zaman Es Kecil | Umum | R | 58 | 5,16% | x1,00 |
+| 7 | Pasir (sand) | Kitab Gurun Emas | Mengalir seperti gurun: mengikis perlahan dan menutup pandangan. | Gurun Menghakimi | Umum | R | 51 | 4,53% | x1,00 |
+| 8 | Abu (ash) | Kitab Debu Kelabu | Sisa pembakaran yang menyengat: asap panas dan debu yang membakar. | Kiamat Abu | Umum | R | 43 | 3,82% | x1,00 |
+| 9 | Kapas (cotton) | Kitab Awan Kapas | Ringan dan kenyal: menyerap hantaman lalu membalas dengan kepulan. | Awan Pengap | Umum | R | 43 | 3,82% | x1,00 |
+| 10 | Perunggu (bronze) | Kitab Logam Perunggu | Logam keras berkilau: menabrak dengan massa dan pertahanan. | Golem Perunggu Raksasa | Umum | R | 43 | 3,82% | x1,00 |
+| 11 | Udara (air) | Kitab Hembusan Langit | Ringan dan lapang: menghantam dengan tekanan udara yang tak terlihat. | Hembusan Terakhir | Umum | K | 3 | 0,267% | x1,00 |
+| 12 | Gelembung (bubble) | Kitab Gelembung Sabun | Ringan dan licin: gelembung menyerap hantaman lalu meledak. | Ledakan Seribu Gelembung | Umum | K | 3 | 0,267% | x1,00 |
+| 13 | Tembaga (copper) | Kitab Tembaga Merah | Lentur dan konduktif: kawat tembaga yang membelit dan menghantam. | Patung Tembaga Raksasa | Umum | K | 3 | 0,267% | x1,00 |
+| 14 | Makanan (food) | Kitab Hidangan Hangat | Aneh tetapi mengenyangkan: hidangan yang menjelma senjata. | Jamuan Terakhir | Umum | K | 3 | 0,267% | x1,00 |
+| 15 | Rambut (hair) | Kitab Helai Sutra | Lentur dan kuat: helai rambut yang mengikat dan mencambuk. | Kepang Seribu Helai | Umum | K | 3 | 0,267% | x1,00 |
+| 16 | Besi (iron) | Kitab Besi Tempa | Berat dan keras: besi tempa yang menghantam tanpa ampun. | Palu Besi Raksasa | Umum | K | 3 | 0,267% | x1,00 |
+| 17 | Lumpur (mud) | Kitab Lumpur Pekat | Lengket dan berat: lumpur yang menahan gerak lawan. | Lahar Lumpur | Umum | K | 3 | 0,267% | x1,00 |
+| 18 | Batu (rock) | Kitab Batu Gunung | Keras dan sederhana: lemparan batu yang menghancurkan. | Golem Batu Gunung | Umum | K | 3 | 0,267% | x1,00 |
+| 19 | Batu Pasir (sandstone) | Kitab Batu Pasir | Berbutir dan abrasif: serpihan batu yang mengikis. | Menara Batu Pasir | Umum | K | 3 | 0,267% | x1,00 |
+| 20 | Asap (smoke) | Kitab Asap Kelabu | Menyesakkan: asap tebal yang menutup pandangan dan pernapasan. | Langit Berasap | Umum | K | 3 | 0,267% | x1,00 |
+| 21 | Salju (snow) | Kitab Salju Lembut | Dingin dan tenang: butiran salju yang menumpuk menjadi beban. | Avalan Salju | Umum | K | 3 | 0,267% | x1,00 |
+| 22 | Bebatuan (stone) | Kitab Bebatuan Purba | Kukuh seperti batu: bongkahan yang menghancurkan. | Benteng Bebatuan | Umum | K | 3 | 0,267% | x1,00 |
+| 23 | Sulur (vine) | Kitab Sulur Liar | Merambat cepat: sulur yang mengikat dan menyeret. | Sulur Raksasa | Umum | K | 3 | 0,267% | x1,00 |
+| 24 | Sayap (wing) | Kitab Sayap Putih | Cepat di udara: bulu sayap yang tajam seperti bilah. | Kepakan Terakhir | Umum | K | 3 | 0,267% | x1,00 |
+| 25 | Kunci (key) | Kitab Kunci Perak | Membuka dan mengunci: kunci yang melumpuhkan gerakan. | Kunci Segala | Umum | K | 3 | 0,267% | x1,00 |
+| 26 | Dadu (dice) | Kitab Dadu Takdir | Keberuntungan yang dilempar: hasil dadu menentukan kekuatan. | Dadu Takdir | Umum | K | 3 | 0,267% | x1,00 |
+| 27 | Kuku (nail) | Kitab Kuku Tajam | Tajam dan tumbuh cepat: kuku yang memanjang menjadi bilah. | Cakaran Seribu Kuku | Umum | K | 3 | 0,267% | x1,00 |
+| 28 | Kulit (skin) | Kitab Kulit Kenyal | Elastis dan kenyal: kulit yang meregang untuk menyerap lalu membalas. | Kulit Titan | Umum | K | 3 | 0,267% | x1,00 |
+| 29 | Lidah (tongue) | Kitab Lidah Panjang | Aneh dan licin: lidah panjang yang mencambuk dan melilit. | Lidah Raksasa | Umum | K | 3 | 0,267% | x1,00 |
+| 30 | Paku (spike) | Kitab Paku Runcing | Runcing dan banyak: paku yang menghujani dari segala arah. | Hujan Seribu Paku | Umum | K | 3 | 0,267% | x1,00 |
+| 31 | Petir (lightning) | Kitab Halilintar Biru | Kilat sekejap: cepat, tajam, dan melumpuhkan. | Langit Terbelah | Tidak Biasa | R | 36 | 3,2% | x1,03 |
+| 32 | Baja (steel) | Kitab Bilah Baja | Disiplin logam: bilah presisi dengan tebasan berlapis. | Roda Pedang Baja | Tidak Biasa | R | 36 | 3,2% | x1,03 |
+| 33 | Spasial (spatial) | Kitab Ruang Kosong | Melipat jarak: menyerang dari arah yang tak terduga. | Pintu Tanpa Batas | Tidak Biasa | R | 33 | 2,93% | x1,03 |
+| 34 | Cermin (mirror) | Kitab Kaca Embun | Memantulkan serangan dan membingungkan lawan dengan bayangan. | Istana Cermin | Tidak Biasa | R | 33 | 2,93% | x1,03 |
+| 35 | Racun (poison) | Kitab Racun Lembayung | Merambat pelan tetapi mematikan: racun yang menggerogoti. | Ratu Racun | Tidak Biasa | R | 33 | 2,93% | x1,03 |
+| 36 | Penyembuhan (healing) | Kitab Daun Obat | Cahaya lembut yang merawat sekaligus menghanguskan yang jahat. | Mata Air Kehidupan | Tidak Biasa | R | 29 | 2,58% | x1,03 |
+| 37 | Ilusi (illusion) | Kitab Kabut Tipuan | Tipuan indra: lawan melihat apa yang kamu inginkan. | Pertunjukan Terakhir | Tidak Biasa | R | 29 | 2,58% | x1,03 |
+| 38 | Benang (thread) | Kitab Benang Perak | Benang tak terlihat: mengikat, menjerat, dan mengendalikan. | Wayang Tanpa Nama | Tidak Biasa | R | 25 | 2,22% | x1,03 |
+| 39 | Rekonstruksi (reconstruction) | Kitab Susunan Ulang | Menyusun ulang materi: setiap pecahan menjadi senjata. | Dunia yang Disusun Ulang | Tidak Biasa | R | 22 | 1,96% | x1,03 |
+| 40 | Penghalang (barrier) | Kitab Dinding Pelindung | Kukuh dan pelindung: dinding cahaya yang menahan lalu menghantam. | Kubah Terakhir | Tidak Biasa | K | 2 | 0,178% | x1,03 |
+| 41 | Rantai (chain) | Kitab Rantai Pengikat | Terikat erat: rantai yang melilit, menyeret, dan menghantam. | Seribu Rantai | Tidak Biasa | K | 2 | 0,178% | x1,03 |
+| 42 | Kompas (compass) | Kitab Kompas Penunjuk | Selalu menunjuk sasaran: arah yang tak pernah salah. | Empat Penjuru | Tidak Biasa | K | 2 | 0,178% | x1,03 |
+| 43 | Gel (gel) | Kitab Gel Lengket | Lengket dan kenyal: gel yang menjebak lalu meledak. | Gel Raksasa | Tidak Biasa | K | 2 | 0,178% | x1,03 |
+| 44 | Kaca (glass) | Kitab Kaca Bening | Tajam dan rapuh: pecahan kaca yang beterbangan seperti bilah. | Badai Kaca | Tidak Biasa | K | 2 | 0,178% | x1,03 |
+| 45 | Baji Es (ice-wedge) | Kitab Baji Es | Membekukan dan membelah: baji es yang menusuk dari bawah. | Gunung Baji Es | Tidak Biasa | K | 2 | 0,178% | x1,03 |
+| 46 | Kabut (mist) | Kitab Kabut Tipis | Menyamarkan dan mencekik: kabut yang menyesatkan. | Kabut Pekat | Tidak Biasa | K | 2 | 0,178% | x1,03 |
+| 47 | Penetrasi (permeation) | Kitab Tembus Pandang | Menembus apa pun: tubuh yang melewati materi lalu menghantam dari dalam. | Tembus Sempurna | Tidak Biasa | K | 2 | 0,178% | x1,03 |
+| 48 | Tebasan (slash) | Kitab Bilah Tak Terlihat | Cepat dan tak terlihat: tebasan udara yang membelah. | Tebasan Purnama | Tidak Biasa | K | 2 | 0,178% | x1,03 |
+| 49 | Suara (sound) | Kitab Gema Nyaring | Menggetarkan: gelombang suara yang memecah konsentrasi. | Gema Seribu | Tidak Biasa | K | 2 | 0,178% | x1,03 |
+| 50 | Nyanyian (song) | Kitab Nyanyian Senja | Merdu dan menenangkan: nyanyian yang melemahkan tekad lawan. | Nyanyian Terakhir | Tidak Biasa | K | 2 | 0,178% | x1,03 |
+| 51 | Pusaran (vortex) | Kitab Pusaran Angin | Berputar kencang: pusaran yang menyedot dan membanting. | Pusaran Terbesar | Tidak Biasa | K | 2 | 0,178% | x1,03 |
+| 52 | Pohon (tree) | Kitab Pohon Tua | Tumbuh kokoh: dahan dan akar pohon yang menghantam. | Pohon Raksasa | Tidak Biasa | K | 2 | 0,178% | x1,03 |
+| 53 | Pedang (sword) | Kitab Bilah Pedang | Bilah sihir: pedang yang menari sesuai kehendak. | Pedang Raksasa | Tidak Biasa | K | 2 | 0,178% | x1,03 |
+| 54 | Tulang (bone) | Kitab Tulang Putih | Keras dan menyeramkan: tulang yang tumbuh menjadi senjata. | Rangka Raksasa | Tidak Biasa | K | 2 | 0,178% | x1,03 |
+| 55 | Lendir (mucus) | Kitab Lendir Hijau | Licin dan menjijikkan: lendir yang melumpuhkan gerakan. | Lendir Raksasa | Tidak Biasa | K | 2 | 0,178% | x1,03 |
+| 56 | Mineral (mineral) | Kitab Mineral Bumi | Butiran keras: mineral yang mengeras menjadi kristal serang. | Menara Mineral | Tidak Biasa | K | 2 | 0,178% | x1,03 |
+| 57 | Mata (eye) | Kitab Mata Ketiga | Melihat semua celah: tatapan yang melumpuhkan dan menghukum. | Mata Seribu | Tidak Biasa | K | 2 | 0,178% | x1,03 |
+| 58 | Tari Butoh (butoh) | Kitab Tarian Sunyi | Tarian aneh yang mengutuk lewat gerak tubuh. | Tarian Terakhir | Tidak Biasa | K | 2 | 0,178% | x1,03 |
+| 59 | Mawar (rose) | Kitab Mawar Berduri | Cantik berdurinya: kelopak dan duri menari bersama. | Ratu Mawar Berduri | Langka | R | 16 | 1,42% | x1,06 |
+| 60 | Cat (paint) | Kitab Palet Warna | Warna yang menjadi nyata: kuas melukis serangan. | Lukisan Akhir Zaman | Langka | R | 14 | 1,24% | x1,06 |
+| 61 | Mimpi (dream) | Kitab Mimpi Biru | Kantuk yang manis dan mimpi yang tak bisa dilawan. | Mimpi Abadi | Langka | R | 13 | 1,16% | x1,06 |
+| 62 | Bayangan (shadow) | Kitab Bayangan Senja | Bersembunyi di senja: bayangan menyerang dari segala arah. | Malam yang Menelan | Langka | R | 13 | 1,16% | x1,06 |
+| 63 | Darah (blood) | Kitab Merah Tua | Cairan merah yang menuntut: menekan lawan dengan arus darah. | Perjamuan Merah | Langka | R | 12 | 1,07% | x1,06 |
+| 64 | Penyegelan (sealing) | Kitab Rantai Segel | Rantai dan kunci: mengunci gerakan, mana, dan kekuatan. | Segel Terakhir | Langka | R | 12 | 1,07% | x1,06 |
+| 65 | Skala (scale) | Kitab Timbangan | Timbangan yang menimbang dosa: setiap pukulan setara keadilan. | Pengadilan Timbangan | Langka | R | 10 | 0,889% | x1,06 |
+| 66 | Penglihatan Jauh (clairvoyance) | Kitab Lensa Jernih | Mata yang melihat celah: bidikan tepat ke titik terlemah. | Mata Seribu | Langka | R | 10 | 0,889% | x1,06 |
+| 67 | Binatang (beast) | Kitab Cakar Binatang | Liar dan instingtif: cakar serta taring binatang sihir. | Raja Binatang | Langka | K | 1,5 | 0,133% | x1,06 |
+| 68 | Duri (briar) | Kitab Semak Berduri | Menyakitkan: semak berduri yang melilit dan mencakar. | Semak Raksasa | Langka | K | 1,5 | 0,133% | x1,06 |
+| 69 | Bunga Sakura (cherry-blossom) | Kitab Bunga Sakura | Cantik dan mematikan: kelopak bunga yang menari seperti bilah. | Musim Sakura | Langka | K | 1,5 | 0,133% | x1,06 |
+| 70 | Kristal (crystal) | Kitab Kristal Bening | Bening dan tajam: kristal yang membiaskan cahaya menjadi serangan. | Istana Kristal | Langka | K | 1,5 | 0,133% | x1,06 |
+| 71 | Penangkal Kutukan (curse-warding) | Kitab Penangkal | Melindungi dan membalikkan: segel yang memantulkan kutukan. | Penangkal Agung | Langka | K | 1,5 | 0,133% | x1,06 |
+| 72 | Bola Mata (eyeball) | Kitab Bola Mata | Menatap tanpa berkedip: bola mata raksasa yang menekan batin. | Mata Raksasa | Langka | K | 1,5 | 0,133% | x1,06 |
+| 73 | Jamur (fungus) | Kitab Jamur Purba | Tumbuh di mana saja: spora jamur yang menggerogoti. | Awan Spora | Langka | K | 1,5 | 0,133% | x1,06 |
+| 74 | Permainan (game) | Kitab Papan Permainan | Aturan main yang mengikat: permainan yang menentukan hasil. | Permainan Terakhir | Langka | K | 1,5 | 0,133% | x1,06 |
+| 75 | Tiruan (imitation) | Kitab Tiruan Sempurna | Meniru lalu melampaui: salinan serangan lawan. | Tiruan Terakhir | Langka | K | 1,5 | 0,133% | x1,06 |
+| 76 | Ingatan (memory) | Kitab Ingatan Kaca | Menyimpan dan menghapus: ingatan yang dijadikan kekuatan. | Ingatan Terburuk | Langka | K | 1,5 | 0,133% | x1,06 |
+| 77 | Modifikasi (modification) | Kitab Modifikasi | Mengubah sifat: menyunting bentuk dan fungsi sihir. | Modifikasi Total | Langka | K | 1,5 | 0,133% | x1,06 |
+| 78 | Tanaman Racun (poison-plant) | Kitab Sulur Beracun | Tumbuh sambil meracuni: sulur berduri beracun. | Rimba Beracun | Langka | K | 1,5 | 0,133% | x1,06 |
+| 79 | Oker Merah (red-ochre) | Kitab Oker Merah | Pewarna bumi yang panas: oker merah yang membara. | Golem Oker | Langka | K | 1,5 | 0,133% | x1,06 |
+| 80 | Shakudo (shakudo) | Kitab Logam Shakudo | Logam hitam campuran: tajam, gelap, dan tahan lama. | Bilah Shakudo Raksasa | Langka | K | 1,5 | 0,133% | x1,06 |
+| 81 | Pertukaran (switching) | Kitab Pertukaran | Menukar posisi dan sifat: membingungkan lawan. | Pertukaran Sempurna | Langka | K | 1,5 | 0,133% | x1,06 |
+| 82 | Transmutasi (transmutation) | Kitab Transmutasi | Mengubah materi: satu benda menjadi benda lain. | Transmutasi Agung | Langka | K | 1,5 | 0,133% | x1,06 |
+| 83 | Kotodama (kotodama) | Kitab Kata Sakti | Kekuatan kata: ucapan yang menjadi kenyataan. | Kata Terakhir | Langka | K | 1,5 | 0,133% | x1,06 |
+| 84 | Minyak Hitam (black-oil) | Kitab Minyak Hitam | Licin dan mudah terbakar: minyak hitam yang menjebak lalu menyala. | Laut Minyak | Langka | K | 1,5 | 0,133% | x1,06 |
+| 85 | Pohon Dunia (world-tree) | Kitab Akar Dunia | Akar kehidupan yang purba: tumbuh, melindungi, dan menghakimi. | Pohon Kehidupan | Epik | R | 5,8 | 0,516% | x1,10 |
+| 86 | Kegelapan (dark) | Kitab Malam Kelam | Malam tanpa bintang: menelan cahaya dan harapan. | Kegelapan Tanpa Dasar | Epik | R | 5,8 | 0,516% | x1,10 |
+| 87 | Cahaya (light) | Kitab Fajar Suci | Fajar yang menyilaukan: kilau suci yang membakar kegelapan. | Matahari Terbit | Epik | R | 5,8 | 0,516% | x1,10 |
+| 88 | Kutukan (curse) | Kitab Kutukan Tua | Kutukan tua yang membebani: melemahkan dan menyiksa perlahan. | Kutukan Abadi | Epik | R | 4,3 | 0,382% | x1,10 |
+| 89 | Bintang (star) | Kitab Bintang Jatuh | Cahaya dari kejauhan: hujan meteor dan rasi yang menari. | Langit Berbintang | Epik | R | 4,3 | 0,382% | x1,10 |
+| 90 | Raksa (mercury) | Kitab Raksa Berat | Logam cair yang berat dan beracun: mengalir tanpa celah. | Banjir Raksa | Epik | K | 1 | 0,089% | x1,10 |
+| 91 | Legiun (legion) | Kitab Legiun Bayangan | Banyak dalam satu: pasukan salinan yang bergerak serempak. | Legiun Penuh | Epik | K | 1 | 0,089% | x1,10 |
+| 92 | Jiwa (soul) | Kitab Jiwa Abadi | Menyentuh jiwa: serangan yang menghantam batin, bukan hanya raga. | Pengadilan Jiwa | Epik | K | 1 | 0,089% | x1,10 |
+| 93 | Waktu (time) | Kitab Jam Pasir | Menguasai detik: memperlambat, memundurkan, dan menghentikan. | Kembali ke Nol | Legendaris | R | 1,4 | 0,124% | x1,15 |
+| 94 | Gravitasi (gravity) | Kitab Beban Bumi | Beban yang tak terlihat: menarik, menekan, dan meremukkan. | Singularitas | Legendaris | R | 1,2 | 0,107% | x1,15 |
+| 95 | Tubuh (body) | Kitab Jantung Baja | Raga sebagai senjata: otot, tulang, dan jantung yang diperkuat mana. | Raga Titan | Legendaris | R | 1,1 | 0,098% | x1,15 |
+
+#### 11.1.2 Grimoire khusus kanon (14, hanya Ensiklopedia)
+
+Entri berikut ada di `SPECIAL_GRIMOIRES` (`src/data/index.ts`), bukan di `attributes.json`, dan **tidak dapat dipilih atau dimiliki pemain** pada Tahap 1. Semuanya berkelangkaan Mitos (Anti-Sihir dan 5 bentuk iblis) atau Legendaris (8 bentuk "True Magic") sehingga tidak ikut perhitungan peluang di atas.
+
+| No | Nama | Grimoire | Kelangkaan | Pemilik | Catatan |
+|---|---|---|---|---|---|
+| 1 | Anti-Sihir (`anti-magic`) | Grimoire Semanggi Lima Daun | Mitos | Asta | Grimoire lima daun dengan iblis di dalamnya. Hanya milik Asta — pemain tidak dapat memperoleh atribut ini. |
+| 2 | Api Iblis (`demon-fire`) | Grimoire Iblis Merah | Mitos | Kanon — tahap lanjut | Bentuk iblis dari sihir api. Muncul di arc lanjut dan tidak dapat dipilih di Tahap 1. |
+| 3 | Es Iblis (`demon-ice`) | Grimoire Iblis Es | Mitos | Kanon — tahap lanjut | Bentuk iblis dari sihir es. Tidak dapat dipilih di Tahap 1. |
+| 4 | Cahaya Iblis (`demon-light`) | Grimoire Iblis Cahaya | Mitos | Kanon — tahap lanjut | Bentuk iblis dari sihir cahaya. Tidak dapat dipilih di Tahap 1. |
+| 5 | Air Iblis (`demon-water`) | Grimoire Iblis Air | Mitos | Kanon — tahap lanjut | Bentuk iblis dari sihir air. Tidak dapat dipilih di Tahap 1. |
+| 6 | Binatang Iblis (`demon-beast`) | Grimoire Iblis Binatang | Mitos | Kanon — tahap lanjut | Bentuk iblis dari sihir binatang. Tidak dapat dipilih di Tahap 1. |
+| 7 | Api Sejati (`true-fire`) | Grimoire Api Sejati | Legendaris | Kanon — tahap lanjut | Bentuk "True Magic" dari sihir api. Tidak dapat dipilih di Tahap 1. |
+| 8 | Air Sejati (`true-water`) | Grimoire Air Sejati | Legendaris | Kanon — tahap lanjut | Bentuk "True Magic" dari sihir air. Tidak dapat dipilih di Tahap 1. |
+| 9 | Angin Sejati (`true-wind`) | Grimoire Angin Sejati | Legendaris | Kanon — tahap lanjut | Bentuk "True Magic" dari sihir angin. Tidak dapat dipilih di Tahap 1. |
+| 10 | Tanah Sejati (`true-earth`) | Grimoire Tanah Sejati | Legendaris | Kanon — tahap lanjut | Bentuk "True Magic" dari sihir tanah. Tidak dapat dipilih di Tahap 1. |
+| 11 | Tanaman Sejati (`true-plant`) | Grimoire Tanaman Sejati | Legendaris | Kanon — tahap lanjut | Bentuk "True Magic" dari sihir tanaman. Tidak dapat dipilih di Tahap 1. |
+| 12 | Petir Sejati (`true-lightning`) | Grimoire Petir Sejati | Legendaris | Kanon — tahap lanjut | Bentuk "True Magic" dari sihir petir. Tidak dapat dipilih di Tahap 1. |
+| 13 | Kapas Sejati (`true-cotton`) | Grimoire Kapas Sejati | Legendaris | Kanon — tahap lanjut | Bentuk "True Magic" dari sihir kapas. Tidak dapat dipilih di Tahap 1. |
+| 14 | Duri Sejati (`true-briar`) | Grimoire Duri Sejati | Legendaris | Kanon — tahap lanjut | Bentuk "True Magic" dari sihir duri. Tidak dapat dipilih di Tahap 1. |
+
+### 11.2 Sifat / Nature (27)
+
+Total bobot **12.134**. 4 sifat awal (Pemberani, Tenang, Ambisius, Penyayang) masing-masing berbobot 500; 23 sifat referensi "Peluang — Alam" memiliki bobot bertingkat menurut kelangkaan. Efek diterapkan sekali saat karakter dibuat (HP/Mana aktif ikut naik sebesar bonus Max-nya). Kolom Fallback = pasukan cadangan bila tawaran pasukan tidak memenuhi syarat (`fallbackSquad`).
+
+| Kelangkaan | Jumlah | Total bobot | Peluang kelangkaan |
+|---|---|---|---|
+| Umum | 10 | 8.600 | 70,9% |
+| Tidak Biasa | 5 | 2.400 | 19,8% |
+| Langka | 4 | 840 | 6,92% |
+| Epik | 3 | 225 | 1,85% |
+| Legendaris | 3 | 63 | 0,519% |
+| Mitos | 2 | 6 | 0,049% |
+| **Total** | **27** | **12.134** | **100%** |
+
+| No | Nama (id) | Kelangkaan | Bobot | Peluang | Efek | Deskripsi | Fallback |
+|---|---|---|---|---|---|---|---|
+| 1 | Pemberani (brave) | Umum | 500 | 4,12% | Strength +2, Max HP +6, HP +6 | Maju lebih dulu, menghadapi bahaya tanpa ragu. | crimson-lion-kings |
+| 2 | Tenang (calm) | Umum | 500 | 4,12% | Intelligence +2, Defense +2 | Membaca situasi dan menjaga ketenangan di bawah tekanan. | aqua-deer |
+| 3 | Ambisius (ambitious) | Umum | 500 | 4,12% | Magic Power +2, Luck +1 | Mengejar puncak dengan tekad mana yang kuat. | purple-orcas |
+| 4 | Penyayang (kind) | Umum | 500 | 4,12% | Reputasi +3, Max Mana +4, Mana +4 | Mudah dipercaya orang lain dan peduli pada sekitar. | coral-peacocks |
+| 5 | Bertekad (bertekad) | Umum | 1.100 | 9,07% | Strength +2, Defense +2 | Tidak mudah menyerah: bangkit dan mencoba lagi sampai berhasil. | crimson-lion-kings |
+| 6 | Kompetitif (kompetitif) | Umum | 1.100 | 9,07% | Magic Power +1, Speed +2 | Selalu ingin berada satu langkah di depan orang lain. | purple-orcas |
+| 7 | Keras Kepala (keras-kepala) | Umum | 1.100 | 9,07% | Defense +3, Intelligence -1 | Sulit diyakinkan, tetapi paling tahan banting saat terpojok. | crimson-lion-kings |
+| 8 | Orang yang Suka Menggoda (menggoda) | Umum | 1.100 | 9,07% | Reputasi +2, Luck +2, Max Mana +2, Mana +2 | Ringan tangan dan pandai mencairkan suasana. | coral-peacocks |
+| 9 | Hati yang Baik (hati-baik) | Umum | 1.100 | 9,07% | Reputasi +4, Max HP +4, HP +4 | Tulus menolong siapa pun yang kesulitan tanpa mengharap balasan. | coral-peacocks |
+| 10 | Penasaran (penasaran) | Umum | 1.100 | 9,07% | Intelligence +2, Luck +2 | Selalu ingin tahu bagaimana sesuatu bekerja, lalu mencobanya sendiri. | aqua-deer |
+| 11 | Ahli Strategi (ahli-strategi) | Tidak Biasa | 480 | 3,96% | Intelligence +3, Magic Power +1 | Menyusun rencana sebelum melangkah dan membaca langkah lawan. | aqua-deer |
+| 12 | Lahir Beruntung (lahir-beruntung) | Tidak Biasa | 480 | 3,96% | Luck +5 | Koin selalu jatuh di sisi yang menguntungkanmu. | purple-orcas |
+| 13 | Haus Pertempuran (haus-pertempuran) | Tidak Biasa | 480 | 3,96% | Strength +3, Speed +1 | Hidup terasa lengkap saat otot dan sihir diuji di medan tempur. | crimson-lion-kings |
+| 14 | Pikiran yang Tenang (pikiran-tenang) | Tidak Biasa | 480 | 3,96% | Intelligence +3, Defense +1 | Tekanan tidak membuatmu panik; justru membuatmu makin jernih. | aqua-deer |
+| 15 | Perut Mana (perut-mana) | Tidak Biasa | 480 | 3,96% | Max Mana +10, Mana +10 | Wadah mana di dalam tubuhmu lebih lapang dari penyihir biasa. | aqua-deer |
+| 16 | Hati Singa (hati-singa) | Langka | 210 | 1,73% | Strength +3, Max HP +8, HP +8 | Keberanian yang menyala: makin terancam, makin kuat tekanannya. | crimson-lion-kings |
+| 17 | Pemimpin Lahir (pemimpin-lahir) | Langka | 210 | 1,73% | Reputasi +5, Intelligence +2 | Orang lain cenderung menoleh dan menunggu arah darimu. | golden-dawn |
+| 18 | Diberkati Mana (diberkati-mana) | Langka | 210 | 1,73% | Magic Power +3, Max Mana +4, Mana +4 | Mana mengalir deras sejak lahir, siap dibentuk menjadi sihir apa pun. | aqua-deer |
+| 19 | Indra Mana (indra-mana) | Langka | 210 | 1,73% | Magic Power +2, Luck +2, Max Mana +3, Mana +3 | Indra keenam yang membaca aliran mana di sekitarnya. | aqua-deer |
+| 20 | Dicintai oleh Roh (dicintai-roh) | Epik | 75 | 0,618% | Magic Power +3, Max Mana +6, Mana +6, Reputasi +2 | Alam dan roh di sekitarmu terasa akrab, seolah menyapamu saat sendiri. | coral-peacocks |
+| 21 | Tekad yang Tak Terkalahkan (tekad-tak-terkalahkan) | Epik | 75 | 0,618% | Strength +4, Defense +3, Max HP +8, HP +8 | Selama masih bisa berdiri, kamu tidak akan mengaku kalah. | crimson-lion-kings |
+| 22 | Sensitivitas Ki (sensitivitas-ki) | Epik | 75 | 0,618% | Speed +3, Luck +2, Defense +1 | Merasakan gerakan lawan sebelum bergerak, seperti membaca angin. | aqua-deer |
+| 23 | Jiwa Elf yang Tidak Aktif (jiwa-elf) | Legendaris | 21 | 0,173% | Magic Power +4, Max Mana +8, Mana +8, Speed +2, Intelligence +2 | Mana elf yang tertidur di dalam darah; belum bangun, tetapi terasa hangat. | aqua-deer |
+| 24 | Kapal Setan (kapal-setan) | Legendaris | 21 | 0,173% | Strength +4, Magic Power +4, Defense +4, Max HP +10, HP +10, Reputasi -2 | Tubuh yang sanggup menampung kekuatan iblis tanpa hancur. | crimson-lion-kings |
+| 25 | Lahir di Bawah Bintang (lahir-bintang) | Legendaris | 21 | 0,173% | Luck +4, Magic Power +2, Max Mana +4, Mana +4 | Takdir berpihak padamu sejak tangisan pertama. | purple-orcas |
+| 26 | Tubuh Tanpa Mana (tubuh-tanpa-mana) | Mitos | 5 | 0,041% | Strength +6, Defense +5, Speed +2, Max Mana -8, Magic Power -2 | Mana nyaris tak ada, tetapi raga dan insting bertarungmu setajam bilah. | crimson-lion-kings |
+| 27 | Mana Tanpa Dasar (mana-tanpa-dasar) | Mitos | 1 | 0,008% | Magic Power +6, Max Mana +12, Mana +12, Intelligence +2, Luck +2 | Lautan mana tanpa dasar sejak lahir; latihan sekecil apa pun terasa berlipat. | golden-dawn |
+
+### 11.3 Garis keturunan (34)
+
+Total bobot **113,08**. Garis keturunan diundi rahasia saat `NEW_GAME` (tidak dapat dipilih pemain) dan efeknya diterapkan bersama bonus sifat/asal. 29 keluarga dari referensi "Peluang — Keluarga" + 5 garis generik (`none`, `mana-overflow`, `ki-sense`, `forest-witch`, `elf`). `elf` (Keturunan Elf) bertanda `hidden`: tetap dapat terundi (bobot 0,5) tetapi ditampilkan sebagai "???" di UI sampai cerita mengungkapnya; deskripsi dan detail kanon keluarga perlu ditinjau manusia (`CEK KANON` di `lineages.json`).
+
+| Kelangkaan | Jumlah | Total bobot | Peluang kelangkaan |
+|---|---|---|---|
+| Umum | 8 | 64,4 | 57% |
+| Tidak Biasa | 8 | 29,4 | 26% |
+| Langka | 7 | 14,3 | 12,6% |
+| Epik | 5 | 3,68 | 3,25% |
+| Legendaris | 3 | 0,64 | 0,566% |
+| Mitos | 3 | 0,66 | 0,584% |
+| **Total** | **34** | **113,08** | **100%** |
+
+| No | Nama (id) | Kelangkaan | Bobot | Peluang | Efek | Deskripsi | Tersembunyi |
+|---|---|---|---|---|---|---|---|
+| 1 | Darah Biasa (none) | Umum | 6 | 5,31% | — | Tidak ada garis keturunan istimewa. Takdirmu kau tulis sendiri. | — |
+| 2 | Ayunan (ayunan) | Umum | 9,6 | 8,49% | Luck +2, Reputasi +1 | Keluarga saudagar yang lincah menawar dan pandai mencari peluang. | — |
+| 3 | Bronzazza (bronzazza) | Umum | 9,6 | 8,49% | Strength +2, Defense +2 | Keluarga tukang logam yang keras kepala dan tahan panas. | — |
+| 4 | Pappitson (pappitson) | Umum | 8,8 | 7,78% | Max HP +6, HP +6, Defense +1 | Keluarga petani yang akrab dengan tanah dan cuaca. | — |
+| 5 | Kembali (kembali) | Umum | 8 | 7,07% | Speed +2, Luck +1 | Keluarga perantau yang selalu menemukan jalan pulang. | — |
+| 6 | Adlai (adlai) | Umum | 8 | 7,07% | Defense +2, Intelligence +1 | Keluarga pengrajin sabar yang teliti pada setiap detail. | — |
+| 7 | Ideale (ideale) | Umum | 7,2 | 6,37% | Max Mana +2, Mana +2, Intelligence +2 | Keluarga guru desa yang tekun mencatat ilmu. | — |
+| 8 | Portaport (portaport) | Umum | 7,2 | 6,37% | Max HP +2, HP +2, Speed +2 | Keluarga pelancong dan pengantar barang antarkota. | — |
+| 9 | Mana Melimpah (mana-overflow) | Tidak Biasa | 2,5 | 2,21% | Max Mana +8, Mana +8 | Cadangan mana di atas rata-rata sejak lahir. | — |
+| 10 | Perasa Ki (ki-sense) | Tidak Biasa | 2,5 | 2,21% | Speed +2, Luck +2 | Peka terhadap aliran mana dan emosi di sekitarnya. | — |
+| 11 | Roulacase (roulacase) | Tidak Biasa | 4,4 | 3,89% | Reputasi +2, Yul +60 | Keluarga pedagang yang beruntung dan penuh tawa. | — |
+| 12 | Agrippa (agrippa) | Tidak Biasa | 4,4 | 3,89% | Magic Power +2, Intelligence +2 | Keluarga penjaga catatan dan mantra lama. | — |
+| 13 | Kacamata (kacamata) | Tidak Biasa | 4,4 | 3,89% | Intelligence +3, Luck +1 | Keluarga peneliti yang melihat hal-hal kecil yang luput dari orang lain. | — |
+| 14 | Legolant (legolant) | Tidak Biasa | 4 | 3,54% | Max HP +6, HP +6, Defense +1, Reputasi +2 | Keluarga tuan tanah yang murah hati pada warga sekitarnya. | — |
+| 15 | Ekor Menelan (ekor-menelan) | Tidak Biasa | 3,6 | 3,18% | Strength +2, Speed +2 | Keluarga pemburu yang tak pernah kehilangan jejak buruan. | — |
+| 16 | Toko Anggur (toko-anggur) | Tidak Biasa | 3,6 | 3,18% | Luck +1, Reputasi +2, Yul +40 | Keluarga pemilik kedai anggur tempat banyak rahasia ditukar. | — |
+| 17 | Darah Penyihir Hutan (forest-witch) | Langka | 1,5 | 1,33% | Magic Power +2, Intelligence +2 | Warisan penyihir yang dekat dengan alam. | — |
+| 18 | Vaude (vaude) | Langka | 2,4 | 2,12% | Max HP +4, HP +4, Strength +2, Defense +2 | Keluarga penjaga hutan yang tangguh dan sederhana. | — |
+| 19 | Roselei (roselei) | Langka | 2,4 | 2,12% | Magic Power +2, Defense +2, Reputasi +3 | Keluarga bangsawan bersahaja yang memegang disiplin dengan teguh. | — |
+| 20 | Boismortier (boismortier) | Langka | 2,2 | 1,95% | Max Mana +4, Mana +4, Magic Power +3 | Keluarga seniman dan pemimpi yang imajinasinya liar. | — |
+| 21 | Unsworth (unsworth) | Langka | 2,1 | 1,86% | Max Mana +6, Mana +6, Intelligence +3 | Keluarga peneliti sihir tidur dan mimpi. | — |
+| 22 | Faust (faust) | Langka | 1,9 | 1,68% | Defense +3, Reputasi +3 | Keluarga pelayan istana yang setia dan tak mudah goyah. | — |
+| 23 | Balas Dendam (balas-dendam) | Langka | 1,8 | 1,59% | Strength +3, Luck +2 | Keluarga yang tak pernah melupakan utang dan janji. | — |
+| 24 | Silva (silva) | Epik | 0,8 | 0,707% | Max Mana +6, Mana +6, Magic Power +4, Defense +2 | Keluarga bangsawan penguasa air dan es yang dingin serta megah. | — |
+| 25 | Merah Jambu (merah-jambu) | Epik | 0,8 | 0,707% | Magic Power +4, Strength +3 | Keluarga bangsawan berdarah api yang membara. | — |
+| 26 | Yami (yami) | Epik | 0,72 | 0,637% | Strength +5, Defense +3, Speed +2 | Keluarga pendekar pendatang yang mengandalkan tubuh dan ki. | — |
+| 27 | Kira (kira) | Epik | 0,72 | 0,637% | Max Mana +10, Mana +10, Magic Power +3 | Keluarga bangsawan yang lahir dengan cadangan mana luar biasa. | — |
+| 28 | Ryuzen (ryuzen) | Epik | 0,64 | 0,566% | Strength +2, Speed +4, Luck +2 | Keluarga pendekar dari negeri timur yang cepat dan disiplin. | — |
+| 29 | Novachrono (novachrono) | Legendaris | 0,24 | 0,212% | Magic Power +5, Speed +4, Luck +3 | Keluarga penguasa waktu yang jarang tampak di depan umum. | — |
+| 30 | Grinberryall (grinberryall) | Legendaris | 0,24 | 0,212% | Max Mana +8, Mana +8, Magic Power +5, Intelligence +2 | Keluarga bangsawan dari kerajaan tetangga yang penuh rahasia. | — |
+| 31 | Kiover (kiover) | Legendaris | 0,16 | 0,141% | Max HP +8, HP +8, Magic Power +4, Strength +3, Defense +3 | Keluarga bangsawan yang disegani di garis depan pertempuran. | — |
+| 32 | Keturunan Elf (elf) | Mitos | 0,5 | 0,442% | Max Mana +10, Mana +10, Magic Power +2 | Tersembunyi. Baru terungkap di arc Elf. | ya |
+| 33 | Zogratis (zogratis) | Mitos | 0,08 | 0,071% | Max Mana +10, Mana +10, Magic Power +8, Strength +4, Reputasi -3 | Nama yang dibisikkan dengan takut: kekuatan gelap dan ambisi tanpa batas. | — |
+| 34 | Silvamillion (silvamillion) | Mitos | 0,08 | 0,071% | Max Mana +8, Mana +8, Magic Power +7, Intelligence +4, Luck +5 | Keluarga legendaris dari masa lalu kerajaan yang namanya masih dikenang. | — |
+
+### 11.4 Catatan konten dan sumber data
+
+- **Sumber:** `src/data/attributes.json` (95), `src/data/natures.json` (27), `src/data/lineages.json` (34; dibungkus objek `{ _note, lineages }`), `src/data/elements.json` (bagan keunggulan, 95 kunci), `src/data/origins.json` (4 asal). `scripts/generate-content.mjs` membangkitkan keempat file pertama; jalankan `node scripts/generate-content.mjs` setelah mengubah tabel di skrip.
+- **Bagan elemen:** setiap atribut punya elemen (`element`) dan daftar keunggulan `strengths` (x1,3) serta kelemahan `weaknesses` (x0,7) yang diturunkan dari `elements.json`; elemen yang sama x1,0. Semua 95 atribut memakai bagan yang sama sehingga duel, musuh (`enemies.json` memuat 95 atribut), dan Ensiklopedia konsisten.
+- **Bukti otomatis:** `logic.test.ts` memeriksa kelengkapan 95 atribut (6 jurus + ultimate, nama grimoire, pengali), 27 sifat, 34 garis keturunan, konsistensi bagan elemen 95 atribut, serta distribusi grimoire 3/4 daun (99%/1%).
+- **Sumber orisinalitas:** nama grimoire, deskripsi, efek gameplay, dan dialog ditulis orisinal; nama keluarga/sifat/atribut kanon hanya memakai nama dan konsep dari referensi yang diberikan pengguna; entri yang perlu dicek kanon ditandai `CEK KANON` dan tidak ada gambar/logo/musik/dialog resmi yang disalin.

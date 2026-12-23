@@ -38,7 +38,7 @@ export const CHAPTER1 = chapter1Json as unknown as ChapterDef;
 export const EXAM_DATA = examJson as unknown as ExamData;
 export const ENEMIES = enemiesJson as unknown as EnemyDef[];
 
-/** Seluruh atribut grimoire yang dapat dipilih pemain (35 atribut; Anti-Sihir tidak termasuk). */
+/** Seluruh atribut grimoire yang dapat dipilih pemain (95 atribut: 35 referensi + 60 kanon; Anti-Sihir tidak termasuk). */
 export const SELECTABLE_ATTRIBUTES: AttributeId[] = ATTRIBUTES.map((a) => a.id);
 
 /** Grimoire khusus yang hanya tampil di ensiklopedia (tidak dapat diperoleh pemain). */

@@ -2,7 +2,7 @@
 // Peluang — Alam, Peluang — Keluarga). Jalankan: node scripts/generate-content.mjs
 //
 // Berkas yang dihasilkan:
-//   src/data/attributes.json  35 atribut grimoire (6 jurus + ultimate), kelangkaan, bobot, pengali kekuatan
+//   src/data/attributes.json  95 atribut grimoire (35 referensi + 60 kanon; 6 jurus + ultimate), kelangkaan, bobot, pengali kekuatan
 //   src/data/elements.json    bagan keunggulan elemen (x1,3) / kelemahan (x0,7)
 //   src/data/natures.json     27 sifat (Nature) beserta kelangkaan, bobot, efek, pasukan cadangan
 //   src/data/lineages.json    34 garis keturunan (5 garis lama + 29 keluarga dari referensi)
