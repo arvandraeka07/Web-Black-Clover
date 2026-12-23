@@ -1,0 +1,108 @@
+import { getAttribute, getLineage, getNature, getOrigin, getSquad } from '../data';
+import { expToNext } from '../game/progression';
+import type { GameState } from '../types/game';
+import { StatBar } from './Bars';
+import { Icon, attributeGradientStyle, attributeIcon } from './Icon';
+import { PixelAvatar } from './PixelAvatar';
+
+export interface ProfileCardProps {
+  state: GameState;
+  onOpenSave: () => void;
+  onOpenJournal: () => void;
+  onOpenSettings: () => void;
+  onExitHome: () => void;
+  className?: string;
+}
+
+/** Kartu identitas karakter di panel kanan: potret, vital, statistik ringkas, dan pintasan. */
+export function ProfileCard({ state, onOpenSave, onOpenJournal, onOpenSettings, onExitHome, className }: ProfileCardProps) {
+  const c = state.character;
+  const attr = getAttribute(c.attribute);
+  const origin = getOrigin(c.origin);
+  const nature = getNature(c.nature);
+  const squad = c.squad ? getSquad(c.squad) : undefined;
+  const lineage = getLineage(c.lineage.id);
+  const nextExp = expToNext(c.level);
+
+  return (
+    <aside className={`panel flex flex-col gap-3 p-3 ${className ?? ''}`} aria-label="Profil karakter">
+      <div className="relative overflow-hidden rounded-xl border border-amethyst/50 bg-night/70">
+        <div className="absolute inset-0 opacity-20" style={attributeGradientStyle(attr.color)} />
+        <div className="relative flex items-center gap-3 p-3">
+          <PixelAvatar appearance={c.appearance} size={78} accent={attr.color} className="shrink-0 rounded-2xl" />
+          <div className="min-w-0">
+            <h2 className="truncate font-display text-2xl leading-none text-gold">{c.name || 'Tanpa Nama'}</h2>
+            <p className="mt-1 flex items-center gap-1 text-[11px] text-steel">
+              <Icon name={attributeIcon(c.attribute)} size={12} className="shrink-0" />
+              {attr.name} · Lv {c.level}
+            </p>
+            <div className="mt-1 flex flex-wrap gap-1">
+              <span className="chip !px-2 !py-0.5 !text-[10px]">Usia {c.age}</span>
+              <span className="chip !px-2 !py-0.5 !text-[10px]">{c.rank}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-2">
+        <StatBar label="HP" value={c.stats.hp} max={c.stats.maxHp} tone="hp" icon="heart" size="sm" />
+        <StatBar label="Mana" value={c.stats.mana} max={c.stats.maxMana} tone="mana" icon="sparkles" size="sm" />
+        <StatBar label="EXP" value={c.exp} max={nextExp} tone="exp" icon="star" size="sm" />
+      </div>
+
+      <dl className="grid grid-cols-2 gap-1.5 text-[11px]">
+        {[
+          ['Magic', c.stats.magicPower],
+          ['Strength', c.stats.strength],
+          ['Defense', c.stats.defense],
+          ['Speed', c.stats.speed],
+          ['Intel', c.stats.intelligence],
+          ['Luck', c.stats.luck],
+          ['Reputasi', c.stats.reputation],
+          ['Yul', c.stats.yul],
+        ].map(([label, value]) => (
+          <div key={label} className="stat-tile flex items-center justify-between gap-1 !px-2 !py-1">
+            <dt className="truncate text-steel">{label}</dt>
+            <dd className="font-semibold tabular-nums text-silver">{value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="space-y-1 rounded-xl border border-amethyst/40 bg-plum/40 px-2.5 py-2 text-[11px]">
+        <p className="flex justify-between gap-2">
+          <span className="text-steel">Asal</span>
+          <span className="truncate text-silver">{origin?.name ?? c.origin}</span>
+        </p>
+        <p className="flex justify-between gap-2">
+          <span className="text-steel">Sifat</span>
+          <span className="truncate text-silver">{nature?.name ?? c.nature}</span>
+        </p>
+        <p className="flex justify-between gap-2">
+          <span className="text-steel">Pasukan</span>
+          <span className="truncate text-silver">{squad?.name ?? 'Belum ada'}</span>
+        </p>
+        <p className="flex justify-between gap-2">
+          <span className="text-steel">Garis keturunan</span>
+          <span className="truncate text-silver">
+            {c.lineage.hidden && !c.lineage.revealed ? '???' : (lineage?.name ?? 'Tidak diketahui')}
+          </span>
+        </p>
+      </div>
+
+      <div className="grid grid-cols-2 gap-1.5">
+        <button type="button" className="btn-soft !px-2 !py-2 !text-[11px]" onClick={onOpenJournal}>
+          <Icon name="parchment" size={14} /> Jurnal
+        </button>
+        <button type="button" className="btn-soft !px-2 !py-2 !text-[11px]" onClick={onOpenSave}>
+          <Icon name="save" size={14} /> Simpan
+        </button>
+        <button type="button" className="btn-soft !px-2 !py-2 !text-[11px]" onClick={onOpenSettings}>
+          <Icon name="settings" size={14} /> Setelan
+        </button>
+        <button type="button" className="btn-soft !px-2 !py-2 !text-[11px]" onClick={onExitHome}>
+          <Icon name="home" size={14} /> Beranda
+        </button>
+      </div>
+    </aside>
+  );
+}

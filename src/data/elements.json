@@ -1,0 +1,855 @@
+{
+  "fire": [
+    "wind",
+    "ice",
+    "plant",
+    "cotton",
+    "thread",
+    "copper",
+    "food",
+    "hair",
+    "iron",
+    "rock",
+    "sandstone",
+    "stone",
+    "vine",
+    "key",
+    "nail",
+    "skin",
+    "tongue",
+    "spike",
+    "chain",
+    "glass",
+    "slash",
+    "tree",
+    "sword",
+    "bone",
+    "mineral",
+    "beast",
+    "briar",
+    "cherry-blossom",
+    "crystal",
+    "fungus",
+    "poison-plant",
+    "red-ochre",
+    "shakudo"
+  ],
+  "water": [
+    "fire",
+    "sand",
+    "ash",
+    "paint",
+    "blood",
+    "bubble",
+    "mud",
+    "gel",
+    "ice-wedge",
+    "mucus",
+    "black-oil",
+    "mercury"
+  ],
+  "wind": [
+    "water",
+    "sand",
+    "ash",
+    "poison",
+    "illusion",
+    "vine",
+    "tree",
+    "briar",
+    "cherry-blossom",
+    "fungus",
+    "poison-plant"
+  ],
+  "earth": [
+    "lightning",
+    "steel",
+    "poison",
+    "mirror",
+    "air",
+    "copper",
+    "iron",
+    "rock",
+    "sandstone",
+    "smoke",
+    "snow",
+    "stone",
+    "wing",
+    "key",
+    "dice",
+    "spike",
+    "chain",
+    "glass",
+    "mist",
+    "slash",
+    "sound",
+    "song",
+    "vortex",
+    "sword",
+    "mineral",
+    "butoh",
+    "crystal",
+    "game",
+    "red-ochre",
+    "shakudo",
+    "kotodama"
+  ],
+  "plant": [
+    "earth",
+    "water",
+    "scale",
+    "sealing",
+    "bubble",
+    "mud",
+    "gel",
+    "ice-wedge",
+    "mucus",
+    "black-oil",
+    "mercury"
+  ],
+  "ice": [
+    "water",
+    "plant",
+    "cotton",
+    "poison",
+    "air",
+    "bubble",
+    "mud",
+    "smoke",
+    "snow",
+    "vine",
+    "wing",
+    "gel",
+    "ice-wedge",
+    "mist",
+    "vortex",
+    "tree",
+    "mucus",
+    "briar",
+    "cherry-blossom",
+    "fungus",
+    "poison-plant",
+    "black-oil",
+    "mercury"
+  ],
+  "sand": [
+    "earth",
+    "plant",
+    "ash",
+    "reconstruction"
+  ],
+  "ash": [
+    "plant",
+    "ice",
+    "cotton",
+    "thread"
+  ],
+  "cotton": [
+    "poison",
+    "illusion"
+  ],
+  "bronze": [
+    "ice",
+    "poison",
+    "dream",
+    "healing"
+  ],
+  "lightning": [
+    "water",
+    "wind",
+    "bronze",
+    "mirror",
+    "copper",
+    "food",
+    "hair",
+    "iron",
+    "rock",
+    "sandstone",
+    "stone",
+    "key",
+    "nail",
+    "skin",
+    "tongue",
+    "spike",
+    "chain",
+    "glass",
+    "permeation",
+    "slash",
+    "sword",
+    "bone",
+    "mineral",
+    "beast",
+    "crystal",
+    "modification",
+    "red-ochre",
+    "shakudo",
+    "transmutation",
+    "legion"
+  ],
+  "steel": [
+    "ice",
+    "plant",
+    "poison",
+    "thread",
+    "air",
+    "food",
+    "hair",
+    "smoke",
+    "snow",
+    "wing",
+    "dice",
+    "nail",
+    "skin",
+    "tongue",
+    "mist",
+    "permeation",
+    "sound",
+    "song",
+    "vortex",
+    "bone",
+    "butoh",
+    "beast",
+    "game",
+    "modification",
+    "transmutation",
+    "kotodama",
+    "legion"
+  ],
+  "spatial": [
+    "steel",
+    "bronze",
+    "mirror",
+    "sealing"
+  ],
+  "mirror": [
+    "light",
+    "illusion",
+    "dream",
+    "clairvoyance"
+  ],
+  "poison": [
+    "plant",
+    "healing",
+    "thread",
+    "sealing",
+    "barrier",
+    "curse-warding",
+    "soul"
+  ],
+  "healing": [
+    "curse",
+    "shadow",
+    "dream",
+    "sealing"
+  ],
+  "illusion": [
+    "steel",
+    "bronze",
+    "body",
+    "scale"
+  ],
+  "thread": [
+    "plant",
+    "mirror",
+    "cotton",
+    "dream"
+  ],
+  "reconstruction": [
+    "steel",
+    "bronze",
+    "earth",
+    "scale"
+  ],
+  "rose": [
+    "earth",
+    "blood",
+    "poison",
+    "dream"
+  ],
+  "paint": [
+    "ice",
+    "plant",
+    "illusion",
+    "scale"
+  ],
+  "dream": [
+    "shadow",
+    "curse",
+    "steel",
+    "body"
+  ],
+  "shadow": [
+    "body",
+    "blood",
+    "mirror",
+    "poison"
+  ],
+  "blood": [
+    "healing",
+    "body",
+    "thread",
+    "paint",
+    "barrier",
+    "curse-warding",
+    "soul"
+  ],
+  "sealing": [
+    "thread",
+    "reconstruction",
+    "illusion",
+    "dream"
+  ],
+  "scale": [
+    "poison",
+    "body",
+    "bronze",
+    "thread"
+  ],
+  "clairvoyance": [
+    "illusion",
+    "dream",
+    "sealing",
+    "shadow"
+  ],
+  "world-tree": [
+    "earth",
+    "steel",
+    "dark",
+    "curse",
+    "scale"
+  ],
+  "dark": [
+    "light",
+    "star",
+    "mirror",
+    "clairvoyance",
+    "compass",
+    "eye",
+    "eyeball",
+    "imitation",
+    "memory",
+    "switching"
+  ],
+  "light": [
+    "shadow",
+    "curse",
+    "sealing",
+    "poison",
+    "compass",
+    "eye",
+    "eyeball",
+    "imitation",
+    "memory",
+    "switching"
+  ],
+  "curse": [
+    "body",
+    "rose",
+    "reconstruction",
+    "scale"
+  ],
+  "star": [
+    "shadow",
+    "dream",
+    "illusion",
+    "clairvoyance"
+  ],
+  "time": [
+    "plant",
+    "bronze",
+    "steel",
+    "reconstruction"
+  ],
+  "gravity": [
+    "wind",
+    "lightning",
+    "sand",
+    "cotton"
+  ],
+  "body": [
+    "bronze",
+    "steel",
+    "poison",
+    "rose"
+  ],
+  "air": [
+    "fire",
+    "sand",
+    "ash",
+    "poison",
+    "bubble",
+    "food"
+  ],
+  "bubble": [
+    "earth",
+    "fire",
+    "sand",
+    "poison",
+    "copper",
+    "hair"
+  ],
+  "copper": [
+    "ice",
+    "plant",
+    "poison",
+    "thread",
+    "food",
+    "iron"
+  ],
+  "food": [
+    "plant",
+    "thread",
+    "poison",
+    "sealing",
+    "hair",
+    "mud"
+  ],
+  "hair": [
+    "plant",
+    "thread",
+    "poison",
+    "sealing",
+    "iron",
+    "rock"
+  ],
+  "iron": [
+    "ice",
+    "plant",
+    "poison",
+    "thread",
+    "mud",
+    "sandstone"
+  ],
+  "mud": [
+    "earth",
+    "fire",
+    "sand",
+    "poison",
+    "rock",
+    "smoke"
+  ],
+  "rock": [
+    "ice",
+    "plant",
+    "poison",
+    "thread",
+    "sandstone",
+    "snow"
+  ],
+  "sandstone": [
+    "ice",
+    "plant",
+    "poison",
+    "thread",
+    "smoke",
+    "stone"
+  ],
+  "smoke": [
+    "fire",
+    "sand",
+    "ash",
+    "poison",
+    "snow",
+    "vine"
+  ],
+  "snow": [
+    "fire",
+    "sand",
+    "ash",
+    "poison",
+    "stone",
+    "wing"
+  ],
+  "stone": [
+    "ice",
+    "plant",
+    "poison",
+    "thread",
+    "vine",
+    "key"
+  ],
+  "vine": [
+    "water",
+    "earth",
+    "sand",
+    "light",
+    "wing",
+    "dice"
+  ],
+  "wing": [
+    "fire",
+    "sand",
+    "ash",
+    "poison",
+    "key",
+    "nail"
+  ],
+  "key": [
+    "ice",
+    "plant",
+    "poison",
+    "thread",
+    "dice",
+    "skin"
+  ],
+  "dice": [
+    "illusion",
+    "dream",
+    "wind",
+    "ash",
+    "nail",
+    "tongue"
+  ],
+  "nail": [
+    "plant",
+    "thread",
+    "poison",
+    "sealing",
+    "skin",
+    "spike"
+  ],
+  "skin": [
+    "plant",
+    "thread",
+    "poison",
+    "sealing",
+    "tongue",
+    "barrier"
+  ],
+  "tongue": [
+    "plant",
+    "thread",
+    "poison",
+    "sealing",
+    "spike",
+    "chain"
+  ],
+  "spike": [
+    "ice",
+    "plant",
+    "poison",
+    "thread",
+    "barrier",
+    "compass"
+  ],
+  "barrier": [
+    "dark",
+    "curse",
+    "shadow",
+    "sealing",
+    "chain",
+    "gel"
+  ],
+  "chain": [
+    "ice",
+    "plant",
+    "poison",
+    "thread",
+    "compass",
+    "glass"
+  ],
+  "compass": [
+    "illusion",
+    "dream",
+    "clairvoyance",
+    "shadow",
+    "gel",
+    "ice-wedge"
+  ],
+  "gel": [
+    "earth",
+    "fire",
+    "sand",
+    "poison",
+    "glass",
+    "mist"
+  ],
+  "glass": [
+    "ice",
+    "plant",
+    "poison",
+    "thread",
+    "ice-wedge",
+    "permeation"
+  ],
+  "ice-wedge": [
+    "earth",
+    "fire",
+    "sand",
+    "poison",
+    "mist",
+    "slash"
+  ],
+  "mist": [
+    "fire",
+    "sand",
+    "ash",
+    "poison",
+    "permeation",
+    "sound"
+  ],
+  "permeation": [
+    "illusion",
+    "dream",
+    "shadow",
+    "poison",
+    "slash",
+    "song"
+  ],
+  "slash": [
+    "ice",
+    "plant",
+    "poison",
+    "thread",
+    "sound",
+    "vortex"
+  ],
+  "sound": [
+    "illusion",
+    "dream",
+    "wind",
+    "ash",
+    "song",
+    "tree"
+  ],
+  "song": [
+    "illusion",
+    "dream",
+    "wind",
+    "ash",
+    "vortex",
+    "sword"
+  ],
+  "vortex": [
+    "fire",
+    "sand",
+    "ash",
+    "poison",
+    "tree",
+    "bone"
+  ],
+  "tree": [
+    "water",
+    "earth",
+    "sand",
+    "light",
+    "sword",
+    "mucus"
+  ],
+  "sword": [
+    "ice",
+    "plant",
+    "poison",
+    "thread",
+    "bone",
+    "mineral"
+  ],
+  "bone": [
+    "plant",
+    "thread",
+    "poison",
+    "sealing",
+    "mucus",
+    "eye"
+  ],
+  "mucus": [
+    "earth",
+    "fire",
+    "sand",
+    "poison",
+    "mineral",
+    "butoh"
+  ],
+  "mineral": [
+    "ice",
+    "plant",
+    "poison",
+    "thread",
+    "eye",
+    "beast"
+  ],
+  "eye": [
+    "illusion",
+    "dream",
+    "clairvoyance",
+    "shadow",
+    "butoh",
+    "briar"
+  ],
+  "butoh": [
+    "illusion",
+    "dream",
+    "wind",
+    "ash",
+    "beast",
+    "cherry-blossom"
+  ],
+  "beast": [
+    "plant",
+    "thread",
+    "poison",
+    "sealing",
+    "briar",
+    "crystal"
+  ],
+  "briar": [
+    "water",
+    "earth",
+    "sand",
+    "light",
+    "cherry-blossom",
+    "curse-warding"
+  ],
+  "cherry-blossom": [
+    "water",
+    "earth",
+    "sand",
+    "light",
+    "crystal",
+    "eyeball"
+  ],
+  "crystal": [
+    "ice",
+    "plant",
+    "poison",
+    "thread",
+    "curse-warding",
+    "fungus"
+  ],
+  "curse-warding": [
+    "dark",
+    "curse",
+    "shadow",
+    "sealing",
+    "eyeball",
+    "game"
+  ],
+  "eyeball": [
+    "illusion",
+    "dream",
+    "clairvoyance",
+    "shadow",
+    "fungus",
+    "imitation"
+  ],
+  "fungus": [
+    "water",
+    "earth",
+    "sand",
+    "light",
+    "game",
+    "memory"
+  ],
+  "game": [
+    "illusion",
+    "dream",
+    "wind",
+    "ash",
+    "imitation",
+    "modification"
+  ],
+  "imitation": [
+    "illusion",
+    "dream",
+    "clairvoyance",
+    "shadow",
+    "memory",
+    "poison-plant"
+  ],
+  "memory": [
+    "illusion",
+    "dream",
+    "clairvoyance",
+    "shadow",
+    "modification",
+    "red-ochre"
+  ],
+  "modification": [
+    "illusion",
+    "dream",
+    "shadow",
+    "poison",
+    "poison-plant",
+    "shakudo"
+  ],
+  "poison-plant": [
+    "water",
+    "earth",
+    "sand",
+    "light",
+    "red-ochre",
+    "switching"
+  ],
+  "red-ochre": [
+    "ice",
+    "plant",
+    "poison",
+    "thread",
+    "shakudo",
+    "transmutation"
+  ],
+  "shakudo": [
+    "ice",
+    "plant",
+    "poison",
+    "thread",
+    "switching",
+    "kotodama"
+  ],
+  "switching": [
+    "illusion",
+    "dream",
+    "clairvoyance",
+    "shadow",
+    "transmutation",
+    "black-oil"
+  ],
+  "transmutation": [
+    "illusion",
+    "dream",
+    "shadow",
+    "poison",
+    "kotodama",
+    "mercury"
+  ],
+  "kotodama": [
+    "illusion",
+    "dream",
+    "wind",
+    "ash",
+    "black-oil",
+    "legion"
+  ],
+  "black-oil": [
+    "earth",
+    "fire",
+    "sand",
+    "poison",
+    "mercury",
+    "soul"
+  ],
+  "mercury": [
+    "earth",
+    "fire",
+    "sand",
+    "poison",
+    "legion",
+    "air"
+  ],
+  "legion": [
+    "illusion",
+    "dream",
+    "shadow",
+    "poison",
+    "soul",
+    "bubble"
+  ],
+  "soul": [
+    "dark",
+    "curse",
+    "shadow",
+    "sealing",
+    "air",
+    "copper"
+  ]
+}

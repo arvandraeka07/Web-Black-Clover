@@ -1,0 +1,298 @@
+import { useState } from 'react';
+import { getAttribute, getLineage, getNature, getOrigin, getSquad } from '../data';
+import { ALLOCATABLE_STATS, STAT_LABELS, expToNext } from '../game/progression';
+import { toRoman } from '../game/roman';
+import { useGame } from '../state/GameContext';
+import type { StatKey } from '../types/game';
+import { StatBar } from '../components/Bars';
+import { CodexModal, type CodexTab } from '../components/CodexModal';
+import { Icon, attributeGradientStyle, attributeIcon, type IconName } from '../components/Icon';
+import { PixelAvatar } from '../components/PixelAvatar';
+import { RarityChip } from '../components/RarityChip';
+import { SkillList } from '../components/SkillList';
+import { StatsPanel } from '../components/StatsPanel';
+
+const ALLOC_ICON: Record<string, IconName> = {
+  maxHp: 'heart',
+  maxMana: 'sparkles',
+  magicPower: 'bolt',
+  strength: 'swords',
+  defense: 'shield',
+  speed: 'footprints',
+  intelligence: 'bookOpen',
+  luck: 'star',
+};
+
+const ALLOC_PERKS: Record<string, string> = {
+  maxHp: '+8 Max HP',
+  maxMana: '+5 Max Mana',
+  magicPower: '+1 Magic Power',
+  strength: '+1 Strength',
+  defense: '+1 Defense',
+  speed: '+1 Speed',
+  intelligence: '+1 Intelligence',
+  luck: '+1 Luck',
+};
+
+const LOCKED_CHAPTERS: { n: number; title: string; core: string }[] = [
+  { n: 2, title: 'Misi Pertama', core: 'Tugas pasukan perdana; desa diserang penyihir Diamond Kingdom.' },
+  { n: 3, title: 'Dungeon', core: 'Eksplorasi harta dan persaingan antar-kerajaan; Mars.' },
+  { n: 4, title: 'Serangan Ibu Kota', core: 'Upacara penghargaan diserang Eye of the Midnight Sun.' },
+  { n: 5, title: 'Kuil Bawah Laut', core: 'Perebutan batu sihir; lengan Asta terkutuk; Vetto.' },
+  { n: 6, title: 'Hutan Penyihir', core: 'Mencari penawar; invasi Diamond Kingdom; Fana.' },
+  { n: 7, title: 'Royal Knights', core: 'Turnamen seleksi dan penyerbuan markas musuh; Patry.' },
+  { n: 8, title: 'Reinkarnasi Elf', core: 'Para Elf mengambil alih tubuh penyihir; dalang iblis Zagred.' },
+  { n: 9, title: 'Heart Kingdom', core: 'Asta diadili, berlatih, lalu diserang Dark Triad.' },
+  { n: 10, title: 'Spade Kingdom', core: 'Operasi penyelamatan kapten; Dante, Vanica, Zenon.' },
+  { n: 11, title: 'Takdir Terakhir', core: 'Ancaman terakhir; Lucius Zogratis.' },
+];
+
+/** Dasbor karakter setelah bergabung dengan pasukan: ringkasan Tahap 1, alokasi poin, roadmap chapter. */
+export function DashboardScreen() {
+  const { state, dispatch, play } = useGame();
+  const [codexTab, setCodexTab] = useState<CodexTab | null>(null);
+  if (!state) return null;
+  const c = state.character;
+  const attr = getAttribute(c.attribute);
+  const origin = getOrigin(c.origin);
+  const nature = getNature(c.nature);
+  const squad = c.squad ? getSquad(c.squad) : undefined;
+  const lineage = getLineage(c.lineage.id);
+  const nextExp = expToNext(c.level);
+  const exam = state.exam;
+  const recentJournal = [...state.journal].reverse().slice(0, 4);
+
+  return (
+    <div className="space-y-4">
+      {/* Banner pahlawan */}
+      <section className="relative overflow-hidden rounded-2xl border border-amethyst/50">
+        <div className="absolute inset-0 opacity-30" style={attributeGradientStyle(attr.color)} aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-t from-night via-night/50 to-transparent" aria-hidden="true" />
+        <div className="relative z-10 flex flex-col gap-4 p-4 sm:flex-row sm:items-end sm:p-5">
+          <div className="relative w-fit shrink-0">
+            <span className="absolute -inset-5 rounded-full opacity-40 blur-2xl" style={{ backgroundColor: attr.color }} aria-hidden="true" />
+            <PixelAvatar appearance={c.appearance} size={128} accent={attr.color} className="relative rounded-3xl" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="section-label">Tahap 1 selesai · Dasbor Karakter</p>
+            <h1 className="font-display text-4xl leading-none text-gold text-shadow-gold sm:text-5xl">{c.name}</h1>
+            <p className="mt-1.5 flex flex-wrap items-center gap-1.5">
+              <span className="chip"><Icon name={attributeIcon(c.attribute)} size={12} /> {attr.name}</span>
+              <RarityChip rarity={attr.rarity} />
+              <span className="chip"><Icon name="star" size={12} className="text-gold" /> {c.rank}</span>
+              <span className="chip"><Icon name="flag" size={12} className="text-gold" /> {squad?.name ?? 'Tanpa pasukan'}</span>
+              <span className="chip"><Icon name="clock" size={12} className="text-gold" /> Usia {toRoman(c.age)}</span>
+            </p>
+            <div className="mt-3 grid max-w-md gap-1.5">
+              <StatBar label={`Level ${c.level} · EXP`} value={c.exp} max={nextExp} tone="exp" icon="star" size="sm" />
+              <div className="flex gap-1.5 text-[11px] text-steel">
+                <span>HP {Math.round(c.stats.hp)}/{Math.round(c.stats.maxHp)}</span>
+                <span>·</span>
+                <span>Mana {Math.round(c.stats.mana)}/{Math.round(c.stats.maxMana)}</span>
+                <span>·</span>
+                <span>Yul {c.stats.yul}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start">
+        <div className="min-w-0 space-y-4">
+          {/* Alokasi poin atribut */}
+          <section className="panel p-4" aria-labelledby="alloc-title">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="section-label">Perkembangan</p>
+                <h2 id="alloc-title" className="font-display text-2xl leading-tight text-gold">Poin Atribut</h2>
+              </div>
+              <span className={`chip ${c.attrPoints > 0 ? '!border-gold/70 !bg-gold/15 !text-gold' : ''}`}>
+                <Icon name="plus" size={12} /> {c.attrPoints} poin tersedia
+              </span>
+            </div>
+            <p className="mt-1 text-xs leading-relaxed text-steel">
+              Setiap kenaikan level memberi 3 poin atribut dan 1 poin skill (batas level 60). Alokasikan poin untuk
+              memperkuat karakter.
+            </p>
+            {c.attrPoints > 0 ? (
+              <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                {ALLOCATABLE_STATS.map((stat: StatKey) => (
+                  <button
+                    key={stat}
+                    type="button"
+                    className="choice-card group !p-3 text-center"
+                    onClick={() => {
+                      play('levelup');
+                      dispatch({ type: 'ALLOCATE_STAT', stat });
+                    }}
+                  >
+                    <span className="mx-auto mb-1.5 grid h-9 w-9 place-items-center rounded-lg border border-gold/40 bg-gold/10 text-gold">
+                      <Icon name={ALLOC_ICON[stat] ?? 'star'} size={16} />
+                    </span>
+                    <span className="block text-xs font-bold text-silver">{STAT_LABELS[stat]}</span>
+                    <span className="mt-0.5 block text-[11px] tabular-nums text-steel">Sekarang {c.stats[stat]}</span>
+                    <span className="mt-1 inline-block rounded-md border border-[#5fe0a0]/30 bg-[#5fe0a0]/10 px-2 py-0.5 text-[10px] font-semibold text-[#a9f0cf]">
+                      {ALLOC_PERKS[stat]}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <p className="mt-3 rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-xs text-steel">
+                Tidak ada poin atribut tersisa. Naikkan level lewat latihan/pertarungan di tahap berikutnya untuk
+                mendapatkan poin baru.
+              </p>
+            )}
+          </section>
+
+          {/* Grimoire & jurus */}
+          <section className="panel p-4" aria-labelledby="skills-title">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="section-label">Grimoire &amp; Skills</p>
+                <h2 id="skills-title" className="font-display text-2xl leading-tight text-gold">{state.grimoire.name}</h2>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="chip"><Icon name="clover" size={12} className="text-gold" /> {state.grimoire.leafCount} daun</span>
+                {state.grimoire.whatIf && <span className="chip !border-magenta/60 !bg-magenta/15 !text-rose">What If 1%</span>}
+                <span className="chip"><Icon name={attributeIcon(c.attribute)} size={12} /> {attr.name}</span>
+                <RarityChip rarity={attr.rarity} />
+                <span className="chip">Kekuatan ×{attr.powerMultiplier.toFixed(2)}</span>
+                <button type="button" className="btn-soft !px-2.5 !py-1 !text-[11px]" onClick={() => setCodexTab('grimoire')}>
+                  <Icon name="bookOpen" size={13} /> Ensiklopedia
+                </button>
+              </div>
+            </div>
+            <p className="mb-3 mt-1 text-xs leading-relaxed text-steel">{attr.style} Mastery jurus naik +4 setiap kali jurus dipakai di pertarungan (maks. 100).</p>
+            <SkillList attribute={c.attribute} level={c.level} mastery={c.skillMastery} />
+            <p className="mt-3 text-[11px] leading-relaxed text-steel">
+              Jurus terbuka saat level naik: {attr.skills.map((s) => `${s.name} (Lv ${s.unlockLevel})`).join(', ')}.
+            </p>
+          </section>
+
+          {/* Rapor ujian */}
+          {exam && (
+            <section className="panel p-4" aria-labelledby="dash-exam-title">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="section-label">Rapor Ujian Masuk</p>
+                  <h2 id="dash-exam-title" className="font-display text-2xl leading-tight text-gold">Nilai Akhir Ujian</h2>
+                </div>
+                <div className="flex items-baseline gap-1">
+                  <span className="font-display text-4xl leading-none text-gold">{exam.total ?? 0}</span>
+                  <span className="text-sm text-steel">/ 100</span>
+                </div>
+              </div>
+              <dl className="mt-3 grid gap-1.5 sm:grid-cols-2">
+                {exam.results.map((r) => (
+                  <div key={r.testId} className="stat-tile flex items-center justify-between gap-2">
+                    <dt className="min-w-0 truncate text-xs text-steel">{r.name}</dt>
+                    <dd className="shrink-0 text-sm font-semibold tabular-nums text-silver">{r.score}/{r.maxScore}</dd>
+                  </div>
+                ))}
+                {exam.duel && (
+                  <div className="stat-tile flex items-center justify-between gap-2 !border-gold/40 sm:col-span-2">
+                    <dt className="text-xs text-steel">
+                      Duel melawan Kael — {exam.duel.won ? 'menang' : exam.duel.fled ? 'mundur' : 'kalah'} dalam {exam.duel.rounds} ronde
+                    </dt>
+                    <dd className="shrink-0 text-sm font-semibold tabular-nums text-gold">{exam.duel.score}/{exam.duel.maxScore}</dd>
+                  </div>
+                )}
+              </dl>
+            </section>
+          )}
+
+          {/* Roadmap chapter */}
+          <section className="panel p-4" aria-labelledby="roadmap-title">
+            <p className="section-label">Peta Cerita</p>
+            <h2 id="roadmap-title" className="font-display text-2xl leading-tight text-gold">Chapter Berikutnya</h2>
+            <p className="mt-1 text-xs leading-relaxed text-steel">
+              Chapter 2–11 belum dapat dimainkan di Tahap 1. Kartu di bawah hanya gambaran isi yang disiapkan untuk tahap
+              pengembangan berikutnya.
+            </p>
+            <ol className="mt-3 sm:grid sm:grid-cols-2 sm:gap-2">
+              <li className="rounded-xl border border-gold/50 bg-gold/10 px-3 py-2.5 sm:col-span-2">
+                <div className="flex items-start gap-2.5">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-gold/50 bg-gold/15 font-display text-base text-gold">1</span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-sm font-bold text-gold">Awal Takdir</span>
+                      <span className="chip !border-[#5fe0a0]/50 !bg-[#5fe0a0]/10 !px-2 !py-0 !text-[10px] !text-[#a9f0cf]"><Icon name="check" size={10} /> Selesai</span>
+                    </div>
+                    <p className="mt-0.5 text-[11px] leading-relaxed text-steel">Upacara grimoire dan ujian masuk Magic Knights — tamat di Tahap 1.</p>
+                  </div>
+                </div>
+              </li>
+              {LOCKED_CHAPTERS.map((ch) => (
+                <li key={ch.n} className="mt-2 rounded-xl border border-dashed border-amethyst/50 bg-night/40 px-3 py-2.5 opacity-75 sm:mt-0">
+                  <div className="flex items-start gap-2.5">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-amethyst/50 bg-night/60 font-display text-base text-steel">{ch.n}</span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="text-sm font-bold text-steel">{ch.title}</span>
+                        <span className="chip !px-2 !py-0 !text-[10px]"><Icon name="lock" size={10} /> Tahap berikutnya</span>
+                      </div>
+                      <p className="mt-0.5 text-[11px] leading-relaxed text-steel/80">{ch.core}</p>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
+
+        {/* Kolom samping dasbor */}
+        <aside className="space-y-4">
+          <section className="panel p-4">
+            <p className="section-label mb-2">Statistik Lengkap</p>
+            <StatsPanel stats={c.stats} compact />
+          </section>
+          <section className="panel p-4 text-sm">
+            <p className="section-label mb-2">Identitas</p>
+            <dl className="space-y-1.5">
+              {[
+                ['Asal keluarga', origin?.name ?? c.origin],
+                ['Sifat', nature?.name ?? c.nature],
+                ['Atribut sihir', attr.name],
+                ['Grimoire', `${state.grimoire.name} (${state.grimoire.leafCount} daun)`],
+                ['Garis keturunan', c.lineage.hidden && !c.lineage.revealed ? '???' : (lineage?.name ?? 'Tidak diketahui')],
+                ['Pasukan', squad?.name ?? 'Belum ada'],
+                ['Pangkat', c.rank],
+              ].map(([k, v]) => (
+                <div key={k} className="flex items-start justify-between gap-3 border-b border-amethyst/25 pb-1.5 last:border-0 last:pb-0">
+                  <dt className="shrink-0 text-xs text-steel">{k}</dt>
+                  <dd className="text-right text-xs font-semibold text-silver">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            {c.lineage.hidden && !c.lineage.revealed && (
+              <p className="mt-2 text-[11px] leading-relaxed text-steel">
+                Garis keturunanmu tersembunyi dan baru akan terungkap pada tahap cerita berikutnya.
+              </p>
+            )}
+          </section>
+          <section className="panel p-4">
+            <p className="section-label mb-2">Jurnal Terbaru</p>
+            <ul className="space-y-2">
+              {recentJournal.map((entry) => (
+                <li key={entry.id} className="panel-soft px-3 py-2">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-gold">{entry.yang} · Usia {toRoman(entry.usia)}</p>
+                  <p className="mt-0.5 text-xs font-semibold text-silver">{entry.judul}</p>
+                  <p className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-steel">{entry.teks}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-[11px] text-steel">Buka seluruh catatan lewat tombol Jurnal di bilah atas atau panel kanan.</p>
+          </section>
+          <p className="rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-[11px] leading-relaxed text-steel">
+            <Icon name="info" size={12} className="me-1 inline text-gold" />
+            Tahap 1 berakhir di sini. Chapter 2–11, Sandbox, Market, dan fitur bertanda kunci di sidebar akan hadir di
+            tahap pengembangan berikutnya.
+          </p>
+        </aside>
+      </div>
+
+      {codexTab && <CodexModal initialTab={codexTab} onClose={() => setCodexTab(null)} />}
+    </div>
+  );
+}

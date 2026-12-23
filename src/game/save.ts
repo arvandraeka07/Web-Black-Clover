@@ -1,0 +1,161 @@
+import { ATTRIBUTES, NATURES, ORIGINS } from '../data';
+import type { GameState, Phase, SaveEnvelope } from '../types/game';
+import { STAT_KEYS } from './progression';
+
+/** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
+export const SAVE_VERSION = 1;
+
+const VALID_PHASES: Phase[] = ['create', 'childhood', 'grimoire', 'story', 'exam', 'battle', 'squad', 'dashboard'];
+const VALID_ATTRIBUTES: string[] = ATTRIBUTES.map((a) => a.id);
+const VALID_ORIGINS: string[] = ORIGINS.map((o) => o.id);
+const VALID_NATURES: string[] = NATURES.map((n) => n.id);
+const VALID_BATTLE_STATUS = ['ongoing', 'won', 'lost', 'fled'];
+
+export interface ParseSuccess {
+  ok: true;
+  state: GameState;
+  savedAt?: string;
+  migratedFrom?: number;
+}
+
+export interface ParseFailure {
+  ok: false;
+  error: string;
+}
+
+export type ParseResult = ParseSuccess | ParseFailure;
+
+function isRecord(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+
+function isNum(v: unknown): v is number {
+  return typeof v === 'number' && Number.isFinite(v);
+}
+
+export function isPhase(v: unknown): v is Phase {
+  return typeof v === 'string' && (VALID_PHASES as string[]).includes(v);
+}
+
+function validateCharacter(c: unknown): string | null {
+  if (!isRecord(c)) return 'Data karakter tidak valid.';
+  if (typeof c.name !== 'string' || c.name.trim().length === 0) return 'Nama karakter tidak valid.';
+  for (const key of ['age', 'level', 'exp', 'attrPoints', 'skillPoints']) {
+    if (!isNum(c[key])) return `Data karakter (${key}) tidak valid.`;
+  }
+  if ((c.level as number) < 1 || (c.level as number) > 60) return 'Level karakter di luar batas.';
+  if (!isRecord(c.stats)) return 'Statistik karakter tidak valid.';
+  const stats = c.stats as Record<string, unknown>;
+  for (const key of STAT_KEYS) {
+    if (!isNum(stats[key])) return `Statistik karakter (${key}) tidak valid.`;
+  }
+  if (!VALID_ATTRIBUTES.includes(c.attribute as string)) return 'Atribut karakter tidak valid.';
+  if (!VALID_ORIGINS.includes(c.origin as string)) return 'Asal karakter tidak valid.';
+  if (!VALID_NATURES.includes(c.nature as string)) return 'Sifat karakter tidak valid.';
+  if (!isRecord(c.appearance)) return 'Penampilan karakter tidak valid.';
+  if (!isRecord(c.lineage)) return 'Data garis keturunan tidak valid.';
+  if (!isRecord(c.skillMastery)) return 'Data mastery jurus tidak valid.';
+  return null;
+}
+
+/** Validasi bentuk GameState. Mengembalikan pesan error atau null bila valid. */
+export function validateGameState(input: unknown): string | null {
+  if (!isRecord(input)) return 'State game tidak valid.';
+  const s = input;
+  if (s.version !== SAVE_VERSION) return 'Versi state game tidak cocok.';
+  if (!isPhase(s.phase)) return 'Fase permainan tidak dikenal.';
+  if (!isNum(s.seed) || !isNum(s.rngState) || !isNum(s.turn)) return 'Data acak/giliran tidak valid.';
+  if (typeof s.createdAt !== 'string') return 'Waktu pembuatan game tidak valid.';
+
+  const charErr = validateCharacter(s.character);
+  if (charErr) return charErr;
+
+  if (!isRecord(s.childhood)) return 'Data masa kecil tidak valid.';
+  if (typeof (s.childhood as Record<string, unknown>).age !== 'number') return 'Data usia masa kecil tidak valid.';
+  if (typeof (s.childhood as Record<string, unknown>).step !== 'string') return 'Data tahap masa kecil tidak valid.';
+
+  if (!isRecord(s.story)) return 'Data cerita tidak valid.';
+  if (!isNum((s.story as Record<string, unknown>).sceneIndex)) return 'Data adegan cerita tidak valid.';
+
+  if (!isRecord(s.grimoire)) return 'Data grimoire tidak valid.';
+  if (!isRecord(s.flags)) return 'Data flag tidak valid.';
+  if (!isRecord(s.relationships)) return 'Data hubungan tidak valid.';
+  if (!isRecord(s.eventHistory)) return 'Riwayat event tidak valid.';
+  if (!Array.isArray(s.journal)) return 'Jurnal tidak valid.';
+  for (const entry of s.journal) {
+    if (!isRecord(entry) || typeof entry.teks !== 'string' || typeof entry.judul !== 'string') return 'Isi jurnal rusak.';
+  }
+  if (!isNum(s.journalCounter)) return 'Penghitung jurnal tidak valid.';
+  if (!Array.isArray(s.offers)) return 'Data tawaran pasukan tidak valid.';
+
+  const phase = s.phase;
+  if (phase === 'exam') {
+    if (!isRecord(s.exam)) return 'Data ujian tidak ditemukan.';
+  }
+  if (phase === 'battle') {
+    if (!isRecord(s.battle)) return 'Data pertarungan tidak ditemukan.';
+    const b = s.battle as Record<string, unknown>;
+    if (!isRecord(b.player) || !isRecord(b.enemy) || !Array.isArray(b.queue) || !isNum(b.round)) {
+      return 'Data pertarungan rusak.';
+    }
+    if (typeof b.status !== 'string' || !VALID_BATTLE_STATUS.includes(b.status)) return 'Status pertarungan tidak dikenal.';
+  }
+  if (phase === 'squad' && (s.offers as unknown[]).length === 0) return 'Tawaran pasukan kosong.';
+
+  return null;
+}
+
+type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string };
+
+/** Migrasi struktur simpan lama ke versi terbaru. Versi 1 adalah versi pertama. */
+function migrateState(state: unknown, fromVersion: number): MigrateResult {
+  if (fromVersion === SAVE_VERSION) return { ok: true, state };
+  return { ok: false, error: `Versi simpan v${fromVersion} tidak didukung.` };
+}
+
+export function createEnvelope(state: GameState, savedAt: string = new Date().toISOString()): SaveEnvelope {
+  return { version: SAVE_VERSION, savedAt, state };
+}
+
+/** Ubah state menjadi teks JSON amplop simpan. */
+export function serializeState(state: GameState, savedAt: string = new Date().toISOString()): string {
+  return JSON.stringify(createEnvelope(state, savedAt));
+}
+
+/**
+ * Baca dan validasi data simpan (string JSON atau objek). Tidak pernah melempar error:
+ * data rusak, kosong, atau versi tidak dikenal dikembalikan sebagai { ok: false, error }.
+ */
+export function parseSave(raw: unknown): ParseResult {
+  try {
+    let data: unknown = raw;
+    if (typeof raw === 'string') {
+      if (raw.trim().length === 0) return { ok: false, error: 'Data simpan kosong.' };
+      data = JSON.parse(raw);
+    }
+    if (!isRecord(data)) return { ok: false, error: 'Format simpan tidak dikenali.' };
+    const version = data.version;
+    if (!isNum(version)) return { ok: false, error: 'Versi simpan tidak ditemukan.' };
+    if (version > SAVE_VERSION) return { ok: false, error: `Simpan dibuat oleh versi lebih baru (v${version}).` };
+    if (version < 1) return { ok: false, error: `Versi simpan v${version} tidak didukung.` };
+
+    let state: unknown = data.state;
+    let migratedFrom: number | undefined;
+    if (version !== SAVE_VERSION) {
+      const migrated = migrateState(state, version);
+      if (!migrated.ok) return { ok: false, error: migrated.error };
+      state = migrated.state;
+      migratedFrom = version;
+    }
+    const error = validateGameState(state);
+    if (error) return { ok: false, error };
+    return {
+      ok: true,
+      state: state as GameState,
+      savedAt: typeof data.savedAt === 'string' ? data.savedAt : undefined,
+      migratedFrom,
+    };
+  } catch {
+    return { ok: false, error: 'Data simpan rusak atau bukan JSON yang valid.' };
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "fisik",
+    "name": "Latihan Fisik",
+    "description": "Lari, angkat beban, dan latihan ketahanan tubuh.",
+    "effects": { "strength": 2, "maxHp": 4, "hp": 4, "exp": 8 }
+  },
+  {
+    "id": "sihir",
+    "name": "Latihan Sihir",
+    "description": "Mengasah aliran mana dan melepaskan mantra dasar.",
+    "effects": { "magicPower": 2, "maxMana": 3, "mana": 3, "exp": 10 }
+  },
+  {
+    "id": "belajar",
+    "name": "Belajar",
+    "description": "Membaca buku, menghafal teori sihir, dan menajamkan pikiran.",
+    "effects": { "intelligence": 2, "luck": 1, "exp": 14 }
+  },
+  {
+    "id": "warga",
+    "name": "Membantu Warga",
+    "description": "Membantu pekerjaan sehari-hari di desa.",
+    "effects": { "reputation": 2, "maxHp": 2, "hp": 2, "exp": 6, "yul": 5 }
+  },
+  {
+    "id": "lincah",
+    "name": "Latihan Kelincahan",
+    "description": "Melatih gerak cepat dan refleks menghindar.",
+    "effects": { "speed": 2, "defense": 1, "exp": 8 }
+  },
+  {
+    "id": "istirahat",
+    "name": "Istirahat & Refleksi",
+    "description": "Menenangkan diri, merapikan catatan, dan memulihkan tenaga.",
+    "effects": { "defense": 1, "luck": 1, "maxMana": 2, "mana": 2, "maxHp": 2, "hp": 2, "exp": 5 }
+  }
+]

@@ -1,0 +1,563 @@
+[
+  {
+    "id": "kecil-01",
+    "jenis": "random",
+    "chapter": 0,
+    "judul": "Buku Tua di Gudang",
+    "syarat": { "maxAge": 13 },
+    "bobot": 10,
+    "cooldown": 5,
+    "teks": "Saat membantu merapikan gudang, kamu menemukan buku catatan sihir tua yang sampulnya berlumut. Halaman-halamannya berisi coretan mantra sederhana.",
+    "pilihan": [
+      {
+        "teks": "Membaca dan mencatat semuanya",
+        "efekStat": { "intelligence": 2, "exp": 12 },
+        "efekHubungan": { "keluarga": 2 },
+        "flag": "kecil_buku_tua",
+        "journal": "Menemukan buku mantra tua di gudang dan mempelajarinya.",
+        "hasil": "Kamu begadang menyalin halaman demi halaman. Kepalamu penuh teori baru."
+      },
+      {
+        "teks": "Mencoba mantra di halaman pertama",
+        "efekStat": { "magicPower": 2, "exp": 10, "hp": -4 },
+        "flag": "kecil_buku_tua",
+        "hasil": "Mantranya meledak kecil di telapak tanganmu. Sedikit perih, tetapi kamu belajar banyak."
+      },
+      {
+        "teks": "Menunjukkan buku itu kepada orang dewasa",
+        "efekStat": { "reputation": 2, "exp": 8 },
+        "efekHubungan": { "warga": 3, "keluarga": 2 },
+        "hasil": "Seorang tetangga mengenali bukunya dan menceritakan kisah di baliknya."
+      }
+    ]
+  },
+  {
+    "id": "kecil-02",
+    "jenis": "personal",
+    "chapter": 0,
+    "judul": "Mimpi yang Ditertawakan",
+    "bobot": 10,
+    "cooldown": 5,
+    "teks": "Anak-anak desa menertawakan cita-citamu yang ingin menjadi Magic Knight hebat. Salah satunya menirukan gaya kapten pasukan dengan berlebihan.",
+    "pilihan": [
+      {
+        "teks": "Berdiri tegak dan berkata akan membuktikannya",
+        "efekStat": { "reputation": 2, "exp": 10 },
+        "efekHubungan": { "rival_kecil": -2, "warga": 2 },
+        "flag": "kecil_tekad",
+        "journal": "Menantang keraguan anak-anak desa dan bersumpah akan membuktikan kemampuan.",
+        "hasil": "Sebagian anak terdiam, sebagian lain justru makin penasaran."
+      },
+      {
+        "teks": "Membalas dengan lelucon",
+        "efekStat": { "luck": 2, "exp": 6 },
+        "efekHubungan": { "warga": 4, "rival_kecil": 3 },
+        "hasil": "Semua tertawa dan ketegangan mencair. Kamu jadi lebih dekat dengan mereka."
+      },
+      {
+        "teks": "Mengabaikan dan kembali berlatih",
+        "efekStat": { "intelligence": 1, "magicPower": 1, "exp": 10 },
+        "efekHubungan": { "rival_kecil": -3 },
+        "hasil": "Kamu memilih diam dan berlatih sendirian sampai senja."
+      }
+    ]
+  },
+  {
+    "id": "kecil-03",
+    "jenis": "critical",
+    "chapter": 0,
+    "judul": "Lembu Liar",
+    "syarat": { "minAge": 7 },
+    "bobot": 10,
+    "cooldown": 5,
+    "teks": "Seekor lembu menarik lepas tali dan berlari ke arah kebun sayur warga. Beberapa orang dewasa masih jauh dari tempat kejadian.",
+    "pilihan": [
+      {
+        "teks": "Mengejar dan menahan talinya",
+        "efekStat": { "strength": 2, "exp": 14, "hp": -5 },
+        "efekHubungan": { "warga": 5 },
+        "flag": "kecil_lembu",
+        "journal": "Menahan lembu liar yang lepas di desa.",
+        "hasil": "Kamu tergelincir dulu, tetapi akhirnya berhasil memegang tali itu."
+      },
+      {
+        "teks": "Mengalihkan perhatiannya dengan sihir kecil",
+        "efekStat": { "magicPower": 2, "intelligence": 1, "exp": 14 },
+        "efekHubungan": { "warga": 4 },
+        "flag": "kecil_lembu",
+        "hasil": "Percikan cahaya di depan hidungnya membuat lembu berbelok menjauh dari kebun."
+      },
+      {
+        "teks": "Berteriak memanggil pemiliknya",
+        "efekStat": { "reputation": 1, "exp": 6 },
+        "efekHubungan": { "warga": 2 },
+        "hasil": "Pemilik lembu datang dan menenangkannya. Kamu selamat tanpa lecet."
+      }
+    ]
+  },
+  {
+    "id": "kecil-04",
+    "jenis": "random",
+    "chapter": 0,
+    "judul": "Hujan Deras",
+    "bobot": 10,
+    "cooldown": 5,
+    "teks": "Hujan turun sepanjang malam. Atap rumah tetangga yang sudah tua mulai bocor dan airnya merembes ke ruangan.",
+    "pilihan": [
+      {
+        "teks": "Membantu menambal atap",
+        "efekStat": { "strength": 1, "defense": 1, "exp": 10 },
+        "efekHubungan": { "warga": 5 },
+        "hasil": "Kamu basah kuyup, tetapi atapnya berhenti bocor sebelum larut malam."
+      },
+      {
+        "teks": "Berlatih konsentrasi mana di bawah hujan",
+        "efekStat": { "magicPower": 2, "maxMana": 2, "mana": 2, "exp": 10 },
+        "hasil": "Butir hujan yang mengenai mana-mu melatih fokusmu dengan cara yang aneh."
+      },
+      {
+        "teks": "Membaca buku di dalam rumah",
+        "efekStat": { "intelligence": 2, "exp": 10 },
+        "efekHubungan": { "keluarga": 2 },
+        "hasil": "Suara hujan menjadi latar yang tenang untuk belajar."
+      }
+    ]
+  },
+  {
+    "id": "kecil-05",
+    "jenis": "personal",
+    "chapter": 0,
+    "judul": "Surat dari Kampung",
+    "bobot": 8,
+    "cooldown": 5,
+    "teks": "Sepucuk surat datang dari kerabat yang merantau. Isinya bercerita tentang upacara grimoire di kota dan betapa ramainya Menara Grimoire.",
+    "pilihan": [
+      {
+        "teks": "Membalas dengan cerita latihanmu",
+        "efekStat": { "exp": 8, "reputation": 1 },
+        "efekHubungan": { "keluarga": 5 },
+        "journal": "Menulis balasan surat tentang mimpinya menjadi Magic Knight.",
+        "hasil": "Balasanmu panjang dan penuh semangat. Keluarga bangga membacanya."
+      },
+      {
+        "teks": "Menyimpan surat itu di bawah bantal",
+        "efekStat": { "luck": 1, "magicPower": 1, "exp": 8 },
+        "efekHubungan": { "keluarga": 2 },
+        "hasil": "Setiap malam sebelum tidur kamu membaca ulang surat itu."
+      },
+      {
+        "teks": "Berlatih lebih keras setelah membacanya",
+        "efekStat": { "strength": 1, "magicPower": 1, "exp": 14 },
+        "flag": "kecil_tekad",
+        "hasil": "Cerita tentang kota membuatmu berlatih sampai lupa waktu."
+      }
+    ]
+  },
+  {
+    "id": "kecil-06",
+    "jenis": "personal",
+    "chapter": 0,
+    "judul": "Guru Desa",
+    "syarat": { "minAge": 8 },
+    "bobot": 9,
+    "cooldown": 5,
+    "teks": "Seorang kakek yang dulu pernah mencoba ujian Magic Knight menawarkan diri mengajarimu dasar-dasar mengendalikan mana.",
+    "pilihan": [
+      {
+        "teks": "Fokus melatih pernapasan mana",
+        "efekStat": { "maxMana": 4, "mana": 4, "exp": 12 },
+        "flag": "kecil_guru_desa",
+        "journal": "Belajar dasar kendali mana dari seorang kakek di desa.",
+        "hasil": "Kakek itu mengangguk pelan. 'Aliran manamu mulai teratur,' katanya."
+      },
+      {
+        "teks": "Minta diajari jurus menyerang",
+        "efekStat": { "magicPower": 2, "exp": 12 },
+        "flag": "kecil_guru_desa",
+        "hasil": "Kamu belajar satu jurus sederhana, meski belum sempurna."
+      },
+      {
+        "teks": "Tanya tentang pengalaman ujiannya dulu",
+        "efekStat": { "intelligence": 2, "exp": 8 },
+        "efekHubungan": { "warga": 2 },
+        "hasil": "Ceritanya panjang, tetapi kamu mendapat gambaran tentang ujian nanti."
+      }
+    ]
+  },
+  {
+    "id": "kecil-07",
+    "jenis": "random",
+    "chapter": 0,
+    "judul": "Pasar Ramai",
+    "syarat": { "minAge": 8 },
+    "bobot": 9,
+    "cooldown": 5,
+    "teks": "Di pasar, seorang pencopet menyambar dompet milik pedagang buah lalu berlari ke lorong sempit.",
+    "pilihan": [
+      {
+        "teks": "Mengejar pencopet",
+        "efekStat": { "speed": 2, "exp": 10 },
+        "efekHubungan": { "warga": 4 },
+        "hasil": "Kamu berhasil memojokkannya dan dompet itu kembali ke pemiliknya."
+      },
+      {
+        "teks": "Menghadangnya dengan sihir",
+        "efekStat": { "magicPower": 2, "exp": 10 },
+        "efekHubungan": { "warga": 3 },
+        "hasil": "Sihirmu membuat pencopet tersandung, meski ia sempat kabur tanpa dompet."
+      },
+      {
+        "teks": "Menenangkan pedagang dan memanggil penjaga",
+        "efekStat": { "reputation": 2, "exp": 6 },
+        "efekHubungan": { "warga": 3 },
+        "hasil": "Penjaga mengejar pencopet. Pedagang berterima kasih padamu."
+      }
+    ]
+  },
+  {
+    "id": "kecil-08",
+    "jenis": "random",
+    "chapter": 0,
+    "judul": "Festival Semanggi",
+    "bobot": 8,
+    "cooldown": 5,
+    "teks": "Desa menggelar festival panen. Ada lomba angkat batu, pertunjukan sihir jalanan, dan lapak makanan yang baunya memenuhi alun-alun.",
+    "pilihan": [
+      {
+        "teks": "Ikut lomba angkat batu",
+        "efekStat": { "strength": 2, "maxHp": 3, "hp": 3, "exp": 8 },
+        "efekHubungan": { "warga": 3 },
+        "hasil": "Kamu tidak juara, tetapi penonton berteriak menyemangatimu."
+      },
+      {
+        "teks": "Tampil dengan trik sihir kecil",
+        "efekStat": { "magicPower": 2, "reputation": 2, "exp": 10 },
+        "efekHubungan": { "warga": 3 },
+        "flag": "kecil_festival",
+        "hasil": "Trikmu membuat anak-anak terpesona dan seorang pedagang memberimu makanan gratis."
+      },
+      {
+        "teks": "Menonton dan mengamati cara orang memakai sihir",
+        "efekStat": { "intelligence": 2, "luck": 1, "exp": 8 },
+        "hasil": "Kamu mencatat banyak hal kecil yang tidak disadari orang lain."
+      }
+    ]
+  },
+  {
+    "id": "kecil-09",
+    "jenis": "personal",
+    "chapter": 0,
+    "judul": "Rival Masa Kecil",
+    "bobot": 9,
+    "cooldown": 5,
+    "teks": "Anak yang paling jago berlari di desa menantangmu adu cepat sampai batas pohon besar. Ada taruhan: siapa yang kalah harus mengakuinya di depan semua orang.",
+    "pilihan": [
+      {
+        "teks": "Terima dan berlari sekuat tenaga",
+        "efekStat": { "speed": 2, "exp": 12 },
+        "efekHubungan": { "rival_kecil": 4 },
+        "flag": "kecil_rival",
+        "journal": "Menerima tantangan adu lari dari rival masa kecil.",
+        "hasil": "Kakimu terasa panas, tetapi kamu selesai dengan kepala tetap tegak. Rival itu mulai menghormatimu."
+      },
+      {
+        "teks": "Ajak dia berlatih bersama saja",
+        "efekStat": { "speed": 1, "exp": 10 },
+        "efekHubungan": { "rival_kecil": 6 },
+        "flag": "kecil_rival",
+        "hasil": "Kalian berlatih sampai matahari terbenam. Rivalmu jadi teman latihan."
+      },
+      {
+        "teks": "Tolak dengan alasan ingin fokus belajar",
+        "efekStat": { "intelligence": 2, "exp": 8 },
+        "efekHubungan": { "rival_kecil": -3 },
+        "hasil": "Dia menyebutmu pengecut, tetapi kamu punya waktu belajar lebih banyak."
+      }
+    ]
+  },
+  {
+    "id": "kecil-10",
+    "jenis": "critical",
+    "chapter": 0,
+    "judul": "Cedera Latihan",
+    "syarat": { "minAge": 9 },
+    "bobot": 9,
+    "cooldown": 5,
+    "teks": "Saat berlatih lompatan dan pendaratan, pergelangan kakimu terkilir. Rasa perihnya menjalar setiap kali kamu melangkah.",
+    "pilihan": [
+      {
+        "teks": "Istirahat dan merawat cedera",
+        "efekStat": { "defense": 2, "maxHp": 4, "hp": 4, "exp": 8 },
+        "efekHubungan": { "keluarga": 2 },
+        "hasil": "Dalam beberapa hari kakimu pulih. Kamu belajar mendengarkan batas tubuh."
+      },
+      {
+        "teks": "Terus berlatih sambil menahan sakit",
+        "efekStat": { "strength": 2, "exp": 14, "hp": -6 },
+        "flag": "kecil_keras_kepala",
+        "journal": "Memaksakan latihan saat cedera demi lebih kuat.",
+        "hasil": "Kamu jadi lebih tangguh, tetapi cedera itu butuh waktu lebih lama untuk benar-benar sembuh."
+      },
+      {
+        "teks": "Minta bantuan penyembuh desa",
+        "efekStat": { "exp": 8 },
+        "efekHubungan": { "warga": 3 },
+        "hasil": "Sang penyembuh membalut kakimu sambil bercerita tentang sihir penyembuhan."
+      }
+    ]
+  },
+  {
+    "id": "kecil-11",
+    "jenis": "critical",
+    "chapter": 0,
+    "judul": "Bayangan di Hutan",
+    "syarat": { "minAge": 9 },
+    "bobot": 8,
+    "cooldown": 5,
+    "teks": "Kamu tersesat di tepi hutan saat mencari kayu. Dari balik semak terdengar geraman rendah dan dua mata berkilau.",
+    "pilihan": [
+      {
+        "teks": "Angkat ranting dan siap bertarung",
+        "efekStat": { "strength": 2, "exp": 14, "hp": -5 },
+        "efekHubungan": { "warga": 2 },
+        "flag": "kecil_hutan",
+        "journal": "Menghadapi binatang buas di hutan saat mencari kayu.",
+        "hasil": "Binatang itu mundur setelah melihatmu tidak lari. Kamu kembali dengan tangan gemetar."
+      },
+      {
+        "teks": "Berdiam diri dan mengamati",
+        "efekStat": { "intelligence": 2, "speed": 1, "exp": 12 },
+        "flag": "kecil_hutan",
+        "hasil": "Ternyata itu hanya anjing hutan yang lapar. Kamu menunggu sampai ia pergi."
+      },
+      {
+        "teks": "Gunakan sihir untuk menakut-nakutinya",
+        "efekStat": { "magicPower": 2, "exp": 14, "mana": -5 },
+        "flag": "kecil_hutan",
+        "hasil": "Kilau sihirmu cukup membuat binatang itu mundur ke dalam hutan."
+      }
+    ]
+  },
+  {
+    "id": "kecil-12",
+    "jenis": "personal",
+    "chapter": 0,
+    "judul": "Kisah Wizard King",
+    "bobot": 8,
+    "cooldown": 5,
+    "teks": "Seorang musafir berhenti di desa dan bercerita tentang Wizard King, pemimpin tertinggi Magic Knights, yang menjaga seluruh kerajaan Clover.",
+    "pilihan": [
+      {
+        "teks": "Mimpi menjadi Wizard King suatu hari nanti",
+        "efekStat": { "reputation": 2, "exp": 12 },
+        "flag": "kecil_mimpi_wizard_king",
+        "journal": "Bercita-cita menjadi Wizard King setelah mendengar kisah sang musafir.",
+        "hasil": "Musafir itu tertawa ramah. 'Jangan lupa mimpi itu,' katanya sambil pergi."
+      },
+      {
+        "teks": "Tanya cara kerja sistem pangkat Magic Knight",
+        "efekStat": { "intelligence": 2, "exp": 10 },
+        "hasil": "Kamu memahami bahwa bintang jasa dan ujian menentukan jalan seorang Magic Knight."
+      },
+      {
+        "teks": "Tanya tentang kerajaan-kerajaan lain",
+        "efekStat": { "intelligence": 1, "luck": 1, "exp": 8 },
+        "efekHubungan": { "warga": 2 },
+        "hasil": "Cerita tentang Diamond, Spade, dan Heart membuat dunia terasa jauh lebih luas."
+      }
+    ]
+  },
+  {
+    "id": "kecil-13",
+    "jenis": "personal",
+    "chapter": 0,
+    "judul": "Lapangan Rahasia",
+    "syarat": { "minAge": 8 },
+    "bobot": 8,
+    "cooldown": 5,
+    "teks": "Di balik bukit kecil, kamu menemukan lapangan rumput kosong yang sepi. Tidak ada orang yang bisa melihat ke sini.",
+    "pilihan": [
+      {
+        "teks": "Jadikan tempat latihan rahasia",
+        "efekStat": { "magicPower": 2, "exp": 14 },
+        "flag": "kecil_lapangan_rahasia",
+        "journal": "Menemukan lapangan rahasia di balik bukit untuk berlatih.",
+        "hasil": "Setiap sore kamu berlatih mantra di sana tanpa takut ditertawakan."
+      },
+      {
+        "teks": "Undang teman-teman bermain di sana",
+        "efekStat": { "reputation": 1, "exp": 10 },
+        "efekHubungan": { "warga": 4, "rival_kecil": 3 },
+        "hasil": "Lapangan itu berubah menjadi tempat berkumpul yang ramai."
+      },
+      {
+        "teks": "Berbaring dan mengamati bentuk awan",
+        "efekStat": { "luck": 2, "intelligence": 1, "exp": 8 },
+        "hasil": "Kamu merasa pikiranmu lebih jernih setelahnya."
+      }
+    ]
+  },
+  {
+    "id": "kecil-14",
+    "jenis": "random",
+    "chapter": 0,
+    "judul": "Musim Panen",
+    "syarat": { "minAge": 8 },
+    "bobot": 9,
+    "cooldown": 5,
+    "teks": "Musim panen tiba. Ladang butuh banyak tenaga, dan pemilik ladang mencari pekerja untuk membantu memanen.",
+    "pilihan": [
+      {
+        "teks": "Bekerja keras seharian di ladang",
+        "efekStat": { "strength": 2, "yul": 15, "exp": 8 },
+        "efekHubungan": { "warga": 3 },
+        "hasil": "Punggungmu pegal, tetapi koin upah terasa hangat di tangan."
+      },
+      {
+        "teks": "Membantu dengan sihir kecil",
+        "efekStat": { "magicPower": 1, "yul": 10, "exp": 12 },
+        "efekHubungan": { "warga": 2 },
+        "hasil": "Sihirmu mempercepat pekerjaan, dan petani memberimu upah kecil."
+      },
+      {
+        "teks": "Mengantar makanan untuk pekerja lain",
+        "efekStat": { "reputation": 2, "yul": 5, "exp": 6 },
+        "efekHubungan": { "warga": 5 },
+        "hasil": "Semua orang berterima kasih padamu karena tidak melupakan yang bekerja."
+      }
+    ]
+  },
+  {
+    "id": "kecil-15",
+    "jenis": "personal",
+    "chapter": 0,
+    "judul": "Meja Makan Keluarga",
+    "syarat": { "origin": ["royal"], "minAge": 7 },
+    "bobot": 10,
+    "cooldown": 5,
+    "teks": "Di meja makan keluarga kerajaan, ayahmu membicarakan rival dari keluarga bangsawan lain. 'Jangan sampai nama kita dipermalukan oleh anak itu,' katanya tajam.",
+    "pilihan": [
+      {
+        "teks": "Patuhi dan bersumpah akan mengalahkannya",
+        "efekStat": { "magicPower": 2, "exp": 10 },
+        "efekHubungan": { "keluarga": 3 },
+        "flag": "kecil_rival_keluarga",
+        "journal": "Menantang rival dari keluarga bangsawan lain demi menjaga nama keluarga.",
+        "hasil": "Keluarga mengangguk puas. Beban di pundakmu terasa sedikit lebih berat."
+      },
+      {
+        "teks": "Katakan bahwa kamu ingin berjalan dengan caramu sendiri",
+        "efekStat": { "defense": 2, "exp": 10 },
+        "efekHubungan": { "keluarga": -3 },
+        "flag": "kecil_menolak_tuntutan",
+        "journal": "Menolak ditentukan oleh tuntutan keluarga kerajaan.",
+        "hasil": "Suasana meja makan sempat dingin. Namun kamu merasa lebih bebas."
+      },
+      {
+        "teks": "Diam dan mendengarkan dengan saksama",
+        "efekStat": { "intelligence": 2, "exp": 8 },
+        "efekHubungan": { "keluarga": 1 },
+        "hasil": "Kamu meresapi setiap kata dan menyimpannya dalam-dalam."
+      }
+    ]
+  },
+  {
+    "id": "kecil-16",
+    "jenis": "personal",
+    "chapter": 0,
+    "judul": "Nama Keluarga",
+    "syarat": { "origin": ["noble"], "minAge": 7 },
+    "bobot": 9,
+    "cooldown": 5,
+    "teks": "Di acara pertemuan keluarga bangsawan, seorang tamu membicarakan reputasi keluargamu yang sempat turun karena satu kesalahan lama.",
+    "pilihan": [
+      {
+        "teks": "Menjawab dengan sopan dan tenang",
+        "efekStat": { "intelligence": 1, "reputation": 2, "exp": 10 },
+        "efekHubungan": { "keluarga": 3 },
+        "flag": "kecil_jaga_reputasi",
+        "hasil": "Jawabanmu membuat tamu itu bergumam kagum. Nama keluargamu terjaga."
+      },
+      {
+        "teks": "Menantangnya membuktikan bahwa keluarga ini mampu",
+        "efekStat": { "magicPower": 2, "exp": 10 },
+        "efekHubungan": { "keluarga": 1 },
+        "hasil": "Tamu itu terkejut, lalu tersenyum tipis. 'Kita lihat nanti,' katanya."
+      },
+      {
+        "teks": "Menyingkir dan melatih sihir sendirian",
+        "efekStat": { "magicPower": 1, "defense": 1, "exp": 12 },
+        "efekHubungan": { "keluarga": -1 },
+        "hasil": "Kamu memilih membuktikan diri lewat perbuatan, bukan kata-kata."
+      }
+    ]
+  },
+  {
+    "id": "kecil-17",
+    "jenis": "personal",
+    "chapter": 0,
+    "judul": "Membantu Orang Tua",
+    "syarat": { "origin": ["commoner"], "minAge": 7 },
+    "bobot": 9,
+    "cooldown": 5,
+    "teks": "Orang tuamu bekerja dari pagi sampai malam. Kali ini mereka kelelahan, sementara pekerjaan di rumah masih menumpuk.",
+    "pilihan": [
+      {
+        "teks": "Ambil alih pekerjaan rumah",
+        "efekStat": { "strength": 1, "reputation": 1, "exp": 10 },
+        "efekHubungan": { "keluarga": 5, "warga": 2 },
+        "flag": "kecil_kerja_keras",
+        "journal": "Membantu orang tua yang kelelahan dan belajar arti kerja keras.",
+        "hasil": "Orang tuamu tersenyum lelah dan memelukmu erat."
+      },
+      {
+        "teks": "Cari pekerjaan sampingan untuk membantu biaya",
+        "efekStat": { "yul": 12, "exp": 10 },
+        "efekHubungan": { "keluarga": 4 },
+        "flag": "kecil_kerja_keras",
+        "hasil": "Kamu mendapat upah kecil dari tetangga. Orang tuamu bangga."
+      },
+      {
+        "teks": "Berjanji akan mengubah nasib keluarga lewat sihir",
+        "efekStat": { "magicPower": 2, "exp": 12 },
+        "efekHubungan": { "keluarga": 3 },
+        "flag": "kecil_janji_keluarga",
+        "journal": "Berjanji akan mengubah nasib keluarga lewat sihir.",
+        "hasil": "Orang tuamu hanya menepuk kepalamu, tetapi janji itu tertanam kuat."
+      }
+    ]
+  },
+  {
+    "id": "kecil-18",
+    "jenis": "personal",
+    "chapter": 0,
+    "judul": "Tatapan yang Meremehkan",
+    "syarat": { "origin": ["forsaken"], "minAge": 7 },
+    "bobot": 10,
+    "cooldown": 5,
+    "teks": "Saat kamu membawa hasil buruan ke desa sebelah, seorang pedagang menatapmu dengan sinis. 'Anak Daerah Terbuang mana mungkin jadi penyihir,' katanya keras-keras.",
+    "pilihan": [
+      {
+        "teks": "Menatap balik tanpa bergeming",
+        "efekStat": { "defense": 2, "exp": 10 },
+        "efekHubungan": { "warga": 2 },
+        "flag": "kecil_tidak_gentar",
+        "journal": "Tidak gentar saat diremehkan karena berasal dari Daerah Terbuang.",
+        "hasil": "Pedagang itu terdiam lebih dulu. Kamu berjalan pergi dengan punggung tegak."
+      },
+      {
+        "teks": "Tunjukkan kekuatan dengan mengangkat karung terberat",
+        "efekStat": { "strength": 2, "exp": 12 },
+        "efekHubungan": { "warga": 3, "rival_kecil": -2 },
+        "hasil": "Karung itu terangkat tinggi. Beberapa orang di sekitar menahan tawa mereka."
+      },
+      {
+        "teks": "Berjanji akan kembali setelah menjadi Magic Knight",
+        "efekStat": { "exp": 12, "reputation": 1 },
+        "flag": "kecil_sumuah_terbuang",
+        "journal": "Berjanji akan membuktikan bahwa anak Daerah Terbuang bisa menjadi Magic Knight.",
+        "hasil": "Sebagian orang menertawakanmu, tetapi tekadmu makin membara."
+      }
+    ]
+  }
+]

@@ -1,0 +1,381 @@
+[
+  {
+    "id": "brave",
+    "name": "Pemberani",
+    "description": "Maju lebih dulu, menghadapi bahaya tanpa ragu.",
+    "effects": {
+      "strength": 2,
+      "maxHp": 6,
+      "hp": 6
+    },
+    "effectText": "Strength +2, Max HP +6, HP +6",
+    "rarity": "umum",
+    "weight": 500,
+    "fallbackSquad": "crimson-lion-kings"
+  },
+  {
+    "id": "calm",
+    "name": "Tenang",
+    "description": "Membaca situasi dan menjaga ketenangan di bawah tekanan.",
+    "effects": {
+      "intelligence": 2,
+      "defense": 2
+    },
+    "effectText": "Intelligence +2, Defense +2",
+    "rarity": "umum",
+    "weight": 500,
+    "fallbackSquad": "aqua-deer"
+  },
+  {
+    "id": "ambitious",
+    "name": "Ambisius",
+    "description": "Mengejar puncak dengan tekad mana yang kuat.",
+    "effects": {
+      "magicPower": 2,
+      "luck": 1
+    },
+    "effectText": "Magic Power +2, Luck +1",
+    "rarity": "umum",
+    "weight": 500,
+    "fallbackSquad": "purple-orcas"
+  },
+  {
+    "id": "kind",
+    "name": "Penyayang",
+    "description": "Mudah dipercaya orang lain dan peduli pada sekitar.",
+    "effects": {
+      "reputation": 3,
+      "maxMana": 4,
+      "mana": 4
+    },
+    "effectText": "Reputasi +3, Max Mana +4, Mana +4",
+    "rarity": "umum",
+    "weight": 500,
+    "fallbackSquad": "coral-peacocks"
+  },
+  {
+    "id": "bertekad",
+    "name": "Bertekad",
+    "description": "Tidak mudah menyerah: bangkit dan mencoba lagi sampai berhasil.",
+    "effects": {
+      "strength": 2,
+      "defense": 2
+    },
+    "effectText": "Strength +2, Defense +2",
+    "rarity": "umum",
+    "weight": 1100,
+    "fallbackSquad": "crimson-lion-kings"
+  },
+  {
+    "id": "kompetitif",
+    "name": "Kompetitif",
+    "description": "Selalu ingin berada satu langkah di depan orang lain.",
+    "effects": {
+      "magicPower": 1,
+      "speed": 2
+    },
+    "effectText": "Magic Power +1, Speed +2",
+    "rarity": "umum",
+    "weight": 1100,
+    "fallbackSquad": "purple-orcas"
+  },
+  {
+    "id": "keras-kepala",
+    "name": "Keras Kepala",
+    "description": "Sulit diyakinkan, tetapi paling tahan banting saat terpojok.",
+    "effects": {
+      "defense": 3,
+      "intelligence": -1
+    },
+    "effectText": "Defense +3, Intelligence -1",
+    "rarity": "umum",
+    "weight": 1100,
+    "fallbackSquad": "crimson-lion-kings"
+  },
+  {
+    "id": "menggoda",
+    "name": "Orang yang Suka Menggoda",
+    "description": "Ringan tangan dan pandai mencairkan suasana.",
+    "effects": {
+      "reputation": 2,
+      "luck": 2,
+      "maxMana": 2,
+      "mana": 2
+    },
+    "effectText": "Reputasi +2, Luck +2, Max Mana +2, Mana +2",
+    "rarity": "umum",
+    "weight": 1100,
+    "fallbackSquad": "coral-peacocks"
+  },
+  {
+    "id": "hati-baik",
+    "name": "Hati yang Baik",
+    "description": "Tulus menolong siapa pun yang kesulitan tanpa mengharap balasan.",
+    "effects": {
+      "reputation": 4,
+      "maxHp": 4,
+      "hp": 4
+    },
+    "effectText": "Reputasi +4, Max HP +4, HP +4",
+    "rarity": "umum",
+    "weight": 1100,
+    "fallbackSquad": "coral-peacocks"
+  },
+  {
+    "id": "penasaran",
+    "name": "Penasaran",
+    "description": "Selalu ingin tahu bagaimana sesuatu bekerja, lalu mencobanya sendiri.",
+    "effects": {
+      "intelligence": 2,
+      "luck": 2
+    },
+    "effectText": "Intelligence +2, Luck +2",
+    "rarity": "umum",
+    "weight": 1100,
+    "fallbackSquad": "aqua-deer"
+  },
+  {
+    "id": "ahli-strategi",
+    "name": "Ahli Strategi",
+    "description": "Menyusun rencana sebelum melangkah dan membaca langkah lawan.",
+    "effects": {
+      "intelligence": 3,
+      "magicPower": 1
+    },
+    "effectText": "Intelligence +3, Magic Power +1",
+    "rarity": "tidak-biasa",
+    "weight": 480,
+    "fallbackSquad": "aqua-deer"
+  },
+  {
+    "id": "lahir-beruntung",
+    "name": "Lahir Beruntung",
+    "description": "Koin selalu jatuh di sisi yang menguntungkanmu.",
+    "effects": {
+      "luck": 5
+    },
+    "effectText": "Luck +5",
+    "rarity": "tidak-biasa",
+    "weight": 480,
+    "fallbackSquad": "purple-orcas"
+  },
+  {
+    "id": "haus-pertempuran",
+    "name": "Haus Pertempuran",
+    "description": "Hidup terasa lengkap saat otot dan sihir diuji di medan tempur.",
+    "effects": {
+      "strength": 3,
+      "speed": 1
+    },
+    "effectText": "Strength +3, Speed +1",
+    "rarity": "tidak-biasa",
+    "weight": 480,
+    "fallbackSquad": "crimson-lion-kings"
+  },
+  {
+    "id": "pikiran-tenang",
+    "name": "Pikiran yang Tenang",
+    "description": "Tekanan tidak membuatmu panik; justru membuatmu makin jernih.",
+    "effects": {
+      "intelligence": 3,
+      "defense": 1
+    },
+    "effectText": "Intelligence +3, Defense +1",
+    "rarity": "tidak-biasa",
+    "weight": 480,
+    "fallbackSquad": "aqua-deer"
+  },
+  {
+    "id": "perut-mana",
+    "name": "Perut Mana",
+    "description": "Wadah mana di dalam tubuhmu lebih lapang dari penyihir biasa.",
+    "effects": {
+      "maxMana": 10,
+      "mana": 10
+    },
+    "effectText": "Max Mana +10, Mana +10",
+    "rarity": "tidak-biasa",
+    "weight": 480,
+    "fallbackSquad": "aqua-deer"
+  },
+  {
+    "id": "hati-singa",
+    "name": "Hati Singa",
+    "description": "Keberanian yang menyala: makin terancam, makin kuat tekanannya.",
+    "effects": {
+      "strength": 3,
+      "maxHp": 8,
+      "hp": 8
+    },
+    "effectText": "Strength +3, Max HP +8, HP +8",
+    "rarity": "langka",
+    "weight": 210,
+    "fallbackSquad": "crimson-lion-kings"
+  },
+  {
+    "id": "pemimpin-lahir",
+    "name": "Pemimpin Lahir",
+    "description": "Orang lain cenderung menoleh dan menunggu arah darimu.",
+    "effects": {
+      "reputation": 5,
+      "intelligence": 2
+    },
+    "effectText": "Reputasi +5, Intelligence +2",
+    "rarity": "langka",
+    "weight": 210,
+    "fallbackSquad": "golden-dawn"
+  },
+  {
+    "id": "diberkati-mana",
+    "name": "Diberkati Mana",
+    "description": "Mana mengalir deras sejak lahir, siap dibentuk menjadi sihir apa pun.",
+    "effects": {
+      "magicPower": 3,
+      "maxMana": 4,
+      "mana": 4
+    },
+    "effectText": "Magic Power +3, Max Mana +4, Mana +4",
+    "rarity": "langka",
+    "weight": 210,
+    "fallbackSquad": "aqua-deer"
+  },
+  {
+    "id": "indra-mana",
+    "name": "Indra Mana",
+    "description": "Indra keenam yang membaca aliran mana di sekitarnya.",
+    "effects": {
+      "magicPower": 2,
+      "luck": 2,
+      "maxMana": 3,
+      "mana": 3
+    },
+    "effectText": "Magic Power +2, Luck +2, Max Mana +3, Mana +3",
+    "rarity": "langka",
+    "weight": 210,
+    "fallbackSquad": "aqua-deer"
+  },
+  {
+    "id": "dicintai-roh",
+    "name": "Dicintai oleh Roh",
+    "description": "Alam dan roh di sekitarmu terasa akrab, seolah menyapamu saat sendiri.",
+    "effects": {
+      "magicPower": 3,
+      "maxMana": 6,
+      "mana": 6,
+      "reputation": 2
+    },
+    "effectText": "Magic Power +3, Max Mana +6, Mana +6, Reputasi +2",
+    "rarity": "epik",
+    "weight": 75,
+    "fallbackSquad": "coral-peacocks"
+  },
+  {
+    "id": "tekad-tak-terkalahkan",
+    "name": "Tekad yang Tak Terkalahkan",
+    "description": "Selama masih bisa berdiri, kamu tidak akan mengaku kalah.",
+    "effects": {
+      "strength": 4,
+      "defense": 3,
+      "maxHp": 8,
+      "hp": 8
+    },
+    "effectText": "Strength +4, Defense +3, Max HP +8, HP +8",
+    "rarity": "epik",
+    "weight": 75,
+    "fallbackSquad": "crimson-lion-kings"
+  },
+  {
+    "id": "sensitivitas-ki",
+    "name": "Sensitivitas Ki",
+    "description": "Merasakan gerakan lawan sebelum bergerak, seperti membaca angin.",
+    "effects": {
+      "speed": 3,
+      "luck": 2,
+      "defense": 1
+    },
+    "effectText": "Speed +3, Luck +2, Defense +1",
+    "rarity": "epik",
+    "weight": 75,
+    "fallbackSquad": "aqua-deer"
+  },
+  {
+    "id": "jiwa-elf",
+    "name": "Jiwa Elf yang Tidak Aktif",
+    "description": "Mana elf yang tertidur di dalam darah; belum bangun, tetapi terasa hangat.",
+    "effects": {
+      "magicPower": 4,
+      "maxMana": 8,
+      "mana": 8,
+      "speed": 2,
+      "intelligence": 2
+    },
+    "effectText": "Magic Power +4, Max Mana +8, Mana +8, Speed +2, Intelligence +2",
+    "rarity": "legendaris",
+    "weight": 21,
+    "fallbackSquad": "aqua-deer"
+  },
+  {
+    "id": "kapal-setan",
+    "name": "Kapal Setan",
+    "description": "Tubuh yang sanggup menampung kekuatan iblis tanpa hancur.",
+    "effects": {
+      "strength": 4,
+      "magicPower": 4,
+      "defense": 4,
+      "maxHp": 10,
+      "hp": 10,
+      "reputation": -2
+    },
+    "effectText": "Strength +4, Magic Power +4, Defense +4, Max HP +10, HP +10, Reputasi -2",
+    "rarity": "legendaris",
+    "weight": 21,
+    "fallbackSquad": "crimson-lion-kings"
+  },
+  {
+    "id": "lahir-bintang",
+    "name": "Lahir di Bawah Bintang",
+    "description": "Takdir berpihak padamu sejak tangisan pertama.",
+    "effects": {
+      "luck": 4,
+      "magicPower": 2,
+      "maxMana": 4,
+      "mana": 4
+    },
+    "effectText": "Luck +4, Magic Power +2, Max Mana +4, Mana +4",
+    "rarity": "legendaris",
+    "weight": 21,
+    "fallbackSquad": "purple-orcas"
+  },
+  {
+    "id": "tubuh-tanpa-mana",
+    "name": "Tubuh Tanpa Mana",
+    "description": "Mana nyaris tak ada, tetapi raga dan insting bertarungmu setajam bilah.",
+    "effects": {
+      "strength": 6,
+      "defense": 5,
+      "speed": 2,
+      "maxMana": -8,
+      "magicPower": -2
+    },
+    "effectText": "Strength +6, Defense +5, Speed +2, Max Mana -8, Magic Power -2",
+    "rarity": "mitos",
+    "weight": 5,
+    "fallbackSquad": "crimson-lion-kings"
+  },
+  {
+    "id": "mana-tanpa-dasar",
+    "name": "Mana Tanpa Dasar",
+    "description": "Lautan mana tanpa dasar sejak lahir; latihan sekecil apa pun terasa berlipat.",
+    "effects": {
+      "magicPower": 6,
+      "maxMana": 12,
+      "mana": 12,
+      "intelligence": 2,
+      "luck": 2
+    },
+    "effectText": "Magic Power +6, Max Mana +12, Mana +12, Intelligence +2, Luck +2",
+    "rarity": "mitos",
+    "weight": 1,
+    "fallbackSquad": "golden-dawn"
+  }
+]

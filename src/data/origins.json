@@ -1,0 +1,50 @@
+[
+  {
+    "id": "royal",
+    "name": "Keluarga Kerajaan",
+    "short": "Darah biru, mana melimpah, koin berlimpah.",
+    "strengths": "Mana tinggi, koin banyak.",
+    "weaknesses": "Tuntutan keluarga, rival.",
+    "effectsDescription": ["Magic Power x1,15", "Max Mana x1,15", "Yul awal 300", "Reputasi +10"],
+    "multipliers": { "magicPower": 1.15, "maxMana": 1.15 },
+    "flatBonuses": { "yul": 300, "reputation": 10 },
+    "trainingExpBonus": 0,
+    "flags": ["asal_kerajaan", "tuntutan_keluarga"]
+  },
+  {
+    "id": "noble",
+    "name": "Bangsawan",
+    "short": "Seimbang dan punya koneksi keluarga.",
+    "strengths": "Seimbang, punya koneksi.",
+    "weaknesses": "Reputasi keluarga bisa jatuh.",
+    "effectsDescription": ["Yul awal 180", "Reputasi +5", "Koneksi keluarga"],
+    "multipliers": {},
+    "flatBonuses": { "yul": 180, "reputation": 5 },
+    "trainingExpBonus": 0,
+    "flags": ["asal_bangsawan", "koneksi_keluarga"]
+  },
+  {
+    "id": "commoner",
+    "name": "Rakyat Biasa",
+    "short": "Tumbuh dari kerja keras, cepat belajar.",
+    "strengths": "EXP latihan +10%.",
+    "weaknesses": "Uang terbatas.",
+    "effectsDescription": ["EXP latihan +10%", "Yul awal 60"],
+    "multipliers": {},
+    "flatBonuses": { "yul": 60 },
+    "trainingExpBonus": 0.1,
+    "flags": ["asal_rakyat"]
+  },
+  {
+    "id": "forsaken",
+    "name": "Daerah Terbuang",
+    "short": "Tekad dan otot terlatih, mana pas-pasan.",
+    "strengths": "Strength dan tekad +15%.",
+    "weaknesses": "Mana rendah, diremehkan.",
+    "effectsDescription": ["Strength x1,15", "Defense (tekad) x1,15", "Max Mana x0,85", "Reputasi -5", "Yul awal 40"],
+    "multipliers": { "strength": 1.15, "defense": 1.15, "maxMana": 0.85 },
+    "flatBonuses": { "yul": 40, "reputation": -5 },
+    "trainingExpBonus": 0,
+    "flags": ["asal_terbuang", "diremehkan"]
+  }
+]

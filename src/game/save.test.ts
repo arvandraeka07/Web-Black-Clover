@@ -1,0 +1,288 @@
+import { describe, expect, it } from 'vitest';
+import type { CharacterInput, GameState } from '../types/game';
+import { createNewGame } from './reducer';
+import { SAVE_VERSION, createEnvelope, parseSave, serializeState, validateGameState } from './save';
+import {
+  AUTOSAVE_KEY,
+  DEFAULT_SETTINGS,
+  SLOT_COUNT,
+  clearAutosave,
+  createMemoryStorage,
+  deleteSlot,
+  listSlots,
+  loadAutosave,
+  loadSettings,
+  peekAutosave,
+  readSlot,
+  saveAutosave,
+  saveSettings,
+  slotKey,
+  writeSlot,
+  type StorageLike,
+} from './storage';
+
+const INPUT: CharacterInput = {
+  name: 'Arka',
+  gender: 'male',
+  appearance: { hairColor: '#2b1846', skinColor: '#e8c39e', eyeColor: '#4a2b74', hairStyle: 'short' },
+  nature: 'brave',
+  origin: 'commoner',
+  attribute: 'fire',
+};
+
+function newState(seed = 42): GameState {
+  return createNewGame(INPUT, seed, '2026-01-01T00:00:00.000Z');
+}
+
+describe('format simpan', () => {
+  it('serialize & parse roundtrip mempertahankan state', () => {
+    const state = newState();
+    const text = serializeState(state, '2026-01-02T03:04:05.000Z');
+    const parsed = parseSave(text);
+    expect(parsed.ok).toBe(true);
+    if (parsed.ok) {
+      expect(parsed.state).toEqual(state);
+      expect(parsed.savedAt).toBe('2026-01-02T03:04:05.000Z');
+    }
+    const env = createEnvelope(state);
+    expect(env.version).toBe(SAVE_VERSION);
+    expect(env.state).toBe(state);
+    expect(typeof env.savedAt).toBe('string');
+  });
+
+  it('validasi state baru lolos', () => {
+    expect(validateGameState(newState())).toBeNull();
+  });
+
+  it('data rusak / kosong / bukan JSON tidak membuat crash', () => {
+    for (const bad of [null, undefined, 0, '', '   ', '{', 'bukan json', '[]', '"teks"', 123, [1, 2, 3]]) {
+      const res = parseSave(bad);
+      expect(res.ok).toBe(false);
+    }
+  });
+
+  it('versi lebih baru atau tidak didukung ditolak dengan pesan', () => {
+    const state = newState();
+    const newer = JSON.stringify({ version: SAVE_VERSION + 1, savedAt: 'x', state });
+    const r1 = parseSave(newer);
+    expect(r1.ok).toBe(false);
+    if (!r1.ok) expect(r1.error).toContain('lebih baru');
+
+    const zero = JSON.stringify({ version: 0, savedAt: 'x', state });
+    const r2 = parseSave(zero);
+    expect(r2.ok).toBe(false);
+
+    const noVersion = JSON.stringify({ savedAt: 'x', state });
+    const r3 = parseSave(noVersion);
+    expect(r3.ok).toBe(false);
+    if (!r3.ok) expect(r3.error).toContain('Versi');
+  });
+
+  it('state dengan bentuk tidak valid ditolak', () => {
+    const base = newState();
+    const mutate = (fn: (s: GameState) => void): unknown => {
+      const copy = JSON.parse(JSON.stringify(base)) as GameState;
+      fn(copy);
+      return { version: SAVE_VERSION, savedAt: 'x', state: copy };
+    };
+    const cases: unknown[] = [
+      mutate((s) => {
+        (s as unknown as Record<string, unknown>).phase = 'terbang';
+      }),
+      mutate((s) => {
+        (s as unknown as Record<string, unknown>).flags = null;
+      }),
+      mutate((s) => {
+        s.character.name = '';
+      }),
+      mutate((s) => {
+        s.character.level = 0;
+      }),
+      mutate((s) => {
+        s.character.level = 999;
+      }),
+      mutate((s) => {
+        (s.character as unknown as Record<string, unknown>).attribute = 'anti-magic';
+      }),
+      mutate((s) => {
+        (s.character.stats as unknown as Record<string, unknown>).magicPower = 'banyak';
+      }),
+      mutate((s) => {
+        s.journal = [{ id: 'x' } as never];
+      }),
+      mutate((s) => {
+        s.phase = 'exam';
+        s.exam = null;
+      }),
+      mutate((s) => {
+        s.phase = 'battle';
+        s.battle = null;
+      }),
+      mutate((s) => {
+        s.phase = 'squad';
+        s.offers = [];
+      }),
+      mutate((s) => {
+        s.story.sceneIndex = 'nol' as never;
+      }),
+    ];
+    for (const c of cases) {
+      const res = parseSave(c);
+      expect(res.ok).toBe(false);
+    }
+  });
+
+  it('fase battle dengan struktur rusak ditolak, yang valid diterima', () => {
+    const s = newState();
+    const valid: GameState = {
+      ...s,
+      phase: 'battle',
+      battle: {
+        context: 'exam-duel',
+        enemyDefId: 'kael',
+        player: {
+          id: 'player', name: 'Arka', side: 'player', attribute: 'fire', level: 1, hp: 100, maxHp: 100, mana: 50, maxMana: 50,
+          magicPower: 20, strength: 10, defense: 10, speed: 12, luck: 8, skillIds: [], ultimateId: null, ultimateUsed: false, defending: false,
+        },
+        enemy: {
+          id: 'enemy', name: 'Kael', side: 'enemy', attribute: 'water', level: 1, hp: 96, maxHp: 96, mana: 46, maxMana: 46,
+          magicPower: 18, strength: 10, defense: 8, speed: 10, luck: 6, skillIds: [], ultimateId: null, ultimateUsed: false, defending: false,
+        },
+        round: 1,
+        queue: ['player', 'enemy'],
+        status: 'ongoing',
+        log: [],
+        logCounter: 0,
+        startedFirst: 'player',
+        lastEvent: null,
+      },
+    };
+    expect(parseSave(serializeState(valid)).ok).toBe(true);
+    const broken = JSON.parse(serializeState(valid)) as { state: GameState };
+    broken.state.battle!.player = null as never;
+    expect(parseSave(broken).ok).toBe(false);
+    const badStatus = JSON.parse(serializeState(valid)) as { state: GameState };
+    (badStatus.state.battle as unknown as Record<string, unknown>).status = 'terbang';
+    expect(parseSave(badStatus).ok).toBe(false);
+  });
+});
+
+describe('penyimpanan lokal & slot', () => {
+  it('autosave: simpan, muat, intip, hapus', () => {
+    const storage = createMemoryStorage();
+    expect(loadAutosave(storage).ok).toBe(false);
+    expect(peekAutosave(storage)).toBeNull();
+
+    const state = newState();
+    expect(saveAutosave(storage, state, '2026-01-03T00:00:00.000Z')).toBe(true);
+    expect(storage.getItem(AUTOSAVE_KEY)).not.toBeNull();
+    const loaded = loadAutosave(storage);
+    expect(loaded.ok).toBe(true);
+    if (loaded.ok) expect(loaded.state).toEqual(state);
+    const peek = peekAutosave(storage);
+    expect(peek?.name).toBe('Arka');
+    expect(peek?.age).toBe(6);
+    expect(peek?.phase).toBe('childhood');
+    expect(peek?.savedAt).toBe('2026-01-03T00:00:00.000Z');
+
+    clearAutosave(storage);
+    expect(loadAutosave(storage).ok).toBe(false);
+    expect(peekAutosave(storage)).toBeNull();
+  });
+
+  it('autosave rusak tidak melempar error', () => {
+    const storage = createMemoryStorage({ [AUTOSAVE_KEY]: '{rusak' });
+    expect(loadAutosave(storage).ok).toBe(false);
+    expect(peekAutosave(storage)).toBeNull();
+  });
+
+  it('3 slot manual: tulis, baca, daftar, hapus', () => {
+    const storage = createMemoryStorage();
+    expect(SLOT_COUNT).toBe(3);
+    expect(listSlots(storage)).toEqual([
+      { index: 1, exists: false },
+      { index: 2, exists: false },
+      { index: 3, exists: false },
+    ]);
+    expect(readSlot(storage, 1)).toBeNull();
+    expect(writeSlot(storage, 0, newState())).toBe(false);
+    expect(writeSlot(storage, 4, newState())).toBe(false);
+
+    const s1 = newState(1);
+    const s2 = newState(2);
+    expect(writeSlot(storage, 1, s1, '2026-02-01T00:00:00.000Z')).toBe(true);
+    expect(writeSlot(storage, 2, s2)).toBe(true);
+    expect(storage.getItem(slotKey(1))).not.toBeNull();
+
+    const loaded = readSlot(storage, 1);
+    expect(loaded?.ok).toBe(true);
+    if (loaded && loaded.ok) expect(loaded.state.seed).toBe(1);
+
+    const slots = listSlots(storage);
+    expect(slots[0]?.name).toBe('Arka');
+    expect(slots[0]?.savedAt).toBe('2026-02-01T00:00:00.000Z');
+    expect(slots[1]?.exists).toBe(true);
+    expect(slots[2]?.exists).toBe(false);
+
+    deleteSlot(storage, 1);
+    expect(readSlot(storage, 1)).toBeNull();
+    expect(listSlots(storage)[0]?.exists).toBe(false);
+  });
+
+  it('slot berisi data rusak ditandai ada tetapi tidak terbaca', () => {
+    const storage = createMemoryStorage({ [slotKey(2)]: 'rusak total' });
+    const slots = listSlots(storage);
+    expect(slots[1]?.exists).toBe(true);
+    expect(slots[1]?.name).toBeUndefined();
+    const res = readSlot(storage, 2);
+    expect(res?.ok).toBe(false);
+  });
+
+  it('storage tidak tersedia atau melempar error ditangani aman', () => {
+    expect(loadAutosave(null).ok).toBe(false);
+    expect(peekAutosave(null)).toBeNull();
+    expect(saveAutosave(null, newState())).toBe(false);
+    expect(writeSlot(null, 1, newState())).toBe(false);
+    expect(readSlot(null, 1)?.ok).toBe(false);
+    expect(listSlots(null)).toHaveLength(3);
+    expect(loadSettings(null)).toEqual(DEFAULT_SETTINGS);
+    expect(saveSettings(null, DEFAULT_SETTINGS)).toBe(false);
+
+    const throwing: StorageLike = {
+      getItem: () => {
+        throw new Error('diblokir');
+      },
+      setItem: () => {
+        throw new Error('penuh');
+      },
+      removeItem: () => {
+        throw new Error('diblokir');
+      },
+    };
+    expect(() => loadAutosave(throwing)).not.toThrow();
+    expect(() => saveAutosave(throwing, newState())).not.toThrow();
+    expect(saveAutosave(throwing, newState())).toBe(false);
+    expect(() => clearAutosave(throwing)).not.toThrow();
+    expect(() => listSlots(throwing)).not.toThrow();
+    expect(listSlots(throwing)[0]?.exists).toBe(false);
+    expect(() => deleteSlot(throwing, 1)).not.toThrow();
+    expect(() => loadSettings(throwing)).not.toThrow();
+    expect(loadSettings(throwing)).toEqual(DEFAULT_SETTINGS);
+    expect(() => saveSettings(throwing, DEFAULT_SETTINGS)).not.toThrow();
+  });
+});
+
+describe('pengaturan', () => {
+  it('default, roundtrip, dan data rusak', () => {
+    const storage = createMemoryStorage();
+    expect(loadSettings(storage)).toEqual({ sound: true, reduceAnimations: false, showHints: true });
+    const custom = { sound: false, reduceAnimations: true, showHints: false };
+    expect(saveSettings(storage, custom)).toBe(true);
+    expect(loadSettings(storage)).toEqual(custom);
+
+    const corrupt = createMemoryStorage({ 'bcktk:settings': '{rusak' });
+    expect(loadSettings(corrupt)).toEqual(DEFAULT_SETTINGS);
+    const partial = createMemoryStorage({ 'bcktk:settings': JSON.stringify({ sound: false }) });
+    expect(loadSettings(partial)).toEqual({ sound: false, reduceAnimations: false, showHints: true });
+  });
+});

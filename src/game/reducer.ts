@@ -1,0 +1,573 @@
+import {
+  CHAPTER1,
+  ENEMIES,
+  EXAM_DATA,
+  getAttribute,
+  getChildhoodEvent,
+  getSquad,
+  getTraining,
+} from '../data';
+import type {
+  BattleAction,
+  Character,
+  CharacterInput,
+  EffectMap,
+  ExamState,
+  GameState,
+  JournalEntry,
+  SkillLookup,
+  StatKey,
+} from '../types/game';
+import { allSkillIds, createCharacter } from './character';
+import { performPlayerAction, startBattle } from './combat';
+import {
+  applyEffects,
+  applyRelationships,
+  isRequirementMet,
+  pickNextEvent,
+  trainingExpMultiplier,
+} from './events';
+import { computeExamTotal, computeSquadOffers, makeDuelResult, resolveExamTest } from './exam';
+import {
+  applyStatEffects,
+  allocateAttrPoint,
+  formatEffectSummary,
+  validateCharacterInput,
+} from './progression';
+import { SAVE_VERSION } from './save';
+
+export type GameAction =
+  | { type: 'NEW_GAME'; input: CharacterInput; seed: number; createdAt?: string }
+  | { type: 'LOAD_STATE'; state: GameState }
+  | { type: 'CHILDHOOD_CHOOSE'; index: number }
+  | { type: 'CHILDHOOD_CONTINUE' }
+  | { type: 'CHILDHOOD_TRAIN'; trainingId: string }
+  | { type: 'CHILDHOOD_NEXT_YEAR' }
+  | { type: 'GRIMOIRE_OPEN' }
+  | { type: 'GRIMOIRE_CONTINUE' }
+  | { type: 'STORY_NEXT' }
+  | { type: 'STORY_CHOOSE'; index: number }
+  | { type: 'STORY_CONTINUE' }
+  | { type: 'EXAM_CHOOSE'; optionId: string }
+  | { type: 'EXAM_CONTINUE' }
+  | { type: 'BATTLE_ACTION'; action: BattleAction }
+  | { type: 'BATTLE_FINISH' }
+  | { type: 'SQUAD_CHOOSE'; index: number }
+  | { type: 'SQUAD_CONTINUE' }
+  | { type: 'ALLOCATE_STAT'; stat: StatKey };
+
+export const DUEL_ENEMY_ID = ENEMIES[0]?.id ?? 'kael';
+export const CHILDHOOD_START_AGE = 6;
+export const CHILDHOOD_END_AGE = 14;
+export const TRAINING_PICKS_PER_YEAR = 2;
+
+/** State minimal untuk fase 'create' (belum pernah disimpan ke autosave). */
+export function createPlaceholderState(): GameState {
+  return {
+    version: SAVE_VERSION,
+    phase: 'create',
+    seed: 0,
+    rngState: 0,
+    createdAt: '',
+    turn: 0,
+    character: {
+      name: '',
+      gender: 'other',
+      appearance: { hairColor: '#2b1846', skinColor: '#e8c39e', eyeColor: '#4a2b74', hairStyle: 'short' },
+      nature: 'brave',
+      origin: 'commoner',
+      attribute: 'fire',
+      age: CHILDHOOD_START_AGE,
+      level: 1,
+      exp: 0,
+      attrPoints: 0,
+      skillPoints: 0,
+      stats: {
+        hp: 1,
+        maxHp: 1,
+        mana: 0,
+        maxMana: 0,
+        magicPower: 1,
+        strength: 1,
+        defense: 0,
+        speed: 1,
+        intelligence: 0,
+        luck: 0,
+        reputation: 0,
+        yul: 0,
+      },
+      lineage: { id: 'none', hidden: false, revealed: true },
+      rank: 'Calon Magic Knight',
+      squad: null,
+      skillMastery: {},
+    },
+    childhood: {
+      age: CHILDHOOD_START_AGE,
+      step: 'event',
+      eventId: '',
+      chosenIndex: null,
+      trainingPicks: [],
+      yearSummary: [],
+    },
+    story: { sceneIndex: 0, revealed: 0, chosenIndex: null },
+    grimoire: {
+      id: 'placeholder',
+      leafCount: 3,
+      attribute: 'fire',
+      name: '',
+      whatIf: false,
+      grantedAtAge: 15,
+    },
+    exam: null,
+    battle: null,
+    offers: [],
+    relationships: {},
+    flags: {},
+    journal: [],
+    journalCounter: 0,
+    eventHistory: {},
+  };
+}
+
+function addJournal(state: GameState, entry: { yang: string; judul: string; teks: string }): GameState {
+  const id = `j${state.journalCounter + 1}`;
+  const full: JournalEntry = { ...entry, id, usia: state.character.age };
+  return { ...state, journal: [...state.journal, full], journalCounter: state.journalCounter + 1 };
+}
+
+interface OutcomeParams {
+  effects?: EffectMap;
+  relationships?: Record<string, number>;
+  flag?: string;
+  expMultiplier?: number;
+  journal?: { yang: string; judul: string; teks: string } | null;
+}
+
+/** Terapkan efek pilihan/latihan ke karakter: stat, EXP, level-up, hubungan, flag, jurnal. */
+function applyOutcome(state: GameState, params: OutcomeParams): { state: GameState; summary: string[] } {
+  const multiplier = params.expMultiplier ?? 1;
+  const applied = applyEffects(state.character, params.effects ?? {}, multiplier);
+  const character: Character = applied.levelResult.character;
+  const flags = params.flag ? { ...state.flags, [params.flag]: true } : state.flags;
+  const relationships = applyRelationships(state.relationships, params.relationships);
+  const summary = formatEffectSummary(params.effects, multiplier);
+  const levels = applied.levelResult.levelsGained;
+  if (levels.length > 0) summary.push(`Naik ke Level ${character.level}!`);
+
+  let next: GameState = { ...state, character, flags, relationships };
+  if (params.journal) next = addJournal(next, params.journal);
+  for (const lv of levels) {
+    next = addJournal(next, {
+      yang: 'Pencapaian',
+      judul: `Level ${lv}`,
+      teks: `${character.name} mencapai Level ${lv} dan mendapat 3 poin atribut serta 1 poin skill.`,
+    });
+  }
+  return { state: next, summary };
+}
+
+/** Buat state GameState baru dari input pembuatan karakter. */
+export function createNewGame(input: CharacterInput, seed: number, createdAt: string = new Date().toISOString()): GameState {
+  const inputError = validateCharacterInput(input);
+  if (inputError) throw new Error(inputError);
+  const normalizedSeed = (Math.floor(seed) >>> 0) || 1;
+  const created = createCharacter(input, normalizedSeed);
+  const turn = 1;
+  const picked = pickNextEvent(created.rngState, created.character, created.flags, {}, turn);
+  const ev = picked.event;
+
+  const state: GameState = {
+    version: SAVE_VERSION,
+    phase: 'childhood',
+    seed: normalizedSeed,
+    rngState: picked.rngState,
+    createdAt,
+    turn,
+    character: created.character,
+    childhood: {
+      age: CHILDHOOD_START_AGE,
+      step: 'event',
+      eventId: ev.id,
+      chosenIndex: null,
+      trainingPicks: [],
+      yearSummary: [],
+    },
+    story: { sceneIndex: 0, revealed: 0, chosenIndex: null },
+    grimoire: created.grimoire,
+    exam: null,
+    battle: null,
+    offers: [],
+    relationships: created.relationships,
+    flags: created.flags,
+    journal: [],
+    journalCounter: 0,
+    eventHistory: {},
+  };
+  return addJournal(state, {
+    yang: 'Awal',
+    judul: 'Takdir Dimulai',
+    teks: `${state.character.name} memulai perjalanan pada usia ${CHILDHOOD_START_AGE} tahun di Kerajaan Clover.`,
+  });
+}
+
+/** Reducer utama game. Fungsi murni: (state, action) => state baru. */
+export function gameReducer(state: GameState, action: GameAction): GameState {
+  switch (action.type) {
+    case 'NEW_GAME': {
+      if (validateCharacterInput(action.input)) return state;
+      return createNewGame(action.input, action.seed, action.createdAt ?? new Date().toISOString());
+    }
+    case 'LOAD_STATE':
+      return action.state;
+
+    // -----------------------------------------------------------------------
+    // Masa kecil (usia 6-14)
+    // -----------------------------------------------------------------------
+    case 'CHILDHOOD_CHOOSE': {
+      if (state.phase !== 'childhood' || state.childhood.step !== 'event') return state;
+      const event = getChildhoodEvent(state.childhood.eventId);
+      if (!event) return state;
+      const choice = event.pilihan[action.index];
+      if (!choice) return state;
+      if (!isRequirementMet(choice.syarat, state.character, state.flags)) return state;
+      const out = applyOutcome(state, {
+        effects: choice.efekStat,
+        relationships: choice.efekHubungan,
+        flag: choice.flag,
+        journal: {
+          yang: 'Peristiwa',
+          judul: event.judul,
+          teks: choice.journal ?? `Memilih: ${choice.teks}`,
+        },
+      });
+      return {
+        ...out.state,
+        childhood: {
+          ...state.childhood,
+          step: 'consequence',
+          chosenIndex: action.index,
+          yearSummary: [...state.childhood.yearSummary, ...out.summary],
+        },
+        eventHistory: { ...state.eventHistory, [event.id]: state.turn },
+      };
+    }
+    case 'CHILDHOOD_CONTINUE': {
+      if (state.phase !== 'childhood' || state.childhood.step !== 'consequence') return state;
+      return { ...state, childhood: { ...state.childhood, step: 'training', trainingPicks: [] } };
+    }
+    case 'CHILDHOOD_TRAIN': {
+      if (state.phase !== 'childhood' || state.childhood.step !== 'training') return state;
+      const picks = state.childhood.trainingPicks;
+      if (picks.length >= TRAINING_PICKS_PER_YEAR || picks.includes(action.trainingId)) return state;
+      const training = getTraining(action.trainingId);
+      if (!training) return state;
+      const multiplier = trainingExpMultiplier(state.character);
+      const out = applyOutcome(state, { effects: training.effects, expMultiplier: multiplier });
+      const summary = out.summary.map((line) => `${training.name}: ${line}`);
+      const newPicks = [...picks, training.id];
+      return {
+        ...out.state,
+        childhood: {
+          ...state.childhood,
+          trainingPicks: newPicks,
+          step: newPicks.length >= TRAINING_PICKS_PER_YEAR ? 'year-end' : 'training',
+          yearSummary: [...state.childhood.yearSummary, ...summary],
+        },
+      };
+    }
+    case 'CHILDHOOD_NEXT_YEAR': {
+      if (state.phase !== 'childhood' || state.childhood.step !== 'year-end') return state;
+      const c = state.childhood;
+      if (c.age < CHILDHOOD_END_AGE) {
+        const nextAge = c.age + 1;
+        const character: Character = { ...state.character, age: nextAge };
+        const picked = pickNextEvent(state.rngState, character, state.flags, state.eventHistory, state.turn + 1);
+        return {
+          ...state,
+          character,
+          rngState: picked.rngState,
+          turn: state.turn + 1,
+          childhood: {
+            age: nextAge,
+            step: 'event',
+            eventId: picked.event.id,
+            chosenIndex: null,
+            trainingPicks: [],
+            yearSummary: [],
+          },
+        };
+      }
+      // Tahun terakhir (usia 14) selesai: menginjak usia 15 dan masuk Chapter 1.
+      const character: Character = { ...state.character, age: 15 };
+      const next: GameState = {
+        ...state,
+        character,
+        phase: 'story',
+        story: { sceneIndex: 0, revealed: 1, chosenIndex: null },
+      };
+      return addJournal(next, {
+        yang: 'Tonggak',
+        judul: 'Usia 15 Tahun',
+        teks: `${character.name} menginjak usia 15 dan berangkat ke Menara Grimoire untuk upacara grimoire.`,
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // Grimoire
+    // -----------------------------------------------------------------------
+    case 'GRIMOIRE_OPEN': {
+      if (state.phase !== 'grimoire' || state.flags.grimoireOpened) return state;
+      const attr = getAttribute(state.character.attribute);
+      const mastery = { ...state.character.skillMastery };
+      for (const id of allSkillIds(state.character.attribute)) {
+        if (mastery[id] === undefined) mastery[id] = 0;
+      }
+      const next: GameState = {
+        ...state,
+        flags: { ...state.flags, grimoireOpened: true },
+        character: { ...state.character, skillMastery: mastery },
+      };
+      const g = state.grimoire;
+      const leafText =
+        g.leafCount === 4
+          ? 'Grimoire EMPAT daun (What If 1%) — keajaiban langka!'
+          : 'Grimoire tiga daun (99% penyihir).';
+      return addJournal(next, {
+        yang: 'Pencapaian',
+        judul: 'Upacara Grimoire',
+        teks: `${state.character.name} menerima ${g.name} (atribut ${attr.name}). ${leafText}`,
+      });
+    }
+    case 'GRIMOIRE_CONTINUE': {
+      if (state.phase !== 'grimoire' || !state.flags.grimoireOpened) return state;
+      return { ...state, phase: 'story', story: { sceneIndex: 1, revealed: 1, chosenIndex: null } };
+    }
+
+    // -----------------------------------------------------------------------
+    // Cerita (Chapter 1)
+    // -----------------------------------------------------------------------
+    case 'STORY_NEXT': {
+      if (state.phase !== 'story' && state.phase !== 'squad') return state;
+      const scene = CHAPTER1.scenes[state.story.sceneIndex];
+      if (!scene) return state;
+      if (state.story.revealed >= scene.blocks.length) return state;
+      return { ...state, story: { ...state.story, revealed: state.story.revealed + 1 } };
+    }
+    case 'STORY_CHOOSE': {
+      if (state.phase !== 'story') return state;
+      const scene = CHAPTER1.scenes[state.story.sceneIndex];
+      if (!scene || state.story.chosenIndex !== null) return state;
+      if (state.story.revealed < scene.blocks.length) return state;
+      const choice = scene.choices[action.index];
+      if (!choice) return state;
+      const out = applyOutcome(state, {
+        effects: choice.efekStat,
+        relationships: choice.efekHubungan,
+        flag: choice.flag,
+        journal: {
+          yang: 'Keputusan',
+          judul: scene.title,
+          teks: choice.journal ?? `Memilih: ${choice.teks}`,
+        },
+      });
+      return { ...out.state, story: { ...state.story, chosenIndex: action.index } };
+    }
+    case 'STORY_CONTINUE': {
+      if (state.phase !== 'story' || state.story.chosenIndex === null) return state;
+      const scene = CHAPTER1.scenes[state.story.sceneIndex];
+      if (!scene) return state;
+      switch (scene.onComplete) {
+        case 'grimoire':
+          return {
+            ...state,
+            phase: 'grimoire',
+            story: { sceneIndex: state.story.sceneIndex + 1, revealed: 0, chosenIndex: null },
+          };
+        case 'next':
+          return {
+            ...state,
+            story: { sceneIndex: state.story.sceneIndex + 1, revealed: 1, chosenIndex: null },
+          };
+        case 'exam':
+          return {
+            ...state,
+            phase: 'exam',
+            story: { sceneIndex: state.story.sceneIndex + 1, revealed: 0, chosenIndex: null },
+            exam: { step: 0, pending: null, results: [], duel: null, total: null },
+          };
+        case 'battle': {
+          const started = startBattle(state.character, DUEL_ENEMY_ID, state.rngState);
+          return {
+            ...state,
+            phase: 'battle',
+            battle: started.battle,
+            rngState: started.rngState,
+            story: { ...state.story, revealed: 0, chosenIndex: null },
+          };
+        }
+        default:
+          return state;
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // Ujian masuk (4 ujian praktik; duel ke-5 ditangani di fase battle)
+    // -----------------------------------------------------------------------
+    case 'EXAM_CHOOSE': {
+      const exam = state.exam;
+      if (state.phase !== 'exam' || !exam || exam.pending || exam.duel) return state;
+      const test = EXAM_DATA.tests[exam.step];
+      if (!test) return state;
+      const resolved = resolveExamTest(test, action.optionId, state.character, state.flags, state.rngState);
+      if (!resolved) return state;
+      return {
+        ...state,
+        rngState: resolved.rngState,
+        exam: {
+          ...exam,
+          pending: {
+            testId: test.id,
+            name: test.name,
+            chosenLabel: resolved.chosenLabel,
+            score: resolved.result.score,
+            maxScore: resolved.result.maxScore,
+            text: resolved.result.text,
+          },
+        },
+      };
+    }
+    case 'EXAM_CONTINUE': {
+      const exam = state.exam;
+      if (state.phase !== 'exam' || !exam || !exam.pending) return state;
+      const pending = exam.pending;
+      const results = [
+        ...exam.results,
+        {
+          testId: pending.testId,
+          name: pending.name,
+          score: pending.score,
+          maxScore: pending.maxScore,
+          text: pending.text,
+        },
+      ];
+      const step = exam.step + 1;
+      const updated: ExamState = { ...exam, results, pending: null, step };
+      if (step >= EXAM_DATA.tests.length) {
+        // Lanjut ke adegan Duel di Arena (c1s4); duel dimulai setelah pilihan adegan.
+        return {
+          ...state,
+          exam: updated,
+          phase: 'story',
+          story: { ...state.story, revealed: 1, chosenIndex: null },
+        };
+      }
+      return { ...state, exam: updated };
+    }
+
+    // -----------------------------------------------------------------------
+    // Pertarungan duel
+    // -----------------------------------------------------------------------
+    case 'BATTLE_ACTION': {
+      if (state.phase !== 'battle' || !state.battle) return state;
+      const outcome = performPlayerAction(state.battle, action.action, state.rngState);
+      if (outcome.battle === state.battle) return state;
+      let character = state.character;
+      if (outcome.usedSkillId) {
+        const mastery = { ...character.skillMastery };
+        mastery[outcome.usedSkillId] = Math.min(100, (mastery[outcome.usedSkillId] ?? 0) + 4);
+        character = { ...character, skillMastery: mastery };
+      }
+      return { ...state, character, battle: outcome.battle, rngState: outcome.rngState };
+    }
+    case 'BATTLE_FINISH': {
+      if (state.phase !== 'battle' || !state.battle || state.battle.status === 'ongoing') return state;
+      const battle = state.battle;
+      const duel = makeDuelResult(battle);
+      const exam: ExamState = state.exam ?? {
+        step: EXAM_DATA.tests.length,
+        pending: null,
+        results: [],
+        duel: null,
+        total: null,
+      };
+      const total = computeExamTotal(exam.results, duel.score);
+      const offers = computeSquadOffers(state.character, total, state.flags);
+      const mastery = { ...state.character.skillMastery };
+      for (const id of allSkillIds(state.character.attribute)) {
+        if (mastery[id] === undefined) mastery[id] = 0;
+      }
+      let next: GameState = {
+        ...state,
+        phase: 'squad',
+        battle: null,
+        exam: { ...exam, duel, total, pending: null },
+        offers,
+        story: { sceneIndex: CHAPTER1.scenes.length - 1, revealed: 1, chosenIndex: null },
+        character: { ...state.character, skillMastery: mastery },
+      };
+      const duelText = duel.won ? 'memenangkan' : duel.fled ? 'mundur dari' : 'kalah dalam';
+      next = addJournal(next, {
+        yang: 'Pencapaian',
+        judul: 'Duel Ujian',
+        teks: `${state.character.name} ${duelText} duel melawan ${battle.enemy.name} dalam ${duel.rounds} ronde. Skor duel ${duel.score}/40; total ujian ${total}/100.`,
+      });
+      return next;
+    }
+
+    // -----------------------------------------------------------------------
+    // Tawaran pasukan & bergabung
+    // -----------------------------------------------------------------------
+    case 'SQUAD_CHOOSE': {
+      if (state.phase !== 'squad' || state.story.chosenIndex !== null) return state;
+      const scene = CHAPTER1.scenes[state.story.sceneIndex];
+      if (!scene || state.story.revealed < scene.blocks.length) return state;
+      const squadId = state.offers[action.index];
+      if (!squadId) return state;
+      const squad = getSquad(squadId);
+      if (!squad) return state;
+      const character: Character = {
+        ...state.character,
+        squad: squadId,
+        rank: 'Junior Kelas 5',
+        stats: applyStatEffects(state.character.stats, { reputation: 2 }),
+      };
+      const next: GameState = {
+        ...state,
+        character,
+        flags: { ...state.flags, [`bergabung_${squadId}`]: true },
+        story: { ...state.story, chosenIndex: action.index },
+      };
+      return addJournal(next, {
+        yang: 'Pencapaian',
+        judul: `Bergabung dengan ${squad.name}`,
+        teks: `${character.name} resmi bergabung dengan ${squad.name} di bawah Kapten ${squad.captain}.`,
+      });
+    }
+    case 'SQUAD_CONTINUE': {
+      if (state.phase !== 'squad' || state.story.chosenIndex === null || !state.character.squad) return state;
+      return { ...state, phase: 'dashboard' };
+    }
+
+    // -----------------------------------------------------------------------
+    // Dasbor
+    // -----------------------------------------------------------------------
+    case 'ALLOCATE_STAT': {
+      if (state.character.attrPoints <= 0) return state;
+      const character = allocateAttrPoint(state.character, action.stat);
+      if (character === state.character) return state;
+      return { ...state, character };
+    }
+    default:
+      return state;
+  }
+}
+
+/** Helper untuk pengujian: apakah skill sudah terbuka (tidak dipakai UI). */
+export function isSkillIdUnlocked(attribute: Character['attribute'], level: number, skillId: string): boolean {
+  const attr = getAttribute(attribute);
+  if (attr.ultimate.id === skillId) return attr.ultimate.unlockLevel <= level;
+  const skill = attr.skills.find((s) => s.id === skillId);
+  return Boolean(skill && skill.unlockLevel <= level);
+}
+
+export type { SkillLookup };

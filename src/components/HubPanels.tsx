@@ -1,0 +1,348 @@
+import { useState } from 'react';
+import { ATTRIBUTES, ATTRIBUTE_WEIGHT_TOTAL, getAttribute, getLineage, getNature, getOrigin, getSquad } from '../data';
+import { expToNext } from '../game/progression';
+import { toRoman } from '../game/roman';
+import { useGame } from '../state/GameContext';
+import type { GameState } from '../types/game';
+import { StatBar } from './Bars';
+import { CodexModal, type CodexTab } from './CodexModal';
+import { Icon, attributeIcon } from './Icon';
+import { Modal } from './Modal';
+import { PixelAvatar } from './PixelAvatar';
+import { RarityChip } from './RarityChip';
+import { SkillList } from './SkillList';
+import { StatsPanel } from './StatsPanel';
+import { currentLocation } from './TopBar';
+import type { PanelKey } from './Sidebar';
+
+const REL_LABELS: Record<string, string> = {
+  keluarga: 'Keluarga',
+  warga: 'Warga Desa',
+  asta: 'Asta',
+  yuno: 'Yuno',
+  kael: 'Kael',
+  yami: 'Yami Sukehiro',
+  kapten: 'Para Kapten',
+  teman: 'Teman',
+};
+
+const LOCATIONS = [
+  { name: 'Desa Hage', note: 'Kampung halaman — masa kecil usia 6–14.' },
+  { name: 'Menara Grimoire', note: 'Tempat upacara pemberian grimoire di usia 15.' },
+  { name: 'Akademi Magic Knights', note: 'Lokasi pendaftaran dan empat ujian praktik.' },
+  { name: 'Arena Ujian', note: 'Panggung duel 1v1 melawan Kael.' },
+  { name: 'Balkon Pasukan', note: 'Para kapten mengumumkan tawaran pasukan.' },
+];
+
+function goalList(state: GameState): { label: string; done: boolean; locked?: boolean }[] {
+  const c = state.character;
+  return [
+    { label: 'Membuat karakter dan memulai takdir', done: true },
+    { label: 'Melewati masa kecil hingga usia 15', done: c.age >= 15 },
+    { label: 'Menerima grimoire di Menara Grimoire', done: Boolean(state.flags.grimoireOpened) },
+    { label: 'Menyelesaikan 4 ujian praktik', done: (state.exam?.results.length ?? 0) >= 4 },
+    { label: 'Menyelesaikan duel melawan Kael', done: Boolean(state.exam?.duel) },
+    { label: 'Bergabung dengan pasukan Magic Knights', done: Boolean(c.squad) },
+    { label: 'Chapter 2 — Misi Pertama', done: false, locked: true },
+    { label: 'Chapter 3–11', done: false, locked: true },
+  ];
+}
+
+export interface HubPanelModalProps {
+  panel: Exclude<PanelKey, 'actions' | 'equipment' | 'career' | 'kingdom' | 'market' | 'journal' | 'settings'>;
+  onClose: () => void;
+}
+
+/** Panel informasi dari navigasi samping: Character, Status, Grimoire, Squad, Relationships, Lineage, Local, Goals. */
+export function HubPanelModal({ panel, onClose }: HubPanelModalProps) {
+  const { state } = useGame();
+  const [codexTab, setCodexTab] = useState<CodexTab | null>(null);
+  if (!state) return null;
+  const c = state.character;
+  const attr = getAttribute(c.attribute);
+  const origin = getOrigin(c.origin);
+  const nature = getNature(c.nature);
+  const squad = c.squad ? getSquad(c.squad) : undefined;
+  const lineage = getLineage(c.lineage.id);
+  const lineageHidden = c.lineage.hidden && !c.lineage.revealed;
+
+  if (panel === 'character') {
+    return (
+      <Modal title="Character" subtitle="Identitas dan statistik karakter" icon="user" onClose={onClose} size="lg">
+        <div className="flex flex-col gap-4 sm:flex-row">
+          <div className="flex shrink-0 flex-col items-center gap-2">
+            <PixelAvatar appearance={c.appearance} size={128} accent={attr.color} className="rounded-3xl" />
+            <span className="chip"><Icon name="star" size={12} className="text-gold" /> Lv {c.level}</span>
+          </div>
+          <div className="min-w-0 flex-1">
+            <h3 className="font-display text-3xl leading-none text-gold">{c.name}</h3>
+            <p className="mt-1 text-sm text-steel">Usia {toRoman(c.age)} · {c.rank}</p>
+            <dl className="mt-3 grid gap-1.5 sm:grid-cols-2">
+              {[
+                ['Atribut', attr.name],
+                ['Asal', origin?.name ?? c.origin],
+                ['Sifat', nature?.name ?? c.nature],
+                ['Grimoire', state.grimoire.name],
+                ['Pasukan', squad?.name ?? 'Belum ada'],
+                ['Garis keturunan', lineageHidden ? '???' : (lineage?.name ?? 'Tidak diketahui')],
+              ].map(([k, v]) => (
+                <div key={k} className="stat-tile !py-1.5">
+                  <dt className="text-[10px] uppercase tracking-wider text-steel">{k}</dt>
+                  <dd className="text-sm font-semibold text-silver">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-3 grid gap-1.5">
+              <StatBar label="HP" value={c.stats.hp} max={c.stats.maxHp} tone="hp" icon="heart" size="sm" />
+              <StatBar label="Mana" value={c.stats.mana} max={c.stats.maxMana} tone="mana" icon="sparkles" size="sm" />
+              <StatBar label={`EXP menuju Level ${c.level + 1}`} value={c.exp} max={expToNext(c.level)} tone="exp" icon="star" size="sm" />
+            </div>
+          </div>
+        </div>
+        <div className="mt-4">
+          <p className="section-label mb-2">Statistik</p>
+          <StatsPanel stats={c.stats} />
+        </div>
+      </Modal>
+    );
+  }
+
+  if (panel === 'status') {
+    return (
+      <Modal title="Status" subtitle="Kondisi, pangkat, dan reputasi" icon="star" onClose={onClose} size="md">
+        <div className="grid gap-2 sm:grid-cols-2">
+          {[
+            ['Kondisi', c.stats.hp >= c.stats.maxHp ? 'Sehat bugar' : c.stats.hp > c.stats.maxHp * 0.4 ? 'Lelah ringan' : 'Butuh istirahat', 'heart'],
+            ['Pangkat', c.rank, 'star'],
+            ['Reputasi', String(c.stats.reputation), 'flag'],
+            ['Yul', String(c.stats.yul), 'coin'],
+            ['Pasukan', squad?.name ?? 'Belum ada', 'flag'],
+            ['Usia', `${c.age} (${toRoman(c.age)})`, 'clock'],
+            ['Level', `${c.level} · EXP ${c.exp}/${expToNext(c.level)}`, 'sparkles'],
+            ['Poin atribut', `${c.attrPoints} · Poin skill ${c.skillPoints}`, 'plus'],
+          ].map(([k, v, icon]) => (
+            <div key={k} className="panel-soft flex items-center gap-2.5 px-3 py-2.5">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-gold/30 bg-gold/10 text-gold">
+                <Icon name={icon as 'heart'} size={15} />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-steel">{k}</p>
+                <p className="truncate text-sm font-semibold text-silver">{v}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-3 text-[11px] leading-relaxed text-steel">
+          Kondisi kesehatan, status efek, dan penyakit akan menjadi sistem penuh pada tahap kehidupan berikutnya.
+        </p>
+      </Modal>
+    );
+  }
+
+  if (panel === 'grimoire') {
+    const pct = ((attr.weight / ATTRIBUTE_WEIGHT_TOTAL) * 100).toLocaleString('id-ID', { maximumFractionDigits: 1 });
+    return (
+      <>
+        <Modal title="Grimoire & Skills" subtitle={`${state.grimoire.name} · ${state.grimoire.leafCount} daun`} icon="bookOpen" onClose={onClose} size="lg">
+          <div className="mb-3 flex flex-wrap items-center gap-1.5">
+            <span className="chip !border-gold/60 !bg-gold/10 !text-gold"><Icon name={attributeIcon(c.attribute)} size={12} /> {attr.name}</span>
+            <RarityChip rarity={attr.rarity} />
+            {attr.canon && <span className="rounded-full border border-amethyst/60 bg-night/60 px-1.5 py-0 text-[9px] font-bold uppercase tracking-wider text-steel">Kanon</span>}
+            <span className="chip">Tiga daun: 99% · Empat daun: 1% What If</span>
+            {state.grimoire.whatIf && <span className="chip !border-magenta/60 !bg-magenta/15 !text-rose"><Icon name="sparkles" size={12} /> What If</span>}
+            <span className="chip">Diterima pada usia {state.grimoire.grantedAtAge}</span>
+            <span className="chip !border-gold/40 !text-gold">Peluang atribut {pct}%</span>
+            <span className="chip">Kekuatan ×{attr.powerMultiplier.toFixed(2)}</span>
+            <button type="button" className="btn-soft !px-2.5 !py-1 !text-[11px]" onClick={() => setCodexTab('grimoire')}>
+              <Icon name="bookOpen" size={13} /> Ensiklopedia Grimoire ({ATTRIBUTES.length})
+            </button>
+          </div>
+          <p className="mb-1 text-xs leading-relaxed text-steel">{attr.style}</p>
+          <p className="mb-1 text-[11px] leading-relaxed text-[#a9f0cf]"><span className="font-semibold">Kuat: </span>{attr.strengths}</p>
+          <p className="mb-3 text-[11px] leading-relaxed text-rose"><span className="font-semibold">Lemah: </span>{attr.weaknesses}</p>
+          <SkillList attribute={c.attribute} level={c.level} mastery={c.skillMastery} />
+          <p className="mt-3 rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-[11px] leading-relaxed text-steel">
+            <Icon name="info" size={12} className="me-1 inline text-gold" />
+            Halaman grimoire baru terbuka saat level naik. Setiap jurus punya mastery 0–100 yang naik +4 saat dipakai di
+            pertarungan. Tekan “Ensiklopedia Grimoire” untuk melihat seluruh 95 atribut beserta peluang dan pengalinya.
+          </p>
+        </Modal>
+        {codexTab && <CodexModal initialTab={codexTab} onClose={() => setCodexTab(null)} />}
+      </>
+    );
+  }
+
+  if (panel === 'squad') {
+    return (
+      <Modal title="Squad" subtitle="Pasukan Magic Knights" icon="flag" onClose={onClose} size="md">
+        {squad ? (
+          <div>
+            <h3 className="font-display text-3xl leading-none text-gold">{squad.name}</h3>
+            <p className="mt-1 text-sm font-semibold text-silver">Kapten {squad.captain}</p>
+            <p className="mt-2 text-sm leading-relaxed text-silver/90">{squad.description}</p>
+            <dl className="mt-3 space-y-1.5 text-xs">
+              <div className="stat-tile"><dt className="text-steel">Gaya pasukan</dt><dd className="font-semibold text-silver">{squad.style}</dd></div>
+              <div className="stat-tile"><dt className="text-steel">Bonus pasukan</dt><dd className="font-semibold text-[#a9f0cf]">{squad.bonus}</dd></div>
+              <div className="stat-tile"><dt className="text-steel">Aturan tawaran</dt><dd className="text-silver/90">{squad.offerRule}</dd></div>
+            </dl>
+            <p className="mt-3 text-[11px] leading-relaxed text-steel">
+              Efek gameplay penuh pasukan (misi, markas, rekan satu pasukan) aktif pada tahap berikutnya. Tahap 1 mencatat
+              keanggotaan, pangkat, dan +2 reputasi.
+            </p>
+          </div>
+        ) : (
+          <p className="text-sm text-steel">Kamu belum bergabung dengan pasukan mana pun. Selesaikan ujian masuk dan duel, lalu pilih pasukan yang menawarkan diri.</p>
+        )}
+      </Modal>
+    );
+  }
+
+  if (panel === 'relationships') {
+    const entries = Object.entries(state.relationships);
+    return (
+      <Modal title="Relationships" subtitle="Keluarga, teman, rival, dan rekan pasukan" icon="heart" onClose={onClose} size="md">
+        {entries.length === 0 ? (
+          <p className="text-sm text-steel">Belum ada hubungan yang tercatat.</p>
+        ) : (
+          <ul className="space-y-2">
+            {entries.map(([key, value]) => (
+              <li key={key} className="panel-soft flex items-center gap-3 px-3 py-2">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-rose/40 bg-rose/10 text-rose">
+                  <Icon name="heart" size={16} />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold text-silver">{REL_LABELS[key] ?? key.charAt(0).toUpperCase() + key.slice(1)}</p>
+                  <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-night/80">
+                    <div className="h-full rounded-full bg-gradient-to-r from-rose to-magenta" style={{ width: `${Math.max(0, Math.min(100, ((value + 10) / 40) * 100))}%` }} />
+                  </div>
+                </div>
+                <span className="shrink-0 text-sm font-bold tabular-nums text-gold">{value > 0 ? `+${value}` : value}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="mt-3 text-[11px] leading-relaxed text-steel">
+          Nilai hubungan berubah lewat pilihan peristiwa dan cerita. Halaman Relationships penuh (Chemistry, Romance, Squad
+          Members, riwayat interaksi) tersedia pada tahap berikutnya.
+        </p>
+      </Modal>
+    );
+  }
+
+  if (panel === 'lineage') {
+    return (
+      <>
+      <Modal title="Lineage" subtitle="Garis keturunan dan warisan keluarga" icon="clover" onClose={onClose} size="md">
+        <div className="panel-soft px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="section-label">Garis Keturunan</p>
+            <button type="button" className="btn-soft !px-2.5 !py-1 !text-[11px]" onClick={() => setCodexTab('lineage')}>
+              <Icon name="clover" size={13} /> Lihat Semua Garis Keturunan
+            </button>
+          </div>
+          <div className="mt-1 flex flex-wrap items-center gap-2">
+            <h3 className="font-display text-3xl leading-none text-gold">{lineageHidden ? '???' : (lineage?.name ?? 'Tidak diketahui')}</h3>
+            {lineageHidden ? (
+              <span className="inline-flex items-center rounded-full border border-magenta/70 bg-magenta/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-rose">Tersembunyi</span>
+            ) : (
+              lineage && <RarityChip rarity={lineage.rarity} />
+            )}
+          </div>
+          {lineageHidden ? (
+            <p className="mt-2 text-sm leading-relaxed text-steel">
+              Rahasia. Garis keturunan ini tersembunyi dan belum akan terungkap di Tahap 1. Petunjuk: ia hanya muncul pada
+              kurang dari 1% penyihir.
+            </p>
+          ) : (
+            <>
+              <p className="mt-2 text-sm leading-relaxed text-silver/90">{lineage?.description}</p>
+              {lineage && Object.keys(lineage.effects).length > 0 && (
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {Object.entries(lineage.effects).map(([k, v]) => (
+                    <span key={k} className="chip !border-[#5fe0a0]/40 !bg-[#5fe0a0]/10 !text-[#a9f0cf]">{k} {v && v > 0 ? `+${v}` : v}</span>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
+        </div>
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
+          <div className="panel-soft px-3 py-2.5">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-steel">Orang Tua</p>
+            <p className="mt-0.5 text-sm text-silver">{origin?.name ?? '—'}</p>
+            <p className="mt-0.5 text-[11px] leading-relaxed text-steel">{origin?.short}</p>
+          </div>
+          <div className="panel-soft px-3 py-2.5">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-steel">Pewaris</p>
+            <p className="mt-0.5 text-sm text-silver">{c.name}</p>
+            <p className="mt-0.5 text-[11px] leading-relaxed text-steel">Pewaris garis keturunan generasi ini.</p>
+          </div>
+        </div>
+        <p className="mt-3 flex items-start gap-2 rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-[11px] leading-relaxed text-steel">
+          <Icon name="lock" size={13} className="mt-0.5 shrink-0" />
+          Pohon keluarga, pasangan, anak, pusaka keluarga, dan sejarah generasi adalah fitur sistem kehidupan lanjutan di
+          tahap berikutnya.
+        </p>
+      </Modal>
+      {codexTab && <CodexModal initialTab={codexTab} onClose={() => setCodexTab(null)} />}
+      </>
+    );
+  }
+
+  if (panel === 'local') {
+    return (
+      <Modal title="Local" subtitle="Lokasi saat ini dan tempat yang dikenal" icon="footprints" onClose={onClose} size="md">
+        <div className="panel-gold px-4 py-3">
+          <p className="section-label">Posisi Saat Ini</p>
+          <h3 className="mt-1 font-display text-2xl text-gold">{currentLocation(state)}</h3>
+          <p className="mt-1 text-xs text-steel">Kerajaan Clover · Tahun {toRoman(c.age)}</p>
+        </div>
+        <ul className="mt-3 space-y-2">
+          {LOCATIONS.map((loc) => (
+            <li key={loc.name} className="panel-soft flex items-start gap-2.5 px-3 py-2">
+              <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-amethyst/50 bg-night/60 text-gold">
+                <Icon name="compass" size={14} />
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-silver">{loc.name}</p>
+                <p className="text-[11px] leading-relaxed text-steel">{loc.note}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-[11px] leading-relaxed text-steel">
+          Peta dunia penuh (Clover, Diamond, Spade, Heart Kingdom), eksplorasi lokasi, dan NPC per lokasi tersedia pada
+          tahap berikutnya.
+        </p>
+      </Modal>
+    );
+  }
+
+  // goals
+  const goals = goalList(state);
+  const doneCount = goals.filter((g) => g.done).length;
+  return (
+    <Modal title="Goals" subtitle="Sasaran Tahap 1" icon="target" onClose={onClose} size="md">
+      <p className="mb-3 text-xs text-steel">
+        {doneCount - goals.filter((g) => g.locked).length} dari {goals.filter((g) => !g.locked).length} sasaran Tahap 1 tercapai.
+      </p>
+      <ul className="space-y-1.5">
+        {goals.map((goal) => (
+          <li
+            key={goal.label}
+            className={`flex items-center gap-2.5 rounded-xl border px-3 py-2 text-sm ${
+              goal.done ? 'border-[#5fe0a0]/40 bg-[#5fe0a0]/10 text-silver' : goal.locked ? 'border-dashed border-amethyst/50 bg-night/40 text-steel' : 'border-amethyst/50 bg-plum/40 text-silver'
+            }`}
+          >
+            <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border ${goal.done ? 'border-[#5fe0a0]/60 text-[#5fe0a0]' : 'border-amethyst/60 text-steel'}`}>
+              <Icon name={goal.locked ? 'lock' : goal.done ? 'check' : 'clock'} size={13} />
+            </span>
+            <span className="min-w-0 flex-1">{goal.label}</span>
+            {goal.locked && <span className="chip !px-2 !py-0 !text-[10px]">Tahap berikutnya</span>}
+            {goal.done && <span className="text-[11px] font-bold text-[#a9f0cf]">Selesai</span>}
+          </li>
+        ))}
+      </ul>
+    </Modal>
+  );
+}

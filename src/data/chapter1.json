@@ -1,0 +1,268 @@
+{
+  "_note": "CEK KANON: Peristiwa upacara grimoire, ujian masuk, dan kapten yang mengangkat tangan mengikuti kerangka cerita; dialog, petugas ujian, dan Kael (rival ujian) adalah karakter orisinal tambahan.",
+  "id": 1,
+  "title": "Awal Takdir",
+  "subtitle": "Upacara grimoire dan ujian masuk Magic Knights",
+  "scenes": [
+    {
+      "id": "c1s1",
+      "title": "Menara Grimoire",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Usia lima belas. Kamu berdiri di depan Menara Grimoire bersama remaja-remaja seusiaku dari seluruh penjuru Clover."
+        },
+        {
+          "type": "narration",
+          "text": "Menara batu itu menjulang tinggi, dihiasi semanggi ukir dan jendela kaca berwarna. Di puncaknya, lonceng berbunyi tiga kali."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Asta",
+          "text": "Hei! Kamu juga ikut upacara hari ini? Namaku Asta. Aku akan jadi Wizard King!"
+        },
+        {
+          "type": "dialog",
+          "speaker": "Yuno",
+          "text": "Suaramu terlalu keras. Semua orang mendengarmu."
+        },
+        {
+          "type": "narration",
+          "text": "Para tetua membuka upacara dengan doa singkat. Satu per satu buku tipis melayang ke tangan pemiliknya, dan kini giliranmu."
+        },
+        {
+          "type": "narration",
+          "text": "Grimoire-mu mulai bergetar di udara. Saat itulah kamu harus menentukan sikap."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1s1-a",
+          "teks": "Maju dengan mantap dan menyapa Asta serta Yuno",
+          "efekStat": { "reputation": 2, "exp": 10 },
+          "efekHubungan": { "asta": 4, "yuno": 2 },
+          "flag": "exam_bold",
+          "journal": "Menyapa Asta dan Yuno di upacara grimoire dengan percaya diri.",
+          "hasil": "Asta menyeringai lebar dan menepuk bahumu. Yuno hanya mengangguk singkat, tetapi matanya tidak meremehkanmu."
+        },
+        {
+          "id": "c1s1-b",
+          "teks": "Tenang mengamati buku yang melayang",
+          "efekStat": { "intelligence": 2, "exp": 10 },
+          "flag": "exam_observed",
+          "journal": "Mengamati upacara grimoire dengan tenang.",
+          "hasil": "Kamu memperhatikan setiap gerakan mana di sekitar buku-buku itu. Ada detail yang orang lain lewatkan."
+        },
+        {
+          "id": "c1s1-c",
+          "teks": "Menunduk dan berdoa dalam hati",
+          "efekStat": { "luck": 2, "exp": 8 },
+          "flag": "exam_steady",
+          "hasil": "Kamu menarik napas dalam-dalam. Ketika membuka mata, pikiranmu terasa lebih jernih."
+        }
+      ],
+      "onComplete": "grimoire"
+    },
+    {
+      "id": "c1s2",
+      "title": "Pendaftaran Ujian",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Seminggu kemudian, halaman Akademi Sihir dipenuhi remaja pemegang grimoire. Papan pengumuman menempelkan daftar peserta ujian masuk Magic Knights."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Asta",
+          "text": "Aku sudah tidak sabar! Kita akan dinilai langsung oleh para kapten pasukan, kan?"
+        },
+        {
+          "type": "dialog",
+          "speaker": "Yuno",
+          "text": "Kalau kau gagal di tes pertama, jangan menangis."
+        },
+        {
+          "type": "narration",
+          "text": "Seorang peserta bertubuh tinggi bernama Kael berdiri agak jauh darimu. Dia menggenggam grimoire-nya erat-erat, jemarinya sedikit gemetar."
+        },
+        {
+          "type": "narration",
+          "text": "Seorang petugas memanggil semua peserta untuk mengisi formulir pendaftaran. Bagaimana kamu memperkenalkan diri?"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1s2-a",
+          "teks": "Perkenalkan diri dengan percaya diri",
+          "efekStat": { "reputation": 2, "exp": 10 },
+          "flag": "exam_confident",
+          "journal": "Memperkenalkan diri dengan percaya diri di pendaftaran ujian.",
+          "hasil": "Petugas mencatat namamu sambil tersenyum tipis. Beberapa peserta menoleh ke arahmu."
+        },
+        {
+          "id": "c1s2-b",
+          "teks": "Amati sekitar dan catat siapa yang menonjol",
+          "efekStat": { "intelligence": 1, "luck": 1, "exp": 10 },
+          "flag": "exam_observer",
+          "hasil": "Kamu mengenali beberapa peserta berbakat — dan tahu siapa yang gugup."
+        },
+        {
+          "id": "c1s2-c",
+          "teks": "Hampiri Kael dan bantu dia menenangkan diri",
+          "efekStat": { "reputation": 1, "luck": 1, "exp": 8 },
+          "efekHubungan": { "kael": 5 },
+          "flag": "exam_kind",
+          "journal": "Membantu Kael, peserta yang gugup, sebelum ujian dimulai.",
+          "hasil": "Kael mengangguk pelan. 'Terima kasih. Aku... belum pernah jauh dari rumah,' katanya lirih."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c1s3",
+      "title": "Lima Ujian",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Pengumuman bergema: ujian terbagi menjadi lima bagian — terbang dengan sapu, kontrol mana, sihir ciptaan, ketepatan serangan, dan duel."
+        },
+        {
+          "type": "narration",
+          "text": "Di lapangan pertama, Asta jatuh dari sapunya berkali-kali tetapi tidak mau menyerah. Yuno melesat tenang, seolah menunggangi angin sendiri."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Petugas Ujian",
+          "text": "Setiap bagian praktik bernilai maksimal 15 poin, kecuali duel yang bernilai 40 poin. Total nilai adalah 100 poin. Para kapten pasukan sedang memperhatikan."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kael",
+          "text": "Aku tidak akan menahan diri. Kalau kita bertemu di duel, lakukan yang terbaik."
+        },
+        {
+          "type": "narration",
+          "text": "Empat ujian praktik menunggumu. Kamu merasakan pandangan para kapten dari balkon — seorang pria tinggi berjubah gelap menguap di antara mereka."
+        },
+        {
+          "type": "narration",
+          "text": "Bagaimana kamu memilih menyusun strategimu?"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1s3-a",
+          "teks": "Tunjukkan kemampuan terbaik sejak awal",
+          "efekStat": { "reputation": 2, "magicPower": 1, "exp": 12 },
+          "flag": "exam_focus_attack",
+          "journal": "Memilih menunjukkan kemampuan terbaik sejak awal ujian.",
+          "hasil": "Kamu memutuskan tidak menyembunyikan apa pun. Biar para kapten melihat seluruh potensimu."
+        },
+        {
+          "id": "c1s3-b",
+          "teks": "Bermain aman dan konsisten",
+          "efekStat": { "defense": 1, "exp": 10 },
+          "flag": "exam_steady_strategy",
+          "hasil": "Kamu memilih langkah yang pasti. Tidak tergesa-gesa, tidak memberi celah."
+        },
+        {
+          "id": "c1s3-c",
+          "teks": "Simpan tenaga untuk duel",
+          "efekStat": { "maxMana": 2, "mana": 2, "exp": 10 },
+          "flag": "exam_save",
+          "journal": "Menyimpan tenaga untuk duel ujian.",
+          "hasil": "Kamu mengatur napas dan hemat tenaga. Apa pun yang terjadi, kamu ingin siap di laga terakhir."
+        }
+      ],
+      "onComplete": "exam"
+    },
+    {
+      "id": "c1s4",
+      "title": "Duel di Arena",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Arena berbentuk lingkaran, dikelilingi pagar batu. Angin membawa debu dan aroma rumput yang terinjak."
+        },
+        {
+          "type": "narration",
+          "text": "Di seberang arena, Kael berdiri dengan grimoire terbuka di samping tubuhnya. Mana berkilau di sekitar tangannya."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kael",
+          "text": "Ini kesempatan kita. Jangan salahkan aku kalau aku menang."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Asta",
+          "text": "Hei! Aku akan menonton dari sini! Tunjukkan bahwa kau tidak kalah dariku!"
+        },
+        {
+          "type": "narration",
+          "text": "Wasit mengangkat tangan. Penonton yang tersisa menahan napas."
+        },
+        {
+          "type": "narration",
+          "text": "Apa yang kamu lakukan sebelum duel dimulai?"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c1s4-a",
+          "teks": "Menyerang tanpa ragu",
+          "efekStat": { "strength": 2, "exp": 10 },
+          "flag": "duel_aggro",
+          "hasil": "Kamu melangkah ke depan arena dengan langkah mantap. Kael mengatur posisi bersiap."
+        },
+        {
+          "id": "c1s4-b",
+          "teks": "Tunggu dan baca gerakannya",
+          "efekStat": { "defense": 2, "exp": 10 },
+          "flag": "duel_read",
+          "hasil": "Kamu memilih mengamati cara Kael mengatur napas dan arah mata."
+        },
+        {
+          "id": "c1s4-c",
+          "teks": "Ajak bertarung dengan hormat",
+          "efekStat": { "reputation": 1, "luck": 1, "exp": 10 },
+          "efekHubungan": { "kael": 3 },
+          "flag": "duel_respect",
+          "journal": "Menghormati Kael sebelum duel dimulai.",
+          "hasil": "Kael membalas hormatmu dengan anggukan kaku. Ketegangannya sedikit mengendur."
+        }
+      ],
+      "onComplete": "battle"
+    },
+    {
+      "id": "c1s5",
+      "title": "Tangan yang Terangkat",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Duel usai. Para kapten pasukan berkumpul di balkon dan mulai mengangkat tangan mereka satu per satu."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Yami Sukehiro",
+          "text": "Oi, anak baru. Pasukan Black Bulls selalu kekurangan orang. Kalau tidak ada yang mau, datang ke sini."
+        },
+        {
+          "type": "narration",
+          "text": "Tangan-tangan lain terangkat. Beberapa sambil berbisik menilai langkahmu di ujian tadi."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Asta",
+          "text": "Banyak juga yang mengangkat tangan! Aku juga akan dipilih, tunggu saja!"
+        },
+        {
+          "type": "narration",
+          "text": "Sekarang giliranmu memilih pasukan di antara yang menawarkan tempat."
+        }
+      ],
+      "choices": [],
+      "onComplete": "squad"
+    }
+  ]
+}

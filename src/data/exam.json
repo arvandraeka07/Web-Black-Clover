@@ -1,0 +1,111 @@
+{
+  "intro": "Ujian masuk Magic Knights. Total nilai 100 poin: empat ujian praktik (15 poin masing-masing) dan satu duel (40 poin).",
+  "duelMaxScore": 40,
+  "duelIntro": "Duel satu lawan satu melawan Kael. Kemenangan bernilai penuh 40 poin; kalah atau mundur tetap dihargai sesuai keberanianmu.",
+  "tests": [
+    {
+      "id": "terbang-sapu",
+      "name": "Terbang dengan Sapu",
+      "maxScore": 15,
+      "description": "Peserta harus terbang melewati dua tiang bendera dan mendarat dengan stabil. Pilih pendekatanmu.",
+      "options": [
+        {
+          "id": "sapu-insting",
+          "label": "Turuti insting dan condongkan badan",
+          "stat": "speed",
+          "description": "Mengandalkan refleks dan keseimbangan."
+        },
+        {
+          "id": "sapu-mana",
+          "label": "Stabilkan sapu dengan aliran mana",
+          "stat": "magicPower",
+          "description": "Mengendalikan sapu memakai kekuatan sihir."
+        },
+        {
+          "id": "sapu-hitung",
+          "label": "Pilih sapu terkokoh dan hitung keseimbangan",
+          "stat": "intelligence",
+          "description": "Mempersiapkan segalanya sebelum terbang."
+        }
+      ]
+    },
+    {
+      "id": "kontrol-mana",
+      "name": "Kontrol Mana",
+      "maxScore": 15,
+      "description": "Sebuah bola kristal menguji seberapa halus kamu mengendalikan mana. Pilih teknikmu.",
+      "options": [
+        {
+          "id": "mana-tenang",
+          "label": "Tahan getaran mana sampai benar-benar tenang",
+          "stat": "intelligence",
+          "description": "Kesabaran dan pemahaman teori."
+        },
+        {
+          "id": "mana-alir",
+          "label": "Lepaskan mana perlahan dan merata",
+          "stat": "magicPower",
+          "description": "Kekuatan dan kepekaan aliran mana."
+        },
+        {
+          "id": "mana-napas",
+          "label": "Fokus pada napas dan ritme tubuh",
+          "stat": "defense",
+          "description": "Ketahanan dan kestabilan diri."
+        }
+      ]
+    },
+    {
+      "id": "sihir-ciptaan",
+      "name": "Sihir Ciptaan",
+      "maxScore": 15,
+      "description": "Peserta diminta menciptakan bentuk sihir di atas panggung. Pilih gaya penciptaanmu.",
+      "options": [
+        {
+          "id": "cipta-rumit",
+          "label": "Ciptakan bentuk rumit dengan detail halus",
+          "stat": "intelligence",
+          "description": "Mengutamakan ketelitian dan kreativitas."
+        },
+        {
+          "id": "cipta-kuat",
+          "label": "Ciptakan bentuk besar yang penuh tenaga",
+          "stat": "magicPower",
+          "description": "Mengutamakan kekuatan dan kejutan."
+        },
+        {
+          "id": "cipta-banyak",
+          "label": "Ciptakan banyak bentuk kecil sekaligus",
+          "stat": "luck",
+          "description": "Permainan keberuntungan dan kecepatan tangan."
+        }
+      ]
+    },
+    {
+      "id": "ketepatan-serangan",
+      "name": "Ketepatan Serangan",
+      "maxScore": 15,
+      "description": "Sasaran kayu bergerak di rel. Kamu punya tiga lemparan sihir. Pilih caramu membidik.",
+      "options": [
+        {
+          "id": "bidik-tenang",
+          "label": "Bidik titik lemah sasaran",
+          "stat": "intelligence",
+          "description": "Membaca pola gerakan sasaran."
+        },
+        {
+          "id": "bidik-cepat",
+          "label": "Tembak cepat sebelum sasaran berpindah",
+          "stat": "speed",
+          "description": "Mengejar celah waktu yang sempit."
+        },
+        {
+          "id": "bidik-besar",
+          "label": "Lepaskan serangan besar ke arah sasaran",
+          "stat": "magicPower",
+          "description": "Serangan luas yang sulit meleset."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+import attributesJson from './attributes.json';
+import elementsJson from './elements.json';
+import originsJson from './origins.json';
+import naturesJson from './natures.json';
+import lineagesJson from './lineages.json';
+import squadsJson from './squads.json';
+import childhoodEventsJson from './childhoodEvents.json';
+import trainingJson from './training.json';
+import chapter1Json from './chapter1.json';
+import examJson from './exam.json';
+import enemiesJson from './enemies.json';
+import type {
+  AttributeDef,
+  AttributeId,
+  ChapterDef,
+  ElementChart,
+  EnemyDef,
+  ExamData,
+  GameEvent,
+  LineageDef,
+  NatureDef,
+  OriginDef,
+  Rarity,
+  SquadDef,
+  SquadId,
+  TrainingDef,
+} from '../types/game';
+
+export const ATTRIBUTES = attributesJson as unknown as AttributeDef[];
+export const ELEMENT_CHART = elementsJson as unknown as ElementChart;
+export const ORIGINS = originsJson as unknown as OriginDef[];
+export const NATURES = naturesJson as unknown as NatureDef[];
+export const LINEAGES = (lineagesJson as unknown as { lineages: LineageDef[] }).lineages;
+export const SQUADS = squadsJson as unknown as SquadDef[];
+export const CHILDHOOD_EVENTS = childhoodEventsJson as unknown as GameEvent[];
+export const TRAINING_OPTIONS = trainingJson as unknown as TrainingDef[];
+export const CHAPTER1 = chapter1Json as unknown as ChapterDef;
+export const EXAM_DATA = examJson as unknown as ExamData;
+export const ENEMIES = enemiesJson as unknown as EnemyDef[];
+
+/** Seluruh atribut grimoire yang dapat dipilih pemain (35 atribut; Anti-Sihir tidak termasuk). */
+export const SELECTABLE_ATTRIBUTES: AttributeId[] = ATTRIBUTES.map((a) => a.id);
+
+/** Grimoire khusus yang hanya tampil di ensiklopedia (tidak dapat diperoleh pemain). */
+export interface SpecialGrimoire {
+  id: string;
+  name: string;
+  grimoireName: string;
+  rarity: Rarity;
+  owner: string;
+  note: string;
+}
+
+export const SPECIAL_GRIMOIRES: SpecialGrimoire[] = [
+  {
+    id: 'anti-magic',
+    name: 'Anti-Sihir',
+    grimoireName: 'Grimoire Semanggi Lima Daun',
+    rarity: 'mitos',
+    owner: 'Asta',
+    note: 'Grimoire lima daun dengan iblis di dalamnya. Hanya milik Asta — pemain tidak dapat memperoleh atribut ini.',
+  },
+  { id: 'demon-fire', name: 'Api Iblis', grimoireName: 'Grimoire Iblis Merah', rarity: 'mitos', owner: 'Kanon — tahap lanjut', note: 'Bentuk iblis dari sihir api. Muncul di arc lanjut dan tidak dapat dipilih di Tahap 1.' },
+  { id: 'demon-ice', name: 'Es Iblis', grimoireName: 'Grimoire Iblis Es', rarity: 'mitos', owner: 'Kanon — tahap lanjut', note: 'Bentuk iblis dari sihir es. Tidak dapat dipilih di Tahap 1.' },
+  { id: 'demon-light', name: 'Cahaya Iblis', grimoireName: 'Grimoire Iblis Cahaya', rarity: 'mitos', owner: 'Kanon — tahap lanjut', note: 'Bentuk iblis dari sihir cahaya. Tidak dapat dipilih di Tahap 1.' },
+  { id: 'demon-water', name: 'Air Iblis', grimoireName: 'Grimoire Iblis Air', rarity: 'mitos', owner: 'Kanon — tahap lanjut', note: 'Bentuk iblis dari sihir air. Tidak dapat dipilih di Tahap 1.' },
+  { id: 'demon-beast', name: 'Binatang Iblis', grimoireName: 'Grimoire Iblis Binatang', rarity: 'mitos', owner: 'Kanon — tahap lanjut', note: 'Bentuk iblis dari sihir binatang. Tidak dapat dipilih di Tahap 1.' },
+  { id: 'true-fire', name: 'Api Sejati', grimoireName: 'Grimoire Api Sejati', rarity: 'legendaris', owner: 'Kanon — tahap lanjut', note: 'Bentuk "True Magic" dari sihir api. Tidak dapat dipilih di Tahap 1.' },
+  { id: 'true-water', name: 'Air Sejati', grimoireName: 'Grimoire Air Sejati', rarity: 'legendaris', owner: 'Kanon — tahap lanjut', note: 'Bentuk "True Magic" dari sihir air. Tidak dapat dipilih di Tahap 1.' },
+  { id: 'true-wind', name: 'Angin Sejati', grimoireName: 'Grimoire Angin Sejati', rarity: 'legendaris', owner: 'Kanon — tahap lanjut', note: 'Bentuk "True Magic" dari sihir angin. Tidak dapat dipilih di Tahap 1.' },
+  { id: 'true-earth', name: 'Tanah Sejati', grimoireName: 'Grimoire Tanah Sejati', rarity: 'legendaris', owner: 'Kanon — tahap lanjut', note: 'Bentuk "True Magic" dari sihir tanah. Tidak dapat dipilih di Tahap 1.' },
+  { id: 'true-plant', name: 'Tanaman Sejati', grimoireName: 'Grimoire Tanaman Sejati', rarity: 'legendaris', owner: 'Kanon — tahap lanjut', note: 'Bentuk "True Magic" dari sihir tanaman. Tidak dapat dipilih di Tahap 1.' },
+  { id: 'true-lightning', name: 'Petir Sejati', grimoireName: 'Grimoire Petir Sejati', rarity: 'legendaris', owner: 'Kanon — tahap lanjut', note: 'Bentuk "True Magic" dari sihir petir. Tidak dapat dipilih di Tahap 1.' },
+  { id: 'true-cotton', name: 'Kapas Sejati', grimoireName: 'Grimoire Kapas Sejati', rarity: 'legendaris', owner: 'Kanon — tahap lanjut', note: 'Bentuk "True Magic" dari sihir kapas. Tidak dapat dipilih di Tahap 1.' },
+  { id: 'true-briar', name: 'Duri Sejati', grimoireName: 'Grimoire Duri Sejati', rarity: 'legendaris', owner: 'Kanon — tahap lanjut', note: 'Bentuk "True Magic" dari sihir duri. Tidak dapat dipilih di Tahap 1.' },
+];
+
+/** Total bobot peluang (untuk menampilkan persentase di ensiklopedia). */
+export const ATTRIBUTE_WEIGHT_TOTAL = ATTRIBUTES.reduce((sum, a) => sum + a.weight, 0);
+export const NATURE_WEIGHT_TOTAL = NATURES.reduce((sum, n) => sum + n.weight, 0);
+export const LINEAGE_WEIGHT_TOTAL = LINEAGES.reduce((sum, l) => sum + l.weight, 0);
+
+/** Nama tiap tingkat kelangkaan. */
+export const RARITY_LABELS: Record<Rarity, string> = {
+  umum: 'Umum',
+  'tidak-biasa': 'Tidak Biasa',
+  langka: 'Langka',
+  epik: 'Epik',
+  legendaris: 'Legendaris',
+  mitos: 'Mitos',
+};
+
+export const RARITY_ORDER: Rarity[] = ['umum', 'tidak-biasa', 'langka', 'epik', 'legendaris', 'mitos'];
+
+export function getAttributeSafe(id: string): AttributeDef | undefined {
+  return ATTRIBUTES.find((a) => a.id === id);
+}
+
+export function getAttribute(id: AttributeId): AttributeDef {
+  const found = ATTRIBUTES.find((a) => a.id === id);
+  if (!found) throw new Error(`Atribut tidak dikenal: ${id}`);
+  return found;
+}
+
+export function getOrigin(id: string): OriginDef | undefined {
+  return ORIGINS.find((o) => o.id === id);
+}
+
+export function getNature(id: string): NatureDef | undefined {
+  return NATURES.find((n) => n.id === id);
+}
+
+export function getSquad(id: SquadId | string): SquadDef | undefined {
+  return SQUADS.find((s) => s.id === id);
+}
+
+export function getLineage(id: string): LineageDef | undefined {
+  return LINEAGES.find((l) => l.id === id);
+}
+
+export function getEnemy(id: string): EnemyDef | undefined {
+  return ENEMIES.find((e) => e.id === id);
+}
+
+export function getTraining(id: string): TrainingDef | undefined {
+  return TRAINING_OPTIONS.find((t) => t.id === id);
+}
+
+export function getChildhoodEvent(id: string): GameEvent | undefined {
+  return CHILDHOOD_EVENTS.find((e) => e.id === id);
+}
+
+/** Cari definisi jurus (termasuk ultimate) berdasarkan id pada atribut tertentu. */
+export function findSkillDef(attribute: AttributeId, skillId: string) {
+  const attr = ATTRIBUTES.find((a) => a.id === attribute);
+  if (!attr) return undefined;
+  if (attr.ultimate.id === skillId) return { ...attr.ultimate, ultimate: true as const };
+  const skill = attr.skills.find((s) => s.id === skillId);
+  return skill ? { ...skill, ultimate: false as const } : undefined;
+}

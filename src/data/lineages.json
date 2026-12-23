@@ -1,0 +1,406 @@
+{
+  "_note": "Daftar keluarga mengikuti referensi visual (Peluang — Keluarga). Deskripsi dan efek gameplay ditulis orisinal; detail kanon keluarga (CEK KANON) perlu ditinjau manusia. Keturunan Elf tetap tersembunyi.",
+  "lineages": [
+    {
+      "id": "none",
+      "name": "Darah Biasa",
+      "description": "Tidak ada garis keturunan istimewa. Takdirmu kau tulis sendiri.",
+      "weight": 6,
+      "rarity": "umum",
+      "effects": {}
+    },
+    {
+      "id": "mana-overflow",
+      "name": "Mana Melimpah",
+      "description": "Cadangan mana di atas rata-rata sejak lahir.",
+      "weight": 2.5,
+      "rarity": "tidak-biasa",
+      "effects": {
+        "maxMana": 8,
+        "mana": 8
+      }
+    },
+    {
+      "id": "ki-sense",
+      "name": "Perasa Ki",
+      "description": "Peka terhadap aliran mana dan emosi di sekitarnya.",
+      "weight": 2.5,
+      "rarity": "tidak-biasa",
+      "effects": {
+        "speed": 2,
+        "luck": 2
+      }
+    },
+    {
+      "id": "forest-witch",
+      "name": "Darah Penyihir Hutan",
+      "description": "Warisan penyihir yang dekat dengan alam.",
+      "weight": 1.5,
+      "rarity": "langka",
+      "effects": {
+        "magicPower": 2,
+        "intelligence": 2
+      }
+    },
+    {
+      "id": "elf",
+      "name": "Keturunan Elf",
+      "description": "Tersembunyi. Baru terungkap di arc Elf.",
+      "weight": 0.5,
+      "rarity": "mitos",
+      "hidden": true,
+      "effects": {
+        "maxMana": 10,
+        "mana": 10,
+        "magicPower": 2
+      }
+    },
+    {
+      "id": "ayunan",
+      "name": "Ayunan",
+      "description": "Keluarga saudagar yang lincah menawar dan pandai mencari peluang.",
+      "weight": 9.6,
+      "rarity": "umum",
+      "effects": {
+        "reputation": 1,
+        "luck": 2
+      }
+    },
+    {
+      "id": "bronzazza",
+      "name": "Bronzazza",
+      "description": "Keluarga tukang logam yang keras kepala dan tahan panas.",
+      "weight": 9.6,
+      "rarity": "umum",
+      "effects": {
+        "strength": 2,
+        "defense": 2
+      }
+    },
+    {
+      "id": "pappitson",
+      "name": "Pappitson",
+      "description": "Keluarga petani yang akrab dengan tanah dan cuaca.",
+      "weight": 8.8,
+      "rarity": "umum",
+      "effects": {
+        "maxHp": 6,
+        "hp": 6,
+        "defense": 1
+      }
+    },
+    {
+      "id": "kembali",
+      "name": "Kembali",
+      "description": "Keluarga perantau yang selalu menemukan jalan pulang.",
+      "weight": 8,
+      "rarity": "umum",
+      "effects": {
+        "speed": 2,
+        "luck": 1
+      }
+    },
+    {
+      "id": "adlai",
+      "name": "Adlai",
+      "description": "Keluarga pengrajin sabar yang teliti pada setiap detail.",
+      "weight": 8,
+      "rarity": "umum",
+      "effects": {
+        "defense": 2,
+        "intelligence": 1
+      }
+    },
+    {
+      "id": "ideale",
+      "name": "Ideale",
+      "description": "Keluarga guru desa yang tekun mencatat ilmu.",
+      "weight": 7.2,
+      "rarity": "umum",
+      "effects": {
+        "intelligence": 2,
+        "maxMana": 2,
+        "mana": 2
+      }
+    },
+    {
+      "id": "portaport",
+      "name": "Portaport",
+      "description": "Keluarga pelancong dan pengantar barang antarkota.",
+      "weight": 7.2,
+      "rarity": "umum",
+      "effects": {
+        "speed": 2,
+        "maxHp": 2,
+        "hp": 2
+      }
+    },
+    {
+      "id": "roulacase",
+      "name": "Roulacase",
+      "description": "Keluarga pedagang yang beruntung dan penuh tawa.",
+      "weight": 4.4,
+      "rarity": "tidak-biasa",
+      "effects": {
+        "yul": 60,
+        "reputation": 2
+      }
+    },
+    {
+      "id": "agrippa",
+      "name": "Agrippa",
+      "description": "Keluarga penjaga catatan dan mantra lama.",
+      "weight": 4.4,
+      "rarity": "tidak-biasa",
+      "effects": {
+        "magicPower": 2,
+        "intelligence": 2
+      }
+    },
+    {
+      "id": "kacamata",
+      "name": "Kacamata",
+      "description": "Keluarga peneliti yang melihat hal-hal kecil yang luput dari orang lain.",
+      "weight": 4.4,
+      "rarity": "tidak-biasa",
+      "effects": {
+        "intelligence": 3,
+        "luck": 1
+      }
+    },
+    {
+      "id": "legolant",
+      "name": "Legolant",
+      "description": "Keluarga tuan tanah yang murah hati pada warga sekitarnya.",
+      "weight": 4,
+      "rarity": "tidak-biasa",
+      "effects": {
+        "maxHp": 6,
+        "hp": 6,
+        "reputation": 2,
+        "defense": 1
+      }
+    },
+    {
+      "id": "ekor-menelan",
+      "name": "Ekor Menelan",
+      "description": "Keluarga pemburu yang tak pernah kehilangan jejak buruan.",
+      "weight": 3.6,
+      "rarity": "tidak-biasa",
+      "effects": {
+        "speed": 2,
+        "strength": 2
+      }
+    },
+    {
+      "id": "toko-anggur",
+      "name": "Toko Anggur",
+      "description": "Keluarga pemilik kedai anggur tempat banyak rahasia ditukar.",
+      "weight": 3.6,
+      "rarity": "tidak-biasa",
+      "effects": {
+        "reputation": 2,
+        "yul": 40,
+        "luck": 1
+      }
+    },
+    {
+      "id": "vaude",
+      "name": "Vaude",
+      "description": "Keluarga penjaga hutan yang tangguh dan sederhana.",
+      "weight": 2.4,
+      "rarity": "langka",
+      "effects": {
+        "strength": 2,
+        "defense": 2,
+        "maxHp": 4,
+        "hp": 4
+      }
+    },
+    {
+      "id": "roselei",
+      "name": "Roselei",
+      "description": "Keluarga bangsawan bersahaja yang memegang disiplin dengan teguh.",
+      "weight": 2.4,
+      "rarity": "langka",
+      "effects": {
+        "magicPower": 2,
+        "defense": 2,
+        "reputation": 3
+      }
+    },
+    {
+      "id": "boismortier",
+      "name": "Boismortier",
+      "description": "Keluarga seniman dan pemimpi yang imajinasinya liar.",
+      "weight": 2.2,
+      "rarity": "langka",
+      "effects": {
+        "magicPower": 3,
+        "maxMana": 4,
+        "mana": 4
+      }
+    },
+    {
+      "id": "unsworth",
+      "name": "Unsworth",
+      "description": "Keluarga peneliti sihir tidur dan mimpi.",
+      "weight": 2.1,
+      "rarity": "langka",
+      "effects": {
+        "intelligence": 3,
+        "maxMana": 6,
+        "mana": 6
+      }
+    },
+    {
+      "id": "faust",
+      "name": "Faust",
+      "description": "Keluarga pelayan istana yang setia dan tak mudah goyah.",
+      "weight": 1.9,
+      "rarity": "langka",
+      "effects": {
+        "defense": 3,
+        "reputation": 3
+      }
+    },
+    {
+      "id": "balas-dendam",
+      "name": "Balas Dendam",
+      "description": "Keluarga yang tak pernah melupakan utang dan janji.",
+      "weight": 1.8,
+      "rarity": "langka",
+      "effects": {
+        "strength": 3,
+        "luck": 2
+      }
+    },
+    {
+      "id": "silva",
+      "name": "Silva",
+      "description": "Keluarga bangsawan penguasa air dan es yang dingin serta megah.",
+      "weight": 0.8,
+      "rarity": "epik",
+      "effects": {
+        "magicPower": 4,
+        "maxMana": 6,
+        "mana": 6,
+        "defense": 2
+      }
+    },
+    {
+      "id": "merah-jambu",
+      "name": "Merah Jambu",
+      "description": "Keluarga bangsawan berdarah api yang membara.",
+      "weight": 0.8,
+      "rarity": "epik",
+      "effects": {
+        "magicPower": 4,
+        "strength": 3
+      }
+    },
+    {
+      "id": "yami",
+      "name": "Yami",
+      "description": "Keluarga pendekar pendatang yang mengandalkan tubuh dan ki.",
+      "weight": 0.72,
+      "rarity": "epik",
+      "effects": {
+        "strength": 5,
+        "defense": 3,
+        "speed": 2
+      }
+    },
+    {
+      "id": "kira",
+      "name": "Kira",
+      "description": "Keluarga bangsawan yang lahir dengan cadangan mana luar biasa.",
+      "weight": 0.72,
+      "rarity": "epik",
+      "effects": {
+        "magicPower": 3,
+        "maxMana": 10,
+        "mana": 10
+      }
+    },
+    {
+      "id": "ryuzen",
+      "name": "Ryuzen",
+      "description": "Keluarga pendekar dari negeri timur yang cepat dan disiplin.",
+      "weight": 0.64,
+      "rarity": "epik",
+      "effects": {
+        "speed": 4,
+        "strength": 2,
+        "luck": 2
+      }
+    },
+    {
+      "id": "novachrono",
+      "name": "Novachrono",
+      "description": "Keluarga penguasa waktu yang jarang tampak di depan umum.",
+      "weight": 0.24,
+      "rarity": "legendaris",
+      "effects": {
+        "magicPower": 5,
+        "speed": 4,
+        "luck": 3
+      }
+    },
+    {
+      "id": "grinberryall",
+      "name": "Grinberryall",
+      "description": "Keluarga bangsawan dari kerajaan tetangga yang penuh rahasia.",
+      "weight": 0.24,
+      "rarity": "legendaris",
+      "effects": {
+        "magicPower": 5,
+        "maxMana": 8,
+        "mana": 8,
+        "intelligence": 2
+      }
+    },
+    {
+      "id": "kiover",
+      "name": "Kiover",
+      "description": "Keluarga bangsawan yang disegani di garis depan pertempuran.",
+      "weight": 0.16,
+      "rarity": "legendaris",
+      "effects": {
+        "magicPower": 4,
+        "strength": 3,
+        "defense": 3,
+        "maxHp": 8,
+        "hp": 8
+      }
+    },
+    {
+      "id": "zogratis",
+      "name": "Zogratis",
+      "description": "Nama yang dibisikkan dengan takut: kekuatan gelap dan ambisi tanpa batas.",
+      "weight": 0.08,
+      "rarity": "mitos",
+      "effects": {
+        "magicPower": 8,
+        "maxMana": 10,
+        "mana": 10,
+        "strength": 4,
+        "reputation": -3
+      }
+    },
+    {
+      "id": "silvamillion",
+      "name": "Silvamillion",
+      "description": "Keluarga legendaris dari masa lalu kerajaan yang namanya masih dikenang.",
+      "weight": 0.08,
+      "rarity": "mitos",
+      "effects": {
+        "magicPower": 7,
+        "intelligence": 4,
+        "luck": 5,
+        "maxMana": 8,
+        "mana": 8
+      }
+    }
+  ]
+}

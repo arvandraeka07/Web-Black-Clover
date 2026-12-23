@@ -1,0 +1,666 @@
+// Tipe data inti game. Logika game (src/game) murni dan tidak bergantung pada React.
+
+// ---------------------------------------------------------------------------
+// Dunia & atribut
+// ---------------------------------------------------------------------------
+
+/**
+ * Atribut grimoire yang dapat diperoleh pemain Tahap 1, dikelompokkan menurut kelangkaan.
+ * Daftar ini mengikuti referensi koleksi grimoire di gambar (sifat, grimoire, garis keturunan).
+ */
+export type AttributeId =
+  // Umum
+  | 'fire'
+  | 'wind'
+  | 'earth'
+  | 'water'
+  | 'plant'
+  | 'ice'
+  | 'sand'
+  | 'ash'
+  | 'cotton'
+  | 'bronze'
+  // Tidak Biasa
+  | 'lightning'
+  | 'steel'
+  | 'spatial'
+  | 'mirror'
+  | 'poison'
+  | 'healing'
+  | 'illusion'
+  | 'thread'
+  | 'reconstruction'
+  // Langka
+  | 'rose'
+  | 'paint'
+  | 'dream'
+  | 'shadow'
+  | 'blood'
+  | 'sealing'
+  | 'scale'
+  | 'clairvoyance'
+  // Epik
+  | 'world-tree'
+  | 'dark'
+  | 'light'
+  | 'curse'
+  | 'star'
+  // Legendaris
+  | 'time'
+  | 'gravity'
+  | 'body'
+  // Mitos — hanya milik Asta, tidak dapat dipilih pemain
+  | 'anti-magic'
+  // Atribut kanon anime/manga (tambahan; semuanya dapat dipilih pemain)
+  | 'air'
+  | 'bubble'
+  | 'copper'
+  | 'food'
+  | 'hair'
+  | 'iron'
+  | 'mud'
+  | 'rock'
+  | 'sandstone'
+  | 'smoke'
+  | 'snow'
+  | 'stone'
+  | 'vine'
+  | 'wing'
+  | 'key'
+  | 'dice'
+  | 'nail'
+  | 'skin'
+  | 'tongue'
+  | 'spike'
+  | 'barrier'
+  | 'chain'
+  | 'compass'
+  | 'gel'
+  | 'glass'
+  | 'ice-wedge'
+  | 'mist'
+  | 'permeation'
+  | 'slash'
+  | 'sound'
+  | 'song'
+  | 'vortex'
+  | 'tree'
+  | 'sword'
+  | 'bone'
+  | 'mucus'
+  | 'mineral'
+  | 'eye'
+  | 'butoh'
+  | 'beast'
+  | 'briar'
+  | 'cherry-blossom'
+  | 'crystal'
+  | 'curse-warding'
+  | 'eyeball'
+  | 'fungus'
+  | 'game'
+  | 'imitation'
+  | 'memory'
+  | 'modification'
+  | 'poison-plant'
+  | 'red-ochre'
+  | 'shakudo'
+  | 'switching'
+  | 'transmutation'
+  | 'kotodama'
+  | 'black-oil'
+  | 'mercury'
+  | 'legion'
+  | 'soul';
+
+/** Tingkat kelangkaan untuk grimoire, sifat, dan garis keturunan. */
+export type Rarity = 'umum' | 'tidak-biasa' | 'langka' | 'epik' | 'legendaris' | 'mitos';
+
+export type OriginId = 'royal' | 'noble' | 'commoner' | 'forsaken';
+export type NatureId =
+  // Umum
+  | 'brave'
+  | 'calm'
+  | 'ambitious'
+  | 'kind'
+  | 'bertekad'
+  | 'kompetitif'
+  | 'keras-kepala'
+  | 'menggoda'
+  | 'hati-baik'
+  | 'penasaran'
+  // Tidak Biasa
+  | 'ahli-strategi'
+  | 'lahir-beruntung'
+  | 'haus-pertempuran'
+  | 'pikiran-tenang'
+  | 'perut-mana'
+  // Langka
+  | 'hati-singa'
+  | 'pemimpin-lahir'
+  | 'diberkati-mana'
+  | 'indra-mana'
+  // Epik
+  | 'dicintai-roh'
+  | 'tekad-tak-terkalahkan'
+  | 'sensitivitas-ki'
+  // Legendaris
+  | 'jiwa-elf'
+  | 'kapal-setan'
+  | 'lahir-bintang'
+  // Mitos
+  | 'tubuh-tanpa-mana'
+  | 'mana-tanpa-dasar';
+export type Gender = 'male' | 'female' | 'other';
+
+export type SquadId =
+  | 'golden-dawn'
+  | 'black-bulls'
+  | 'silver-eagles'
+  | 'crimson-lion-kings'
+  | 'blue-rose'
+  | 'coral-peacocks'
+  | 'green-mantises'
+  | 'purple-orcas'
+  | 'aqua-deer';
+
+// ---------------------------------------------------------------------------
+// Statistik
+// ---------------------------------------------------------------------------
+
+export interface Stats {
+  hp: number;
+  maxHp: number;
+  mana: number;
+  maxMana: number;
+  magicPower: number;
+  strength: number;
+  defense: number;
+  speed: number;
+  intelligence: number;
+  luck: number;
+  reputation: number;
+  yul: number;
+}
+
+export type StatKey = keyof Stats;
+
+/** Target efek: statistik atau 'exp'. */
+export type EffectTarget = StatKey | 'exp';
+export type EffectMap = Partial<Record<EffectTarget, number>>;
+
+/** Flag cerita/karakter (boolean atau nilai sederhana). */
+export type Flags = Record<string, string | number | boolean>;
+
+/** Definisi jurus hasil pencarian (SkillDef + penanda ultimate). */
+export type SkillLookup = SkillDef & { ultimate: boolean };
+
+// ---------------------------------------------------------------------------
+// Konten: atribut sihir, elemen, asal, sifat, keturunan, pasukan
+// ---------------------------------------------------------------------------
+
+export interface SkillDef {
+  id: string;
+  name: string;
+  /** Kekuatan jurus (pengali Magic Power pada rumus damage). */
+  power: number;
+  manaCost: number;
+  unlockLevel: number;
+  description: string;
+}
+
+export interface AttributeDef {
+  id: AttributeId;
+  name: string;
+  element: AttributeId;
+  style: string;
+  /** Teks keunggulan elemen (dibangkitkan dari bagan elemen). */
+  strengths: string;
+  /** Teks kelemahan elemen (dibangkitkan dari bagan elemen). */
+  weaknesses: string;
+  /** Warna aksen UI (hex). */
+  color: string;
+  /** Nama grimoire tampilan (orisinal). */
+  grimoireName: string;
+  /** Tingkat kelangkaan grimoire. */
+  rarity: Rarity;
+  /** Bobot peluang roll atribut (persen x 10 pada referensi). */
+  weight: number;
+  /** Pengali kekuatan seluruh jurus atribut ini (berdasarkan kelangkaan). */
+  powerMultiplier: number;
+  /** True untuk atribut tambahan yang berasal dari daftar kanon anime/manga. */
+  canon?: boolean;
+  skills: SkillDef[];
+  ultimate: SkillDef;
+}
+
+/** Bagan elemen: attacker -> daftar elemen yang dikalahkan (x1.3). Kebalikannya x0.7. */
+export type ElementChart = Partial<Record<AttributeId, AttributeId[]>>;
+
+export interface OriginDef {
+  id: OriginId;
+  name: string;
+  short: string;
+  strengths: string;
+  weaknesses: string;
+  /** Daftar teks ringkas efek untuk UI. */
+  effectsDescription: string[];
+  multipliers: Partial<Record<StatKey, number>>;
+  flatBonuses: Partial<Record<StatKey, number>>;
+  /** Bonus EXP latihan (0.1 = +10%). */
+  trainingExpBonus: number;
+  flags: string[];
+}
+
+export interface NatureDef {
+  id: NatureId;
+  name: string;
+  description: string;
+  effects: EffectMap;
+  effectText: string;
+  /** Tingkat kelangkaan sifat. */
+  rarity: Rarity;
+  /** Bobot roll saat sifat diacak. */
+  weight: number;
+  /** Pasukan cadangan bila sifat ini tidak memenuhi syarat pasukan lain. */
+  fallbackSquad: SquadId;
+}
+
+export interface LineageDef {
+  id: string;
+  name: string;
+  description: string;
+  /** Bobot roll garis keturunan. */
+  weight: number;
+  /** Tingkat kelangkaan garis keturunan. */
+  rarity: Rarity;
+  /** Bila true, garis keturunan tersembunyi di Tahap 1 (baru terungkap di arc Elf). */
+  hidden?: boolean;
+  effects: EffectMap;
+}
+
+export interface LineageRoll {
+  id: string;
+  hidden: boolean;
+  revealed: boolean;
+  /** Teks pengungkapan saat garis keturunan terungkap. */
+  revealText?: string;
+}
+
+export interface SquadDef {
+  id: SquadId;
+  name: string;
+  captain: string;
+  description: string;
+  style: string;
+  /** Ciri/bonus pasukan (teks; efek gameplay tahap lanjut). */
+  bonus: string;
+  /** Urutan prestise untuk pemilihan tawaran (kecil = lebih bergengsi). */
+  prestige: number;
+  /** Penjelasan aturan tawaran untuk transparansi. */
+  offerRule: string;
+}
+
+// ---------------------------------------------------------------------------
+// Konten: event, latihan, chapter
+// ---------------------------------------------------------------------------
+
+export type EventKind = 'canon' | 'personal' | 'random' | 'critical';
+
+export interface EventRequirement {
+  origin?: OriginId[];
+  nature?: NatureId[];
+  minAge?: number;
+  maxAge?: number;
+  minLevel?: number;
+  flag?: string;
+  notFlag?: string;
+  minStat?: Partial<Stats>;
+}
+
+export interface EventChoice {
+  teks: string;
+  syarat?: EventRequirement;
+  efekStat?: EffectMap;
+  efekHubungan?: Record<string, number>;
+  flag?: string;
+  eventLanjutan?: string;
+  /** Catatan yang masuk Jurnal Takdir bila opsi ini dipilih. */
+  journal?: string;
+  /** Narasi konsekuensi setelah memilih. */
+  hasil: string;
+}
+
+export interface GameEvent {
+  id: string;
+  jenis: EventKind;
+  chapter: number;
+  judul: string;
+  syarat?: EventRequirement;
+  bobot: number;
+  /** Cooldown dalam giliran (event acak tidak berulang dalam 5 giliran). */
+  cooldown: number;
+  teks: string;
+  pilihan: EventChoice[];
+}
+
+export interface TrainingDef {
+  id: string;
+  name: string;
+  description: string;
+  effects: EffectMap;
+}
+
+export interface StoryBlock {
+  type: 'narration' | 'dialog' | 'thought';
+  speaker?: string;
+  text: string;
+}
+
+export interface StoryChoice {
+  id: string;
+  teks: string;
+  efekStat?: EffectMap;
+  efekHubungan?: Record<string, number>;
+  flag?: string;
+  journal?: string;
+  hasil: string;
+}
+
+export type SceneTrigger = 'grimoire' | 'next' | 'exam' | 'battle' | 'squad';
+
+export interface StoryScene {
+  id: string;
+  title: string;
+  blocks: StoryBlock[];
+  choices: StoryChoice[];
+  onComplete: SceneTrigger;
+}
+
+export interface ChapterDef {
+  id: number;
+  title: string;
+  subtitle: string;
+  scenes: StoryScene[];
+}
+
+// ---------------------------------------------------------------------------
+// Konten: ujian & musuh
+// ---------------------------------------------------------------------------
+
+export interface ExamTestOption {
+  id: string;
+  label: string;
+  stat: StatKey;
+  description: string;
+}
+
+export interface ExamTestDef {
+  id: string;
+  name: string;
+  maxScore: number;
+  description: string;
+  options: ExamTestOption[];
+}
+
+export interface ExamData {
+  intro: string;
+  tests: ExamTestDef[];
+  duelMaxScore: number;
+  duelIntro: string;
+}
+
+export interface EnemyBaseStats {
+  hp: number;
+  mana: number;
+  magicPower: number;
+  strength: number;
+  defense: number;
+  speed: number;
+  luck: number;
+}
+
+export interface EnemyDef {
+  id: string;
+  name: string;
+  title: string;
+  attributes: AttributeId[];
+  base: EnemyBaseStats;
+  perLevel: EnemyBaseStats;
+  hint: string;
+}
+
+// ---------------------------------------------------------------------------
+// Karakter
+// ---------------------------------------------------------------------------
+
+export interface Appearance {
+  hairColor: string;
+  skinColor: string;
+  eyeColor: string;
+  hairStyle: 'short' | 'long' | 'spiky';
+}
+
+export interface CharacterInput {
+  name: string;
+  gender: Gender;
+  appearance: Appearance;
+  nature: NatureId;
+  origin: OriginId;
+  attribute: AttributeId;
+}
+
+export interface Grimoire {
+  id: string;
+  leafCount: 3 | 4;
+  attribute: AttributeId;
+  name: string;
+  whatIf: boolean;
+  grantedAtAge: number;
+}
+
+export interface Character {
+  name: string;
+  gender: Gender;
+  appearance: Appearance;
+  nature: NatureId;
+  origin: OriginId;
+  attribute: AttributeId;
+  age: number;
+  level: number;
+  exp: number;
+  attrPoints: number;
+  skillPoints: number;
+  stats: Stats;
+  lineage: LineageRoll;
+  rank: string;
+  squad: SquadId | null;
+  /** Mastery 0-100 per jurus (naik saat dipakai di pertarungan). */
+  skillMastery: Record<string, number>;
+}
+
+// ---------------------------------------------------------------------------
+// Ujian
+// ---------------------------------------------------------------------------
+
+export interface ExamPendingResult {
+  testId: string;
+  name: string;
+  chosenLabel: string;
+  score: number;
+  maxScore: number;
+  text: string;
+}
+
+export interface ExamResult {
+  testId: string;
+  name: string;
+  score: number;
+  maxScore: number;
+  text: string;
+}
+
+export interface DuelResult {
+  won: boolean;
+  fled: boolean;
+  score: number;
+  maxScore: number;
+  damageDealt: number;
+  enemyMaxHp: number;
+  rounds: number;
+}
+
+export interface ExamState {
+  /** Indeks tes stat praktik (0-3). Tes ke-5 adalah duel. */
+  step: number;
+  pending: ExamPendingResult | null;
+  results: ExamResult[];
+  duel: DuelResult | null;
+  /** Total poin 0-100 setelah ujian selesai. */
+  total: number | null;
+}
+
+// ---------------------------------------------------------------------------
+// Pertarungan
+// ---------------------------------------------------------------------------
+
+export type Side = 'player' | 'enemy';
+
+export interface Combatant {
+  id: string;
+  name: string;
+  side: Side;
+  attribute: AttributeId;
+  level: number;
+  hp: number;
+  maxHp: number;
+  mana: number;
+  maxMana: number;
+  magicPower: number;
+  strength: number;
+  defense: number;
+  speed: number;
+  luck: number;
+  skillIds: string[];
+  ultimateId: string | null;
+  ultimateUsed: boolean;
+  defending: boolean;
+}
+
+export type BattleAction =
+  | { type: 'basic' }
+  | { type: 'skill'; skillId: string }
+  | { type: 'ultimate' }
+  | { type: 'defend' }
+  | { type: 'flee' };
+
+export interface BattleLogEntry {
+  id: number;
+  round: number;
+  actor?: Side;
+  kind: 'basic' | 'skill' | 'ultimate' | 'defend' | 'flee' | 'info' | 'end';
+  text: string;
+  damage?: number;
+  crit?: boolean;
+  effectiveness?: 'strong' | 'weak' | 'neutral';
+  target?: Side;
+}
+
+export interface BattleState {
+  context: 'exam-duel';
+  enemyDefId: string;
+  player: Combatant;
+  enemy: Combatant;
+  round: number;
+  /** Sisa urutan giliran pada ronde ini (indeks 0 = bertindak sekarang). */
+  queue: Side[];
+  status: 'ongoing' | 'won' | 'lost' | 'fled';
+  log: BattleLogEntry[];
+  logCounter: number;
+  startedFirst: Side;
+  lastEvent: BattleLogEntry | null;
+}
+
+// ---------------------------------------------------------------------------
+// Jurnal, riwayat, state game
+// ---------------------------------------------------------------------------
+
+export interface JournalEntry {
+  id: string;
+  yang: string;
+  judul: string;
+  teks: string;
+  usia: number;
+}
+
+export interface ChildhoodState {
+  age: number; // 6..14
+  step: 'event' | 'consequence' | 'training' | 'year-end';
+  eventId: string;
+  /** Pilihan event yang sudah dipilih (untuk menampilkan konsekuensi). */
+  chosenIndex: number | null;
+  trainingPicks: string[];
+  /** Ringkasan perubahan tahun ini untuk layar year-end. */
+  yearSummary: string[];
+}
+
+export interface StoryState {
+  sceneIndex: number;
+  revealed: number;
+  chosenIndex: number | null;
+}
+
+export type Phase =
+  | 'create'
+  | 'childhood'
+  | 'grimoire'
+  | 'story'
+  | 'exam'
+  | 'battle'
+  | 'squad'
+  | 'dashboard';
+
+export interface GameState {
+  version: number;
+  phase: Phase;
+  seed: number;
+  rngState: number;
+  createdAt: string;
+  turn: number;
+  character: Character;
+  childhood: ChildhoodState;
+  story: StoryState;
+  grimoire: Grimoire;
+  exam: ExamState | null;
+  battle: BattleState | null;
+  offers: SquadId[];
+  relationships: Record<string, number>;
+  flags: Flags;
+  journal: JournalEntry[];
+  journalCounter: number;
+  /** Giliran terakhir tiap event muncul (untuk cooldown). */
+  eventHistory: Record<string, number>;
+}
+
+export interface SaveEnvelope {
+  version: number;
+  savedAt: string;
+  state: GameState;
+}
+
+export interface Settings {
+  sound: boolean;
+  reduceAnimations: boolean;
+  showHints: boolean;
+}
+
+export interface SlotInfo {
+  index: number;
+  exists: boolean;
+  name?: string;
+  age?: number;
+  phase?: Phase;
+  level?: number;
+  savedAt?: string;
+  squad?: string | null;
+}

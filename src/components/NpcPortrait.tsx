@@ -1,0 +1,39 @@
+import { useMemo } from 'react';
+import type { Appearance } from '../types/game';
+import { PixelAvatar } from './PixelAvatar';
+
+const HAIR = ['#2b1846', '#5b2c1d', '#e8c36a', '#cfd6e4', '#a3125a', '#3fcf8e', '#3d8bff', '#b3123f'];
+const SKIN = ['#e8c39e', '#d9a878', '#b57f56', '#8a5a3b', '#f2d7bb'];
+const EYE = ['#4a2b74', '#2f6fd0', '#1f8f63', '#a3125a', '#7a4a12', '#5c6070'];
+const STYLES: Appearance['hairStyle'][] = ['short', 'long', 'spiky'];
+
+function hashName(name: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < name.length; i++) {
+    h ^= name.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+export interface NpcPortraitProps {
+  name: string;
+  size?: number;
+  accent?: string;
+  className?: string;
+}
+
+/** Potret NPC orisinal yang deterministik dari namanya (tanpa aset resmi). */
+export function NpcPortrait({ name, size = 64, accent = '#e8c36a', className }: NpcPortraitProps) {
+  const appearance = useMemo<Appearance>(() => {
+    const h = hashName(name || 'NPC');
+    return {
+      hairColor: HAIR[h % HAIR.length]!,
+      skinColor: SKIN[(h >>> 3) % SKIN.length]!,
+      eyeColor: EYE[(h >>> 7) % EYE.length]!,
+      hairStyle: STYLES[(h >>> 11) % STYLES.length]!,
+    };
+  }, [name]);
+
+  return <PixelAvatar appearance={appearance} size={size} accent={accent} className={className} />;
+}

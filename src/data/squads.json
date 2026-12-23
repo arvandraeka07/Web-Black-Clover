@@ -1,0 +1,92 @@
+[
+  {
+    "id": "golden-dawn",
+    "name": "Golden Dawn",
+    "captain": "William Vangeance",
+    "description": "Pasukan elit yang paling bergengsi di Clover. Anggotanya dipandang sebagai calon pemimpin masa depan.",
+    "style": "Elit dan terhormat",
+    "bonus": "EXP misi naik",
+    "prestige": 1,
+    "offerRule": "Skor ujian >= 80, atau >= 70 sebagai keluarga kerajaan, atau >= 72 dengan sifat Ambisius."
+  },
+  {
+    "id": "black-bulls",
+    "name": "Black Bulls",
+    "captain": "Yami Sukehiro",
+    "description": "Pasukan yang bebas dan kacau, tetapi setiap anggotanya punya jalan sendiri. Pintunya selalu terbuka.",
+    "style": "Bebas dan kacau",
+    "bonus": "Bonus limit break",
+    "prestige": 9,
+    "offerRule": "Selalu menjadi pilihan cadangan."
+  },
+  {
+    "id": "silver-eagles",
+    "name": "Silver Eagles",
+    "captain": "Nozel Silva",
+    "description": "Kebanggaan bangsawan Clover. Disiplin keras dan mana yang terlatih.",
+    "style": "Bangsawan, Magic Power",
+    "bonus": "Magic Power",
+    "prestige": 2,
+    "offerRule": "Skor ujian >= 65 dan berasal dari keluarga kerajaan/bangsawan, atau skor >= 85."
+  },
+  {
+    "id": "crimson-lion-kings",
+    "name": "Crimson Lion Kings",
+    "captain": "Fuegoleon Vermillion",
+    "description": "Pasukan dengan semangat tempur menyala dan keberanian yang menular.",
+    "style": "Semangat tempur, Strength",
+    "bonus": "Strength",
+    "prestige": 3,
+    "offerRule": "Skor ujian >= 52 dan (sifat Pemberani atau Strength >= 20 atau pilihan strategi menyerang)."
+  },
+  {
+    "id": "blue-rose",
+    "name": "Blue Rose Knights",
+    "captain": "Charlotte Roselei",
+    "description": "Pasukan berdisiplin tinggi yang mengutamakan pertahanan dan kehormatan.",
+    "style": "Pertahanan dan disiplin",
+    "bonus": "Defense",
+    "prestige": 4,
+    "offerRule": "Skor ujian >= 58 dan (sifat Tenang/Penyayang atau Defense >= 16)."
+  },
+  {
+    "id": "coral-peacocks",
+    "name": "Coral Peacocks",
+    "captain": "Dorothy Unsworth",
+    "description": "Pasukan pengguna sihir dukungan dan efek status yang kreatif.",
+    "style": "Dukungan dan efek status",
+    "bonus": "Efek status",
+    "prestige": 5,
+    "offerRule": "Skor ujian >= 48 dan (sifat Penyayang atau Intelligence >= 18 atau Luck >= 14)."
+  },
+  {
+    "id": "green-mantises",
+    "name": "Green Praying Mantises",
+    "captain": "Jack the Ripper",
+    "description": "Spesialis serangan jarak dekat yang memotong celah lawan.",
+    "style": "Serangan jarak dekat",
+    "bonus": "Damage jarak dekat",
+    "prestige": 6,
+    "offerRule": "Skor ujian >= 46 dan (Strength >= 18 atau Speed >= 18 atau sifat Pemberani)."
+  },
+  {
+    "id": "purple-orcas",
+    "name": "Purple Orcas",
+    "captain": "Gueldre Poizot",
+    "description": "Pasukan dengan banyak intrik dan rahasia. Kapten pasukan ini berganti di tengah cerita.",
+    "style": "Intrik dan skandal",
+    "bonus": "Intrik",
+    "prestige": 7,
+    "offerRule": "Skor ujian >= 42 dan (sifat Ambisius atau Luck >= 12 atau dari keluarga bangsawan)."
+  },
+  {
+    "id": "aqua-deer",
+    "name": "Aqua Deer",
+    "captain": "Rill Boismortier",
+    "description": "Pasukan yang menghargai sihir kreatif dan cara berpikir yang tidak biasa.",
+    "style": "Sihir kreatif",
+    "bonus": "Sihir kreatif",
+    "prestige": 8,
+    "offerRule": "Skor ujian >= 46 dan (Intelligence >= 16 atau sifat Tenang atau memilih strategi kreatif)."
+  }
+]
