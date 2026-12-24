@@ -61,6 +61,76 @@ describe('format simpan', () => {
     }
   });
 
+  it('simpan v1 dimigrasi ke v2 dengan kalender aksi default', () => {
+    const v2 = newState();
+    const { actions: _drop, ...withoutActions } = v2 as GameState & { actions?: unknown };
+    void _drop;
+    const v1state = { ...withoutActions, version: 1 };
+    const res = parseSave({ version: 1, savedAt: '2026-01-01T00:00:00.000Z', state: v1state });
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.migratedFrom).toBe(1);
+      expect(res.state.version).toBe(2);
+      expect(res.state.actions).toEqual({ year: 1, month: 1, ap: 3, apMax: 3, recent: [] });
+    }
+  });
+
+  it('simpan v1 fase dashboard bergaya Aria lolos migrasi', () => {
+    const base = newState();
+    const aria: GameState = {
+      ...base,
+      version: 1,
+      phase: 'dashboard',
+      character: {
+        ...base.character,
+        name: 'Aria',
+        age: 15,
+        level: 3,
+        exp: 129,
+        attrPoints: 6,
+        skillPoints: 2,
+        squad: 'black-bulls',
+        rank: 'Junior Kelas 5',
+        stats: {
+          hp: 141, maxHp: 146, mana: 81, maxMana: 81, magicPower: 39, strength: 38,
+          defense: 15, speed: 16, intelligence: 12, luck: 8, reputation: 25, yul: 175,
+        },
+      },
+    };
+    const { actions: _drop, ...ariaNoActions } = aria as GameState & { actions?: unknown };
+    void _drop;
+    const res = parseSave({ version: 1, savedAt: '2026-12-24T00:00:00.000Z', state: ariaNoActions });
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.migratedFrom).toBe(1);
+      expect(res.state.character.name).toBe('Aria');
+      expect(res.state.character.age).toBe(15);
+      expect(res.state.actions.ap).toBe(3);
+    }
+  });
+
+  it('data actions rusak di simpan v2 ditolak', () => {
+    const base = newState();
+    const mutate = (fn: (a: Record<string, unknown>) => void): unknown => {
+      const copy = JSON.parse(JSON.stringify(base)) as GameState;
+      fn(copy.actions as unknown as Record<string, unknown>);
+      return { version: SAVE_VERSION, savedAt: 'x', state: copy };
+    };
+    const bad: unknown[] = [
+      mutate((a) => { a.month = 13; }),
+      mutate((a) => { a.ap = 'x'; }),
+      mutate((a) => { a.recent = 'bukan array'; }),
+      mutate((a) => { a.ap = 9; }),
+      mutate((a) => { a.month = 0; }),
+      (() => {
+        const copy = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
+        delete copy.actions;
+        return { version: SAVE_VERSION, savedAt: 'x', state: copy };
+      })(),
+    ];
+    for (const c of bad) expect(parseSave(c).ok).toBe(false);
+  });
+
   it('versi lebih baru atau tidak didukung ditolak dengan pesan', () => {
     const state = newState();
     const newer = JSON.stringify({ version: SAVE_VERSION + 1, savedAt: 'x', state });

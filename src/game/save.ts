@@ -1,9 +1,10 @@
 import { ATTRIBUTES, NATURES, ORIGINS } from '../data';
 import type { GameState, Phase, SaveEnvelope } from '../types/game';
+import { createActionState } from './actions';
 import { STAT_KEYS } from './progression';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 
 const VALID_PHASES: Phase[] = ['create', 'childhood', 'grimoire', 'story', 'exam', 'battle', 'squad', 'dashboard'];
 const VALID_ATTRIBUTES: string[] = ATTRIBUTES.map((a) => a.id);
@@ -58,6 +59,22 @@ function validateCharacter(c: unknown): string | null {
   return null;
 }
 
+function validateActions(a: unknown): string | null {
+  if (!isRecord(a)) return 'Data kalender aksi tidak valid.';
+  const { year, month, ap, apMax, recent } = a;
+  if (!isNum(year) || !Number.isInteger(year) || year < 1) return 'Tahun aksi tidak valid.';
+  if (!isNum(month) || !Number.isInteger(month) || month < 1 || month > 12) return 'Bulan aksi tidak valid.';
+  if (!isNum(apMax) || !Number.isInteger(apMax) || apMax < 1) return 'Batas AP tidak valid.';
+  if (!isNum(ap) || !Number.isInteger(ap) || ap < 0 || ap > apMax) return 'AP tidak valid.';
+  if (!Array.isArray(recent) || recent.length > 6) return 'Riwayat aktivitas tidak valid.';
+  for (const entry of recent) {
+    if (!isRecord(entry) || typeof entry.activityId !== 'string' || !isNum(entry.year) || !isNum(entry.month)) {
+      return 'Riwayat aktivitas rusak.';
+    }
+  }
+  return null;
+}
+
 /** Validasi bentuk GameState. Mengembalikan pesan error atau null bila valid. */
 export function validateGameState(input: unknown): string | null {
   if (!isRecord(input)) return 'State game tidak valid.';
@@ -86,6 +103,8 @@ export function validateGameState(input: unknown): string | null {
     if (!isRecord(entry) || typeof entry.teks !== 'string' || typeof entry.judul !== 'string') return 'Isi jurnal rusak.';
   }
   if (!isNum(s.journalCounter)) return 'Penghitung jurnal tidak valid.';
+  const actionsErr = validateActions(s.actions);
+  if (actionsErr) return actionsErr;
   if (!Array.isArray(s.offers)) return 'Data tawaran pasukan tidak valid.';
 
   const phase = s.phase;
@@ -107,9 +126,16 @@ export function validateGameState(input: unknown): string | null {
 
 type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string };
 
-/** Migrasi struktur simpan lama ke versi terbaru. Versi 1 adalah versi pertama. */
+/**
+ * Migrasi struktur simpan lama ke versi terbaru.
+ * v1 → v2: tambah kalender aksi bulanan default (Tahun 1 Bulan 1, AP penuh).
+ */
 function migrateState(state: unknown, fromVersion: number): MigrateResult {
   if (fromVersion === SAVE_VERSION) return { ok: true, state };
+  if (fromVersion === 1) {
+    if (!isRecord(state)) return { ok: false, error: 'State simpan v1 tidak valid.' };
+    return { ok: true, state: { ...state, version: SAVE_VERSION, actions: createActionState() } };
+  }
   return { ok: false, error: `Versi simpan v${fromVersion} tidak didukung.` };
 }
 

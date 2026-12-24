@@ -1,0 +1,66 @@
+[
+  {
+    "id": "latihan-fisik",
+    "category": "latihan",
+    "name": "Latihan Fisik",
+    "description": "Push-up, lari keliling desa, dan angkat beban kayu. Dasar semua penyihir yang tahan banting.",
+    "icon": "sword",
+    "effects": { "strength": 2, "defense": 1, "exp": 8 }
+  },
+  {
+    "id": "latihan-sihir",
+    "category": "latihan",
+    "name": "Latihan Sihir",
+    "description": "Melepaskan mantra dasar berulang kali sampai aliran mana terasa ringan.",
+    "icon": "flame",
+    "effects": { "magicPower": 2, "maxMana": 1, "mana": 2, "exp": 10 }
+  },
+  {
+    "id": "bantu-warga",
+    "category": "pekerjaan",
+    "name": "Bantu Warga",
+    "description": "Mengangkat air, memperbaiki pagar, dan mengantar pesan keliling desa.",
+    "icon": "flag",
+    "effects": { "yul": 5, "reputation": 2, "exp": 6 }
+  },
+  {
+    "id": "jaga-kedai",
+    "category": "pekerjaan",
+    "name": "Jaga Kedai",
+    "description": "Menjaga kedai makan milik warga sampai matahari terbenam.",
+    "icon": "food",
+    "effects": { "yul": 8, "luck": 1, "exp": 4 }
+  },
+  {
+    "id": "tidur-cukup",
+    "category": "istirahat",
+    "name": "Tidur Cukup",
+    "description": "Menyempatkan tidur nyenyak tanpa mimpi buruk soal ujian.",
+    "icon": "moon",
+    "effects": { "hp": 14, "mana": 8 }
+  },
+  {
+    "id": "refleksi-diri",
+    "category": "istirahat",
+    "name": "Refleksi Diri",
+    "description": "Menulis catatan hari ini dan merapikan langkah berikutnya.",
+    "icon": "parchment",
+    "effects": { "intelligence": 1, "luck": 1, "exp": 6 }
+  },
+  {
+    "id": "baca-buku",
+    "category": "belajar",
+    "name": "Baca Buku",
+    "description": "Buku teori sihir dasar dari perpustakaan akademi.",
+    "icon": "bookOpen",
+    "effects": { "intelligence": 2, "exp": 9 }
+  },
+  {
+    "id": "latih-mantra",
+    "category": "belajar",
+    "name": "Latih Mantra",
+    "description": "Membedah satu jurus pelan-pelan, dari bentuk mana sampai eksekusinya.",
+    "icon": "sparkles",
+    "effects": { "magicPower": 1, "maxMana": 1, "intelligence": 1, "exp": 8 }
+  }
+]

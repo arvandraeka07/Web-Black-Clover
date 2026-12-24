@@ -4,28 +4,28 @@ export default {
   theme: {
     extend: {
       colors: {
-        night: '#08060d',
-        abyss: '#0d0916',
-        plum: '#1a1029',
-        grape: '#2b1846',
-        amethyst: '#4a2b74',
-        magenta: '#ff2e88',
-        rose: '#ff6fb0',
-        silver: '#cfd6e4',
-        steel: '#8b93a8',
-        gold: '#e8c36a',
+        night: '#08131a',
+        abyss: '#0c1b23',
+        plum: '#10252b',
+        grape: '#16343a',
+        amethyst: '#2c5560',
+        magenta: '#74e0c4',
+        rose: '#9ff0da',
+        silver: '#e6efe9',
+        steel: '#9fb4b4',
+        gold: '#e5bd6b',
         parchment: '#f1e3c2',
         parchdark: '#d9c293',
-        ink: '#2a1a10',
-        blood: '#b3123f',
+        ink: '#0f2124',
+        blood: '#8f3a4e',
       },
       fontFamily: {
         display: ['UnifrakturCook', 'Georgia', 'serif'],
         body: ['Inter', 'system-ui', 'Segoe UI', 'sans-serif'],
       },
       boxShadow: {
-        glow: '0 0 24px rgba(255, 46, 136, 0.35)',
-        goldglow: '0 0 24px rgba(232, 195, 106, 0.35)',
+        glow: '0 0 24px rgba(116, 224, 196, 0.32)',
+        goldglow: '0 0 24px rgba(229, 189, 107, 0.32)',
       },
       keyframes: {
         floatUp: {

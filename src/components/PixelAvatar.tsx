@@ -20,7 +20,7 @@ function darken(hex: string, amount = 0.35): string {
 }
 
 /** Potret karakter orisinal berbasis SVG dari warna rambut, kulit, mata, dan gaya rambut. */
-export function PixelAvatar({ appearance, size = 96, className, accent = '#ff2e88' }: PixelAvatarProps) {
+export function PixelAvatar({ appearance, size = 96, className, accent = '#74e0c4' }: PixelAvatarProps) {
   const rawId = useId();
   const id = rawId.replace(/[^a-zA-Z0-9_-]/g, '');
   const bg = `av-bg-${id}`;
@@ -43,15 +43,15 @@ export function PixelAvatar({ appearance, size = 96, className, accent = '#ff2e8
       <defs>
         <radialGradient id={bg} cx="50%" cy="34%" r="75%">
           <stop offset="0%" stopColor={accent} stopOpacity="0.45" />
-          <stop offset="55%" stopColor="#2b1846" />
-          <stop offset="100%" stopColor="#0d0916" />
+          <stop offset="55%" stopColor="#16343a" />
+          <stop offset="100%" stopColor="#08131a" />
         </radialGradient>
         <clipPath id={clip}>
           <rect x="2" y="2" width="116" height="116" rx="24" />
         </clipPath>
       </defs>
 
-      <rect x="2" y="2" width="116" height="116" rx="24" fill={`url(#${bg})`} stroke="#4a2b74" strokeWidth="2" />
+      <rect x="2" y="2" width="116" height="116" rx="24" fill={`url(#${bg})`} stroke="#2c5560" strokeWidth="2" />
 
       <g clipPath={`url(#${clip})`}>
         {/* Cahaya belakang */}
@@ -59,7 +59,7 @@ export function PixelAvatar({ appearance, size = 96, className, accent = '#ff2e8
         <circle cx="60" cy="56" r="26" fill="none" stroke="#e8c36a" strokeOpacity="0.25" strokeWidth="1.5" strokeDasharray="3 5" />
 
         {/* Bahu & jubah */}
-        <path d="M14 122 C18 98 36 88 60 88 C84 88 102 98 106 122 Z" fill="#241536" stroke="#4a2b74" strokeWidth="2" />
+        <path d="M14 122 C18 98 36 88 60 88 C84 88 102 98 106 122 Z" fill="#143039" stroke="#2c5560" strokeWidth="2" />
         <path d="M44 92 L60 108 L76 92 L70 88 H50 Z" fill="#f1e3c2" opacity="0.9" />
         <path d="M60 108 L54 98 L60 102 L66 98 Z" fill={accent} />
 
@@ -75,8 +75,8 @@ export function PixelAvatar({ appearance, size = 96, className, accent = '#ff2e8
         <ellipse cx="60" cy="56" rx="25" ry="28" fill="none" stroke={skinShade} strokeWidth="1" opacity="0.6" />
 
         {/* Rona pipi */}
-        <ellipse cx="44" cy="64" rx="5" ry="2.6" fill="#ff6fb0" opacity="0.22" />
-        <ellipse cx="76" cy="64" rx="5" ry="2.6" fill="#ff6fb0" opacity="0.22" />
+        <ellipse cx="44" cy="64" rx="5" ry="2.6" fill="#74e0c4" opacity="0.2" />
+        <ellipse cx="76" cy="64" rx="5" ry="2.6" fill="#74e0c4" opacity="0.2" />
 
         {/* Mata */}
         <g>

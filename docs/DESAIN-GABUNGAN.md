@@ -1,0 +1,141 @@
+# Desain Gabungan — Kitab Takdirku (mulai Tahap 2)
+
+Tanggal: 24 Desember 2026. Status: menunggu persetujuan sebelum coding.
+
+## 1. Tujuan
+
+Menggabungkan tiga sumber menjadi satu game yang terasa dan terlihat seperti referensi
+BitGrimoire (62 screenshot di `D:\Black clover gambaran game`), sambil mempertahankan
+semua yang sudah jadi di `D:\Black Clover Game` (Tahap 1, save v1, 83 tes).
+
+| Sumber | Yang diambil |
+|---|---|
+| `D:\Black Clover Game` (basis) | arsitektur React/TS/Vite/Tailwind + `useReducer`, save v1, karakter/atribut, grimoire & skill, ujian, pasukan, relasi, lineage, Chapter 1, jurnal, audio, codex, hint, codex |
+| `D:\Black Clover River` | seni: `PixelPortrait` (potret pixel SVG) + `FantasyWorld` (lanskap low-poly SVG), palet teal/mint/emas, tipografi judul UnifrakturCook + heading pixel |
+| `D:\Black Clover Claude` v2 | loop hidup: AP bulanan, aksi berkategori dengan efek deterministik, event kehidupan pilihan ganda, putaran takdir ber-seed (lock/pity), ambisi, log aktivitas |
+| 62 screenshot BitGrimoire | layout: tab atas, rail profil kiri (potret + bar Health/Kebahagiaan), panel aksi berkategori di tengah, feed "Kisah Anda" di kanan, jam dunia + kenaikan usia, kartu-kartu gelap beraksen cyan/emas |
+
+Tidak disalin: nama, logo, aset, teks, angka, atau gameplay 1:1 BitGrimoire. Semua teks, ikon,
+portrait, ilustrasi, dan angka ditulis ulang secara orisinal. NPC kanon hanya nama; dialog baru;
+elemen kanon ditandai `CEK KANON` seperti sebelumnya.
+
+## 2. Shell & tampilan
+
+Desktop (>= 1024 px), grid `[232px rail] [1fr utama] [296px feed]` + top bar 56 px:
+
+- **Top bar**: logo, jam dunia `Tahun 1 · Bulan 1 · Usia 15`, AP `3/3`, Yul, tombol Jurnal, Simpan, Pengaturan, Menu.
+- **Rail kiri**: kartu profil (latar `FantasyWorld` + `PixelPortrait` pemain, nama, gelar, usia, bar HP hijau,
+  bar Mana biru, Yul), lalu nav berkelompok:
+  - Kehidupan: `Life`, `Actions`
+  - Karakter: `Character`, `Status`, `Grimoire & Skills`
+  - Dunia: `Squad`, `Relationships`, `Local`, `Lineage`, `Journal`, `Goals`
+  - Tahap berikutnya (tetap terkunci, ikon gembok, tidak bisa diklik): `Equipment`, `Career`, `Kingdom`, `Market`, `Settings` pindah ke ikon top bar.
+- **Main**: panel lebar penuh (bukan modal sempit) untuk tiap menu; tab `Life` = dasbor dirapikan.
+- **Feed kanan**: "Kisah Anda" — 8 entri jurnal terbaru + baris aktivitas bulan ini.
+- **Mobile (< 1024 px)**: top bar ringkas (logo, jam dunia, AP), bottom nav 5 item
+  (Life, Actions, Character, Grimoire, Menu), rail dibuka sebagai drawer dari Menu.
+
+Palet (token baru di `tailwind.config.js`, token lama dipetakan ulang agar komponen lama ikut berubah):
+
+| Peran | Nilai |
+|---|---|
+| ground | `#08131a`, `#0c1b23`, panel `#10252b`, tepi `#2c5560` |
+| struktur | mint `#74e0c4`, teal `#3d9784`, teal-tua `#1b3d42` |
+| uang/milestone | emas `#e5bd6b` |
+| status | HP `#74d99a`, mana `#76bed7`, bahaya `#e68c9c`, ungu sihir `#bb92dc` |
+| teks | utama `#e6efe9`, redup `#9fb4b4` |
+
+Seni: `SceneBackground`/`PixelAvatar` lama diganti komponen dari River (`FantasyWorld`, `PixelPortrait`)
+dengan tipe data yang dipetakan dari karakter yang ada (rambut/jubah/warna mata sudah ada di `Character`).
+Semua kelas aksesibilitas lama dipertahankan (kontras AA, fokus terlihat, `aria-label`, drawer bisa ditutup).
+
+## 3. Gameplay yang digabung
+
+### 3.1 Actions — loop bulanan (Fase 1, scope yang sudah dipilih)
+
+- Kalender: `tahun` mulai 1, `bulan` 1..12; usia mulai 15. Bulan berjalan dengan "Akhiri Bulan".
+- AP: 3 per bulan, reset saat "Akhiri Bulan". 12 bulan = `tahun + 1`, `usia + 1`, entri jurnal.
+- **8 aktivitas, 4 kategori** (data `src/data/activities.json`, typed):
+  - Latihan: Latihan Fisik, Latihan Sihir
+  - Pekerjaan: Bantu Warga, Jaga Kedai
+  - Istirahat: Tidur Cukup, Refleksi Diri
+  - Belajar: Baca Buku, Latih Mantra
+- Hadiah **tetap & terlihat sebelum dipilih** (Yul/stat/EXP). 1 aktivitas = 1 AP, tanpa RNG.
+- Klik kartu → efek diterapkan, toast hasil, bar di rail beranimasi, entri jurnal otomatis.
+  AP habis → kartu nonaktif dengan label jelas; tombol "Akhiri Bulan" tetap aktif.
+- UI: panel `Actions` (tab kategori: Semua/Latihan/Pekerjaan/Istirahat/Belajar; kartu berisi ikon,
+  nama, deskripsi, chip hadiah, biaya 1 AP) + kartu ringkas `Aksi Bulan Ini` di tab `Life`
+  (bulan, sisa AP, ringkasan 3 aktivitas terakhir, tombol "Buka Aksi").
+
+### 3.2 Denyut kehidupan (Fase 2)
+
+- Tambah `kebahagiaan` (0..100, bar di rail) dan event bulanan: di awal bulan (setelah "Akhiri Bulan")
+  satu event pilihan ganda orisinal muncul di tab `Life` (2–3 opsi, efek Yul/stat/relasi/kebahagiaan
+  terlihat). Event memakai RNG ber-seed yang sudah ada (`rngState`), deterministik untuk save yang sama.
+- Aktivitas Istirahat menaikkan `kebahagiaan`; pekerjaan berat menurunkannya. Nilai kecil membuka
+  baris komentar reaksi, bukan hukuman mati.
+- Semua event ditulis orisinal; nama kanon bila disebut diberi `CEK KANON` di data.
+
+### 3.3 Putaran Takdir (Fase 3)
+
+- Di layar pembuatan karakter **baru** ditambah tombol opsional "Putar Takdir": satu putaran beranimasi
+  mengacak Asal, Sifat, dan Lineage sekaligus, dengan 2 kunci pilihan dan 1 "Putaran Diberkati"
+  (minimal hasil Langka) yang dijamin setelah beberapa putaran (pity). Ber-seed, hasil tetap bisa diubah manual.
+- Save lama dan alur pembuatan manual tidak berubah.
+- Pencapaian kecil (mis. "Bulan Pertama", "Usia 16", "Grimoire 3 Daun") tampil di tab `Goals`.
+
+### 3.4 Tetap terkunci (tidak dianggap fitur)
+
+`Equipment`, `Career`, `Kingdom`, `Market`, dan Chapter 2–11 tetap tampil terkunci dengan label
+"Tahap berikutnya". Tidak ada tombol mati atau data palsu.
+
+## 4. Kontrak data & save
+
+- `SAVE_VERSION = 2`. Bentuk v2 = v1 + `actions`:
+  ```ts
+  interface ActionState {
+    year: number;        // mulai 1
+    month: number;       // 1..12
+    ap: number;          // 0..3
+    apMax: number;       // 3
+    recent: { activityId: string; year: number; month: number }[]; // maks 6
+    // Fase 2 menambah: pendingEventId: string | null; happiness: number;
+  }
+  ```
+- `src/game/actions.ts`: logika murni `createActionState()`, `canDoActivity()`, `doActivity(state, id)`,
+  `endMonth(state)` (reset AP, majukan bulan/tahun, naikkan usia di bulan ke-12), validasi id.
+- `migrateState(raw)`: v1 valid → v2 dengan `actions = createActionState()` dan `character.age` tetap.
+  `parseSave` menerima v1 (dimigrasi) dan v2; versi > 2 ditolak.
+- Semua key localStorage dipertahankan: `bcktk:autosave`, `bcktk:slot:1..3`, `bcktk:settings`.
+- Save `kitab-takdirku-Aria (1).json` (v1) wajib bisa diimpor, tampil normal, dan langsung bisa dipakai Actions.
+
+## 5. Fase & batas selesai
+
+| Fase | Isi | Selesai bila |
+|---|---|---|
+| 1 | Shell visual baru (teal/gold + River art + rail/top bar/feed/mobile nav) dan Actions lengkap (kalender, AP, 8 aktivitas, panel, kartu dasbor, save v2 + migrasi v1) | `npx tsc -b`, `npm test -- --reporter=dot`, `npm run build` exit 0; Aria v1 terimpor; 1 aktivitas & 1 "Akhiri Bulan" dan 12 bulan → usia +1 berjalan di browser; desktop + mobile dicek; dokumen diperbarui |
+| 2 | Kebahagiaan + event bulanan pilihan + reaksi | Tes logika & save; main di browser |
+| 3 | Putaran Takdir di pembuatan karakter + pencapaian di Goals | Tes logika & browser; save v1 tetap aman |
+
+Fase 2 dan 3 dikerjakan setelah Fase 1 lulus, dengan persetujuan terpisah bila ada perubahan
+kontrak save.
+
+## 6. Berkas utama yang disentuh (Fase 1)
+
+- `src/App.tsx` — shell baru, HubKey -> tampilan panel penuh, state tab.
+- `src/components/` — `Sidebar`, `TopBar`, `HubPanels`, `SceneBackground`/`PixelAvatar` pengganti,
+  komponen baru `ActionsPanel`, `ActionCard`, `WorldFeed`, `MobileNav`.
+- `src/screens/DashboardScreen.tsx` — kartu ringkas Aksi + penyederhanaan.
+- `src/game/actions.ts` (baru), `src/game/reducer.ts`, `src/game/save.ts`, `src/types/game.ts`.
+- `src/data/activities.json` (baru), `src/data/index.ts`.
+- `tailwind.config.js`, `src/index.css`, `index.html` (font sudah ada di River / publik).
+- Tes: `src/game/actions.test.ts` (baru), `save.test.ts`, `reducer.test.ts`, `logic.test.ts`.
+- Dokumen: `README.md`, `docs/DESAIN-GABUNGAN.md`, laporan singkat hasil Fase 1.
+
+## 7. Risiko & keputusan yang diambil
+
+- Restyle menyeluruh menyentuh banyak kelas warna; token lama dipetakan ulang supaya komponen
+  yang tidak disentuh ikut berubah tanpa edit massal.
+- Mengganti komponen art ke milik River harus mempertahankan tipe `Character` yang ada; bila
+  field warna tidak cocok, dibuat fungsi pemetaan di `src/game/presentation.ts`.
+- Migrasi save: v1 tetap sumber kebenaran bentuk data; field baru hanya `actions`.

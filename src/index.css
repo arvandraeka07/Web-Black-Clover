@@ -18,12 +18,12 @@
   }
 
   ::selection {
-    background: rgba(255, 46, 136, 0.45);
+    background: rgba(116, 224, 196, 0.4);
     color: #fff;
   }
 
   :focus-visible {
-    outline: 2px solid #e8c36a;
+    outline: 2px solid #74e0c4;
     outline-offset: 2px;
   }
 
@@ -42,14 +42,14 @@
   /* Scrollbar gelap yang tetap terlihat di panel mana pun */
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(232, 195, 106, 0.35) transparent;
+    scrollbar-color: rgba(116, 224, 196, 0.3) transparent;
   }
   *::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
   *::-webkit-scrollbar-thumb {
-    background: rgba(232, 195, 106, 0.35);
+    background: rgba(116, 224, 196, 0.3);
     border-radius: 999px;
   }
   *::-webkit-scrollbar-track {
@@ -79,7 +79,7 @@
   }
 
   .btn-primary {
-    @apply btn bg-gradient-to-r from-magenta via-rose to-magenta text-white shadow-glow hover:brightness-110 active:scale-[0.98];
+    @apply btn bg-gradient-to-r from-magenta via-rose to-magenta text-ink shadow-glow hover:brightness-110 active:scale-[0.98];
   }
 
   .btn-gold {
@@ -107,7 +107,7 @@
   }
 
   .choice-card {
-    @apply relative w-full rounded-xl border border-amethyst/60 bg-plum/55 p-4 text-left transition-all duration-200 hover:border-rose/70 hover:bg-grape/60 hover:shadow-[0_0_28px_-10px_rgba(255,46,136,0.55)] active:scale-[0.995] disabled:cursor-not-allowed disabled:opacity-50;
+    @apply relative w-full rounded-xl border border-amethyst/60 bg-plum/55 p-4 text-left transition-all duration-200 hover:border-magenta/70 hover:bg-grape/60 hover:shadow-[0_0_28px_-10px_rgba(116,224,196,0.55)] active:scale-[0.995] disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .parchment {
@@ -141,11 +141,24 @@
   }
 
   .nav-item {
-    @apply flex w-full items-center gap-3 rounded-lg border border-transparent px-3 py-2 text-left text-[13px] font-medium text-steel transition-colors hover:border-[#5fe0a0]/30 hover:bg-grape/50 hover:text-silver disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-transparent disabled:hover:bg-transparent disabled:hover:text-steel;
+    @apply flex min-h-[36px] w-full items-center gap-3 rounded-lg border border-transparent px-3 py-2 text-left text-[13px] font-medium text-steel transition-colors hover:border-magenta/30 hover:bg-grape/50 hover:text-silver disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-transparent disabled:hover:bg-transparent disabled:hover:text-steel;
   }
 
   .nav-item-active {
-    @apply border-[#5fe0a0]/40 bg-grape/70 text-white shadow-[inset_3px_0_0_0_#5fe0a0];
+    @apply border-magenta/40 bg-grape/70 text-white shadow-[inset_3px_0_0_0_#74e0c4];
+  }
+
+  /* Kerangka ala referensi: kartu rail, kartu aksi, feed kisah */
+  .rail-card {
+    @apply relative overflow-hidden rounded-2xl border border-magenta/25 bg-abyss/90 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.95)];
+  }
+
+  .action-card {
+    @apply relative flex h-full w-full flex-col gap-2 rounded-xl border border-amethyst/60 bg-plum/50 p-3.5 text-left transition-all duration-200 hover:border-magenta/70 hover:bg-grape/60 hover:shadow-[0_0_26px_-12px_rgba(116,224,196,0.6)] active:scale-[0.99] disabled:cursor-not-allowed disabled:border-amethyst/30 disabled:bg-abyss/50 disabled:opacity-55 disabled:shadow-none disabled:hover:border-amethyst/30 disabled:hover:bg-abyss/50;
+  }
+
+  .feed-item {
+    @apply rounded-xl border border-amethyst/40 bg-plum/40 px-3 py-2.5;
   }
 
   .stat-tile {
@@ -165,13 +178,16 @@
 
 @layer utilities {
   .text-shadow-glow {
-    text-shadow: 0 0 18px rgba(255, 46, 136, 0.55), 0 2px 0 rgba(0, 0, 0, 0.6);
+    text-shadow: 0 0 18px rgba(116, 224, 196, 0.5), 0 2px 0 rgba(0, 0, 0, 0.6);
   }
   .text-shadow-gold {
-    text-shadow: 0 0 18px rgba(232, 195, 106, 0.45);
+    text-shadow: 0 0 18px rgba(229, 189, 107, 0.4);
   }
   .safe-bottom {
     padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+  .pb-mobilenav {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
   }
 }
 
@@ -185,10 +201,10 @@
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 80% 55% at 15% -5%, rgba(255, 46, 136, 0.2), transparent 60%),
-    radial-gradient(ellipse 70% 50% at 88% 8%, rgba(110, 68, 190, 0.24), transparent 58%),
-    radial-gradient(ellipse 85% 50% at 50% 108%, rgba(232, 195, 106, 0.09), transparent 60%),
-    linear-gradient(180deg, #08060d 0%, #0d0916 48%, #08060d 100%);
+    radial-gradient(ellipse 80% 55% at 15% -5%, rgba(116, 224, 196, 0.14), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 88% 8%, rgba(43, 122, 140, 0.24), transparent 58%),
+    radial-gradient(ellipse 85% 50% at 50% 108%, rgba(229, 189, 107, 0.07), transparent 60%),
+    linear-gradient(180deg, #08131a 0%, #0c1b23 48%, #08131a 100%);
 }
 
 .ambient::before {
@@ -331,6 +347,55 @@
   background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.16) 50%, transparent 80%);
   transform: translateX(-120%) skewX(-18deg);
   animation: shimmerSweep 3.6s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------------------------
+   Seni piksel & dunia low-poly (diadaptasi dari gaya art River)
+   --------------------------------------------------------------------------- */
+.pixel-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 9px 7px rgba(6, 18, 24, 0.45));
+}
+.pixel-figure {
+  image-rendering: pixelated;
+}
+.fantasy-world {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+.scene-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.scene-player,
+.scene-enemy {
+  position: absolute;
+  bottom: 10%;
+  width: 22%;
+  min-width: 84px;
+  max-width: 210px;
+}
+.scene-player {
+  left: 16%;
+}
+.scene-enemy {
+  right: 12%;
+  max-width: 200px;
+}
+.world-mote {
+  animation: moteTwinkle 5s ease-in-out infinite alternate;
+}
+@keyframes moteTwinkle {
+  to {
+    opacity: 0.15;
+  }
 }
 
 /* Hormati pengaturan "Kurangi animasi" dan preferensi sistem operasi */

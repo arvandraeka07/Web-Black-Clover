@@ -3,6 +3,9 @@ import type { PanelKey } from './components/Sidebar';
 import { Sidebar } from './components/Sidebar';
 import { TopBar } from './components/TopBar';
 import { ProfileCard } from './components/ProfileCard';
+import { RailProfile } from './components/RailProfile';
+import { WorldFeed } from './components/WorldFeed';
+import { MobileNav } from './components/MobileNav';
 import { HubPanelModal } from './components/HubPanels';
 import { JournalModal } from './components/JournalModal';
 import { SettingsModal } from './components/SettingsModal';
@@ -12,6 +15,7 @@ import { Icon } from './components/Icon';
 import { Logo } from './components/Logo';
 import { getHint } from './game/hints';
 import { useGame } from './state/GameContext';
+import type { NavKey } from './nav';
 import { HomeScreen } from './screens/HomeScreen';
 import { CreateCharacterScreen } from './screens/CreateCharacterScreen';
 import { ChildhoodScreen } from './screens/ChildhoodScreen';
@@ -23,14 +27,13 @@ import { SquadScreen } from './screens/SquadScreen';
 import { DashboardScreen } from './screens/DashboardScreen';
 
 type GameModal = null | 'journal' | 'settings' | 'save' | 'hint';
-type NavKey = PanelKey | 'life';
-type HubKey = 'character' | 'status' | 'grimoire' | 'squad' | 'relationships' | 'lineage' | 'local' | 'goals';
-const HUB_KEYS: HubKey[] = ['character', 'status', 'grimoire', 'squad', 'relationships', 'lineage', 'local', 'goals'];
+type HubKey = 'actions' | 'character' | 'status' | 'grimoire' | 'squad' | 'relationships' | 'lineage' | 'local' | 'goals';
+const HUB_KEYS: HubKey[] = ['actions', 'character', 'status', 'grimoire', 'squad', 'relationships', 'lineage', 'local', 'goals'];
 function isHubKey(key: NavKey): key is HubKey {
   return (HUB_KEYS as string[]).includes(key);
 }
 
-/** Akar aplikasi: beranda, pembuatan karakter, atau kerangka permainan (bilah atas + sidebar + tengah + profil). */
+/** Akar aplikasi: beranda, pembuatan karakter, atau kerangka permainan (rail kiri + panel tengah + kisah kanan). */
 export default function App() {
   const { state, settings, exitToHome } = useGame();
   const [creating, setCreating] = useState(false);
@@ -51,6 +54,11 @@ export default function App() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [navOpen, profileOpen]);
+
+  // Kembali ke atas saat berpindah panel.
+  useEffect(() => {
+    if (panel) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [panel]);
 
   if (!state) {
     if (creating) return <CreateCharacterScreen onCancel={() => setCreating(false)} />;
@@ -84,7 +92,8 @@ export default function App() {
     exitToHome();
   };
 
-  const activeNav: NavKey | null = panel ?? (modal === 'journal' ? 'journal' : modal === 'settings' ? 'settings' : null);
+  const activeNav: PanelKey | 'life' | null =
+    panel ?? (modal === 'journal' ? 'journal' : modal === 'settings' ? 'settings' : null);
 
   const screen =
     state.phase === 'childhood' ? (
@@ -100,7 +109,7 @@ export default function App() {
     ) : state.phase === 'squad' ? (
       <SquadScreen />
     ) : (
-      <DashboardScreen />
+      <DashboardScreen onOpenActions={() => setPanel('actions')} />
     );
 
   const hint = getHint(state);
@@ -115,43 +124,59 @@ export default function App() {
         onOpenProfile={() => setProfileOpen(true)}
         onOpenJournal={() => setModal('journal')}
         onOpenHint={() => setModal('hint')}
+        onOpenSave={() => setModal('save')}
+        onOpenSettings={() => setModal('settings')}
         showHint={settings.showHints}
       />
 
-      <div className="mx-auto flex w-full max-w-[1560px] items-start gap-4 px-3 py-4 sm:px-4">
-        {/* Sidebar desktop */}
-        <aside className="sticky top-16 hidden max-h-[calc(100vh-5rem)] w-56 shrink-0 overflow-y-auto lg:block" aria-label="Navigasi samping">
+      <div className="mx-auto flex w-full max-w-[1640px] items-start gap-3 px-3 py-3 sm:px-4">
+        {/* Rail kiri desktop: profil + navigasi */}
+        <aside
+          className="sticky top-[64px] hidden max-h-[calc(100vh-5rem)] w-[232px] shrink-0 flex-col gap-3 overflow-y-auto pb-6 lg:flex"
+          aria-label="Navigasi samping"
+        >
+          <RailProfile state={state} onOpenCharacter={() => setPanel('character')} />
           <div className="panel p-2">
             <Sidebar active={activeNav} onSelect={onSelect} />
           </div>
         </aside>
 
         {/* Area tengah */}
-        <main className="min-w-0 flex-1 pb-10">{screen}</main>
+        <main className="min-w-0 flex-1 pb-mobilenav lg:pb-10">
+          {panel ? (
+            <HubPanelModal panel={panel} inline onClose={() => setPanel(null)} />
+          ) : (
+            <div className="anim-fade">{screen}</div>
+          )}
+        </main>
 
-        {/* Panel kanan desktop */}
-        <div className="sticky top-16 hidden max-h-[calc(100vh-5rem)] w-72 shrink-0 overflow-y-auto xl:block">
-          <ProfileCard
-            state={state}
-            onOpenSave={() => setModal('save')}
-            onOpenJournal={() => setModal('journal')}
-            onOpenSettings={() => setModal('settings')}
-            onExitHome={goHome}
-          />
+        {/* Kolom kanan desktop: Kisah Anda */}
+        <div className="sticky top-[64px] hidden max-h-[calc(100vh-5rem)] w-[296px] shrink-0 overflow-y-auto pb-6 xl:block">
+          <WorldFeed state={state} onOpenJournal={() => setModal('journal')} />
         </div>
       </div>
 
-      {/* Drawer navigasi (tablet/mobile) */}
+      {/* Navigasi bawah (mobile/tablet) */}
+      <MobileNav
+        active={activeNav ?? 'life'}
+        onSelect={(key) => {
+          setNavOpen(false);
+          onSelect(key);
+        }}
+        onOpenMenu={() => setNavOpen(true)}
+      />
+
+      {/* Drawer navigasi */}
       {navOpen && (
         <div className="fixed inset-0 z-50 lg:hidden" role="presentation">
           <div className="absolute inset-0 bg-night/80 backdrop-blur-sm" onClick={() => setNavOpen(false)} />
           <div
-            className="anim-rise absolute inset-y-0 left-0 flex w-[290px] max-w-[86vw] flex-col overflow-y-auto border-r border-amethyst/50 bg-abyss/95 p-3 shadow-2xl"
+            className="anim-rise absolute inset-y-0 left-0 flex w-[290px] max-w-[86vw] flex-col gap-3 overflow-y-auto border-r border-amethyst/50 bg-abyss/95 p-3 shadow-2xl"
             role="dialog"
             aria-modal="true"
             aria-label="Menu navigasi"
           >
-            <div className="mb-3 flex items-center justify-between">
+            <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Logo size={34} />
                 <span className="font-display text-xl text-gold">Kitab Takdirku</span>
@@ -160,16 +185,30 @@ export default function App() {
                 <Icon name="close" size={18} />
               </button>
             </div>
-            <Sidebar active={activeNav} onSelect={onSelect} onNavigate={() => setNavOpen(false)} />
+            <RailProfile
+              state={state}
+              onOpenCharacter={() => {
+                setPanel('character');
+                setNavOpen(false);
+              }}
+            />
+            <div className="panel p-2">
+              <Sidebar active={activeNav} onSelect={onSelect} onNavigate={() => setNavOpen(false)} />
+            </div>
           </div>
         </div>
       )}
 
-      {/* Drawer profil (mobile/tablet) */}
+      {/* Drawer profil (semua ukuran saat dipanggil dari bilah atas) */}
       {profileOpen && (
-        <div className="fixed inset-0 z-50 xl:hidden" role="presentation">
+        <div className="fixed inset-0 z-50" role="presentation">
           <div className="absolute inset-0 bg-night/80 backdrop-blur-sm" onClick={() => setProfileOpen(false)} />
-          <div className="anim-rise absolute inset-y-0 right-0 w-[330px] max-w-[92vw] overflow-y-auto p-3" role="dialog" aria-modal="true" aria-label="Panel karakter">
+          <div
+            className="anim-rise absolute inset-y-0 right-0 w-[330px] max-w-[92vw] overflow-y-auto p-3"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Panel karakter"
+          >
             <div className="mb-2 flex justify-end">
               <button type="button" className="btn-icon" onClick={() => setProfileOpen(false)} aria-label="Tutup panel karakter">
                 <Icon name="close" size={18} />
@@ -200,7 +239,6 @@ export default function App() {
       {modal === 'settings' && <SettingsModal onClose={() => setModal(null)} />}
       {modal === 'save' && <SaveModal mode="save" onClose={() => setModal(null)} />}
       {modal === 'hint' && <HintModal title={hint.title} text={hint.text} onClose={() => setModal(null)} />}
-      {panel && <HubPanelModal panel={panel} onClose={() => setPanel(null)} />}
     </div>
   );
 }

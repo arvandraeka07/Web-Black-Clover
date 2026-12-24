@@ -11,20 +11,20 @@ export interface SceneBackgroundProps {
 }
 
 const SKY: Record<SceneVariant, [string, string, string]> = {
-  home: ['#0b0714', '#1b0f2e', '#2a1236'],
-  village: ['#101a2c', '#22304a', '#3b3355'],
-  tower: ['#0a0614', '#211033', '#3a1338'],
-  exam: ['#0d1524', '#1d2b3d', '#3a2f3f'],
-  arena: ['#1a0a12', '#2c101f', '#3d1a20'],
-  squad: ['#0b0d1a', '#1a1c33', '#33243f'],
-  hub: ['#090a14', '#161229', '#2a1430'],
+  home: ['#08131a', '#10252e', '#16343a'],
+  village: ['#0b1a24', '#123039', '#1b3d42'],
+  tower: ['#08131a', '#0f2731', '#17363f'],
+  exam: ['#0b1b25', '#12303a', '#1d3c44'],
+  arena: ['#0c1820', '#152d33', '#243a36'],
+  squad: ['#08131a', '#10262f', '#1c3a44'],
+  hub: ['#08131a', '#0f242d', '#16343d'],
 };
 
 /**
  * Latar suasana orisinal bergaya low-poly: langit bergradasi, siluet gunung,
  * kastil kerajaan, semanggi raksasa di langit, dan partikel mana.
  */
-export function SceneBackground({ variant = 'hub', accent = '#ff2e88', className, dim = false }: SceneBackgroundProps) {
+export function SceneBackground({ variant = 'hub', accent = '#74e0c4', className, dim = false }: SceneBackgroundProps) {
   const rawId = useId();
   const id = rawId.replace(/[^a-zA-Z0-9_-]/g, '');
   const skyId = `sky-${id}`;
@@ -47,8 +47,8 @@ export function SceneBackground({ variant = 'hub', accent = '#ff2e88', className
             <stop offset="100%" stopColor={accent} stopOpacity="0" />
           </radialGradient>
           <linearGradient id={mountainId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#241b3a" />
-            <stop offset="100%" stopColor="#0c0814" />
+            <stop offset="0%" stopColor="#1b3d42" />
+            <stop offset="100%" stopColor="#0a171e" />
           </linearGradient>
         </defs>
 

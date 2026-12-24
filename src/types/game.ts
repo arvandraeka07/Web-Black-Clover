@@ -610,6 +610,32 @@ export interface StoryState {
   chosenIndex: number | null;
 }
 
+export type ActivityCategory = 'latihan' | 'pekerjaan' | 'istirahat' | 'belajar';
+
+export interface ActivityDef {
+  id: string;
+  category: ActivityCategory;
+  name: string;
+  description: string;
+  icon: string;
+  effects: EffectMap;
+}
+
+export interface ActivityLogEntry {
+  activityId: string;
+  year: number;
+  month: number;
+}
+
+/** Kalender dan AP bulanan di fase kehidupan (dashboard). */
+export interface ActionState {
+  year: number;
+  month: number; // 1..12
+  ap: number;
+  apMax: number;
+  recent: ActivityLogEntry[];
+}
+
 export type Phase =
   | 'create'
   | 'childhood'
@@ -640,6 +666,8 @@ export interface GameState {
   journalCounter: number;
   /** Giliran terakhir tiap event muncul (untuk cooldown). */
   eventHistory: Record<string, number>;
+  /** Kalender bulanan, AP, dan riwayat aktivitas terakhir (v2). */
+  actions: ActionState;
 }
 
 export interface SaveEnvelope {

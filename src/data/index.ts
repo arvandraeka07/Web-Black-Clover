@@ -9,7 +9,9 @@ import trainingJson from './training.json';
 import chapter1Json from './chapter1.json';
 import examJson from './exam.json';
 import enemiesJson from './enemies.json';
+import activitiesJson from './activities.json';
 import type {
+  ActivityDef,
   AttributeDef,
   AttributeId,
   ChapterDef,
@@ -37,6 +39,7 @@ export const TRAINING_OPTIONS = trainingJson as unknown as TrainingDef[];
 export const CHAPTER1 = chapter1Json as unknown as ChapterDef;
 export const EXAM_DATA = examJson as unknown as ExamData;
 export const ENEMIES = enemiesJson as unknown as EnemyDef[];
+export const ACTIVITIES = activitiesJson as unknown as ActivityDef[];
 
 /** Seluruh atribut grimoire yang dapat dipilih pemain (95 atribut: 35 referensi + 60 kanon; Anti-Sihir tidak termasuk). */
 export const SELECTABLE_ATTRIBUTES: AttributeId[] = ATTRIBUTES.map((a) => a.id);
@@ -124,6 +127,10 @@ export function getEnemy(id: string): EnemyDef | undefined {
 
 export function getTraining(id: string): TrainingDef | undefined {
   return TRAINING_OPTIONS.find((t) => t.id === id);
+}
+
+export function getActivity(id: string): ActivityDef | undefined {
+  return ACTIVITIES.find((a) => a.id === id);
 }
 
 export function getChildhoodEvent(id: string): GameEvent | undefined {

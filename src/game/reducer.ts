@@ -18,6 +18,7 @@ import type {
   SkillLookup,
   StatKey,
 } from '../types/game';
+import { createActionState, doActivity, endMonth } from './actions';
 import { allSkillIds, createCharacter } from './character';
 import { performPlayerAction, startBattle } from './combat';
 import {
@@ -54,7 +55,9 @@ export type GameAction =
   | { type: 'BATTLE_FINISH' }
   | { type: 'SQUAD_CHOOSE'; index: number }
   | { type: 'SQUAD_CONTINUE' }
-  | { type: 'ALLOCATE_STAT'; stat: StatKey };
+  | { type: 'ALLOCATE_STAT'; stat: StatKey }
+  | { type: 'DO_ACTIVITY'; activityId: string }
+  | { type: 'END_MONTH' };
 
 export const DUEL_ENEMY_ID = ENEMIES[0]?.id ?? 'kael';
 export const CHILDHOOD_START_AGE = 6;
@@ -126,6 +129,7 @@ export function createPlaceholderState(): GameState {
     journal: [],
     journalCounter: 0,
     eventHistory: {},
+    actions: createActionState(),
   };
 }
 
@@ -202,6 +206,7 @@ export function createNewGame(input: CharacterInput, seed: number, createdAt: st
     journal: [],
     journalCounter: 0,
     eventHistory: {},
+    actions: createActionState(),
   };
   return addJournal(state, {
     yang: 'Awal',
@@ -557,6 +562,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       if (character === state.character) return state;
       return { ...state, character };
     }
+    case 'DO_ACTIVITY':
+      return doActivity(state, action.activityId);
+    case 'END_MONTH':
+      return endMonth(state);
     default:
       return state;
   }

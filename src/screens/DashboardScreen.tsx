@@ -1,13 +1,15 @@
 import { useState } from 'react';
-import { getAttribute, getLineage, getNature, getOrigin, getSquad } from '../data';
+import { ACTIVITIES, getActivity, getAttribute, getLineage, getNature, getOrigin, getSquad } from '../data';
+import { ACTIVITY_CATEGORY_LABELS, calendarLabel } from '../game/actions';
 import { ALLOCATABLE_STATS, STAT_LABELS, expToNext } from '../game/progression';
 import { toRoman } from '../game/roman';
 import { useGame } from '../state/GameContext';
 import type { StatKey } from '../types/game';
 import { StatBar } from '../components/Bars';
 import { CodexModal, type CodexTab } from '../components/CodexModal';
-import { Icon, attributeGradientStyle, attributeIcon, type IconName } from '../components/Icon';
-import { PixelAvatar } from '../components/PixelAvatar';
+import { Icon, attributeIcon, type IconName } from '../components/Icon';
+import { FantasyWorld } from '../art/FantasyWorld';
+import { PixelPortrait } from '../art/PixelPortrait';
 import { RarityChip } from '../components/RarityChip';
 import { SkillList } from '../components/SkillList';
 import { StatsPanel } from '../components/StatsPanel';
@@ -48,7 +50,7 @@ const LOCKED_CHAPTERS: { n: number; title: string; core: string }[] = [
 ];
 
 /** Dasbor karakter setelah bergabung dengan pasukan: ringkasan Tahap 1, alokasi poin, roadmap chapter. */
-export function DashboardScreen() {
+export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void } = {}) {
   const { state, dispatch, play } = useGame();
   const [codexTab, setCodexTab] = useState<CodexTab | null>(null);
   if (!state) return null;
@@ -65,16 +67,15 @@ export function DashboardScreen() {
   return (
     <div className="space-y-4">
       {/* Banner pahlawan */}
-      <section className="relative overflow-hidden rounded-2xl border border-amethyst/50">
-        <div className="absolute inset-0 opacity-30" style={attributeGradientStyle(attr.color)} aria-hidden="true" />
-        <div className="absolute inset-0 bg-gradient-to-t from-night via-night/50 to-transparent" aria-hidden="true" />
+      <section className="relative overflow-hidden rounded-2xl border border-amethyst/60">
+        <FantasyWorld kind="life" className="absolute inset-0 opacity-70" />
+        <div className="absolute inset-0 bg-gradient-to-t from-night via-night/65 to-night/20" aria-hidden="true" />
         <div className="relative z-10 flex flex-col gap-4 p-4 sm:flex-row sm:items-end sm:p-5">
-          <div className="relative w-fit shrink-0">
-            <span className="absolute -inset-5 rounded-full opacity-40 blur-2xl" style={{ backgroundColor: attr.color }} aria-hidden="true" />
-            <PixelAvatar appearance={c.appearance} size={128} accent={attr.color} className="relative rounded-3xl" />
+          <div className="relative w-[104px] shrink-0 drop-shadow-[0_14px_18px_rgba(0,0,0,0.65)]">
+            <PixelPortrait appearance={c.appearance} attribute={c.attribute} label={`Potret ${c.name}`} />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="section-label">Tahap 1 selesai · Dasbor Karakter</p>
+            <p className="section-label">Dasbor Karakter · Kehidupan</p>
             <h1 className="font-display text-4xl leading-none text-gold text-shadow-gold sm:text-5xl">{c.name}</h1>
             <p className="mt-1.5 flex flex-wrap items-center gap-1.5">
               <span className="chip"><Icon name={attributeIcon(c.attribute)} size={12} /> {attr.name}</span>
@@ -99,6 +100,52 @@ export function DashboardScreen() {
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start">
         <div className="min-w-0 space-y-4">
+          {/* Aksi bulan ini */}
+          <section className="panel p-4" aria-labelledby="aksi-title">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <p className="section-label">Actions · Kalender Bulanan</p>
+                <h2 id="aksi-title" className="font-display text-2xl leading-tight text-gold">Aksi Bulan Ini</h2>
+                <p className="mt-0.5 text-xs text-steel">
+                  {calendarLabel(state.actions)} · Usia {c.age}
+                </p>
+              </div>
+              <div className="flex flex-col items-end gap-1">
+                <span className={`chip ${state.actions.ap > 0 ? '!border-magenta/60 !bg-magenta/10 !text-rose' : ''}`}>
+                  <Icon name="bolt" size={12} /> AP {state.actions.ap}/{state.actions.apMax}
+                </span>
+                <button type="button" className="btn-primary !px-3 !py-1.5 !text-xs" onClick={onOpenActions}>
+                  <Icon name="bolt" size={13} /> Buka Aksi
+                </button>
+              </div>
+            </div>
+            <div className="mt-3 grid gap-2 sm:grid-cols-2">
+              {state.actions.recent.length === 0 ? (
+                <p className="rounded-xl border border-dashed border-amethyst/50 bg-night/40 px-3 py-2 text-xs leading-relaxed text-steel sm:col-span-2">
+                  Belum ada aktivitas bulan ini. Ada {ACTIVITIES.length} aktivitas lintas Latihan, Pekerjaan, Istirahat, dan Belajar —
+                  hadiahnya tetap dan terlihat sebelum dipilih.
+                </p>
+              ) : (
+                state.actions.recent.slice(0, 4).map((entry, i) => {
+                  const def = getActivity(entry.activityId);
+                  return (
+                    <div key={`${entry.activityId}-${i}`} className="stat-tile flex items-center gap-2.5">
+                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-magenta/35 bg-magenta/10 text-magenta">
+                        <Icon name={(def?.icon as IconName) ?? 'bolt'} size={15} />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block truncate text-xs font-bold text-silver">{def?.name ?? entry.activityId}</span>
+                        <span className="block text-[10px] text-steel">
+                          {def ? ACTIVITY_CATEGORY_LABELS[def.category] : 'Aktivitas'} · Bulan {entry.month} Tahun {entry.year}
+                        </span>
+                      </span>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          </section>
+
           {/* Alokasi poin atribut */}
           <section className="panel p-4" aria-labelledby="alloc-title">
             <div className="flex flex-wrap items-center justify-between gap-2">

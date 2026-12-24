@@ -1,8 +1,10 @@
 # Black Clover: Kitab Takdirku — Tahap 1
 
-Prototipe **Tahap 1** game web fan-made non-komersial berbahasa Indonesia: RPG kehidupan fantasi dengan pembuatan karakter,
+Prototipe game web fan-made non-komersial berbahasa Indonesia: RPG kehidupan fantasi dengan pembuatan karakter,
 masa kecil usia 6–14, upacara grimoire, Chapter 1 (5 adegan), ujian masuk Magic Knights 5 bagian, duel 1v1 bergiliran,
-tawaran 9 pasukan, Jurnal Takdir, dan simpanan otomatis.
+tawaran 9 pasukan, **Actions bulanan** (kalender Tahun 1 Bulan 1, 3 AP/bulan, 8 aktivitas, Akhiri Bulan), **shell teal/emas
+ala BitGrimoire** (rail profil kiri, bilah atas dengan jam dunia/AP, kolom kanan "Kisah Anda", bottom nav di layar kecil),
+Jurnal Takdir, dan simpanan otomatis.
 
 Konten pilihan karakter: **95 atribut grimoire** (35 dari daftar referensi + 60 atribut kanon anime/manga), **27 sifat
 (Nature)**, dan **34 garis keturunan** (29 keluarga + 5 garis generik). Semua bisa dilihat di **Ensiklopedia Takdir**
@@ -33,7 +35,7 @@ Perintah lain:
 | `npm run dev` | Server pengembangan dengan hot reload. |
 | `npm run build` | Cek tipe TypeScript (`tsc -b`) lalu build produksi ke `dist/`. |
 | `npm run preview` | Menyajikan hasil build `dist/` secara lokal. |
-| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (83 tes, 4 berkas). |
+| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (95 tes, 5 berkas). |
 | `npm run test:watch` | Tes Vitest mode watch. |
 | `node scripts/generate-content.mjs` | Membangkitkan ulang `src/data/attributes.json`, `elements.json`, `natures.json`, `lineages.json` dari tabel konten di skrip. |
 
@@ -48,9 +50,12 @@ Perintah lain:
 4. **Chapter 1 adegan 2–3** → **Ujian Masuk**: 4 ujian praktik (masing-masing maks. 15 poin).
 5. **Chapter 1 adegan 4** → **Duel 1v1** melawan Kael (maks. 40 poin; bisa menang, kalah, atau kabur).
 6. **Chapter 1 adegan 5** → rapor ujian, **tawaran pasukan** (2–4 pasukan; Black Bulls selalu tersedia) → pilih pasukan.
-7. **Dasbor karakter**: alokasi poin atribut, grimoire & jurus, rapor ujian, roadmap Chapter 2–11 (terkunci), Jurnal Takdir,
+7. **Actions (kalender bulanan)**: tiap bulan punya 3 AP untuk 8 aktivitas deterministik di 4 kategori (Latihan, Pekerjaan,
+   Istirahat, Belajar); hadiah (Yul, stat, EXP) tampil sebelum memilih. **Akhiri Bulan** mengisi ulang AP; melewati Bulan 12
+   menaikkan Tahun dan Usia. Kartu ringkas "Aksi Bulan Ini" juga tampil di dasbor.
+8. **Dasbor karakter**: alokasi poin atribut, grimoire & jurus, rapor ujian, roadmap Chapter 2–11 (terkunci), Jurnal Takdir,
    simpan/muat 3 slot, ekspor/impor JSON.
-8. Tutup browser lalu buka lagi → tombol **Lanjutkan** di beranda meneruskan dari titik terakhir (autosave setiap perubahan state
+9. Tutup browser lalu buka lagi → tombol **Lanjutkan** di beranda meneruskan dari titik terakhir (autosave setiap perubahan state
    setelah karakter dibuat).
 
 Petunjuk kontekstual tersedia lewat tombol **“Langkah Berikutnya”** (ikon ⓘ di bilah atas/beranda).
@@ -58,7 +63,8 @@ Petunjuk kontekstual tersedia lewat tombol **“Langkah Berikutnya”** (ikon �
 ## Penyimpanan
 
 - LocalStorage key: `bcktk:autosave` (otomatis), `bcktk:slot:1`…`bcktk:slot:3` (manual), `bcktk:settings` (pengaturan).
-- Format simpan ber-versi (`{"version":1,"savedAt":"...","state":{...}}`). Data rusak/versi tak dikenal ditolak dengan pesan,
+- Format simpan ber-versi (`{"version":2,"savedAt":"...","state":{...}}`). Simpanan **v1 tetap bisa diimpor** dan otomatis
+  dimigrasi ke v2 (menambah state Actions awal: Tahun 1 Bulan 1, AP 3/3). Data rusak/versi tak dikenal ditolak dengan pesan,
   bukan crash (`src/game/save.ts`, diuji di `save.test.ts`).
 - Ekspor/impor JSON tersedia di dialog **Simpan & Muat Game**.
 - Pengaturan: efek suara Web Audio (mute), kurangi animasi (`data-reduce` di `<html>`), tampilkan tombol petunjuk.
@@ -78,10 +84,12 @@ D:\Black Clover Game\
 │  ├─ main.tsx, App.tsx, index.css
 │  ├─ types/game.ts
 │  ├─ data/*.json + index.ts
+│  ├─ art/   PixelPortrait.tsx, FantasyWorld.tsx (potret piksel & dunia low-poly orisinal)
 │  ├─ game/  (logika murni + tes)
 │  ├─ state/GameContext.tsx
 │  ├─ components/
 │  └─ screens/
+├─ docs/   DESAIN-GABUNGAN.md, LAPORAN-FASE-1.md, superpowers/plans/
 ├─ README.md
 └─ DOKUMENTASI-TAHAP-1.md
 ```
@@ -117,8 +125,8 @@ dan belum diuji ada di **[DOKUMENTASI-TAHAP-1.md](./DOKUMENTASI-TAHAP-1.md)**.
 
 ## Batasan
 
-- Tahap 1 saja. Fitur Tahap 2–5 (Chapter 2–11, party, status, boss, AP bulanan, market, relationship penuh, lineage tree,
-  Sandbox, Spirit Dive, Devil Union, dll.) **tidak** diimplementasikan; menu yang belum ada ditampilkan terkunci dan tidak bisa
-  diklik. Grimoire bentuk iblis/“True Magic” dan Anti-Sihir hanya tampil sebagai catatan ensiklopedia (tidak dapat dimainkan).
+- Fitur Fase 2–3 belum ada: kebahagiaan & event bulanan pilihan, Putaran Takdir (gacha ber-seed), pencapaian di Goals.
+  Menu yang belum tersedia — Equipment, Career, Kingdom, Market — tetap terkunci dengan ikon gembok dan tidak bisa diklik. Grimoire
+  bentuk iblis/“True Magic” dan Anti-Sihir hanya tampil sebagai catatan ensiklopedia (tidak dapat dimainkan).
 - Tidak ada backend, akun, iklan, atau transaksi uang nyata. Semua ekonomi memakai Yul dalam game.
 - Font judul UnifrakturCook dan font isi Inter dimuat dari Google Fonts; tanpa internet game tetap berjalan memakai font cadangan.

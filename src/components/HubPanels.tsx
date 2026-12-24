@@ -4,6 +4,7 @@ import { expToNext } from '../game/progression';
 import { toRoman } from '../game/roman';
 import { useGame } from '../state/GameContext';
 import type { GameState } from '../types/game';
+import { ActionsPanel } from './ActionsPanel';
 import { StatBar } from './Bars';
 import { CodexModal, type CodexTab } from './CodexModal';
 import { Icon, attributeIcon } from './Icon';
@@ -49,12 +50,14 @@ function goalList(state: GameState): { label: string; done: boolean; locked?: bo
 }
 
 export interface HubPanelModalProps {
-  panel: Exclude<PanelKey, 'actions' | 'equipment' | 'career' | 'kingdom' | 'market' | 'journal' | 'settings'>;
+  panel: Exclude<PanelKey, 'equipment' | 'career' | 'kingdom' | 'market' | 'journal' | 'settings'>;
   onClose: () => void;
+  /** Render sebagai panel di dalam halaman, bukan dialog mengambang. */
+  inline?: boolean;
 }
 
-/** Panel informasi dari navigasi samping: Character, Status, Grimoire, Squad, Relationships, Lineage, Local, Goals. */
-export function HubPanelModal({ panel, onClose }: HubPanelModalProps) {
+/** Panel informasi dari navigasi samping: Character, Status, Grimoire, Squad, Relationships, Lineage, Local, Goals, Actions. */
+export function HubPanelModal({ panel, onClose, inline = false }: HubPanelModalProps) {
   const { state } = useGame();
   const [codexTab, setCodexTab] = useState<CodexTab | null>(null);
   if (!state) return null;
@@ -66,9 +69,24 @@ export function HubPanelModal({ panel, onClose }: HubPanelModalProps) {
   const lineage = getLineage(c.lineage.id);
   const lineageHidden = c.lineage.hidden && !c.lineage.revealed;
 
+  if (panel === 'actions') {
+    return (
+      <Modal
+        inline={inline}
+        title="Actions"
+        subtitle="Rencanakan tindakanmu, lalu maju saat kamu mau"
+        icon="bolt"
+        onClose={onClose}
+        size="xl"
+      >
+        <ActionsPanel />
+      </Modal>
+    );
+  }
+
   if (panel === 'character') {
     return (
-      <Modal title="Character" subtitle="Identitas dan statistik karakter" icon="user" onClose={onClose} size="lg">
+      <Modal inline={inline} title="Character" subtitle="Identitas dan statistik karakter" icon="user" onClose={onClose} size="lg">
         <div className="flex flex-col gap-4 sm:flex-row">
           <div className="flex shrink-0 flex-col items-center gap-2">
             <PixelAvatar appearance={c.appearance} size={128} accent={attr.color} className="rounded-3xl" />
@@ -109,7 +127,7 @@ export function HubPanelModal({ panel, onClose }: HubPanelModalProps) {
 
   if (panel === 'status') {
     return (
-      <Modal title="Status" subtitle="Kondisi, pangkat, dan reputasi" icon="star" onClose={onClose} size="md">
+      <Modal inline={inline} title="Status" subtitle="Kondisi, pangkat, dan reputasi" icon="star" onClose={onClose} size="md">
         <div className="grid gap-2 sm:grid-cols-2">
           {[
             ['Kondisi', c.stats.hp >= c.stats.maxHp ? 'Sehat bugar' : c.stats.hp > c.stats.maxHp * 0.4 ? 'Lelah ringan' : 'Butuh istirahat', 'heart'],
@@ -143,7 +161,7 @@ export function HubPanelModal({ panel, onClose }: HubPanelModalProps) {
     const pct = ((attr.weight / ATTRIBUTE_WEIGHT_TOTAL) * 100).toLocaleString('id-ID', { maximumFractionDigits: 1 });
     return (
       <>
-        <Modal title="Grimoire & Skills" subtitle={`${state.grimoire.name} · ${state.grimoire.leafCount} daun`} icon="bookOpen" onClose={onClose} size="lg">
+        <Modal inline={inline} title="Grimoire & Skills" subtitle={`${state.grimoire.name} · ${state.grimoire.leafCount} daun`} icon="bookOpen" onClose={onClose} size="lg">
           <div className="mb-3 flex flex-wrap items-center gap-1.5">
             <span className="chip !border-gold/60 !bg-gold/10 !text-gold"><Icon name={attributeIcon(c.attribute)} size={12} /> {attr.name}</span>
             <RarityChip rarity={attr.rarity} />
@@ -174,7 +192,7 @@ export function HubPanelModal({ panel, onClose }: HubPanelModalProps) {
 
   if (panel === 'squad') {
     return (
-      <Modal title="Squad" subtitle="Pasukan Magic Knights" icon="flag" onClose={onClose} size="md">
+      <Modal inline={inline} title="Squad" subtitle="Pasukan Magic Knights" icon="flag" onClose={onClose} size="md">
         {squad ? (
           <div>
             <h3 className="font-display text-3xl leading-none text-gold">{squad.name}</h3>
@@ -200,7 +218,7 @@ export function HubPanelModal({ panel, onClose }: HubPanelModalProps) {
   if (panel === 'relationships') {
     const entries = Object.entries(state.relationships);
     return (
-      <Modal title="Relationships" subtitle="Keluarga, teman, rival, dan rekan pasukan" icon="heart" onClose={onClose} size="md">
+      <Modal inline={inline} title="Relationships" subtitle="Keluarga, teman, rival, dan rekan pasukan" icon="heart" onClose={onClose} size="md">
         {entries.length === 0 ? (
           <p className="text-sm text-steel">Belum ada hubungan yang tercatat.</p>
         ) : (
@@ -232,7 +250,7 @@ export function HubPanelModal({ panel, onClose }: HubPanelModalProps) {
   if (panel === 'lineage') {
     return (
       <>
-      <Modal title="Lineage" subtitle="Garis keturunan dan warisan keluarga" icon="clover" onClose={onClose} size="md">
+      <Modal inline={inline} title="Lineage" subtitle="Garis keturunan dan warisan keluarga" icon="clover" onClose={onClose} size="md">
         <div className="panel-soft px-4 py-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="section-label">Garis Keturunan</p>
@@ -291,7 +309,7 @@ export function HubPanelModal({ panel, onClose }: HubPanelModalProps) {
 
   if (panel === 'local') {
     return (
-      <Modal title="Local" subtitle="Lokasi saat ini dan tempat yang dikenal" icon="footprints" onClose={onClose} size="md">
+      <Modal inline={inline} title="Local" subtitle="Lokasi saat ini dan tempat yang dikenal" icon="footprints" onClose={onClose} size="md">
         <div className="panel-gold px-4 py-3">
           <p className="section-label">Posisi Saat Ini</p>
           <h3 className="mt-1 font-display text-2xl text-gold">{currentLocation(state)}</h3>
@@ -322,7 +340,7 @@ export function HubPanelModal({ panel, onClose }: HubPanelModalProps) {
   const goals = goalList(state);
   const doneCount = goals.filter((g) => g.done).length;
   return (
-    <Modal title="Goals" subtitle="Sasaran Tahap 1" icon="target" onClose={onClose} size="md">
+    <Modal inline={inline} title="Goals" subtitle="Sasaran Tahap 1" icon="target" onClose={onClose} size="md">
       <p className="mb-3 text-xs text-steel">
         {doneCount - goals.filter((g) => g.locked).length} dari {goals.filter((g) => !g.locked).length} sasaran Tahap 1 tercapai.
       </p>
