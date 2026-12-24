@@ -63,7 +63,10 @@ export type IconName =
   | 'orbit'
   | 'link'
   | 'sword'
-  | 'food';
+  | 'food'
+  | 'smile'
+  | 'crown'
+  | 'gift';
 
 const PATHS: Record<IconName, ReactNode> = {
   clover: (
@@ -401,6 +404,9 @@ const PATHS: Record<IconName, ReactNode> = {
   ),
   sword: <path d="M12 3v15M8 18h8M9 6h6" />,
   food: <path d="M4 11h16a8 8 0 0 1-16 0ZM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4" />,
+  smile: <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-3 6h.01M15 9h.01M8.5 14a4.5 4.5 0 0 0 7 0" />,
+  crown: <path d="M3 18h18l-1.5-10-4.5 4-3-6-3 6-4.5-4L3 18Z" />,
+  gift: <path d="M4 10h16v10H4zM3 7h18v3H3zM12 7v13M8 7c-2 0-3-1-3-2s1-2 2.5-2C9 3 12 7 12 7s3-4 4.5-4C18 3 19 4 19 5s-1 2-3 2" />,
 };
 
 export interface IconProps {

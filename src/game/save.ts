@@ -4,7 +4,7 @@ import { createActionState } from './actions';
 import { STAT_KEYS } from './progression';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
 const VALID_PHASES: Phase[] = ['create', 'childhood', 'grimoire', 'story', 'exam', 'battle', 'squad', 'dashboard'];
 const VALID_ATTRIBUTES: string[] = ATTRIBUTES.map((a) => a.id);
@@ -72,6 +72,13 @@ function validateActions(a: unknown): string | null {
       return 'Riwayat aktivitas rusak.';
     }
   }
+  // Fase 2/3: denyut kehidupan, misi, dan kode.
+  if (!isNum(a.happiness) || a.happiness < 0 || a.happiness > 100) return 'Kebahagiaan tidak valid.';
+  if (a.pendingEventId !== null && typeof a.pendingEventId !== 'string') return 'Peristiwa bulanan tidak valid.';
+  for (const key of ['clovers', 'spins', 'blessedSpins', 'missionsDone'] as const) {
+    if (!isNum(a[key]) || !Number.isInteger(a[key]) || (a[key] as number) < 0) return `Data aksi (${key}) tidak valid.`;
+  }
+  if (!Array.isArray(a.codesRedeemed) || a.codesRedeemed.some((c) => typeof c !== 'string')) return 'Daftar kode tidak valid.';
   return null;
 }
 
@@ -128,15 +135,17 @@ type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string }
 
 /**
  * Migrasi struktur simpan lama ke versi terbaru.
- * v1 → v2: tambah kalender aksi bulanan default (Tahun 1 Bulan 1, AP penuh).
+ * - v1 → v3: tambah kalender aksi bulanan default (Tahun 1 Bulan 1, AP penuh) + field denyut kehidupan.
+ * - v2 → v3: pertahankan kalender/riwayat lama, lengkapi field baru (kebahagiaan, event, Clover, Putaran, misi, kode).
  */
 function migrateState(state: unknown, fromVersion: number): MigrateResult {
   if (fromVersion === SAVE_VERSION) return { ok: true, state };
-  if (fromVersion === 1) {
-    if (!isRecord(state)) return { ok: false, error: 'State simpan v1 tidak valid.' };
-    return { ok: true, state: { ...state, version: SAVE_VERSION, actions: createActionState() } };
-  }
-  return { ok: false, error: `Versi simpan v${fromVersion} tidak didukung.` };
+  if (fromVersion !== 1 && fromVersion !== 2) return { ok: false, error: `Versi simpan v${fromVersion} tidak didukung.` };
+  if (!isRecord(state)) return { ok: false, error: `State simpan v${fromVersion} tidak valid.` };
+  const defaults = createActionState();
+  const existing = state.actions;
+  const actions = fromVersion === 1 || !isRecord(existing) ? defaults : { ...defaults, ...existing };
+  return { ok: true, state: { ...state, version: SAVE_VERSION, actions } };
 }
 
 export function createEnvelope(state: GameState, savedAt: string = new Date().toISOString()): SaveEnvelope {

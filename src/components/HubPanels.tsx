@@ -13,8 +13,10 @@ import { PixelAvatar } from './PixelAvatar';
 import { RarityChip } from './RarityChip';
 import { SkillList } from './SkillList';
 import { StatsPanel } from './StatsPanel';
+import { CodesPanel } from './CodesPanel';
 import { currentLocation } from './TopBar';
 import type { PanelKey } from './Sidebar';
+import { rankIndex } from '../game/ranks';
 
 const REL_LABELS: Record<string, string> = {
   keluarga: 'Keluarga',
@@ -37,6 +39,8 @@ const LOCATIONS = [
 
 function goalList(state: GameState): { label: string; done: boolean; locked?: boolean }[] {
   const c = state.character;
+  const a = state.actions;
+  const rank = rankIndex(c.rank);
   return [
     { label: 'Membuat karakter dan memulai takdir', done: true },
     { label: 'Melewati masa kecil hingga usia 15', done: c.age >= 15 },
@@ -44,7 +48,15 @@ function goalList(state: GameState): { label: string; done: boolean; locked?: bo
     { label: 'Menyelesaikan 4 ujian praktik', done: (state.exam?.results.length ?? 0) >= 4 },
     { label: 'Menyelesaikan duel melawan Kael', done: Boolean(state.exam?.duel) },
     { label: 'Bergabung dengan pasukan Magic Knights', done: Boolean(c.squad) },
-    { label: 'Chapter 2 — Misi Pertama', done: false, locked: true },
+    { label: 'Menyelesaikan misi pasukan pertama', done: a.missionsDone >= 1 },
+    { label: 'Naik pangkat dari Junior Kelas 5', done: rank >= 1 },
+    { label: 'Mencapai pangkat Knight Senior', done: rank >= 5 },
+    { label: 'Meraih gelar Wizard King', done: rank >= 8 },
+    { label: 'Menukar kode hadiah pertama', done: a.codesRedeemed.length >= 1 },
+    { label: 'Menginjak usia 16 tahun', done: c.age >= 16 },
+    { label: 'Menjaga kebahagiaan di atas 80', done: a.happiness >= 80 },
+    { label: 'Mengumpulkan 500 Clover', done: a.clovers >= 500 },
+    { label: 'Chapter 2 — Misi Cerita Utama', done: false, locked: true },
     { label: 'Chapter 3–11', done: false, locked: true },
   ];
 }
@@ -334,6 +346,10 @@ export function HubPanelModal({ panel, onClose, inline = false }: HubPanelModalP
         </p>
       </Modal>
     );
+  }
+
+  if (panel === 'codes') {
+    return <CodesPanel inline={inline} onClose={onClose} />;
   }
 
   // goals

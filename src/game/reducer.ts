@@ -18,7 +18,7 @@ import type {
   SkillLookup,
   StatKey,
 } from '../types/game';
-import { createActionState, doActivity, endMonth } from './actions';
+import { createActionState, doActivity, doMission, endMonth, redeemCode, resolveMonthlyEvent } from './actions';
 import { allSkillIds, createCharacter } from './character';
 import { performPlayerAction, startBattle } from './combat';
 import {
@@ -57,7 +57,10 @@ export type GameAction =
   | { type: 'SQUAD_CONTINUE' }
   | { type: 'ALLOCATE_STAT'; stat: StatKey }
   | { type: 'DO_ACTIVITY'; activityId: string }
-  | { type: 'END_MONTH' };
+  | { type: 'END_MONTH' }
+  | { type: 'RESOLVE_EVENT'; choiceIndex: number }
+  | { type: 'DO_MISSION'; missionId: string }
+  | { type: 'REDEEM_CODE'; code: string };
 
 export const DUEL_ENEMY_ID = ENEMIES[0]?.id ?? 'kael';
 export const CHILDHOOD_START_AGE = 6;
@@ -566,6 +569,12 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return doActivity(state, action.activityId);
     case 'END_MONTH':
       return endMonth(state);
+    case 'RESOLVE_EVENT':
+      return resolveMonthlyEvent(state, action.choiceIndex);
+    case 'DO_MISSION':
+      return doMission(state, action.missionId);
+    case 'REDEEM_CODE':
+      return redeemCode(state, action.code);
     default:
       return state;
   }

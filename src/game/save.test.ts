@@ -61,17 +61,17 @@ describe('format simpan', () => {
     }
   });
 
-  it('simpan v1 dimigrasi ke v2 dengan kalender aksi default', () => {
-    const v2 = newState();
-    const { actions: _drop, ...withoutActions } = v2 as GameState & { actions?: unknown };
+  it('simpan v1 dimigrasi ke versi terbaru dengan kalender aksi default + field denyut kehidupan', () => {
+    const current = newState();
+    const { actions: _drop, ...withoutActions } = current as GameState & { actions?: unknown };
     void _drop;
     const v1state = { ...withoutActions, version: 1 };
     const res = parseSave({ version: 1, savedAt: '2026-01-01T00:00:00.000Z', state: v1state });
     expect(res.ok).toBe(true);
     if (res.ok) {
       expect(res.migratedFrom).toBe(1);
-      expect(res.state.version).toBe(2);
-      expect(res.state.actions).toEqual({ year: 1, month: 1, ap: 3, apMax: 3, recent: [] });
+      expect(res.state.version).toBe(SAVE_VERSION);
+      expect(res.state.actions).toMatchObject({ year: 1, month: 1, ap: 3, apMax: 3, recent: [], pendingEventId: null, clovers: 0 });
     }
   });
 

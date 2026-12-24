@@ -627,13 +627,76 @@ export interface ActivityLogEntry {
   month: number;
 }
 
-/** Kalender dan AP bulanan di fase kehidupan (dashboard). */
+/** Pilihan pada event bulanan (Fase 2). */
+export interface MonthlyEventChoice {
+  teks: string;
+  efek?: EffectMap;
+  /** Perubahan kebahagiaan (0..100), mis. +5 atau -4. */
+  kebahagiaan?: number;
+  clovers?: number;
+  spins?: number;
+  blessedSpins?: number;
+  hasil: string;
+  jurnal?: string;
+}
+
+/** Event kehidupan bulanan yang muncul di awal bulan dan menunggu pilihan pemain. */
+export interface MonthlyEventDef {
+  id: string;
+  judul: string;
+  teks: string;
+  bobot: number;
+  minAge?: number;
+  pilihan: MonthlyEventChoice[];
+}
+
+/** Misi pasukan Magic Knights: menaikkan pangkat dari Junior Kelas 5 sampai Wizard King. */
+export interface MissionDef {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+  apCost: number;
+  /** Indeks pangkat minimum pada RANKS untuk dapat mengambil misi ini. */
+  minRank: number;
+  effects: EffectMap;
+}
+
+/** Hadiah kode (mirip fitur Codes di BitGrimoire). */
+export interface CodeReward {
+  spins?: number;
+  blessedSpins?: number;
+  clovers?: number;
+  yul?: number;
+}
+
+export interface CodeDef {
+  code: string;
+  hadiah: CodeReward;
+  keterangan: string;
+}
+
+/** Kalender, AP bulanan, dan denyut kehidupan di fase dashboard (v3). */
 export interface ActionState {
   year: number;
   month: number; // 1..12
   ap: number;
   apMax: number;
   recent: ActivityLogEntry[];
+  /** Kebahagiaan 0..100; memengaruhi hasil beberapa event. */
+  happiness: number;
+  /** Event bulanan yang menunggu pilihan pemain (null bila tidak ada). */
+  pendingEventId: string | null;
+  /** Mata uang Clover (didapat dari event dan kode). */
+  clovers: number;
+  /** Putaran Takdir biasa. */
+  spins: number;
+  /** Putaran Diberkati (hasil minimal Langka). */
+  blessedSpins: number;
+  /** Total misi pasukan yang telah diselesaikan. */
+  missionsDone: number;
+  /** Kode yang sudah ditukar (tidak bisa ditukar dua kali). */
+  codesRedeemed: string[];
 }
 
 export type Phase =

@@ -35,7 +35,7 @@ Perintah lain:
 | `npm run dev` | Server pengembangan dengan hot reload. |
 | `npm run build` | Cek tipe TypeScript (`tsc -b`) lalu build produksi ke `dist/`. |
 | `npm run preview` | Menyajikan hasil build `dist/` secara lokal. |
-| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (95 tes, 5 berkas). |
+| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (114 tes, 6 berkas). |
 | `npm run test:watch` | Tes Vitest mode watch. |
 | `node scripts/generate-content.mjs` | Membangkitkan ulang `src/data/attributes.json`, `elements.json`, `natures.json`, `lineages.json` dari tabel konten di skrip. |
 
@@ -52,9 +52,13 @@ Perintah lain:
 6. **Chapter 1 adegan 5** → rapor ujian, **tawaran pasukan** (2–4 pasukan; Black Bulls selalu tersedia) → pilih pasukan.
 7. **Actions (kalender bulanan)**: tiap bulan punya 3 AP untuk 8 aktivitas deterministik di 4 kategori (Latihan, Pekerjaan,
    Istirahat, Belajar); hadiah (Yul, stat, EXP) tampil sebelum memilih. **Akhiri Bulan** mengisi ulang AP; melewati Bulan 12
-   menaikkan Tahun dan Usia. Kartu ringkas "Aksi Bulan Ini" juga tampil di dasbor.
+   menaikkan Tahun dan Usia. Di awal bulan baru muncul **Peristiwa Bulan Ini** (pilihan ganda yang mengubah stat,
+   kebahagiaan, Clover, atau Putaran Takdir). Tab **Misi Pasukan** berisi 8 misi bertingkat: selesaikan misi untuk reputasi
+   dan naik pangkat (Junior Kelas 5 → Knight Senior → Kandidat Wizard King → **Wizard King**). Kartu ringkas "Aksi Bulan Ini" juga tampil di dasbor.
 8. **Dasbor karakter**: alokasi poin atribut, grimoire & jurus, rapor ujian, roadmap Chapter 2–11 (terkunci), Jurnal Takdir,
-   simpan/muat 3 slot, ekspor/impor JSON.
+   simpan/muat 3 slot, ekspor/impor JSON. Rail kanan menampilkan Health, **Kebahagiaan**, EXP, daun grimoire, Clover, dan Yul,
+   serta tombol **Kode** untuk menukar kode hadiah (Yul, Clover, Putaran Takdir, Putaran Diberkati).
+8b. **Putaran Takdir** di layar pembuatan karakter: mengacak Asal, Sifat, dan Atribut sekaligus (maks. 3 putaran per karakter).
 9. Tutup browser lalu buka lagi → tombol **Lanjutkan** di beranda meneruskan dari titik terakhir (autosave setiap perubahan state
    setelah karakter dibuat).
 
@@ -63,9 +67,10 @@ Petunjuk kontekstual tersedia lewat tombol **“Langkah Berikutnya”** (ikon �
 ## Penyimpanan
 
 - LocalStorage key: `bcktk:autosave` (otomatis), `bcktk:slot:1`…`bcktk:slot:3` (manual), `bcktk:settings` (pengaturan).
-- Format simpan ber-versi (`{"version":2,"savedAt":"...","state":{...}}`). Simpanan **v1 tetap bisa diimpor** dan otomatis
-  dimigrasi ke v2 (menambah state Actions awal: Tahun 1 Bulan 1, AP 3/3). Data rusak/versi tak dikenal ditolak dengan pesan,
-  bukan crash (`src/game/save.ts`, diuji di `save.test.ts`).
+- Format simpan ber-versi (`{"version":3,"savedAt":"...","state":{...}}`). Simpanan **v1 dan v2 tetap bisa diimpor** dan
+  otomatis dimigrasi ke v3: v1 mendapat Actions awal (Tahun 1 Bulan 1, AP 3/3) + field denyut kehidupan; v2 mempertahankan
+  kalender/riwayat lalu dilengkapi kebahagiaan, event tertunda, Clover, Putaran, misi, dan kode. Data rusak/versi tak dikenal
+  ditolak dengan pesan, bukan crash (`src/game/save.ts`, diuji di `save.test.ts` dan `life.test.ts`).
 - Ekspor/impor JSON tersedia di dialog **Simpan & Muat Game**.
 - Pengaturan: efek suara Web Audio (mute), kurangi animasi (`data-reduce` di `<html>`), tampilkan tombol petunjuk.
 
@@ -125,7 +130,7 @@ dan belum diuji ada di **[DOKUMENTASI-TAHAP-1.md](./DOKUMENTASI-TAHAP-1.md)**.
 
 ## Batasan
 
-- Fitur Fase 2–3 belum ada: kebahagiaan & event bulanan pilihan, Putaran Takdir (gacha ber-seed), pencapaian di Goals.
+- Fitur yang belum ada: perluasan Chapter 2–11, sistem item/peralatan aktif, pasar, party/roh iblis, dan Sandbox.
   Menu yang belum tersedia — Equipment, Career, Kingdom, Market — tetap terkunci dengan ikon gembok dan tidak bisa diklik. Grimoire
   bentuk iblis/“True Magic” dan Anti-Sihir hanya tampil sebagai catatan ensiklopedia (tidak dapat dimainkan).
 - Tidak ada backend, akun, iklan, atau transaksi uang nyata. Semua ekonomi memakai Yul dalam game.

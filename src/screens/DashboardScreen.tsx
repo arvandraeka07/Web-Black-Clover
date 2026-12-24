@@ -13,6 +13,7 @@ import { PixelPortrait } from '../art/PixelPortrait';
 import { RarityChip } from '../components/RarityChip';
 import { SkillList } from '../components/SkillList';
 import { StatsPanel } from '../components/StatsPanel';
+import { MonthlyEventCard } from '../components/MonthlyEventCard';
 
 const ALLOC_ICON: Record<string, IconName> = {
   maxHp: 'heart',
@@ -99,6 +100,9 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
           </div>
         </div>
       </section>
+
+      {/* Peristiwa bulanan (Fase 2): pilihan yang mengubah cerita hidup */}
+      <MonthlyEventCard />
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start">
         <div className="min-w-0 space-y-4">

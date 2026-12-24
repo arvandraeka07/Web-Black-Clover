@@ -1,21 +1,25 @@
 import { useEffect, useState } from 'react';
-import { ACTIVITIES, getActivity } from '../data';
+import { ACTIVITIES, MISSIONS, getActivity, getMission } from '../data';
 import {
   ACTIVITY_CATEGORIES,
   ACTIVITY_CATEGORY_LABELS,
   activityLockReason,
   calendarLabel,
+  missionLockReason,
 } from '../game/actions';
+import { RANKS, rankIndex, rankName } from '../game/ranks';
 import { formatEffectSummary } from '../game/progression';
-import type { ActivityCategory, ActivityDef } from '../types/game';
+import type { ActivityCategory, ActivityDef, MissionDef } from '../types/game';
 import { useGame } from '../state/GameContext';
 import { Icon, type IconName } from './Icon';
+import { MonthlyEventCard } from './MonthlyEventCard';
 
-type Filter = 'semua' | ActivityCategory;
+type Filter = 'semua' | 'misi' | ActivityCategory;
 
 const FILTERS: { key: Filter; label: string }[] = [
   { key: 'semua', label: 'Semua' },
   ...ACTIVITY_CATEGORIES.map((c) => ({ key: c, label: ACTIVITY_CATEGORY_LABELS[c] })),
+  { key: 'misi', label: 'Misi Pasukan' },
 ];
 
 const CATEGORY_TINT: Record<ActivityCategory, string> = {
@@ -80,7 +84,45 @@ function ActivityCard({ def, locked, onPick }: { def: ActivityDef; locked: strin
   );
 }
 
-/** Panel Actions: kalender bulanan, 3 AP, 8 aktivitas deterministik, dan tombol Akhiri Bulan. */
+function MissionCard({ def, locked, onPick }: { def: MissionDef; locked: string | null; onPick: () => void }) {
+  const rewards = formatEffectSummary(def.effects);
+  return (
+    <button
+      type="button"
+      className="action-card"
+      disabled={locked !== null}
+      onClick={onPick}
+      title={locked ?? `${def.name} — biaya ${def.apCost} AP`}
+      aria-label={`${def.name}. Hadiah: ${rewards.join(', ')}. Biaya ${def.apCost} AP.`}
+    >
+      <span className="flex items-start gap-2.5">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[3px] border-2 border-violet/60 bg-violet/15 text-violet">
+          <Icon name={(def.icon as IconName) ?? 'flag'} size={22} />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[13px] font-bold leading-tight text-silver">{def.name}</span>
+          <span className="mt-0.5 block text-[9px] font-bold uppercase tracking-[0.12em] text-gold">
+            Syarat: {rankName(def.minRank)} · Misi #{def.minRank + 1}
+          </span>
+        </span>
+        <span className={`pixel-pill shrink-0 ${locked ? 'border-amethyst bg-night text-steel' : 'border-gold/70 bg-gold/10 text-gold'}`}>
+          {locked ? <Icon name="lock" size={10} /> : <Icon name="bolt" size={10} />} {def.apCost}
+        </span>
+      </span>
+      <span className="block text-[11px] leading-relaxed text-steel">{def.description}</span>
+      <span className="mt-auto flex flex-wrap gap-1 pt-1">
+        {rewards.map((r) => (
+          <span key={r} className="pixel-pill border-magenta/50 bg-magenta/10 text-rose">
+            {r}
+          </span>
+        ))}
+      </span>
+      {locked && <span className="block text-[10px] font-semibold text-rose/90">{locked}</span>}
+    </button>
+  );
+}
+
+/** Panel Actions: kalender bulanan, 3 AP, 8 aktivitas deterministik, misi pasukan, dan tombol Akhiri Bulan. */
 export function ActionsPanel() {
   const { state, dispatch, play } = useGame();
   const [filter, setFilter] = useState<Filter>('semua');
@@ -97,6 +139,8 @@ export function ActionsPanel() {
   const actions = state.actions;
   const inLife = state.phase === 'dashboard';
   const list = filter === 'semua' ? ACTIVITIES : ACTIVITIES.filter((a) => a.category === filter);
+  const showMissions = filter === 'misi';
+  const rankNow = rankIndex(state.character.rank);
 
   const onPick = (def: ActivityDef) => {
     dispatch({ type: 'DO_ACTIVITY', activityId: def.id });
@@ -105,6 +149,20 @@ export function ActionsPanel() {
     const after = Math.max(0, actions.ap - 1);
     setToast(
       `${def.name} selesai: ${rewards.join(', ') || 'tidak ada perubahan'}. ${after > 0 ? `Sisa AP ${after}.` : 'AP habis — akhiri bulan untuk mengisi ulang.'}`,
+    );
+  };
+
+  const onMission = (def: MissionDef) => {
+    dispatch({ type: 'DO_MISSION', missionId: def.id });
+    play(def.effects.reputation && def.effects.reputation >= 10 ? 'victory' : 'levelup');
+    const rewards = formatEffectSummary(def.effects);
+    const after = Math.max(0, actions.ap - def.apCost);
+    const missionDef = getMission(def.id);
+    const beforeRank = rankIndex(state.character.rank);
+    setToast(
+      `${missionDef?.name ?? def.name} selesai: ${rewards.join(', ') || 'tidak ada perubahan'}. ${
+        after > 0 ? `Sisa AP ${after}.` : 'AP habis — akhiri bulan untuk mengisi ulang.'
+      } ${beforeRank < RANKS.length - 1 ? 'Cek promosi pangkat di Jurnal.' : ''}`,
     );
   };
 
@@ -127,6 +185,7 @@ export function ActionsPanel() {
 
   return (
     <div className="space-y-4">
+      <MonthlyEventCard />
       {/* Kalender & AP */}
       <section className="flex flex-wrap items-center justify-between gap-3 rounded-[4px] border-2 border-magenta/60 bg-abyss/90 px-4 py-3">
         <div>
@@ -139,8 +198,24 @@ export function ActionsPanel() {
         <div className="flex flex-col items-end gap-1">
           <ApPips ap={actions.ap} apMax={actions.apMax} />
           <span className="text-[10px] text-steel">poin aksi bulan ini</span>
+          <span className="flex flex-wrap justify-end gap-1.5 text-[10px] font-semibold">
+            <span className="inline-flex items-center gap-1 text-magenta" title="Clover — mata uang event & kode">
+              <Icon name="clover" size={11} /> {actions.clovers}
+            </span>
+            <span className="inline-flex items-center gap-1 text-gold" title="Putaran Takdir">
+              <Icon name="refresh" size={11} /> {actions.spins + actions.blessedSpins}
+            </span>
+          </span>
         </div>
       </section>
+      <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-steel">
+        <span className="inline-flex items-center gap-1 font-semibold text-silver">
+          <Icon name="crown" size={12} className="text-gold" /> {state.character.rank}
+        </span>
+        <span>· {actions.missionsDone} misi selesai</span>
+        {rankNow < RANKS.length - 1 && <span>· target berikutnya: {rankName(rankNow + 1)}</span>}
+        {rankNow === RANKS.length - 1 && <span className="font-semibold text-gold">· gelar tertinggi tercapai!</span>}
+      </p>
 
       {/* Filter kategori */}
       <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Kategori aktivitas">
@@ -158,19 +233,39 @@ export function ActionsPanel() {
           >
             {f.label}
             <span className="ms-1.5 text-[10px] tabular-nums opacity-70">
-              {f.key === 'semua' ? ACTIVITIES.length : ACTIVITIES.filter((a) => a.category === f.key).length}
+              {f.key === 'semua'
+                ? ACTIVITIES.length
+                : f.key === 'misi'
+                  ? MISSIONS.length
+                  : ACTIVITIES.filter((a) => a.category === f.key).length}
             </span>
           </button>
         ))}
       </div>
 
-      {/* Kartu aktivitas */}
-      <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
-        {list.map((def) => {
-          const reason = activityLockReason(state, def.id);
-          return <ActivityCard key={def.id} def={def} locked={reason} onPick={() => onPick(def)} />;
-        })}
-      </div>
+      {/* Kartu aktivitas / misi pasukan */}
+      {showMissions ? (
+        <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+          {MISSIONS.map((def) => {
+            const reason = missionLockReason(state, def.id);
+            return <MissionCard key={def.id} def={def} locked={reason} onPick={() => onMission(def)} />;
+          })}
+        </div>
+      ) : (
+        <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+          {list.map((def) => {
+            const reason = activityLockReason(state, def.id);
+            return <ActivityCard key={def.id} def={def} locked={reason} onPick={() => onPick(def)} />;
+          })}
+        </div>
+      )}
+
+      {showMissions && (
+        <p className="rounded-[3px] border border-gold/50 bg-gold/10 px-3 py-2 text-[11px] leading-relaxed text-gold">
+          <Icon name="info" size={12} className="me-1 inline" />
+          Selesaikan misi pasukan untuk mengumpulkan reputasi dan naik pangkat: {RANKS.map((r, i) => (i === 0 ? r.name : i === RANKS.length - 1 ? `lalu ${r.name}` : r.name)).join(' → ')}. Setiap kenaikan pangkat tercatat di Jurnal.
+        </p>
+      )}
 
       {!inLife && (
         <p className="rounded-[3px] border border-gold/60 bg-gold/10 px-3 py-2 text-[11px] leading-relaxed text-gold">

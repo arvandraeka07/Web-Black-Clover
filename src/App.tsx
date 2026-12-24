@@ -27,8 +27,8 @@ import { SquadScreen } from './screens/SquadScreen';
 import { DashboardScreen } from './screens/DashboardScreen';
 
 type GameModal = null | 'journal' | 'settings' | 'save' | 'hint';
-type HubKey = 'actions' | 'character' | 'status' | 'grimoire' | 'squad' | 'relationships' | 'lineage' | 'local' | 'goals';
-const HUB_KEYS: HubKey[] = ['actions', 'character', 'status', 'grimoire', 'squad', 'relationships', 'lineage', 'local', 'goals'];
+type HubKey = 'actions' | 'character' | 'status' | 'grimoire' | 'squad' | 'relationships' | 'lineage' | 'local' | 'goals' | 'codes';
+const HUB_KEYS: HubKey[] = ['actions', 'character', 'status', 'grimoire', 'squad', 'relationships', 'lineage', 'local', 'goals', 'codes'];
 function isHubKey(key: NavKey): key is HubKey {
   return (HUB_KEYS as string[]).includes(key);
 }
@@ -154,6 +154,7 @@ export default function App() {
             onOpenActions={() => setPanel('actions')}
             onOpenCharacter={() => setPanel('character')}
             onOpenSquad={() => setPanel('squad')}
+            onOpenCodes={() => setPanel('codes')}
           />
           <WorldFeed state={state} onOpenJournal={() => setModal('journal')} />
         </div>

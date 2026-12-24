@@ -97,7 +97,8 @@ export function PlayerCard({ state, onOpenCharacter }: PlayerCardProps) {
 
       <div className="mt-2 space-y-1.5">
         <Meter label="Health" icon="heart" value={c.stats.hp} max={c.stats.maxHp} color="#ef476f" />
-        <Meter label="EXP" icon="star" value={c.exp} max={Math.max(1, expToNext(c.level))} color="#f2c94c" />
+        <Meter label="Kebahagiaan" icon="smile" value={state.actions.happiness} max={100} color="#f2c94c" />
+        <Meter label="EXP" icon="star" value={c.exp} max={Math.max(1, expToNext(c.level))} color="#43d69b" />
       </div>
 
       <div className="mt-2 grid grid-cols-3 gap-1">
@@ -115,13 +116,17 @@ export function PlayerCard({ state, onOpenCharacter }: PlayerCardProps) {
       </div>
 
       <div className="mt-2 flex items-center justify-between gap-1.5">
-        <span className="pixel-pill border-magenta/70 bg-magenta/10 text-rose">
+        <span className="pixel-pill border-magenta/70 bg-magenta/10 text-rose" title="Daun grimoire">
           <Icon name="clover" size={11} />
           {state.grimoire.leafCount} daun
         </span>
+        <span className="pixel-pill border-violet/60 bg-violet/10 text-violet" title="Clover — mata uang event & kode">
+          <Icon name="crown" size={11} />
+          {state.actions.clovers}
+        </span>
         <span className="inline-flex items-center gap-1 text-[12px] font-semibold tabular-nums text-gold" title="Yul — mata uang dalam game">
           <Icon name="coin" size={13} />
-          {c.stats.yul} Yul
+          {c.stats.yul}
         </span>
       </div>
     </section>
@@ -133,10 +138,11 @@ export interface RightRailProps {
   onOpenActions: () => void;
   onOpenCharacter: () => void;
   onOpenSquad: () => void;
+  onOpenCodes: () => void;
 }
 
 /** Kolom kanan ala BitGrimoire: tombol Akhiri Bulan besar, pintasan, dan kartu karakter. */
-export function RightRail({ state, onOpenActions, onOpenCharacter, onOpenSquad }: RightRailProps) {
+export function RightRail({ state, onOpenActions, onOpenCharacter, onOpenSquad, onOpenCodes }: RightRailProps) {
   const { dispatch, play } = useGame();
   const [confirm, setConfirm] = useState(false);
   const c = state.character;
@@ -172,21 +178,30 @@ export function RightRail({ state, onOpenActions, onOpenCharacter, onOpenSquad }
           ? `Masih ada ${state.actions.ap} AP di Bulan ${state.actions.month}. Klik sekali lagi untuk yakin.`
           : 'Rencanakan tindakan Anda dan maju saat Anda mau.'}
       </p>
-      <div className="grid grid-cols-2 gap-1.5">
+      <div className="grid grid-cols-3 gap-1.5">
         <button
           type="button"
           onClick={onOpenActions}
           className="rounded-[3px] border-2 border-[#a8842a] bg-gold px-2 py-2 font-display text-[13px] font-bold text-ink transition-colors hover:bg-[#f7d76b] active:translate-y-px"
         >
-          <Icon name="bolt" size={13} className="me-1.5 inline" />
+          <Icon name="bolt" size={13} className="me-1 inline" />
           Actions
+        </button>
+        <button
+          type="button"
+          onClick={onOpenCodes}
+          className="rounded-[3px] border-2 border-[#2a8f68] bg-[#123b2d] px-2 py-2 font-display text-[13px] font-bold text-magenta transition-colors hover:bg-[#1a4d3a] active:translate-y-px"
+          title="Tukar kode hadiah"
+        >
+          <Icon name="gift" size={13} className="me-1 inline" />
+          Kode
         </button>
         <button
           type="button"
           onClick={onOpenCharacter}
           className="rounded-[3px] border-2 border-[#5c3fa0] bg-violet px-2 py-2 font-display text-[13px] font-bold text-ink transition-colors hover:bg-[#b08cf7] active:translate-y-px"
         >
-          <Icon name="user" size={13} className="me-1.5 inline" />
+          <Icon name="user" size={13} className="me-1 inline" />
           Profil
         </button>
       </div>

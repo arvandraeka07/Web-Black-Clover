@@ -1,0 +1,27 @@
+[
+  {
+    "code": "KITABDIRI",
+    "hadiah": { "spins": 5, "clovers": 300, "yul": 300 },
+    "keterangan": "Kode pembuka musim pertama Kitab Takdirku."
+  },
+  {
+    "code": "CLOVERKING",
+    "hadiah": { "clovers": 500, "blessedSpins": 1 },
+    "keterangan": "Untuk para calon Wizard King."
+  },
+  {
+    "code": "PUTARAN",
+    "hadiah": { "spins": 10 },
+    "keterangan": "Bonus Putaran Takdir."
+  },
+  {
+    "code": "MAGICKNIGHT",
+    "hadiah": { "yul": 600, "clovers": 200 },
+    "keterangan": "Bekal untuk ksatria muda."
+  },
+  {
+    "code": "WIZARDKING",
+    "hadiah": { "spins": 15, "blessedSpins": 1, "clovers": 1000 },
+    "keterangan": "Hadiah impian semua penyihir."
+  }
+]

@@ -108,6 +108,8 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
   const [attrRarity, setAttrRarity] = useState<Rarity | 'semua'>('umum');
   const [attrSource, setAttrSource] = useState<'semua' | 'referensi' | 'kanon'>('semua');
   const [codexTab, setCodexTab] = useState<CodexTab | null>(null);
+  const [spinsLeft, setSpinsLeft] = useState(3);
+  const [spinResult, setSpinResult] = useState<string | null>(null);
 
   const input: CharacterInput = useMemo(
     () => ({ name: name.trim(), gender, appearance, nature, origin, attribute }),
@@ -148,6 +150,23 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
     if (attrSource === 'kanon' && !picked.canon) setAttrSource('semua');
     if (attrSource === 'referensi' && picked.canon) setAttrSource('semua');
     play('click');
+  };
+
+  /** Putaran Takdir: mengacak Asal, Sifat, dan Atribut sekaligus (maks. 3 putaran per pembuatan). */
+  const spinDestiny = () => {
+    if (spinsLeft <= 0) return;
+    const pickedOrigin = pickOne(ORIGINS);
+    const pickedNature = pickWeighted(NATURES);
+    const pickedAttribute = pickWeighted(ATTRIBUTES);
+    setOrigin(pickedOrigin.id);
+    setNature(pickedNature.id);
+    setAttribute(pickedAttribute.id);
+    setNatureRarity('semua');
+    setAttrRarity('semua');
+    setAttrSource('semua');
+    setSpinsLeft((n) => n - 1);
+    setSpinResult(`${pickedOrigin.name} · ${pickedNature.name} · ${pickedAttribute.name} (${RARITY_LABELS[pickedAttribute.rarity]})`);
+    play('magic');
   };
 
   const onSubmit = () => {
@@ -212,6 +231,19 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
                 <RarityChip rarity={attr.rarity} />
               </div>
               <p className="mt-2 text-xs leading-relaxed text-steel">Garis keturunan diundi saat takdir dimulai.</p>
+            </div>
+            <div className="mt-3 rounded-[4px] border-2 border-gold/70 bg-gold/5 p-2.5 text-center">
+              <p className="section-label !text-gold">Putaran Takdir · sisa {spinsLeft}</p>
+              <button
+                type="button"
+                className="btn-gold mt-1.5 w-full !py-2 !text-[13px]"
+                disabled={spinsLeft <= 0}
+                onClick={spinDestiny}
+                title="Acak Asal, Sifat, dan Atribut sekaligus"
+              >
+                <Icon name="refresh" size={14} /> {spinsLeft > 0 ? 'Putar Takdir' : 'Putaran habis'}
+              </button>
+              {spinResult && <p className="mt-1.5 text-[11px] leading-snug text-rose">{spinResult}</p>}
             </div>
             <div className="mt-4">
               <p className="section-label mb-2">Perkiraan Statistik Awal</p>

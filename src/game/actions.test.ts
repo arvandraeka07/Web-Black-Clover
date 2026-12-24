@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { CharacterInput, GameState } from '../types/game';
 import {
   AP_MAX,
+  HAPPINESS_START,
   activityLockReason,
   calendarLabel,
   createActionState,
@@ -29,7 +30,20 @@ function dashboard(seed = 7): GameState {
 
 describe('Actions bulanan', () => {
   it('state awal: Tahun 1 Bulan 1, AP penuh 3', () => {
-    expect(createActionState()).toEqual({ year: 1, month: 1, ap: 3, apMax: 3, recent: [] });
+    expect(createActionState()).toEqual({
+      year: 1,
+      month: 1,
+      ap: 3,
+      apMax: 3,
+      recent: [],
+      happiness: HAPPINESS_START,
+      pendingEventId: null,
+      clovers: 0,
+      spins: 0,
+      blessedSpins: 0,
+      missionsDone: 0,
+      codesRedeemed: [],
+    });
     expect(AP_MAX).toBe(3);
     expect(calendarLabel(createActionState())).toBe('Tahun 1 · Bulan 1');
   });
@@ -86,12 +100,13 @@ describe('Actions bulanan', () => {
     expect(next.character.stats.mana).toBe(next.character.stats.maxMana);
   });
 
-  it('endMonth dari Bulan 5 maju ke Bulan 6, usia tetap, AP penuh', () => {
+  it('endMonth dari Bulan 5 maju ke Bulan 6, usia tetap, AP penuh, dan memunculkan event bulanan', () => {
     const s0 = dashboard();
     const s = { ...s0, actions: { ...s0.actions, month: 5, ap: 0 } };
     const next = endMonth(s);
-    expect(next.actions).toEqual({ ...s.actions, month: 6, ap: 3 });
+    expect(next.actions).toMatchObject({ year: s.actions.year, month: 6, ap: 3, apMax: s.actions.apMax });
     expect(next.character.age).toBe(s.character.age);
+    expect(typeof next.actions.pendingEventId).toBe('string');
   });
 
   it('endMonth dari Bulan 12 naik ke Tahun 2 Bulan 1, usia +1, jurnal tonggak', () => {

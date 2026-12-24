@@ -1,11 +1,14 @@
-import { getActivity } from '../data';
-import type { ActionState, ActivityCategory, GameState, JournalEntry } from '../types/game';
+import { MONTHLY_EVENTS, getActivity, getCode, getMission, getMonthlyEvent } from '../data';
+import type { ActionState, ActivityCategory, CodeDef, GameState, JournalEntry, MissionDef, MonthlyEventDef } from '../types/game';
 import { applyEffects } from './events';
 import { formatEffectSummary } from './progression';
+import { earnedRankIndex, rankIndex, rankName } from './ranks';
+import { weightedIndex } from './rng';
 
 export const AP_MAX = 3;
 export const MONTHS_PER_YEAR = 12;
 export const RECENT_LIMIT = 6;
+export const HAPPINESS_START = 70;
 
 export const ACTIVITY_CATEGORIES: ActivityCategory[] = ['latihan', 'pekerjaan', 'istirahat', 'belajar'];
 
@@ -16,8 +19,33 @@ export const ACTIVITY_CATEGORY_LABELS: Record<ActivityCategory, string> = {
   belajar: 'Belajar',
 };
 
+/** Perubahan kebahagiaan per kategori aktivitas. */
+export const HAPPINESS_BY_CATEGORY: Record<ActivityCategory, number> = {
+  latihan: -1,
+  pekerjaan: -2,
+  istirahat: 4,
+  belajar: 0,
+};
+
+export function clampHappiness(value: number): number {
+  return Math.max(0, Math.min(100, Math.round(value)));
+}
+
 export function createActionState(): ActionState {
-  return { year: 1, month: 1, ap: AP_MAX, apMax: AP_MAX, recent: [] };
+  return {
+    year: 1,
+    month: 1,
+    ap: AP_MAX,
+    apMax: AP_MAX,
+    recent: [],
+    happiness: HAPPINESS_START,
+    pendingEventId: null,
+    clovers: 0,
+    spins: 0,
+    blessedSpins: 0,
+    missionsDone: 0,
+    codesRedeemed: [],
+  };
 }
 
 export function calendarLabel(actions: ActionState): string {
@@ -38,6 +66,18 @@ function appendJournal(state: GameState, entry: { yang: string; judul: string; t
   return { ...state, journal: [...state.journal, full], journalCounter: state.journalCounter + 1 };
 }
 
+function appendLevelJournal(state: GameState, levelsGained: number[]): GameState {
+  let next = state;
+  for (const lv of levelsGained) {
+    next = appendJournal(next, {
+      yang: 'Pencapaian',
+      judul: `Level ${lv}`,
+      teks: `${next.character.name} mencapai Level ${lv} dan mendapat 3 poin atribut serta 1 poin skill.`,
+    });
+  }
+  return next;
+}
+
 /** Lakukan satu aktivitas (biaya 1 AP). Hadiah tetap dan deterministik. Fungsi murni. */
 export function doActivity(state: GameState, activityId: string): GameState {
   const def = getActivity(activityId);
@@ -51,6 +91,7 @@ export function doActivity(state: GameState, activityId: string): GameState {
     actions: {
       ...state.actions,
       ap: state.actions.ap - 1,
+      happiness: clampHappiness(state.actions.happiness + HAPPINESS_BY_CATEGORY[def.category]),
       recent: [
         { activityId: def.id, year: state.actions.year, month: state.actions.month },
         ...state.actions.recent,
@@ -62,34 +103,192 @@ export function doActivity(state: GameState, activityId: string): GameState {
     judul: def.name,
     teks: `${def.name}: ${summary.join(', ') || 'tidak ada perubahan'}.`,
   });
-  for (const lv of applied.levelResult.levelsGained) {
+  next = appendLevelJournal(next, applied.levelResult.levelsGained);
+  return next;
+}
+
+/** Pilih event bulanan secara berbobot dari pool yang sesuai usia, hindari event yang sama dengan bulan lalu. */
+export function pickMonthlyEvent(rngState: number, age: number, lastEventId: string | null): { event: MonthlyEventDef; rngState: number } {
+  const eligible = MONTHLY_EVENTS.filter((e) => typeof e.minAge !== 'number' || age >= e.minAge);
+  const pool = eligible.length > 1 ? eligible.filter((e) => e.id !== lastEventId) : eligible;
+  const list = pool.length > 0 ? pool : [...MONTHLY_EVENTS];
+  const step = weightedIndex(
+    rngState,
+    list.map((e) => e.bobot),
+  );
+  return { event: list[step.value] ?? list[0]!, rngState: step.state };
+}
+
+/**
+ * Akhiri bulan: AP penuh lagi, bulan +1; lewat bulan 12 → tahun +1 dan usia +1.
+ * Di awal bulan baru, satu event kehidupan digulir secara deterministik (bila belum ada event tertunda).
+ */
+export function endMonth(state: GameState): GameState {
+  if (state.phase !== 'dashboard') return state;
+  const { year, month, apMax } = state.actions;
+  let next: GameState;
+  if (month < MONTHS_PER_YEAR) {
+    next = { ...state, actions: { ...state.actions, month: month + 1, ap: apMax } };
+  } else {
+    const nextYear = year + 1;
+    const age = state.character.age + 1;
+    next = {
+      ...state,
+      character: { ...state.character, age },
+      actions: { ...state.actions, year: nextYear, month: 1, ap: apMax },
+    };
     next = appendJournal(next, {
-      yang: 'Pencapaian',
-      judul: `Level ${lv}`,
-      teks: `${next.character.name} mencapai Level ${lv} dan mendapat 3 poin atribut serta 1 poin skill.`,
+      yang: 'Tonggak',
+      judul: `Usia ${age} Tahun`,
+      teks: `${state.character.name} memasuki Tahun ${nextYear} dan genap berusia ${age} tahun.`,
+    });
+  }
+  if (!next.actions.pendingEventId) {
+    const lastEventId = typeof next.flags.monthlyLastEventId === 'string' ? next.flags.monthlyLastEventId : null;
+    const picked = pickMonthlyEvent(next.rngState, next.character.age, lastEventId);
+    next = {
+      ...next,
+      rngState: picked.rngState,
+      flags: { ...next.flags, monthlyLastEventId: picked.event.id },
+      actions: { ...next.actions, pendingEventId: picked.event.id },
+    };
+  }
+  return next;
+}
+
+/** Alasan event bulanan belum bisa dijawab. */
+export function eventChoiceLockReason(state: GameState): string | null {
+  if (state.phase !== 'dashboard') return 'Peristiwa hanya terjadi di fase kehidupan.';
+  if (!state.actions.pendingEventId) return 'Tidak ada peristiwa yang menunggu.';
+  if (!getMonthlyEvent(state.actions.pendingEventId)) return 'Peristiwa tidak dikenal.';
+  return null;
+}
+
+/** Jawab event bulanan: terapkan efek pilihan, kebahagiaan, Clover/Putaran, dan catat di jurnal. */
+export function resolveMonthlyEvent(state: GameState, choiceIndex: number): GameState {
+  if (eventChoiceLockReason(state)) return state;
+  const def = getMonthlyEvent(state.actions.pendingEventId!)!;
+  const choice = def.pilihan[choiceIndex];
+  if (!choice) return state;
+  const applied = applyEffects(state.character, choice.efek);
+  let next: GameState = {
+    ...state,
+    character: applied.levelResult.character,
+    actions: {
+      ...state.actions,
+      pendingEventId: null,
+      happiness: clampHappiness(state.actions.happiness + (choice.kebahagiaan ?? 0)),
+      clovers: Math.max(0, state.actions.clovers + (choice.clovers ?? 0)),
+      spins: Math.max(0, state.actions.spins + (choice.spins ?? 0)),
+      blessedSpins: Math.max(0, state.actions.blessedSpins + (choice.blessedSpins ?? 0)),
+    },
+  };
+  next = appendJournal(next, { yang: 'Peristiwa', judul: def.judul, teks: choice.jurnal ?? choice.hasil });
+  next = appendLevelJournal(next, applied.levelResult.levelsGained);
+  return next;
+}
+
+// ---------------------------------------------------------------------------
+// Misi pasukan & pangkat (naik sampai Wizard King)
+// ---------------------------------------------------------------------------
+
+/** Alasan misi belum bisa diambil, atau null bila boleh. */
+export function missionLockReason(state: GameState, missionId: string): string | null {
+  if (state.phase !== 'dashboard') return 'Misi hanya tersedia di fase kehidupan.';
+  const def = getMission(missionId);
+  if (!def) return 'Misi tidak dikenal.';
+  if (!state.character.squad) return 'Bergabung dulu dengan pasukan Magic Knights.';
+  if (rankIndex(state.character.rank) < def.minRank) return `Butuh pangkat ${rankName(def.minRank)}.`;
+  if (state.actions.ap < def.apCost) return `Butuh ${def.apCost} AP (sisa ${state.actions.ap}).`;
+  return null;
+}
+
+/** Ambil dan selesaikan satu misi pasukan. Menaikkan misi selesai, lalu cek promosi pangkat. */
+export function doMission(state: GameState, missionId: string): GameState {
+  const def: MissionDef | undefined = getMission(missionId);
+  if (!def || missionLockReason(state, missionId)) return state;
+
+  const applied = applyEffects(state.character, def.effects);
+  let next: GameState = {
+    ...state,
+    character: applied.levelResult.character,
+    actions: {
+      ...state.actions,
+      ap: state.actions.ap - def.apCost,
+      missionsDone: state.actions.missionsDone + 1,
+    },
+  };
+  const summary = formatEffectSummary(def.effects);
+  next = appendJournal(next, {
+    yang: 'Misi',
+    judul: def.name,
+    teks: `${def.name} selesai: ${summary.join(', ') || 'tidak ada perubahan'}.`,
+  });
+  next = appendLevelJournal(next, applied.levelResult.levelsGained);
+
+  const beforeIndex = rankIndex(next.character.rank);
+  const earned = earnedRankIndex(next.actions.missionsDone, next.character.stats.reputation);
+  if (earned > beforeIndex) {
+    const promoted = rankName(earned);
+    next = { ...next, character: { ...next.character, rank: promoted } };
+    next = appendJournal(next, {
+      yang: 'Promosi',
+      judul: `Naik Pangkat: ${promoted}`,
+      teks:
+        earned >= 8
+          ? `${next.character.name} resmi menyandang gelar ${promoted}! Perjalanan panjang menuju puncak kerajaan tercapai.`
+          : `${next.character.name} naik dari ${rankName(beforeIndex)} menjadi ${promoted} berkat misi dan reputasinya.`,
     });
   }
   return next;
 }
 
-/** Akhiri bulan: AP penuh lagi, bulan +1; lewat bulan 12 → tahun +1 dan usia +1. */
-export function endMonth(state: GameState): GameState {
-  if (state.phase !== 'dashboard') return state;
-  const { year, month, apMax } = state.actions;
-  if (month < MONTHS_PER_YEAR) {
-    return { ...state, actions: { ...state.actions, month: month + 1, ap: apMax } };
-  }
-  const nextYear = year + 1;
-  const age = state.character.age + 1;
+// ---------------------------------------------------------------------------
+// Kode hadiah (mirip Codes di BitGrimoire)
+// ---------------------------------------------------------------------------
+
+/** Pesan kesalahan penukaran kode, atau null bila kode bisa ditukar. */
+export function codeStatus(state: GameState, input: string): string | null {
+  const normalized = input.trim().toUpperCase();
+  if (!normalized) return 'Masukkan kode terlebih dahulu.';
+  const def = getCode(normalized);
+  if (!def) return `Kode "${normalized}" tidak dikenal.`;
+  if (state.phase !== 'dashboard') return 'Kode hanya dapat ditukar di fase kehidupan (dasbor).';
+  if (state.actions.codesRedeemed.includes(def.code)) return `Kode ${def.code} sudah pernah ditukar.`;
+  return null;
+}
+
+/** Ringkasan hadiah kode untuk ditampilkan. */
+export function codeRewardLabels(def: CodeDef): string[] {
+  const out: string[] = [];
+  if (def.hadiah.yul) out.push(`${def.hadiah.yul} Yul`);
+  if (def.hadiah.clovers) out.push(`${def.hadiah.clovers} Clover`);
+  if (def.hadiah.spins) out.push(`${def.hadiah.spins} Putaran Takdir`);
+  if (def.hadiah.blessedSpins) out.push(`${def.hadiah.blessedSpins} Putaran Diberkati`);
+  return out;
+}
+
+/** Tukar kode: tambahkan hadiah ke karakter/aksi, catat di jurnal. Kode hanya sekali. */
+export function redeemCode(state: GameState, input: string): GameState {
+  if (codeStatus(state, input)) return state;
+  const def = getCode(input)!;
+  const reward = def.hadiah;
+  const applied = reward.yul ? applyEffects(state.character, { yul: reward.yul }) : undefined;
   let next: GameState = {
     ...state,
-    character: { ...state.character, age },
-    actions: { ...state.actions, year: nextYear, month: 1, ap: apMax },
+    character: applied ? applied.levelResult.character : state.character,
+    actions: {
+      ...state.actions,
+      clovers: state.actions.clovers + (reward.clovers ?? 0),
+      spins: state.actions.spins + (reward.spins ?? 0),
+      blessedSpins: state.actions.blessedSpins + (reward.blessedSpins ?? 0),
+      codesRedeemed: [...state.actions.codesRedeemed, def.code],
+    },
   };
   next = appendJournal(next, {
-    yang: 'Tonggak',
-    judul: `Usia ${age} Tahun`,
-    teks: `${state.character.name} memasuki Tahun ${nextYear} dan genap berusia ${age} tahun.`,
+    yang: 'Kode',
+    judul: `Kode ${def.code}`,
+    teks: `Kode ditukar: ${codeRewardLabels(def).join(', ') || 'hadiah kecil'}.`,
   });
   return next;
 }

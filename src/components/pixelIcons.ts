@@ -20,12 +20,14 @@ import {
   ColorsSwatch,
   Compass,
   Copy,
+  Crown,
   Download,
   Eye,
   File,
   Fire,
   Flag,
   FlipHorizontal2,
+  Gift,
   Heart,
   Home,
   Hourglass,
@@ -46,6 +48,7 @@ import {
   SettingsCog,
   Shield,
   Skull,
+  Smile,
   Snowflake,
   Sparkle,
   Sparkles,
@@ -131,6 +134,9 @@ export const PIXEL_ICONS: Record<string, PixelIconComponent> = {
   link: Link,
   sword: Sword,
   food: Mug,
+  smile: Smile,
+  crown: Crown,
+  gift: Gift,
 };
 
 // Apple tetap diimpor agar tersedia bila nanti dibutuhkan (mis. ikon makanan buah).

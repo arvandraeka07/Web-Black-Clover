@@ -10,16 +10,22 @@ import chapter1Json from './chapter1.json';
 import examJson from './exam.json';
 import enemiesJson from './enemies.json';
 import activitiesJson from './activities.json';
+import monthlyEventsJson from './monthlyEvents.json';
+import missionsJson from './missions.json';
+import codesJson from './codes.json';
 import type {
   ActivityDef,
   AttributeDef,
   AttributeId,
   ChapterDef,
+  CodeDef,
   ElementChart,
   EnemyDef,
   ExamData,
   GameEvent,
   LineageDef,
+  MissionDef,
+  MonthlyEventDef,
   NatureDef,
   OriginDef,
   Rarity,
@@ -40,6 +46,9 @@ export const CHAPTER1 = chapter1Json as unknown as ChapterDef;
 export const EXAM_DATA = examJson as unknown as ExamData;
 export const ENEMIES = enemiesJson as unknown as EnemyDef[];
 export const ACTIVITIES = activitiesJson as unknown as ActivityDef[];
+export const MONTHLY_EVENTS = monthlyEventsJson as unknown as MonthlyEventDef[];
+export const MISSIONS = missionsJson as unknown as MissionDef[];
+export const CODES = codesJson as unknown as CodeDef[];
 
 /** Seluruh atribut grimoire yang dapat dipilih pemain (95 atribut: 35 referensi + 60 kanon; Anti-Sihir tidak termasuk). */
 export const SELECTABLE_ATTRIBUTES: AttributeId[] = ATTRIBUTES.map((a) => a.id);
@@ -135,6 +144,20 @@ export function getActivity(id: string): ActivityDef | undefined {
 
 export function getChildhoodEvent(id: string): GameEvent | undefined {
   return CHILDHOOD_EVENTS.find((e) => e.id === id);
+}
+
+export function getMonthlyEvent(id: string): MonthlyEventDef | undefined {
+  return MONTHLY_EVENTS.find((e) => e.id === id);
+}
+
+export function getMission(id: string): MissionDef | undefined {
+  return MISSIONS.find((m) => m.id === id);
+}
+
+/** Cari kode (tidak peka huruf besar/kecil dan spasi tepi). */
+export function getCode(input: string): CodeDef | undefined {
+  const normalized = input.trim().toUpperCase();
+  return CODES.find((c) => c.code === normalized);
 }
 
 /** Cari definisi jurus (termasuk ultimate) berdasarkan id pada atribut tertentu. */

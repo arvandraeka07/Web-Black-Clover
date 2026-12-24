@@ -1,0 +1,228 @@
+[
+  {
+    "id": "pasar-pagi",
+    "judul": "Pasar Pagi di Desa",
+    "teks": "Aroma roti panggang dan sayur segar memenuhi alun-alun. Seorang pedagang tua kewalahan menata dagangan sebelum pembeli ramai.",
+    "bobot": 10,
+    "pilihan": [
+      {
+        "teks": "Bantu menata dagangan",
+        "efek": { "yul": 12, "reputation": 1 },
+        "kebahagiaan": 3,
+        "hasil": "Pedagang tua memberimu beberapa koin dan sepotong roti hangat sebagai ucapan terima kasih.",
+        "jurnal": "Membantu pedagang di pasar pagi; mendapat sedikit Yul dan kehangatan warga."
+      },
+      {
+        "teks": "Beli camilan hangat",
+        "efek": { "yul": -8 },
+        "kebahagiaan": 8,
+        "hasil": "Kamu menikmati camilan hangat sambil menyaksikan warga berlalu-lalang. Suasana desa terasa ramah.",
+        "jurnal": "Menikmati camilan di pasar pagi; suasana hati membaik."
+      }
+    ]
+  },
+  {
+    "id": "latihan-tambahan",
+    "judul": "Latihan Tambahan di Lapangan",
+    "teks": "Beberapa anak dari desa sebelah menantang siapa yang mampu mempertahankan kendali mana paling lama.",
+    "bobot": 10,
+    "pilihan": [
+      {
+        "teks": "Ikut tantangan",
+        "efek": { "magicPower": 1, "exp": 8 },
+        "kebahagiaan": 2,
+        "hasil": "Kamu bertahan sampai akhir dan pulang dengan napas terengah serta rasa bangga.",
+        "jurnal": "Mengikuti tantangan kendali mana; kemampuan sihir sedikit meningkat."
+      },
+      {
+        "teks": "Menonton dari bangku",
+        "efek": { "intelligence": 1, "exp": 4 },
+        "kebahagiaan": 1,
+        "hasil": "Kamu memperhatikan teknik anak-anak lain dan mencatat cara mereka menjaga aliran mana.",
+        "jurnal": "Mengamati latihan anak desa; mendapat pelajaran tentang kendali mana."
+      }
+    ]
+  },
+  {
+    "id": "hujan-deras",
+    "judul": "Hujan Deras Sepanjang Hari",
+    "teks": "Hujan turun tanpa henti. Atap kedai bocor halus dan jalan desa berubah menjadi lumpur.",
+    "bobot": 9,
+    "pilihan": [
+      {
+        "teks": "Istirahat di rumah",
+        "efek": { "hp": 8 },
+        "kebahagiaan": 5,
+        "hasil": "Kamu menghabiskan hari dengan selimut hangat dan mendengarkan suara hujan.",
+        "jurnal": "Beristirahat seharian saat hujan deras; tubuh terasa segar."
+      },
+      {
+        "teks": "Bantu menambal atap kedai",
+        "efek": { "yul": 10, "strength": 1 },
+        "kebahagiaan": -2,
+        "hasil": "Basah kuyup, tetapi kedai kering dan pemiliknya memberimu upah kecil.",
+        "jurnal": "Menambal atap kedai yang bocor saat hujan deras."
+      }
+    ]
+  },
+  {
+    "id": "surat-kapten",
+    "judul": "Surat dari Markas Pasukan",
+    "teks": "Seekor burung membawa gulungan kecil berisi pengumuman latihan gabungan pasukan bulan depan.",
+    "bobot": 8,
+    "pilihan": [
+      {
+        "teks": "Berlatih keras menyambut latihan gabungan",
+        "efek": { "strength": 1, "defense": 1, "exp": 10 },
+        "kebahagiaan": -1,
+        "hasil": "Kamu menghabiskan waktu ekstra di lapangan sampai otot pegal.",
+        "jurnal": "Berlatih keras menyambut latihan gabungan pasukan."
+      },
+      {
+        "teks": "Ajak rekan satu pasukan berdiskusi strategi",
+        "efek": { "intelligence": 1, "reputation": 1, "exp": 8 },
+        "kebahagiaan": 3,
+        "hasil": "Diskusi berjalan hangat; beberapa gagasanmu dicatat oleh rekan.",
+        "jurnal": "Berdiskusi strategi dengan rekan pasukan."
+      }
+    ]
+  },
+  {
+    "id": "anak-hilang",
+    "judul": "Anak Warga Hilang di Hutan",
+    "teks": "Seorang ibu menangis di depan balai desa. Anaknya belum pulang sejak sore, padahal hutan di tepi desa terkenal angker.",
+    "bobot": 8,
+    "pilihan": [
+      {
+        "teks": "Cari sampai ketemu",
+        "efek": { "reputation": 3, "exp": 14, "hp": -4 },
+        "kebahagiaan": 4,
+        "hasil": "Setelah menyusuri jalan setapak, kamu menemukan anak itu di dekat sungai dan mengantarnya pulang. Warga berterima kasih.",
+        "jurnal": "Menemukan anak warga yang tersesat di hutan dan mengantarnya pulang."
+      },
+      {
+        "teks": "Laporkan ke penjaga desa",
+        "efek": { "reputation": 1, "exp": 5 },
+        "kebahagiaan": 0,
+        "hasil": "Penjaga desa segera bergerak. Kamu merasa lega meski tidak ikut mencari.",
+        "jurnal": "Melaporkan anak hilang kepada penjaga desa."
+      }
+    ]
+  },
+  {
+    "id": "festival-panahan",
+    "judul": "Festival Panahan Panen",
+    "teks": "Desa menggelar festival panen tahunan: panahan, tebak-tebakan, dan hadiah kecil dari para tetua.",
+    "bobot": 9,
+    "pilihan": [
+      {
+        "teks": "Ikut lomba panahan",
+        "efek": { "luck": 1, "reputation": 1, "exp": 6 },
+        "clovers": 15,
+        "kebahagiaan": 6,
+        "hasil": "Panahmu menancap di papan hadiah! Tetua menyerahkan sekantong Clover perak dan sorak sorai warga.",
+        "jurnal": "Memenangkan hadiah kecil di festival panahan panen; mendapat Clover perak."
+      },
+      {
+        "teks": "Tonton sambil menjual kue",
+        "efek": { "yul": 14, "intelligence": 1 },
+        "kebahagiaan": 3,
+        "hasil": "Kue buatanmu laku keras di tengah kerumunan festival.",
+        "jurnal": "Berjualan kue di festival panahan; mendapat Yul."
+      }
+    ]
+  },
+  {
+    "id": "mimpi-aneh",
+    "judul": "Mimpi Aneh tentang Grimoire",
+    "teks": "Semalam kamu bermimpi membuka grimoire yang halamannya berputar seperti pusaran. Suaranya masih terngiang pagi ini.",
+    "bobot": 7,
+    "pilihan": [
+      {
+        "teks": "Catat mimpinya di jurnalmu",
+        "efek": { "intelligence": 1, "maxMana": 1 },
+        "kebahagiaan": 2,
+        "hasil": "Menuliskan mimpi membuat beberapa bagian samarnya terlihat masuk akal.",
+        "jurnal": "Mencatat mimpi aneh tentang grimoire; aliran mana terasa lebih jernih."
+      },
+      {
+        "teks": "Lupakan saja dan sarapan",
+        "efek": { "hp": 5, "exp": 4 },
+        "kebahagiaan": 3,
+        "hasil": "Kamu memilih menikmati sarapan hangat. Mimpinya pudar dengan sendirinya.",
+        "jurnal": "Mengabaikan mimpi aneh dan menikmati pagi yang tenang."
+      }
+    ]
+  },
+  {
+    "id": "teman-masa-kecil",
+    "judul": "Rekan Masa Kecil Berkunjung",
+    "teks": "Seorang teman lama dari kampung datang berkunjung. Ia sekarang belajar di akademi lain dan membawa banyak cerita.",
+    "bobot": 8,
+    "minAge": 16,
+    "pilihan": [
+      {
+        "teks": "Tukar cerita sampai malam",
+        "efek": { "intelligence": 1, "reputation": 1 },
+        "kebahagiaan": 7,
+        "hasil": "Kalian tertawa mengenang masa kecil dan saling berbagi impian.",
+        "jurnal": "Bertukar cerita dengan rekan masa kecil yang berkunjung."
+      },
+      {
+        "teks": "Ajak berlatih duel ringan",
+        "efek": { "strength": 1, "magicPower": 1, "exp": 12 },
+        "kebahagiaan": 3,
+        "hasil": "Duel berakhir seri; kalian sama-sama terengah dan tertawa.",
+        "jurnal": "Berduel ringan dengan rekan masa kecil."
+      }
+    ]
+  },
+  {
+    "id": "pasar-malam",
+    "judul": "Pasar Malam Keliling",
+    "teks": "Kelompok pedagang keliling mendirikan tenda di alun-alun. Lampu-lampunya berwarna-warni.",
+    "bobot": 8,
+    "minAge": 15,
+    "pilihan": [
+      {
+        "teks": "Beli tiket permainan sulap",
+        "efek": { "yul": -10 },
+        "spins": 1,
+        "kebahagiaan": 5,
+        "hasil": "Penjual tiket mengiming-imingi hadiah. Sebuah koin Putaran Takdir kecil jatuh di telapak tanganmu!",
+        "jurnal": "Mendapat Putaran Takdir dari permainan sulap di pasar malam."
+      },
+      {
+        "teks": "Jajan dan pulang",
+        "efek": { "yul": -6 },
+        "kebahagiaan": 6,
+        "hasil": "Kamu mencoba beberapa jajanan dan tersenyum sepanjang jalan pulang.",
+        "jurnal": "Menikmati jajanan pasar malam."
+      }
+    ]
+  },
+  {
+    "id": "utusan-kerajaan",
+    "judul": "Utusan dari Istana",
+    "teks": "Seorang utusan berpakaian rapi bertanya kepada warga tentang penyihir muda yang gigih. Matanya berhenti pada dirimu.",
+    "bobot": 6,
+    "minAge": 16,
+    "pilihan": [
+      {
+        "teks": "Tunjukkan kemampuanmu",
+        "efek": { "reputation": 3, "exp": 15, "mana": -5 },
+        "kebahagiaan": 2,
+        "hasil": "Utusan mencatat namamu di buku kecilnya dengan anggukan puas.",
+        "jurnal": "Menunjukkan kemampuan di depan utusan Kerajaan Clover."
+      },
+      {
+        "teks": "Berikan hormat dan tanya kabar istana",
+        "efek": { "reputation": 1, "intelligence": 1 },
+        "kebahagiaan": 1,
+        "clovers": 10,
+        "hasil": "Utusan terkesan dengan sopan santunmu dan memberi Pin Clover sebagai tanda kenal.",
+        "jurnal": "Menyambut utusan istana dengan hormat; mendapat Pin Clover."
+      }
+    ]
+  }
+]
