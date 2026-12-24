@@ -572,7 +572,7 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
       </div>
 
       {/* Bilah aksi bawah */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-amethyst/50 bg-night/90 backdrop-blur-md safe-bottom">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-amethyst/50 bg-night/95 safe-bottom">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-3 px-4 pt-3 sm:px-6">
           <div className="min-w-0 flex-1">
             {(attempted || name.length > 0) && error ? (

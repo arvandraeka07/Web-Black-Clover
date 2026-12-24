@@ -3,7 +3,7 @@ import type { PanelKey } from './components/Sidebar';
 import { Sidebar } from './components/Sidebar';
 import { TopBar } from './components/TopBar';
 import { ProfileCard } from './components/ProfileCard';
-import { RailProfile } from './components/RailProfile';
+import { PlayerCard, RightRail } from './components/RailProfile';
 import { WorldFeed } from './components/WorldFeed';
 import { MobileNav } from './components/MobileNav';
 import { HubPanelModal } from './components/HubPanels';
@@ -129,16 +129,13 @@ export default function App() {
         showHint={settings.showHints}
       />
 
-      <div className="mx-auto flex w-full max-w-[1640px] items-start gap-3 px-3 py-3 sm:px-4">
-        {/* Rail kiri desktop: profil + navigasi */}
+      <div className="mx-auto flex w-full max-w-[1640px] items-start gap-3 px-2 py-2.5 sm:px-3">
+        {/* Rail kiri desktop: merek + navigasi datar */}
         <aside
-          className="sticky top-[64px] hidden max-h-[calc(100vh-5rem)] w-[232px] shrink-0 flex-col gap-3 overflow-y-auto pb-6 lg:flex"
+          className="sticky top-[56px] hidden max-h-[calc(100vh-4.25rem)] w-[204px] shrink-0 flex-col overflow-y-auto pb-6 [scrollbar-width:none] lg:flex [&::-webkit-scrollbar]:hidden"
           aria-label="Navigasi samping"
         >
-          <RailProfile state={state} onOpenCharacter={() => setPanel('character')} />
-          <div className="panel p-2">
-            <Sidebar active={activeNav} onSelect={onSelect} />
-          </div>
+          <Sidebar active={activeNav} onSelect={onSelect} />
         </aside>
 
         {/* Area tengah */}
@@ -150,8 +147,14 @@ export default function App() {
           )}
         </main>
 
-        {/* Kolom kanan desktop: Kisah Anda */}
-        <div className="sticky top-[64px] hidden max-h-[calc(100vh-5rem)] w-[296px] shrink-0 overflow-y-auto pb-6 xl:block">
+        {/* Kolom kanan desktop: Akhiri Bulan, kartu karakter, kronik */}
+        <div className="sticky top-[56px] hidden max-h-[calc(100vh-4.25rem)] w-[292px] shrink-0 flex-col gap-2.5 overflow-y-auto pb-6 [scrollbar-width:none] xl:flex [&::-webkit-scrollbar]:hidden">
+          <RightRail
+            state={state}
+            onOpenActions={() => setPanel('actions')}
+            onOpenCharacter={() => setPanel('character')}
+            onOpenSquad={() => setPanel('squad')}
+          />
           <WorldFeed state={state} onOpenJournal={() => setModal('journal')} />
         </div>
       </div>
@@ -169,7 +172,7 @@ export default function App() {
       {/* Drawer navigasi */}
       {navOpen && (
         <div className="fixed inset-0 z-50 lg:hidden" role="presentation">
-          <div className="absolute inset-0 bg-night/80 backdrop-blur-sm" onClick={() => setNavOpen(false)} />
+          <div className="absolute inset-0 bg-black/80" onClick={() => setNavOpen(false)} />
           <div
             className="anim-rise absolute inset-y-0 left-0 flex w-[290px] max-w-[86vw] flex-col gap-3 overflow-y-auto border-r border-amethyst/50 bg-abyss/95 p-3 shadow-2xl"
             role="dialog"
@@ -185,15 +188,15 @@ export default function App() {
                 <Icon name="close" size={18} />
               </button>
             </div>
-            <RailProfile
+            <PlayerCard
               state={state}
               onOpenCharacter={() => {
                 setPanel('character');
                 setNavOpen(false);
               }}
             />
-            <div className="panel p-2">
-              <Sidebar active={activeNav} onSelect={onSelect} onNavigate={() => setNavOpen(false)} />
+            <div className="panel p-1.5">
+              <Sidebar active={activeNav} onSelect={onSelect} onNavigate={() => setNavOpen(false)} brand={false} />
             </div>
           </div>
         </div>
@@ -202,7 +205,7 @@ export default function App() {
       {/* Drawer profil (semua ukuran saat dipanggil dari bilah atas) */}
       {profileOpen && (
         <div className="fixed inset-0 z-50" role="presentation">
-          <div className="absolute inset-0 bg-night/80 backdrop-blur-sm" onClick={() => setProfileOpen(false)} />
+          <div className="absolute inset-0 bg-black/80" onClick={() => setProfileOpen(false)} />
           <div
             className="anim-rise absolute inset-y-0 right-0 w-[330px] max-w-[92vw] overflow-y-auto p-3"
             role="dialog"

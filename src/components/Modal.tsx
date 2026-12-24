@@ -73,17 +73,17 @@ export function Modal({ title, subtitle, icon, onClose, children, footer, size =
   }, [onClose, inline]);
 
   const header = (
-    <div className="flex items-start gap-3 border-b border-amethyst/40 bg-gradient-to-r from-grape/50 via-transparent to-transparent px-5 py-4">
+    <div className="flex items-start gap-2.5 border-b-2 border-magenta/60 bg-[#0a1512] px-4 py-3">
       {icon && (
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-magenta/35 bg-magenta/10 text-magenta">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[3px] border border-magenta/70 bg-night/70 text-magenta">
           <Icon name={icon} size={20} />
         </span>
       )}
       <div className="min-w-0 flex-1">
-        <h2 id={titleId} className="font-display text-2xl leading-tight text-gold">
+        <h2 id={titleId} className="font-display text-[22px] font-bold leading-tight text-silver">
           {title}
         </h2>
-        {subtitle && <p className="mt-0.5 text-sm text-steel">{subtitle}</p>}
+        {subtitle && <p className="mt-0.5 text-[11px] leading-snug text-steel">{subtitle}</p>}
       </div>
       <button
         type="button"
@@ -113,7 +113,7 @@ export function Modal({ title, subtitle, icon, onClose, children, footer, size =
 
   return (
     <div
-      className="anim-fade fixed inset-0 z-50 flex items-end justify-center bg-night/80 backdrop-blur-sm sm:items-center sm:p-4"
+      className="anim-fade fixed inset-0 z-50 flex items-end justify-center bg-black/80 sm:items-center sm:p-4"
       onClick={onClose}
       role="presentation"
     >

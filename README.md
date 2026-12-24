@@ -129,4 +129,5 @@ dan belum diuji ada di **[DOKUMENTASI-TAHAP-1.md](./DOKUMENTASI-TAHAP-1.md)**.
   Menu yang belum tersedia — Equipment, Career, Kingdom, Market — tetap terkunci dengan ikon gembok dan tidak bisa diklik. Grimoire
   bentuk iblis/“True Magic” dan Anti-Sihir hanya tampil sebagai catatan ensiklopedia (tidak dapat dimainkan).
 - Tidak ada backend, akun, iklan, atau transaksi uang nyata. Semua ekonomi memakai Yul dalam game.
-- Font judul UnifrakturCook dan font isi Inter dimuat dari Google Fonts; tanpa internet game tetap berjalan memakai font cadangan.
+- Font judul Pixelify Sans dan font isi Inter dimuat dari Google Fonts; tanpa internet game tetap berjalan memakai font cadangan.
+- Ikon piksel memakai set open-source **Pixelarticons** (MIT, © Gerrit Halfmann) lewat paket npm `pixelarticons`.

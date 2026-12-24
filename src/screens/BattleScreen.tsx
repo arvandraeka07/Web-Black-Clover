@@ -61,7 +61,7 @@ function FighterPanel({
       )}
 
       {/* Kartu nama tempur */}
-      <div className="w-full max-w-[260px] rounded-xl border border-amethyst/60 bg-night/85 p-2.5 backdrop-blur-sm" style={{ borderColor: `${accent}66` }}>
+      <div className="w-full max-w-[260px] rounded-[3px] border border-amethyst/60 bg-night/90 p-2.5" style={{ borderColor: `${accent}66` }}>
         <div className="flex items-center gap-2">
           {side === 'player' ? (
             <>
@@ -217,7 +217,7 @@ export function BattleScreen() {
 
         {/* Banner hasil */}
         {!ongoing && (
-          <div className="anim-fade absolute inset-0 z-30 flex items-center justify-center bg-night/80 p-4 backdrop-blur-sm">
+          <div className="anim-fade absolute inset-0 z-30 flex items-center justify-center bg-black/85 p-4">
             <div className="panel-gold anim-rise w-full max-w-md p-5 text-center">
               <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-gold/50 bg-gold/15 text-gold">
                 <Icon name={battle.status === 'won' ? 'star' : battle.status === 'fled' ? 'flag' : 'shield'} size={26} />

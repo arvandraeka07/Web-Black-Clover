@@ -19,7 +19,7 @@ const ITEMS: { key: NavKey | 'menu'; label: string; icon: IconName }[] = [
 export function MobileNav({ active, onSelect, onOpenMenu }: MobileNavProps) {
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-amethyst/60 bg-abyss/95 backdrop-blur-md lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-amethyst/60 bg-abyss/95 lg:hidden"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       aria-label="Navigasi bawah"
     >

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { PIXEL_ICONS } from './pixelIcons';
 
 export type IconName =
   | 'clover'
@@ -60,7 +61,9 @@ export type IconName =
   | 'scales'
   | 'sun'
   | 'orbit'
-  | 'link';
+  | 'link'
+  | 'sword'
+  | 'food';
 
 const PATHS: Record<IconName, ReactNode> = {
   clover: (
@@ -396,6 +399,8 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="M7 11 5 13a3.5 3.5 0 0 0 5 5l2-2M17 13l2-2a3.5 3.5 0 0 0-5-5l-2 2" />
     </>
   ),
+  sword: <path d="M12 3v15M8 18h8M9 6h6" />,
+  food: <path d="M4 11h16a8 8 0 0 1-16 0ZM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4" />,
 };
 
 export interface IconProps {
@@ -406,7 +411,11 @@ export interface IconProps {
   filled?: boolean;
 }
 
-export function Icon({ name, size = 18, className, strokeWidth = 1.8, filled = false }: IconProps) {
+export function Icon({ name, size = 18, className, strokeWidth = 2, filled = false }: IconProps) {
+  const Pixel = PIXEL_ICONS[name];
+  if (Pixel) {
+    return <Pixel width={size} height={size} className={className} aria-hidden="true" focusable="false" />;
+  }
   return (
     <svg
       viewBox="0 0 24 24"

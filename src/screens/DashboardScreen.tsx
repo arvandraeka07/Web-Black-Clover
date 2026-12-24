@@ -67,9 +67,11 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
   return (
     <div className="space-y-4">
       {/* Banner pahlawan */}
-      <section className="relative overflow-hidden rounded-2xl border border-amethyst/60">
-        <FantasyWorld kind="life" className="absolute inset-0 opacity-70" />
-        <div className="absolute inset-0 bg-gradient-to-t from-night via-night/65 to-night/20" aria-hidden="true" />
+      <section className="relative overflow-hidden rounded-[4px] border-2 border-magenta/60">
+        <div className="absolute inset-0 opacity-80" aria-hidden="true">
+          <FantasyWorld kind="life" />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-night via-night/80 to-night/45" aria-hidden="true" />
         <div className="relative z-10 flex flex-col gap-4 p-4 sm:flex-row sm:items-end sm:p-5">
           <div className="relative w-[104px] shrink-0 drop-shadow-[0_14px_18px_rgba(0,0,0,0.65)]">
             <PixelPortrait appearance={c.appearance} attribute={c.attribute} label={`Potret ${c.name}`} />

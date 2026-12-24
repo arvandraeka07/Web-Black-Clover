@@ -1,4 +1,5 @@
 import { Icon, type IconName } from './Icon';
+import { Logo } from './Logo';
 
 export type PanelKey =
   | 'character'
@@ -27,7 +28,7 @@ interface NavEntry {
 
 const SECTIONS: { title: string; items: NavEntry[] }[] = [
   {
-    title: 'Kehidupan',
+    title: 'Hidup Anda',
     items: [
       { key: 'life', label: 'Life', icon: 'home', stage: 1 },
       { key: 'actions', label: 'Actions', icon: 'bolt', stage: 1 },
@@ -44,7 +45,7 @@ const SECTIONS: { title: string; items: NavEntry[] }[] = [
     ],
   },
   {
-    title: 'Dunia',
+    title: 'Orang & Tempat',
     items: [
       { key: 'squad', label: 'Squad', icon: 'flag', stage: 1 },
       { key: 'relationships', label: 'Relationships', icon: 'heart', stage: 1 },
@@ -55,12 +56,15 @@ const SECTIONS: { title: string; items: NavEntry[] }[] = [
     ],
   },
   {
-    title: 'Catatan',
+    title: 'Kisah Anda',
     items: [
       { key: 'journal', label: 'Journal', icon: 'parchment', stage: 1 },
       { key: 'goals', label: 'Goals', icon: 'target', stage: 1 },
-      { key: 'settings', label: 'Settings', icon: 'settings', stage: 1 },
     ],
+  },
+  {
+    title: 'Permainan',
+    items: [{ key: 'settings', label: 'Settings', icon: 'settings', stage: 1 }],
   },
 ];
 
@@ -69,44 +73,67 @@ export interface SidebarProps {
   onSelect: (key: PanelKey | 'life') => void;
   className?: string;
   onNavigate?: () => void;
+  /** Tampilkan blok merek di puncak sidebar (rail desktop). */
+  brand?: boolean;
 }
 
-/** Navigasi samping ala RPG. Menu tahap lanjut ditandai kunci (tidak bisa diklik). */
-export function Sidebar({ active, onSelect, className, onNavigate }: SidebarProps) {
+/** Navigasi samping ala BitGrimoire: daftar datar berkelompok, menu tahap lanjut terkunci. */
+export function Sidebar({ active, onSelect, className, onNavigate, brand = true }: SidebarProps) {
   return (
-    <nav className={`flex flex-col gap-4 ${className ?? ''}`} aria-label="Navigasi utama permainan">
-      {SECTIONS.map((section) => (
-        <div key={section.title}>
-          <p className="section-label mb-1.5 px-3">{section.title}</p>
-          <ul className="space-y-0.5">
-            {section.items.map((item) => {
-              const locked = item.stage > 1;
-              return (
-                <li key={item.key}>
-                  <button
-                    type="button"
-                    className={`nav-item ${active === item.key ? 'nav-item-active' : ''}`}
-                    onClick={() => {
-                      onSelect(item.key);
-                      onNavigate?.();
-                    }}
-                    disabled={locked}
-                    title={locked ? `${item.label} tersedia pada tahap berikutnya` : item.label}
-                  >
-                    <Icon name={item.icon} size={16} className={locked ? 'opacity-60' : active === item.key ? 'text-magenta' : 'text-steel'} />
-                    <span className="flex-1 truncate">{item.label}</span>
-                    {locked && <Icon name="lock" size={12} className="opacity-55" />}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+    <nav className={`flex flex-col ${className ?? ''}`} aria-label="Navigasi utama permainan">
+      {brand && (
+        <div className="mb-2 border-b border-amethyst pb-2">
+          <div className="flex items-center gap-2">
+            <Logo size={30} className="shrink-0 border border-magenta/70" />
+            <div className="min-w-0 leading-none">
+              <p className="truncate font-display text-[19px] font-bold tracking-wide text-silver">KITAB TAKDIRKU</p>
+              <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-magenta">Clover Kingdom · v0.1</p>
+            </div>
+          </div>
+          <div className="mt-2 flex gap-1" aria-hidden="true">
+            <span className="h-1.5 w-5 bg-magenta" />
+            <span className="h-1.5 w-2 bg-gold" />
+            <span className="h-1.5 w-2 bg-amethyst" />
+            <span className="h-1.5 w-2 bg-amethyst" />
+          </div>
         </div>
-      ))}
-      <p className="mt-auto px-3 text-[10px] leading-relaxed text-steel/70">
-        Actions (kalender bulanan) aktif di dasbor. Menu bertanda kunci — Equipment, Career, Kingdom, Market — hadir di tahap
-        berikutnya.
-      </p>
+      )}
+      <div className="flex flex-col gap-3">
+        {SECTIONS.map((section) => (
+          <div key={section.title}>
+            <p className="mb-1 px-1.5 font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-magenta/90">
+              {section.title}
+            </p>
+            <ul className="space-y-px">
+              {section.items.map((item) => {
+                const locked = item.stage > 1;
+                return (
+                  <li key={item.key}>
+                    <button
+                      type="button"
+                      className={`nav-item ${active === item.key ? 'nav-item-active' : ''}`}
+                      onClick={() => {
+                        onSelect(item.key);
+                        onNavigate?.();
+                      }}
+                      disabled={locked}
+                      title={locked ? `${item.label} tersedia pada tahap berikutnya` : item.label}
+                    >
+                      <Icon
+                        name={item.icon}
+                        size={14}
+                        className={locked ? 'opacity-50' : active === item.key ? 'text-magenta' : 'text-steel'}
+                      />
+                      <span className="flex-1 truncate">{item.label}</span>
+                      {locked && <Icon name="lock" size={11} className="opacity-50" />}
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
     </nav>
   );
 }

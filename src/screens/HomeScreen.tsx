@@ -1,11 +1,11 @@
-import { useState, type CSSProperties } from 'react';
+import { useState } from 'react';
 import { HOME_HINT } from '../game/hints';
 import { slotSummary } from '../game/labels';
 import { useGame } from '../state/GameContext';
+import { FantasyWorld } from '../art/FantasyWorld';
 import { Icon } from '../components/Icon';
 import { Logo } from '../components/Logo';
 import { Modal } from '../components/Modal';
-import { SceneBackground } from '../components/SceneBackground';
 import { SaveModal } from '../components/SaveModal';
 import { SettingsModal } from '../components/SettingsModal';
 import { HintModal } from '../components/HintModal';
@@ -13,16 +13,6 @@ import { HintModal } from '../components/HintModal';
 export interface HomeScreenProps {
   onNewGame: () => void;
 }
-
-const EMBERS: CSSProperties[] = [
-  { left: '8%', animationDelay: '0s', animationDuration: '13s', '--drift': '36px' } as CSSProperties,
-  { left: '22%', animationDelay: '3.5s', animationDuration: '16s', '--drift': '-24px' } as CSSProperties,
-  { left: '38%', animationDelay: '7s', animationDuration: '12s', '--drift': '18px' } as CSSProperties,
-  { left: '55%', animationDelay: '1.5s', animationDuration: '15s', '--drift': '-40px' } as CSSProperties,
-  { left: '70%', animationDelay: '5s', animationDuration: '11s', '--drift': '30px' } as CSSProperties,
-  { left: '84%', animationDelay: '9s', animationDuration: '17s', '--drift': '-16px' } as CSSProperties,
-  { left: '93%', animationDelay: '2.5s', animationDuration: '14s', '--drift': '22px' } as CSSProperties,
-];
 
 type HomeModal = null | 'load' | 'settings' | 'credits' | 'hint' | 'confirm-new';
 
@@ -45,12 +35,10 @@ export function HomeScreen({ onNewGame }: HomeScreenProps) {
 
   return (
     <div className="relative min-h-screen overflow-hidden">
-      <SceneBackground variant="home" accent="#ff2e88" />
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-        {EMBERS.map((style, i) => (
-          <span key={i} className="ember" style={style} />
-        ))}
+      <div className="absolute inset-0" aria-hidden="true">
+        <FantasyWorld kind="home" />
       </div>
+      <div className="absolute inset-0 bg-gradient-to-r from-night/90 via-night/55 to-night/30" aria-hidden="true" />
 
       <main className="relative z-10 mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 pb-10 pt-6 sm:px-6">
         <header className="flex items-center justify-between gap-3">
@@ -116,7 +104,6 @@ export function HomeScreen({ onNewGame }: HomeScreenProps) {
 
           {/* Menu utama */}
           <div className="panel anim-rise relative overflow-hidden p-4 sm:p-5" style={{ animationDelay: '120ms' }}>
-            <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-magenta/20 blur-3xl" aria-hidden="true" />
             <p className="section-label mb-3">Menu Utama</p>
 
             <div className="space-y-2.5">
@@ -173,7 +160,7 @@ export function HomeScreen({ onNewGame }: HomeScreenProps) {
               </button>
 
               <div
-                className="flex w-full items-center gap-3 rounded-xl border border-dashed border-amethyst/50 bg-night/40 px-3.5 py-3 opacity-70"
+                className="flex w-full items-center gap-3 rounded-[3px] border border-dashed border-amethyst bg-night/40 px-3.5 py-3 opacity-70"
                 aria-disabled="true"
                 title="Sandbox tersedia pada tahap pengembangan berikutnya"
               >
@@ -186,7 +173,7 @@ export function HomeScreen({ onNewGame }: HomeScreenProps) {
             </div>
 
             {error && (
-              <p role="alert" className="mt-3 flex items-start gap-2 rounded-xl border border-blood/60 bg-blood/20 px-3 py-2 text-xs text-rose">
+              <p role="alert" className="mt-3 flex items-start gap-2 rounded-[3px] border border-blood/60 bg-blood/20 px-3 py-2 text-xs text-rose">
                 <Icon name="alert" size={14} className="mt-0.5 shrink-0" /> {error}
               </p>
             )}
@@ -222,7 +209,8 @@ export function HomeScreen({ onNewGame }: HomeScreenProps) {
               dan efek suara dibuat orisinal di dalam kode.
             </p>
             <ul className="list-inside list-disc space-y-1 text-steel">
-              <li>Font judul: UnifrakturCook · font isi: Inter (Google Fonts, lisensi terbuka).</li>
+              <li>Font judul: Pixelify Sans · font isi: Inter (Google Fonts, lisensi terbuka).</li>
+              <li>Ikon piksel: Pixelarticons (MIT, © Gerrit Halfmann).</li>
               <li>Teknologi: React, TypeScript, Vite, Tailwind CSS, Vitest.</li>
               <li>Efek suara: disintesis langsung dengan Web Audio API.</li>
               <li>Data game: berkas JSON bertipe di <code className="text-gold">src/data</code>.</li>

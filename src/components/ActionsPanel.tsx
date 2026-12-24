@@ -31,8 +31,8 @@ function ApPips({ ap, apMax }: { ap: number; apMax: number }) {
       {Array.from({ length: apMax }, (_, i) => (
         <span
           key={i}
-          className={`h-2.5 w-2.5 rounded-full border transition-colors ${
-            i < ap ? 'border-magenta bg-magenta shadow-[0_0_8px_rgba(116,224,196,0.7)]' : 'border-amethyst bg-abyss'
+          className={`h-2.5 w-2.5 rounded-[2px] border-2 transition-colors ${
+            i < ap ? 'border-magenta bg-magenta' : 'border-amethyst bg-abyss'
           }`}
         />
       ))}
@@ -55,23 +55,23 @@ function ActivityCard({ def, locked, onPick }: { def: ActivityDef; locked: strin
       aria-label={`${def.name}. Hadiah: ${rewards.join(', ')}. Biaya 1 AP.`}
     >
       <span className="flex items-start gap-2.5">
-        <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl border ${CATEGORY_TINT[def.category]}`}>
-          <Icon name={(def.icon as IconName) ?? 'bolt'} size={18} />
+        <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-[3px] border-2 ${CATEGORY_TINT[def.category]}`}>
+          <Icon name={(def.icon as IconName) ?? 'bolt'} size={22} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm font-bold text-silver">{def.name}</span>
-          <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-wider text-magenta">
+          <span className="block text-[13px] font-bold leading-tight text-silver">{def.name}</span>
+          <span className="mt-0.5 block text-[9px] font-bold uppercase tracking-[0.12em] text-steel">
             {ACTIVITY_CATEGORY_LABELS[def.category]}
           </span>
         </span>
-        <span className="chip shrink-0 !px-2 !py-0.5 !text-[10px] !text-magenta">
-          <Icon name="bolt" size={10} /> 1 AP
+        <span className="pixel-pill shrink-0 border-gold/70 bg-gold/10 text-gold">
+          <Icon name="bolt" size={10} /> 1
         </span>
       </span>
       <span className="block text-[11px] leading-relaxed text-steel">{def.description}</span>
       <span className="mt-auto flex flex-wrap gap-1 pt-1">
         {rewards.map((r) => (
-          <span key={r} className="rounded-md border border-magenta/30 bg-magenta/10 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-rose">
+          <span key={r} className="pixel-pill border-magenta/50 bg-magenta/10 text-rose">
             {r}
           </span>
         ))}
@@ -128,7 +128,7 @@ export function ActionsPanel() {
   return (
     <div className="space-y-4">
       {/* Kalender & AP */}
-      <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-magenta/25 bg-abyss/70 px-4 py-3">
+      <section className="flex flex-wrap items-center justify-between gap-3 rounded-[4px] border-2 border-magenta/60 bg-abyss/90 px-4 py-3">
         <div>
           <p className="section-label">Kalender Takdir</p>
           <p className="mt-0.5 font-display text-2xl leading-none text-gold">{calendarLabel(actions)}</p>
@@ -150,11 +150,7 @@ export function ActionsPanel() {
             type="button"
             role="tab"
             aria-selected={filter === f.key}
-            className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors ${
-              filter === f.key
-                ? 'border-magenta/70 bg-grape/70 text-white'
-                : 'border-amethyst/50 bg-abyss/50 text-steel hover:border-magenta/40 hover:text-silver'
-            }`}
+            className={`pixel-tab ${filter === f.key ? 'pixel-tab-active' : ''}`}
             onClick={() => {
               setFilter(f.key);
               play('click');
@@ -177,7 +173,7 @@ export function ActionsPanel() {
       </div>
 
       {!inLife && (
-        <p className="rounded-xl border border-gold/35 bg-gold/10 px-3 py-2 text-[11px] leading-relaxed text-gold">
+        <p className="rounded-[3px] border border-gold/60 bg-gold/10 px-3 py-2 text-[11px] leading-relaxed text-gold">
           <Icon name="info" size={12} className="me-1 inline" />
           Selesaikan dulu tahap masa kecil, grimoire, cerita, ujian, dan pilihan pasukan. Actions akan otomatis aktif saat kamu
           tiba di dasbor.
@@ -187,7 +183,7 @@ export function ActionsPanel() {
       {/* Toast hasil */}
       <div aria-live="polite" className="min-h-[1.25rem]">
         {toast && (
-          <p className="anim-rise rounded-xl border border-magenta/45 bg-grape/70 px-3 py-2 text-xs font-semibold text-rose shadow-glow">
+          <p className="anim-rise rounded-[3px] border-2 border-magenta/70 bg-grape px-3 py-2 text-xs font-semibold text-rose">
             <Icon name="check" size={13} className="me-1 inline text-magenta" />
             {toast}
           </p>
@@ -195,7 +191,7 @@ export function ActionsPanel() {
       </div>
 
       {/* Akhiri bulan */}
-      <footer className="flex flex-col gap-2 rounded-xl border border-amethyst/50 bg-abyss/60 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+      <footer className="flex flex-col gap-2 rounded-[4px] border border-amethyst bg-abyss/90 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="text-[11px] leading-relaxed text-steel">
           <p className="font-semibold text-silver">Akhiri Bulan</p>
           <p>

@@ -37,7 +37,22 @@ export function currentLocation(state: GameState): string {
   }
 }
 
-/** Bilah atas: logo, jam dunia (kalender & usia), AP, Yul, Mana, dan pintasan. */
+function Pip({ icon, value, max, color }: { icon: 'bolt' | 'sparkles'; value: number; max: number; color: string }) {
+  const pct = max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0;
+  return (
+    <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-silver">
+      <Icon name={icon} size={12} className="shrink-0 text-magenta" />
+      <span className="h-[6px] w-14 overflow-hidden rounded-[1px] border border-amethyst bg-black/70 sm:w-20">
+        <span className="block h-full" style={{ width: `${pct}%`, backgroundColor: color }} />
+      </span>
+      <span className="tabular-nums">
+        {Math.round(value)}/{Math.round(max)}
+      </span>
+    </span>
+  );
+}
+
+/** Bilah atas ala BitGrimoire: lambang, nama & lokasi, pip AP/Mana, kalender, Yul, dan pintasan. */
 export function TopBar({
   state,
   onToggleNav,
@@ -51,89 +66,88 @@ export function TopBar({
   const { character } = state;
   const inLife = state.phase === 'dashboard';
   const { year, month, ap, apMax } = state.actions;
+  const name = character.name || 'Tanpa Nama';
   return (
-    <header className="sticky top-0 z-30 border-b border-amethyst/60 bg-night/90 backdrop-blur-md">
-      <div className="flex items-center gap-2 px-3 py-2 sm:px-4">
+    <header className="sticky top-0 z-30 border-b-2 border-magenta/70 bg-[#07100c]/95">
+      <div className="mx-auto flex w-full max-w-[1640px] items-center gap-2 px-2 py-1.5 sm:px-3">
         <button type="button" className="btn-icon lg:hidden" onClick={onToggleNav} aria-label="Buka menu navigasi">
-          <Icon name="menu" size={18} />
+          <Icon name="menu" size={16} />
         </button>
 
-        <div className="flex min-w-0 items-center gap-2">
-          <Logo size={34} className="shrink-0" />
-          <div className="hidden min-w-0 leading-tight md:block">
-            <p className="truncate text-sm font-bold text-silver">Kitab Takdirku</p>
-            <p className="flex items-center gap-1 truncate text-[11px] text-steel">
-              <Icon name="compass" size={11} />
-              Kerajaan Clover · {currentLocation(state)}
-            </p>
-          </div>
+        <Logo size={36} className="shrink-0 border border-magenta/70" />
+        <div className="hidden min-w-0 leading-tight sm:block">
+          <p className="truncate font-display text-[15px] font-semibold leading-none text-silver">{name}</p>
+          <p className="mt-0.5 truncate text-[10px] text-steel">
+            Kerajaan Clover · <span className="text-magenta">{currentLocation(state)}</span>
+          </p>
         </div>
 
-        {/* Jam dunia */}
-        <div className="ms-2 flex min-w-0 items-center gap-2">
+        {/* Pip AP & Mana */}
+        <div className="ms-2 hidden flex-col gap-1 md:flex">
+          <Pip icon="bolt" value={ap} max={apMax} color="#43d69b" />
+          <Pip icon="sparkles" value={character.stats.mana} max={character.stats.maxMana} color="#e06aa0" />
+        </div>
+
+        <div className="ms-auto flex min-w-0 items-center gap-1.5">
           {inLife ? (
             <button
               type="button"
-              className="chip !border-magenta/45 !bg-grape/60 !text-rose"
+              className="pixel-pill border-gold/80 bg-gold/10 px-2 py-1 text-[11px] text-gold"
               onClick={onOpenJournal}
               title="Kalender takdir — buka jurnal"
             >
-              <Icon name="clock" size={13} className="text-magenta" />
+              <Icon name="clock" size={12} />
               <span className="truncate tabular-nums">
                 Tahun {year} · Bulan {month}
               </span>
-              <span className="hidden text-steel sm:inline">· Usia {character.age}</span>
             </button>
           ) : (
-            <span className="chip" title={`${character.name || 'Karakter'} — usia`}>
-              <Icon name="clock" size={13} className="text-magenta" />
-              {character.name || 'Tanpa Nama'} · Usia {character.age}
+            <span className="pixel-pill border-gold/80 bg-gold/10 px-2 py-1 text-[11px] text-gold">
+              <Icon name="clock" size={12} />
+              {name} · Usia {character.age}
             </span>
           )}
-        </div>
 
-        <div className="ms-auto flex items-center gap-1.5">
+          <span className="pixel-pill border-gold/70 bg-gold/10 px-2 py-1 text-[11px] text-gold" title="Yul — mata uang dalam game">
+            <Icon name="coin" size={12} />
+            <span className="tabular-nums">{character.stats.yul}</span>
+          </span>
+
+          <span className="pixel-pill hidden border-magenta/70 bg-magenta/10 px-2 py-1 text-[11px] text-rose lg:inline-flex" title="Usia dalam angka Romawi">
+            <Icon name="user" size={12} />
+            Usia {toRoman(character.age)}
+          </span>
+
           {inLife && (
             <span
-              className={`chip !border-magenta/40 ${ap > 0 ? '!bg-magenta/10 !text-rose' : '!border-amethyst/60 !text-steel'}`}
-              title="Poin aksi bulan ini — habiskan di Actions, isi ulang lewat Akhiri Bulan"
+              className={`pixel-pill px-2 py-1 text-[11px] md:hidden ${
+                ap > 0 ? 'border-magenta/80 bg-magenta/10 text-rose' : 'border-amethyst bg-abyss text-steel'
+              }`}
+              title="Poin aksi bulan ini"
             >
-              <Icon name="bolt" size={12} className="text-magenta" />
+              <Icon name="bolt" size={12} />
               <span className="tabular-nums">
-                AP {ap}/{apMax}
+                {ap}/{apMax}
               </span>
             </span>
           )}
-          <span className="chip" title="Yul — mata uang dalam game">
-            <Icon name="coin" size={13} className="text-gold" />
-            <span className="tabular-nums">{character.stats.yul}</span>
-          </span>
-          <span className="chip hidden md:inline-flex" title="Mana">
-            <Icon name="sparkles" size={13} className="text-[#76bed7]" />
-            <span className="tabular-nums">
-              {Math.round(character.stats.mana)}/{Math.round(character.stats.maxMana)}
-            </span>
-          </span>
-          <span className="hidden text-[10px] text-steel xl:inline" title="Usia dalam angka Romawi">
-            Tahun {toRoman(character.age)}
-          </span>
 
           {showHint && (
             <button type="button" className="btn-icon" onClick={onOpenHint} aria-label="Langkah berikutnya" title="Langkah Berikutnya">
-              <Icon name="info" size={17} />
+              <Icon name="info" size={16} />
             </button>
           )}
           <button type="button" className="btn-icon" onClick={onOpenJournal} aria-label="Buka Jurnal Takdir" title="Jurnal Takdir">
-            <Icon name="parchment" size={17} />
+            <Icon name="parchment" size={16} />
           </button>
           <button type="button" className="btn-icon hidden sm:inline-flex" onClick={onOpenSave} aria-label="Simpan atau muat permainan" title="Simpan / Muat">
-            <Icon name="save" size={17} />
+            <Icon name="save" size={16} />
           </button>
           <button type="button" className="btn-icon hidden sm:inline-flex" onClick={onOpenSettings} aria-label="Pengaturan" title="Pengaturan">
-            <Icon name="settings" size={17} />
+            <Icon name="settings" size={16} />
           </button>
           <button type="button" className="btn-icon xl:hidden" onClick={onOpenProfile} aria-label="Buka panel karakter" title="Panel Karakter">
-            <Icon name="user" size={17} />
+            <Icon name="user" size={16} />
           </button>
         </div>
       </div>

@@ -18,12 +18,12 @@
   }
 
   ::selection {
-    background: rgba(116, 224, 196, 0.4);
+    background: rgba(67, 214, 155, 0.4);
     color: #fff;
   }
 
   :focus-visible {
-    outline: 2px solid #74e0c4;
+    outline: 2px solid #43d69b;
     outline-offset: 2px;
   }
 
@@ -42,14 +42,14 @@
   /* Scrollbar gelap yang tetap terlihat di panel mana pun */
   * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(116, 224, 196, 0.3) transparent;
+    scrollbar-color: rgba(67, 214, 155, 0.35) transparent;
   }
   *::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
   *::-webkit-scrollbar-thumb {
-    background: rgba(116, 224, 196, 0.3);
+    background: rgba(67, 214, 155, 0.35);
     border-radius: 999px;
   }
   *::-webkit-scrollbar-track {
@@ -58,60 +58,62 @@
 }
 
 @layer components {
+  /* Bahasa visual ala BitGrimoire: panel gelap nyaris hitam, garis 2px mint,
+     sudut tajam, tanpa blur/glow, font piksel untuk judul. */
   .panel {
-    @apply rounded-2xl border border-amethyst/50 bg-abyss/85 shadow-[0_24px_60px_-28px_rgba(0,0,0,0.95)] backdrop-blur-sm;
+    @apply rounded-[4px] border-2 border-magenta/70 bg-abyss/95 shadow-[0_3px_0_0_rgba(0,0,0,0.55)];
   }
 
   .panel-soft {
-    @apply rounded-xl border border-amethyst/35 bg-plum/50;
+    @apply rounded-[3px] border border-amethyst bg-plum/80;
   }
 
   .panel-gold {
-    @apply rounded-2xl border border-gold/35 bg-gradient-to-b from-grape/70 to-abyss/90 shadow-goldglow;
+    @apply rounded-[4px] border-2 border-gold/70 bg-abyss/95 shadow-[0_3px_0_0_rgba(0,0,0,0.55)];
   }
 
   .section-label {
-    @apply text-[11px] font-bold uppercase tracking-[0.22em] text-gold;
+    @apply font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-magenta;
   }
 
   .btn {
-    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold leading-tight transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none;
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-[3px] px-4 py-2.5 text-sm font-semibold leading-tight transition-colors disabled:cursor-not-allowed disabled:opacity-40;
   }
 
   .btn-primary {
-    @apply btn bg-gradient-to-r from-magenta via-rose to-magenta text-ink shadow-glow hover:brightness-110 active:scale-[0.98];
+    @apply btn border-2 border-[#2a8f68] bg-magenta text-ink hover:bg-[#5fe3ad] active:translate-y-px;
   }
 
   .btn-gold {
-    @apply btn bg-gradient-to-r from-gold via-[#f3d489] to-gold text-ink shadow-goldglow hover:brightness-105 active:scale-[0.98];
+    @apply btn border-2 border-[#a8842a] bg-gold text-ink hover:bg-[#f7d76b] active:translate-y-px;
   }
 
   .btn-ghost {
-    @apply btn border border-amethyst/70 bg-plum/60 text-silver hover:border-rose/60 hover:bg-grape/70 hover:text-white active:scale-[0.98];
+    @apply btn border border-amethyst bg-plum text-silver hover:border-magenta hover:text-white active:translate-y-px;
   }
 
   .btn-soft {
-    @apply btn border border-amethyst/40 bg-abyss/60 text-silver hover:border-gold/50 hover:text-gold active:scale-[0.98];
+    @apply btn border border-amethyst bg-night/70 text-silver hover:border-magenta/80 hover:text-white active:translate-y-px;
   }
 
   .btn-danger {
-    @apply btn border border-blood/60 bg-blood/20 text-rose hover:border-rose/70 hover:bg-blood/40 active:scale-[0.98];
+    @apply btn border border-blood/80 bg-blood/15 text-[#ff8aa1] hover:bg-blood/30 active:translate-y-px;
   }
 
   .btn-icon {
-    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amethyst/60 bg-plum/60 text-silver transition-all duration-200 hover:border-rose/60 hover:bg-grape/70 hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] border border-amethyst bg-plum/80 text-silver transition-colors hover:border-magenta hover:text-white active:translate-y-px disabled:cursor-not-allowed disabled:opacity-40;
   }
 
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-amethyst/60 bg-abyss/70 px-2.5 py-1 text-[11px] font-semibold text-silver;
+    @apply inline-flex items-center gap-1.5 rounded-[3px] border border-amethyst bg-abyss/90 px-2 py-1 text-[11px] font-semibold text-silver;
   }
 
   .choice-card {
-    @apply relative w-full rounded-xl border border-amethyst/60 bg-plum/55 p-4 text-left transition-all duration-200 hover:border-magenta/70 hover:bg-grape/60 hover:shadow-[0_0_28px_-10px_rgba(116,224,196,0.55)] active:scale-[0.995] disabled:cursor-not-allowed disabled:opacity-50;
+    @apply relative w-full rounded-[4px] border border-amethyst bg-plum/80 p-4 text-left transition-colors hover:border-magenta hover:bg-grape active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .parchment {
-    @apply rounded-2xl border border-parchdark text-ink;
+    @apply rounded-[4px] border border-parchdark text-ink;
     background-color: #f1e3c2;
     background-image:
       radial-gradient(ellipse at 18% 8%, rgba(255, 255, 255, 0.45), transparent 46%),
@@ -124,7 +126,7 @@
   }
 
   .field-input {
-    @apply w-full rounded-xl border border-amethyst/60 bg-night/80 px-4 py-3 text-base text-white placeholder:text-steel/70 transition-colors focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30;
+    @apply w-full rounded-[3px] border border-amethyst bg-night/90 px-4 py-3 text-base text-white placeholder:text-steel/70 transition-colors focus:border-magenta focus:outline-none focus:ring-1 focus:ring-magenta/30;
   }
 
   .ornament-line {
@@ -133,40 +135,53 @@
   .ornament-line::before,
   .ornament-line::after {
     content: '';
-    @apply h-px flex-1 bg-gradient-to-r from-transparent via-gold/40 to-transparent;
+    @apply h-px flex-1 bg-amethyst;
   }
 
   .panel-neon {
-    @apply rounded-2xl border border-[#5fe0a0]/30 bg-abyss/80 shadow-[0_0_34px_-14px_rgba(95,224,160,0.6)];
+    @apply panel;
   }
 
   .nav-item {
-    @apply flex min-h-[36px] w-full items-center gap-3 rounded-lg border border-transparent px-3 py-2 text-left text-[13px] font-medium text-steel transition-colors hover:border-magenta/30 hover:bg-grape/50 hover:text-silver disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-transparent disabled:hover:bg-transparent disabled:hover:text-steel;
+    @apply flex min-h-[30px] w-full items-center gap-2.5 rounded-[3px] px-2.5 py-1.5 text-left text-[12px] font-medium text-steel transition-colors hover:bg-grape/80 hover:text-silver disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-steel;
   }
 
   .nav-item-active {
-    @apply border-magenta/40 bg-grape/70 text-white shadow-[inset_3px_0_0_0_#74e0c4];
+    @apply bg-[#16352a] text-white shadow-[inset_3px_0_0_0_#43d69b];
   }
 
   /* Kerangka ala referensi: kartu rail, kartu aksi, feed kisah */
   .rail-card {
-    @apply relative overflow-hidden rounded-2xl border border-magenta/25 bg-abyss/90 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.95)];
+    @apply relative overflow-hidden rounded-[4px] border-2 border-magenta/70 bg-abyss/95 shadow-[0_3px_0_0_rgba(0,0,0,0.55)];
   }
 
   .action-card {
-    @apply relative flex h-full w-full flex-col gap-2 rounded-xl border border-amethyst/60 bg-plum/50 p-3.5 text-left transition-all duration-200 hover:border-magenta/70 hover:bg-grape/60 hover:shadow-[0_0_26px_-12px_rgba(116,224,196,0.6)] active:scale-[0.99] disabled:cursor-not-allowed disabled:border-amethyst/30 disabled:bg-abyss/50 disabled:opacity-55 disabled:shadow-none disabled:hover:border-amethyst/30 disabled:hover:bg-abyss/50;
+    @apply relative flex h-full w-full flex-col gap-2 rounded-[4px] border border-amethyst bg-[#0a1310]/90 p-3 text-left transition-colors hover:border-magenta hover:bg-[#0f1f19] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-amethyst disabled:hover:bg-[#0a1310]/90;
   }
 
   .feed-item {
-    @apply rounded-xl border border-amethyst/40 bg-plum/40 px-3 py-2.5;
+    @apply rounded-[3px] border border-amethyst/80 bg-plum/70 px-2.5 py-2;
   }
 
   .stat-tile {
-    @apply rounded-xl border border-amethyst/50 bg-night/60 px-3 py-2;
+    @apply rounded-[3px] border border-amethyst/80 bg-night/70 px-2.5 py-2;
   }
 
   .vn-box {
-    @apply rounded-2xl border-2 border-amethyst/70 bg-night/90 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.95)];
+    @apply rounded-[4px] border-2 border-magenta/70 bg-night/95;
+  }
+
+  /* Tab bergaya BitGrimoire: kotak bergaris mint; aktif = isian mint, teks gelap */
+  .pixel-tab {
+    @apply inline-flex items-center gap-1.5 rounded-[3px] border-2 border-magenta/70 bg-plum px-3 py-1.5 font-display text-[13px] font-semibold uppercase tracking-wide text-silver transition-colors hover:bg-grape hover:text-white;
+  }
+
+  .pixel-tab-active {
+    @apply border-magenta bg-magenta text-ink hover:bg-magenta hover:text-ink;
+  }
+
+  .pixel-pill {
+    @apply inline-flex items-center gap-1 rounded-[3px] border px-1.5 py-0.5 text-[10px] font-semibold leading-none;
   }
 
   .type-caret::after {
@@ -201,29 +216,23 @@
   overflow: hidden;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 80% 55% at 15% -5%, rgba(116, 224, 196, 0.14), transparent 60%),
-    radial-gradient(ellipse 70% 50% at 88% 8%, rgba(43, 122, 140, 0.24), transparent 58%),
-    radial-gradient(ellipse 85% 50% at 50% 108%, rgba(229, 189, 107, 0.07), transparent 60%),
-    linear-gradient(180deg, #08131a 0%, #0c1b23 48%, #08131a 100%);
+    radial-gradient(ellipse 60% 45% at 50% 0%, rgba(67, 214, 155, 0.08), transparent 70%),
+    linear-gradient(180deg, #0a1512 0%, #060c0a 55%, #050a08 100%);
 }
 
 .ambient::before {
   content: '';
   position: absolute;
   inset: 0;
-  opacity: 0.5;
+  opacity: 0.4;
   background-image:
-    radial-gradient(1.2px 1.2px at 12% 18%, rgba(255, 255, 255, 0.7), transparent 100%),
-    radial-gradient(1px 1px at 32% 8%, rgba(232, 195, 106, 0.8), transparent 100%),
-    radial-gradient(1.4px 1.4px at 58% 22%, rgba(255, 255, 255, 0.55), transparent 100%),
-    radial-gradient(1px 1px at 74% 12%, rgba(255, 111, 176, 0.8), transparent 100%),
-    radial-gradient(1.2px 1.2px at 88% 32%, rgba(255, 255, 255, 0.5), transparent 100%),
-    radial-gradient(1px 1px at 22% 48%, rgba(255, 255, 255, 0.45), transparent 100%),
-    radial-gradient(1.3px 1.3px at 44% 64%, rgba(232, 195, 106, 0.55), transparent 100%),
-    radial-gradient(1px 1px at 78% 58%, rgba(255, 255, 255, 0.45), transparent 100%),
-    radial-gradient(1.2px 1.2px at 92% 76%, rgba(255, 111, 176, 0.6), transparent 100%),
-    radial-gradient(1px 1px at 8% 82%, rgba(255, 255, 255, 0.4), transparent 100%);
-  background-size: 520px 520px;
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.55), transparent 100%),
+    radial-gradient(1px 1px at 32% 8%, rgba(67, 214, 155, 0.6), transparent 100%),
+    radial-gradient(1.5px 1.5px at 58% 22%, rgba(255, 255, 255, 0.35), transparent 100%),
+    radial-gradient(1px 1px at 74% 12%, rgba(67, 214, 155, 0.5), transparent 100%),
+    radial-gradient(1px 1px at 88% 32%, rgba(255, 255, 255, 0.35), transparent 100%),
+    radial-gradient(1px 1px at 22% 48%, rgba(255, 255, 255, 0.3), transparent 100%);
+  background-size: 420px 420px;
 }
 
 .ambient-fog {
