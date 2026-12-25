@@ -14,6 +14,7 @@ import { RarityChip } from '../components/RarityChip';
 import { SkillList } from '../components/SkillList';
 import { StatsPanel } from '../components/StatsPanel';
 import { MonthlyEventCard } from '../components/MonthlyEventCard';
+import { LegacyCard } from '../components/LegacyCard';
 
 const ALLOC_ICON: Record<string, IconName> = {
   maxHp: 'heart',
@@ -337,6 +338,7 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
             </ul>
             <p className="mt-2 text-[11px] text-steel">Buka seluruh catatan lewat tombol Jurnal di bilah atas atau panel kanan.</p>
           </section>
+          <LegacyCard />
           <p className="rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-[11px] leading-relaxed text-steel">
             <Icon name="info" size={12} className="me-1 inline text-gold" />
             Tahap 1 berakhir di sini. Chapter 2–11, Sandbox, Market, dan fitur bertanda kunci di sidebar akan hadir di

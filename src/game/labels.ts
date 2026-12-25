@@ -9,6 +9,7 @@ export const PHASE_NAMES: Record<Phase, string> = {
   battle: 'Duel Ujian',
   squad: 'Tawaran Pasukan',
   dashboard: 'Dasbor Karakter',
+  epilogue: 'Epilog Kehidupan',
 };
 
 export function phaseTitle(phase: Phase | undefined): string {

@@ -1,12 +1,23 @@
 import { ATTRIBUTES, FATE_CARDS, NATURES, ORIGINS } from '../data';
 import type { GameState, Phase, SaveEnvelope } from '../types/game';
 import { createActionState } from './actions';
+import { emptyLegacy } from './legacy';
 import { STAT_KEYS } from './progression';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 4;
+export const SAVE_VERSION = 5;
 
-const VALID_PHASES: Phase[] = ['create', 'childhood', 'grimoire', 'story', 'exam', 'battle', 'squad', 'dashboard'];
+const VALID_PHASES: Phase[] = [
+  'create',
+  'childhood',
+  'grimoire',
+  'story',
+  'exam',
+  'battle',
+  'squad',
+  'dashboard',
+  'epilogue',
+];
 const VALID_ATTRIBUTES: string[] = ATTRIBUTES.map((a) => a.id);
 const VALID_ORIGINS: string[] = ORIGINS.map((o) => o.id);
 const VALID_NATURES: string[] = NATURES.map((n) => n.id);
@@ -103,6 +114,15 @@ function validateActions(a: unknown): string | null {
   return null;
 }
 
+function validateLegacy(l: unknown): string | null {
+  if (!isRecord(l)) return 'Data warisan tidak valid.';
+  if (!isNum(l.lives) || !Number.isInteger(l.lives) || l.lives < 0) return 'Data warisan (lives) tidak valid.';
+  if (typeof l.bestRank !== 'string') return 'Data warisan (bestRank) tidak valid.';
+  if (!isNum(l.totalReputation) || l.totalReputation < 0) return 'Data warisan (totalReputation) tidak valid.';
+  if (!Array.isArray(l.names) || l.names.some((n) => typeof n !== 'string')) return 'Data warisan (names) tidak valid.';
+  return null;
+}
+
 /** Validasi bentuk GameState. Mengembalikan pesan error atau null bila valid. */
 export function validateGameState(input: unknown): string | null {
   if (!isRecord(input)) return 'State game tidak valid.';
@@ -135,6 +155,10 @@ export function validateGameState(input: unknown): string | null {
   if (actionsErr) return actionsErr;
   if (!Array.isArray(s.offers)) return 'Data tawaran pasukan tidak valid.';
 
+  // v5: warisan lintas kehidupan.
+  const legacyErr = validateLegacy(s.legacy);
+  if (legacyErr) return legacyErr;
+
   const phase = s.phase;
   if (phase === 'exam') {
     if (!isRecord(s.exam)) return 'Data ujian tidak ditemukan.';
@@ -161,14 +185,16 @@ type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string }
  */
 function migrateState(state: unknown, fromVersion: number): MigrateResult {
   if (fromVersion === SAVE_VERSION) return { ok: true, state };
-  if (fromVersion !== 1 && fromVersion !== 2 && fromVersion !== 3) {
+  if (fromVersion < 1 || fromVersion > 4) {
     return { ok: false, error: `Versi simpan v${fromVersion} tidak didukung.` };
   }
   if (!isRecord(state)) return { ok: false, error: `State simpan v${fromVersion} tidak valid.` };
   const defaults = createActionState();
   const existing = state.actions;
   const actions = fromVersion === 1 || !isRecord(existing) ? defaults : { ...defaults, ...existing };
-  return { ok: true, state: { ...state, version: SAVE_VERSION, actions } };
+  // v5: warisan lintas kehidupan (default kosong untuk simpan lama).
+  const legacy = isRecord(state.legacy) ? state.legacy : emptyLegacy();
+  return { ok: true, state: { ...state, version: SAVE_VERSION, actions, legacy } };
 }
 
 export function createEnvelope(state: GameState, savedAt: string = new Date().toISOString()): SaveEnvelope {

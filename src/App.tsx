@@ -25,6 +25,7 @@ import { ExamScreen } from './screens/ExamScreen';
 import { BattleScreen } from './screens/BattleScreen';
 import { SquadScreen } from './screens/SquadScreen';
 import { DashboardScreen } from './screens/DashboardScreen';
+import { EpilogueScreen } from './screens/EpilogueScreen';
 
 type GameModal = null | 'journal' | 'settings' | 'save' | 'hint';
 type HubKey = 'actions' | 'character' | 'status' | 'grimoire' | 'squad' | 'relationships' | 'lineage' | 'local' | 'goals' | 'codes' | 'fate' | 'shop';
@@ -108,6 +109,8 @@ export default function App() {
       <BattleScreen />
     ) : state.phase === 'squad' ? (
       <SquadScreen />
+    ) : state.phase === 'epilogue' ? (
+      <EpilogueScreen />
     ) : (
       <DashboardScreen onOpenActions={() => setPanel('actions')} />
     );

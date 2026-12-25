@@ -5,9 +5,11 @@ import type {
   CharacterInput,
   Flags,
   Grimoire,
+  LegacyState,
   LineageRoll,
   SkillDef,
 } from '../types/game';
+import { legacyBonus } from './legacy';
 import { buildInitialStats } from './progression';
 import { nextFloat, weightedIndex } from './rng';
 
@@ -44,11 +46,11 @@ export interface CreateCharacterResult {
 }
 
 /** Buat karakter awal lengkap dengan statistik, garis keturunan, dan grimoire. */
-export function createCharacter(input: CharacterInput, rngState: number): CreateCharacterResult {
+export function createCharacter(input: CharacterInput, rngState: number, legacy?: LegacyState): CreateCharacterResult {
   const lineageStep = rollLineage(rngState);
   const grimoireStep = rollGrimoire(lineageStep.rngState);
   const lineageDef = getLineage(lineageStep.lineage.id);
-  const stats = buildInitialStats(input.origin, input.nature, lineageDef?.effects ?? {});
+  const stats = buildInitialStats(input.origin, input.nature, lineageDef?.effects ?? {}, legacyBonus(legacy));
   const attr = getAttribute(input.attribute);
   const origin = getOrigin(input.origin);
   const nature = getNature(input.nature);

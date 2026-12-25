@@ -109,6 +109,52 @@ describe('format simpan', () => {
     }
   });
 
+  it('simpan v4 tanpa field legacy dimigrasi ke v5 dengan warisan kosong', () => {
+    const base = newState();
+    const v4 = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
+    v4.version = 4;
+    delete v4.legacy;
+    const res = parseSave({ version: 4, savedAt: '2026-01-05T00:00:00.000Z', state: v4 });
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.migratedFrom).toBe(4);
+      expect(res.state.version).toBe(SAVE_VERSION);
+      expect(res.state.legacy).toEqual({ lives: 0, bestRank: '', totalReputation: 0, names: [] });
+    }
+  });
+
+  it('simpan v5 dengan warisan valid dimuat apa adanya', () => {
+    const base = newState();
+    const legacy = { lives: 3, bestRank: 'Knight Senior', totalReputation: 90, names: ['Aria', 'Baku'] };
+    const res = parseSave({ version: SAVE_VERSION, savedAt: 'x', state: { ...base, legacy } });
+    expect(res.ok).toBe(true);
+    if (res.ok) expect(res.state.legacy).toEqual(legacy);
+  });
+
+  it('data warisan rusak ditolak', () => {
+    const base = newState();
+    const mutate = (fn: (l: Record<string, unknown>) => void): unknown => {
+      const copy = JSON.parse(JSON.stringify(base)) as GameState;
+      fn(copy.legacy as unknown as Record<string, unknown>);
+      return { version: SAVE_VERSION, savedAt: 'x', state: copy };
+    };
+    const bad: unknown[] = [
+      mutate((l) => { l.lives = -1; }),
+      mutate((l) => { l.lives = 1.5; }),
+      mutate((l) => { l.lives = 'tiga'; }),
+      mutate((l) => { l.bestRank = 7; }),
+      mutate((l) => { l.totalReputation = -5; }),
+      mutate((l) => { l.names = 'Aria'; }),
+      mutate((l) => { l.names = ['Aria', 3]; }),
+      (() => {
+        const copy = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
+        delete copy.legacy;
+        return { version: SAVE_VERSION, savedAt: 'x', state: copy };
+      })(),
+    ];
+    for (const c of bad) expect(parseSave(c).ok).toBe(false);
+  });
+
   it('data actions rusak di simpan v2 ditolak', () => {
     const base = newState();
     const mutate = (fn: (a: Record<string, unknown>) => void): unknown => {

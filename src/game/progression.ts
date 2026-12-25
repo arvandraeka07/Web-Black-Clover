@@ -173,8 +173,13 @@ export function allocateAttrPoint(character: Character, stat: StatKey): Characte
   };
 }
 
-/** Statistik awal berdasarkan asal + sifat + efek garis keturunan. */
-export function buildInitialStats(originId: string, natureId: string, lineageEffects: EffectMap): Stats {
+/** Statistik awal berdasarkan asal + sifat + efek garis keturunan (+ bonus warisan). */
+export function buildInitialStats(
+  originId: string,
+  natureId: string,
+  lineageEffects: EffectMap,
+  legacyEffects: EffectMap = {},
+): Stats {
   const origin: OriginDef | undefined = getOrigin(originId);
   const nature = getNature(natureId);
   let stats = defaultBaseStats();
@@ -185,6 +190,7 @@ export function buildInitialStats(originId: string, natureId: string, lineageEff
   }
   stats = applyStatEffects(stats, nature?.effects);
   stats = applyStatEffects(stats, lineageEffects);
+  stats = applyStatEffects(stats, legacyEffects);
   if (origin) {
     for (const [key, mult] of Object.entries(origin.multipliers) as [StatKey, number][]) {
       if (typeof mult === 'number') stats[key] = stats[key] * mult;

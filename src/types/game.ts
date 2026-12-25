@@ -681,6 +681,10 @@ export interface FateCardDef {
   name: string;
   rarity: Rarity;
   weight: number;
+  /** Efek statistik kartu (dipakai untuk Ras): diterapkan saat kartu didapat. */
+  effects?: EffectMap;
+  /** Keterangan singkat kartu di panel Takdir. */
+  description?: string;
 }
 
 /** Kategori kartu takdir beserta daftar kartunya (urutan = slot 0..3). */
@@ -748,7 +752,20 @@ export type Phase =
   | 'exam'
   | 'battle'
   | 'squad'
-  | 'dashboard';
+  | 'dashboard'
+  | 'epilogue';
+
+/** Warisan lintas kehidupan: ringkasan generasi yang sudah selesai. */
+export interface LegacyState {
+  /** Jumlah kehidupan yang sudah ditutup. */
+  lives: number;
+  /** Pangkat terbaik yang pernah dicapai. */
+  bestRank: string;
+  /** Akumulasi reputasi dari semua kehidupan. */
+  totalReputation: number;
+  /** Nama generasi sebelumnya (maks. 8 terakhir). */
+  names: string[];
+}
 
 export interface GameState {
   version: number;
@@ -772,6 +789,8 @@ export interface GameState {
   eventHistory: Record<string, number>;
   /** Kalender bulanan, AP, dan riwayat aktivitas terakhir (v2). */
   actions: ActionState;
+  /** Warisan kehidupan sebelumnya yang dibawa ke kehidupan ini (v5). */
+  legacy: LegacyState;
 }
 
 export interface SaveEnvelope {

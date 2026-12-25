@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { HOME_HINT } from '../game/hints';
 import { slotSummary } from '../game/labels';
+import { legacyBonusLabel } from '../game/legacy';
 import { useGame } from '../state/GameContext';
 import type { Appearance } from '../types/game';
 import { Icon } from '../components/Icon';
@@ -30,7 +31,7 @@ const SHOWCASE: { appearance: Appearance; gender: 'male' | 'female' }[] = [
 
 /** Halaman judul: menu utama di kiri dan panggung chibi "Main Sendiri" di kanan. */
 export function HomeScreen({ onNewGame }: HomeScreenProps) {
-  const { continueGame, autosaveInfo, settings, refreshAutosaveInfo, play } = useGame();
+  const { continueGame, autosaveInfo, settings, refreshAutosaveInfo, play, legacy } = useGame();
   const [modal, setModal] = useState<HomeModal>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -105,6 +106,23 @@ export function HomeScreen({ onNewGame }: HomeScreenProps) {
                 </span>
                 <Icon name="arrowRight" size={17} className="shrink-0 opacity-70" />
               </button>
+
+              {legacy.lives > 0 && (
+                <div className="panel-soft flex items-start gap-2.5 px-3 py-2.5">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[6px] border border-gold/40 bg-gold/10 text-gold">
+                    <Icon name="crown" size={15} />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-gold">
+                      Warisan {legacy.lives} kehidupan
+                    </p>
+                    <p className="mt-0.5 text-[11px] leading-relaxed text-steel">{legacyBonusLabel(legacy)}</p>
+                    {legacy.names.length > 0 && (
+                      <p className="mt-0.5 truncate text-[10px] text-steel/80">{legacy.names.join(' · ')}</p>
+                    )}
+                  </div>
+                </div>
+              )}
 
               <div className="grid grid-cols-2 gap-2.5">
                 <button type="button" className="btn-ghost !justify-start !px-3 !py-2.5" onClick={() => setModal('load')}>

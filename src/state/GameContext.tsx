@@ -16,13 +16,16 @@ import { createNewGame, gameReducer, type GameAction } from '../game/reducer';
 import {
   getBrowserStorage,
   loadAutosave,
+  loadLegacy,
   loadSettings,
   peekAutosave,
   saveAutosave,
+  saveLegacy,
   saveSettings,
   type StorageLike,
 } from '../game/storage';
-import type { CharacterInput, GameState, Settings, SlotInfo } from '../types/game';
+import { emptyLegacy } from '../game/legacy';
+import type { CharacterInput, GameState, LegacyState, Settings, SlotInfo } from '../types/game';
 
 export type RootAction = GameAction | { type: 'CLEAR_GAME' };
 
@@ -32,7 +35,8 @@ function rootReducer(state: GameState | null, action: RootAction): GameState | n
   if (action.type === 'LOAD_STATE') return action.state;
   if (action.type === 'NEW_GAME') {
     if (validateCharacterInput(action.input)) return state;
-    return createNewGame(action.input, action.seed, action.createdAt ?? new Date().toISOString());
+    const carried = action.inheritBonus === false ? emptyLegacy() : (action.legacy ?? state?.legacy ?? emptyLegacy());
+    return createNewGame(action.input, action.seed, action.createdAt ?? new Date().toISOString(), carried);
   }
   if (!state) return state;
   return gameReducer(state, action);
@@ -41,12 +45,14 @@ function rootReducer(state: GameState | null, action: RootAction): GameState | n
 export interface GameContextValue {
   state: GameState | null;
   dispatch: Dispatch<GameAction>;
-  startNewGame: (input: CharacterInput, seed?: number) => void;
+  startNewGame: (input: CharacterInput, seed?: number, inheritBonus?: boolean) => void;
   continueGame: () => { ok: boolean; error?: string };
   loadFromState: (state: GameState) => void;
   exitToHome: () => void;
   autosaveInfo: SlotInfo | null;
   refreshAutosaveInfo: () => void;
+  /** Warisan tersimpan di arsip terpisah (dipakai layar Beranda & Pembuatan Karakter). */
+  legacy: LegacyState;
   settings: Settings;
   updateSettings: (patch: Partial<Settings>) => void;
   play: (name: SfxName) => void;
@@ -60,14 +66,20 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [state, rawDispatch] = useReducer(rootReducer, null);
   const [settings, setSettings] = useState<Settings>(() => loadSettings(storage));
   const [autosaveInfo, setAutosaveInfo] = useState<SlotInfo | null>(() => peekAutosave(storage));
+  const [legacy, setLegacy] = useState<LegacyState>(() => loadLegacy(storage));
 
   const dispatch = useCallback<Dispatch<GameAction>>((action) => rawDispatch(action), []);
 
   // Simpanan otomatis setiap state berubah (kecuali fase 'create' yang tidak pernah disimpan).
+  // Arsip warisan ditulis bersamaan agar tetap ada meski simpanan dihapus.
   useEffect(() => {
     if (!state || state.phase === 'create') return;
     saveAutosave(storage, state);
     setAutosaveInfo(peekAutosave(storage));
+    if (state.legacy.lives > 0) {
+      saveLegacy(storage, state.legacy);
+      setLegacy((prev) => (prev.lives === state.legacy.lives ? prev : state.legacy));
+    }
   }, [state, storage]);
 
   // Pengaturan: simpan, bisukan audio, dan terapkan pengurangan animasi di <html>.
@@ -83,10 +95,20 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setAutosaveInfo(peekAutosave(storage));
   }, [storage]);
 
-  const startNewGame = useCallback((input: CharacterInput, seed?: number) => {
-    const chosenSeed = seed ?? (Math.floor(Math.random() * 0xffffffff) >>> 0 || 1);
-    rawDispatch({ type: 'NEW_GAME', input, seed: chosenSeed, createdAt: new Date().toISOString() });
-  }, []);
+  const startNewGame = useCallback(
+    (input: CharacterInput, seed?: number, inheritBonus = true) => {
+      const chosenSeed = seed ?? (Math.floor(Math.random() * 0xffffffff) >>> 0 || 1);
+      rawDispatch({
+        type: 'NEW_GAME',
+        input,
+        seed: chosenSeed,
+        createdAt: new Date().toISOString(),
+        legacy,
+        inheritBonus,
+      });
+    },
+    [legacy],
+  );
 
   const continueGame = useCallback((): { ok: boolean; error?: string } => {
     const res = loadAutosave(storage);
@@ -125,6 +147,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       exitToHome,
       autosaveInfo,
       refreshAutosaveInfo,
+      legacy,
       settings,
       updateSettings,
       play,
@@ -139,6 +162,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
       exitToHome,
       autosaveInfo,
       refreshAutosaveInfo,
+      legacy,
       settings,
       updateSettings,
       play,

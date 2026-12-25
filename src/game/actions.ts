@@ -2,6 +2,7 @@ import { MONTHLY_EVENTS, getActivity, getCode, getMission, getMonthlyEvent } fro
 import type { ActionState, ActivityCategory, CodeDef, EffectMap, GameState, JournalEntry, MissionDef, MonthlyEventDef } from '../types/game';
 import { applyEffects } from './events';
 import { createFateLocks, isNoManaSifat, sifatRarityBonus } from './fate';
+import { OLD_AGE_LIMIT, retireLife } from './legacy';
 import { formatEffectSummary } from './progression';
 import { earnedRankIndex, rankIndex, rankName } from './ranks';
 import { weightedIndex } from './rng';
@@ -145,6 +146,8 @@ export function pickMonthlyEvent(rngState: number, age: number, lastEventId: str
  * Akhiri bulan: AP penuh lagi, bulan +1; lewat bulan 12 → tahun +1 dan usia +1.
  * Di awal bulan baru, satu event kehidupan digulir secara deterministik (bila belum ada event tertunda).
  */
+export { OLD_AGE_LIMIT };
+
 export function endMonth(state: GameState): GameState {
   if (state.phase !== 'dashboard') return state;
   const { year, month, apMax } = state.actions;
@@ -164,6 +167,10 @@ export function endMonth(state: GameState): GameState {
       judul: `Usia ${age} Tahun`,
       teks: `${state.character.name} memasuki Tahun ${nextYear} dan genap berusia ${age} tahun.`,
     });
+  }
+  if (next.character.age >= OLD_AGE_LIMIT) {
+    // Usia tua: kehidupan ditutup dan warisannya diteruskan.
+    return retireLife(next, 'usia tua');
   }
   if (!next.actions.pendingEventId) {
     const lastEventId = typeof next.flags.monthlyLastEventId === 'string' ? next.flags.monthlyLastEventId : null;

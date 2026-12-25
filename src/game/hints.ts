@@ -130,7 +130,12 @@ export function getHint(state: GameState): HintInfo {
     case 'dashboard':
       return {
         title: 'Dasbor Karakter',
-        text: 'Tahap 1 selesai! Kamu bisa membagikan poin atribut, membaca Jurnal Takdir, menyimpan ke 3 slot manual, atau mengekspor simpanan. Chapter 2–11 akan hadir di tahap berikutnya.',
+        text: 'Tahap 1 selesai! Kamu bisa membagikan poin atribut, membaca Jurnal Takdir, menyimpan ke 3 slot manual, atau mengekspor simpanan. Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" di dasbor — warisannya dibawa ke kehidupan berikutnya. Chapter 2–11 akan hadir di tahap berikutnya.',
+      };
+    case 'epilogue':
+      return {
+        title: 'Epilog Kehidupan',
+        text: 'Kehidupan ini sudah berakhir. Periksa ringkasan warisan, lalu tekan "Mulai Kehidupan Berikutnya" untuk membuat karakter baru dengan bonus warisan.',
       };
     default:
       return { title: 'Petunjuk', text: 'Lanjutkan petualanganmu.' };
@@ -162,6 +167,8 @@ export function phaseLabel(state: GameState): string {
       return 'Tawaran Pasukan';
     case 'dashboard':
       return 'Dasbor Karakter';
+    case 'epilogue':
+      return 'Epilog Kehidupan';
   }
 }
 

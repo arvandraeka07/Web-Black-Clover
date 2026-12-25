@@ -11,6 +11,7 @@ import {
   getNature,
   getOrigin,
 } from '../data';
+import { legacyBonus, legacyBonusLabel } from '../game/legacy';
 import { buildInitialStats, validateCharacterInput } from '../game/progression';
 import { useGame } from '../state/GameContext';
 import type { Appearance, AttributeId, CharacterInput, Gender, NatureId, OriginId, Rarity } from '../types/game';
@@ -91,7 +92,8 @@ export interface CreateCharacterScreenProps {
 
 /** Layar pembuatan karakter: panel "Buat Karakter" dengan potret chibi besar, pemilih ringkas, dan bagian takdir. */
 export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) {
-  const { startNewGame, play } = useGame();
+  const { startNewGame, play, legacy } = useGame();
+  const [inheritBonus, setInheritBonus] = useState(true);
   const [name, setName] = useState('');
   const [gender, setGender] = useState<Gender>('male');
   const [appearance, setAppearance] = useState<Appearance>({
@@ -119,7 +121,14 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
   );
   const error = validateCharacterInput(input);
   const attr = getAttribute(attribute);
-  const previewStats = useMemo(() => buildInitialStats(origin, nature, {}), [origin, nature]);
+  const legacyEffects = useMemo(
+    () => (inheritBonus && legacy.lives > 0 ? legacyBonus(legacy) : undefined),
+    [inheritBonus, legacy],
+  );
+  const previewStats = useMemo(
+    () => buildInitialStats(origin, nature, {}, legacyEffects),
+    [origin, nature, legacyEffects],
+  );
 
   const visibleNatures = NATURES.filter((n) => natureRarity === 'semua' || n.rarity === natureRarity).sort(
     (a, b) => RANK[a.rarity] - RANK[b.rarity] || b.weight - a.weight,
@@ -175,7 +184,7 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
     setAttempted(true);
     if (error) return;
     play('confirm');
-    startNewGame(input);
+    startNewGame(input, undefined, inheritBonus);
   };
 
   return (
@@ -600,6 +609,40 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
 
           {/* Aside: Putaran Takdir dan perkiraan statistik */}
           <aside className="space-y-4 lg:sticky lg:top-4">
+            {legacy.lives > 0 && (
+              <section className="panel-gold p-4" aria-labelledby="sec-warisan">
+                <h2 id="sec-warisan" className="section-label !text-gold">Warisan · {legacy.lives} Kehidupan</h2>
+                <p className="mt-1 text-[11px] leading-relaxed text-steel">{legacyBonusLabel(legacy)}</p>
+                {legacy.names.length > 0 && (
+                  <p className="mt-1 truncate text-[10px] text-steel/80">Jejak: {legacy.names.join(' · ')}</p>
+                )}
+                <div className="mt-2 grid grid-cols-2 gap-1.5">
+                  <button
+                    type="button"
+                    className={inheritBonus ? 'btn-gold !px-2 !py-2 !text-[11px]' : 'btn-soft !px-2 !py-2 !text-[11px]'}
+                    aria-pressed={inheritBonus}
+                    onClick={() => {
+                      play('click');
+                      setInheritBonus(true);
+                    }}
+                  >
+                    <Icon name="crown" size={13} /> Warisi bonus
+                  </button>
+                  <button
+                    type="button"
+                    className={!inheritBonus ? 'btn-gold !px-2 !py-2 !text-[11px]' : 'btn-soft !px-2 !py-2 !text-[11px]'}
+                    aria-pressed={!inheritBonus}
+                    onClick={() => {
+                      play('click');
+                      setInheritBonus(false);
+                    }}
+                  >
+                    <Icon name="refresh" size={13} /> Tanpa bonus
+                  </button>
+                </div>
+              </section>
+            )}
+
             <section className="panel-gold p-4" aria-labelledby="sec-putaran">
               <h2 id="sec-putaran" className="section-label !text-gold">Putaran Takdir · sisa {spinsLeft}</h2>
               <p className="mt-1 text-[11px] leading-relaxed text-steel">Acak Asal Keluarga, Sifat, dan Atribut Grimoire sekaligus.</p>

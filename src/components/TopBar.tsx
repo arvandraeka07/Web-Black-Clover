@@ -34,6 +34,8 @@ export function currentLocation(state: GameState): string {
       return 'Balkon Pasukan';
     case 'dashboard':
       return state.character.squad ? `Markas ${getSquad(state.character.squad)?.name ?? 'Pasukan'}` : 'Kerajaan Clover';
+    case 'epilogue':
+      return 'Kronik Warisan';
   }
 }
 

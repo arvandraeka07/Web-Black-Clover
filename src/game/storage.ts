@@ -1,4 +1,5 @@
-import type { GameState, Settings, SlotInfo } from '../types/game';
+import type { GameState, LegacyState, Settings, SlotInfo } from '../types/game';
+import { emptyLegacy } from './legacy';
 import { parseSave, serializeState, type ParseResult } from './save';
 
 /** Antarmuka minimal penyimpanan (localStorage atau memori untuk pengujian). */
@@ -9,6 +10,8 @@ export interface StorageLike {
 }
 
 export const AUTOSAVE_KEY = 'bcktk:autosave';
+/** Arsip warisan lintas kehidupan (terpisah dari simpanan). */
+export const LEGACY_KEY = 'bcktk:legacy';
 export const SETTINGS_KEY = 'bcktk:settings';
 export const SLOT_COUNT = 3;
 
@@ -154,6 +157,38 @@ export function listSlots(storage: StorageLike | null): SlotInfo[] {
     else out.push({ index: i, exists: true, savedAt: undefined });
   }
   return out;
+}
+
+/** Baca arsip warisan lintas kehidupan; warisan kosong bila belum ada atau rusak. */
+export function loadLegacy(storage: StorageLike | null): LegacyState {
+  if (!storage) return emptyLegacy();
+  const raw = safeGet(storage, LEGACY_KEY);
+  if (!raw) return emptyLegacy();
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!isRecord(parsed)) return emptyLegacy();
+    const p = parsed as Partial<LegacyState>;
+    const lives = typeof p.lives === 'number' && Number.isInteger(p.lives) && p.lives >= 0 ? p.lives : 0;
+    const names = Array.isArray(p.names) ? p.names.filter((n): n is string => typeof n === 'string').slice(-8) : [];
+    return {
+      lives,
+      bestRank: typeof p.bestRank === 'string' ? p.bestRank : '',
+      totalReputation: typeof p.totalReputation === 'number' && p.totalReputation >= 0 ? p.totalReputation : 0,
+      names,
+    };
+  } catch {
+    return emptyLegacy();
+  }
+}
+
+/** Tulis arsip warisan lintas kehidupan. */
+export function saveLegacy(storage: StorageLike | null, legacy: LegacyState): boolean {
+  if (!storage) return false;
+  return safeSet(storage, LEGACY_KEY, JSON.stringify(legacy));
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
 }
 
 export function loadSettings(storage: StorageLike | null): Settings {

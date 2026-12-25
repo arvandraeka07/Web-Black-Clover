@@ -15,10 +15,12 @@ import type {
   ExamState,
   GameState,
   JournalEntry,
+  LegacyState,
   SkillLookup,
   StatKey,
 } from '../types/game';
 import { createActionState, doActivity, doMission, endMonth, redeemCode, resolveMonthlyEvent } from './actions';
+import { canInherit, emptyLegacy, retireLife } from './legacy';
 import { fateBlessedSpin, fateSpin, toggleFateLock } from './fate';
 import { buyItem } from './shop';
 import { allSkillIds, createCharacter } from './character';
@@ -40,7 +42,7 @@ import {
 import { SAVE_VERSION } from './save';
 
 export type GameAction =
-  | { type: 'NEW_GAME'; input: CharacterInput; seed: number; createdAt?: string }
+  | { type: 'NEW_GAME'; input: CharacterInput; seed: number; createdAt?: string; legacy?: LegacyState; inheritBonus?: boolean }
   | { type: 'LOAD_STATE'; state: GameState }
   | { type: 'CHILDHOOD_CHOOSE'; index: number }
   | { type: 'CHILDHOOD_CONTINUE' }
@@ -66,7 +68,9 @@ export type GameAction =
   | { type: 'FATE_SPIN' }
   | { type: 'FATE_BLESSED_SPIN' }
   | { type: 'TOGGLE_FATE_LOCK'; slot: number }
-  | { type: 'BUY_ITEM'; itemId: string };
+  | { type: 'BUY_ITEM'; itemId: string }
+  | { type: 'RETIRE_LIFE'; reason?: 'pensiun' | 'usia tua' }
+  | { type: 'INHERIT_LIFE' };
 
 export const DUEL_ENEMY_ID = ENEMIES[0]?.id ?? 'kael';
 export const CHILDHOOD_START_AGE = 6;
@@ -139,6 +143,7 @@ export function createPlaceholderState(): GameState {
     journalCounter: 0,
     eventHistory: {},
     actions: createActionState(),
+    legacy: emptyLegacy(),
   };
 }
 
@@ -180,11 +185,16 @@ function applyOutcome(state: GameState, params: OutcomeParams): { state: GameSta
 }
 
 /** Buat state GameState baru dari input pembuatan karakter. */
-export function createNewGame(input: CharacterInput, seed: number, createdAt: string = new Date().toISOString()): GameState {
+export function createNewGame(
+  input: CharacterInput,
+  seed: number,
+  createdAt: string = new Date().toISOString(),
+  legacy: LegacyState = emptyLegacy(),
+): GameState {
   const inputError = validateCharacterInput(input);
   if (inputError) throw new Error(inputError);
   const normalizedSeed = (Math.floor(seed) >>> 0) || 1;
-  const created = createCharacter(input, normalizedSeed);
+  const created = createCharacter(input, normalizedSeed, legacy?.lives ? legacy : undefined);
   const turn = 1;
   const picked = pickNextEvent(created.rngState, created.character, created.flags, {}, turn);
   const ev = picked.event;
@@ -216,6 +226,7 @@ export function createNewGame(input: CharacterInput, seed: number, createdAt: st
     journalCounter: 0,
     eventHistory: {},
     actions: createActionState(),
+    legacy,
   };
   return addJournal(state, {
     yang: 'Awal',
@@ -229,10 +240,25 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
   switch (action.type) {
     case 'NEW_GAME': {
       if (validateCharacterInput(action.input)) return state;
-      return createNewGame(action.input, action.seed, action.createdAt ?? new Date().toISOString());
+      const carried = action.legacy ?? state?.legacy ?? emptyLegacy();
+      const inherited = action.inheritBonus === false ? emptyLegacy() : carried;
+      return createNewGame(action.input, action.seed, action.createdAt ?? new Date().toISOString(), inherited);
     }
     case 'LOAD_STATE':
       return action.state;
+
+    // -----------------------------------------------------------------------
+    // Warisan lintas kehidupan (v5)
+    // -----------------------------------------------------------------------
+    case 'RETIRE_LIFE': {
+      if (!canInherit(state)) return state;
+      if (state.phase === 'battle' && state.battle?.status === 'ongoing') return state;
+      return retireLife(state, action.reason ?? 'pensiun');
+    }
+    case 'INHERIT_LIFE': {
+      if (state.phase !== 'epilogue') return state;
+      return { ...state, phase: 'create' };
+    }
 
     // -----------------------------------------------------------------------
     // Masa kecil (usia 6-14)
