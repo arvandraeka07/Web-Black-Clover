@@ -28,17 +28,17 @@ function RadarFigure({ title, axes, color }: { title: string; axes: RadarAxis[];
     <div className="panel-soft px-3 py-2.5">
       <p className="section-label mb-1 text-center">{title}</p>
       <svg viewBox="-60 -60 120 120" className="mx-auto w-44 max-w-full" aria-hidden="true">
-        <polygon points={ring(55)} fill="none" stroke="#4a5396" strokeWidth="0.8" />
-        <polygon points={ring(27.5)} fill="none" stroke="#2f3a6e" strokeWidth="0.6" />
+        <polygon points={ring(55)} fill="none" stroke="#2f8f74" strokeWidth="0.8" />
+        <polygon points={ring(27.5)} fill="none" stroke="#1f4a40" strokeWidth="0.6" />
         {axes.map((_, i) => {
           const [x, y] = pointAt(i, n, 55);
-          return <line key={i} x1="0" y1="0" x2={x} y2={y} stroke="#2f3a6e" strokeWidth="0.6" />;
+          return <line key={i} x1="0" y1="0" x2={x} y2={y} stroke="#1f4a40" strokeWidth="0.6" />;
         })}
         <polygon points={shape} fill={`${color}55`} stroke={color} strokeWidth="1.2" />
         {axes.map((_, i) => {
           const [x, y] = pointAt(i, n, 48);
           return (
-            <text key={i} x={x} y={y} fontSize="7.5" fill="#e8e6f5" textAnchor="middle" dominantBaseline="central">
+            <text key={i} x={x} y={y} fontSize="7.5" fill="#eef6f2" textAnchor="middle" dominantBaseline="central">
               {i + 1}
             </text>
           );
@@ -87,7 +87,7 @@ export function RadarStats({ stats, happiness, className }: RadarStatsProps) {
   return (
     <div className={`grid gap-2 sm:grid-cols-2 ${className ?? ''}`}>
       <RadarFigure title="Stat Tempur" axes={combat} color="#e0b063" />
-      <RadarFigure title="Stat Kehidupan" axes={life} color="#d453c8" />
+      <RadarFigure title="Stat Kehidupan" axes={life} color="#7ff0bd" />
     </div>
   );
 }

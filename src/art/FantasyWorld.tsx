@@ -1,20 +1,77 @@
-import { useId } from 'react';
-import type { Appearance } from '../types/game';
+import type { Appearance, Gender } from '../types/game';
 import { PixelPortrait } from './PixelPortrait';
 
 export type WorldKind = 'home' | 'life' | 'ceremony' | 'arena' | 'map';
 
-function BlockTree({ x, y, scale = 1 }: { x: number; y: number; scale?: number }) {
+type SkyKey = 'day' | 'dusk' | 'night';
+
+const SKY: Record<SkyKey, { sky: string; sun: string; cloud: string; far: string; near: string }> = {
+  day: { sky: '#5aa9e6', sun: '#ffe9a8', cloud: '#ffffff', far: '#2f6b5a', near: '#3f8a70' },
+  dusk: { sky: '#f08a5d', sun: '#ffe9a8', cloud: '#ffd9b8', far: '#2f6b5a', near: '#3f8a70' },
+  night: { sky: '#2b2f77', sun: '#f5e6a8', cloud: '#4a4f9a', far: '#232858', near: '#323879' },
+};
+
+const KIND_SKY: Record<WorldKind, SkyKey> = {
+  home: 'day',
+  life: 'day',
+  ceremony: 'dusk',
+  arena: 'night',
+  map: 'dusk',
+};
+
+const GRASS = '#3f7d4e';
+const GRASS_DARK = '#2f6b45';
+const GRASS_LIGHT = '#4f935e';
+const HOUSE = '#c9a574';
+const HOUSE_SIDE = '#b08c5c';
+const ROOF = '#8b3f3f';
+const ROOF_DARK = '#6e2f2f';
+const DOOR = '#4a2c1a';
+const STONE = '#9aa0b8';
+const STONE_DARK = '#7f86a0';
+const TOWER_ROOF = '#8a5a2c';
+const WINDOW = '#ffe9a8';
+
+function House({ x, y, w = 34, h = 24 }: { x: number; y: number; w?: number; h?: number }) {
   return (
-    <g transform={`translate(${x} ${y}) scale(${scale})`}>
-      <path d="M-8 0-5-38H6L8 0Z" fill="#655748" />
-      <path d="M-5-38H6l-2-18H-2Z" fill="#7c6950" />
-      <path d="m0-122-54 62H54Z" fill="#367d6b" />
-      <path d="m0-122 54 62L6 0Z" fill="#296558" />
-      <path d="m0-122-54 62L-6 0Z" fill="#69a275" />
-      <path d="m0-98 31 39-20 0Z" fill="#7fb786" />
-      <path d="m0-80-43 51H42Z" fill="#397b66" />
-      <path d="m0-80 43 51-12-1Z" fill="#214c4a" />
+    <g>
+      <rect x={x} y={y} width={w} height={h} fill={HOUSE} />
+      <rect x={x + w - 8} y={y} width="8" height={h} fill={HOUSE_SIDE} />
+      <path d={`M${x - 5} ${y} L${x + w / 2} ${y - 16} L${x + w + 5} ${y} Z`} fill={ROOF} />
+      <path d={`M${x + w / 2} ${y - 16} L${x + w + 5} ${y} H${x + w - 4} Z`} fill={ROOF_DARK} />
+      <rect x={x + w / 2 - 4} y={y + h - 13} width="8" height="13" fill={DOOR} />
+      <rect x={x + 5} y={y + 5} width="6" height="6" fill={WINDOW} />
+      <rect x={x + w - 14} y={y + 5} width="6" height="6" fill={WINDOW} />
+    </g>
+  );
+}
+
+function Tower({ x, y, w = 24, h = 68, flag }: { x: number; y: number; w?: number; h?: number; flag?: string }) {
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} fill={STONE} />
+      <rect x={x + w - 8} y={y} width="8" height={h} fill={STONE_DARK} />
+      <path d={`M${x - 6} ${y} L${x + w / 2} ${y - 24} L${x + w + 6} ${y} Z`} fill={TOWER_ROOF} />
+      <path d={`M${x + w / 2} ${y - 24} L${x + w + 6} ${y} H${x + w - 8} Z`} fill="#4a3275" />
+      <rect x={x + w / 2 - 4} y={y + 12} width="8" height="11" fill={WINDOW} />
+      <rect x={x + w / 2 - 4} y={y + 38} width="8" height="11" fill={WINDOW} />
+      <rect x={x + w / 2 - 6} y={y + h - 18} width="12" height="18" fill={DOOR} />
+      {flag && (
+        <>
+          <rect x={x + w / 2} y={y - 38} width="3" height="14" fill={DOOR} />
+          <path d={`M${x + w / 2 + 3} ${y - 38} h20 l-6 6 6 6 h-20 Z`} fill={flag} />
+        </>
+      )}
+    </g>
+  );
+}
+
+function Tree({ x, y }: { x: number; y: number }) {
+  return (
+    <g>
+      <rect x={x + 4} y={y + 9} width="6" height="15" fill={DOOR} />
+      <rect x={x} y={y} width="14" height="12" fill={GRASS_DARK} />
+      <rect x={x + 3} y={y - 6} width="8" height="8" fill={GRASS_LIGHT} />
     </g>
   );
 }
@@ -23,99 +80,89 @@ export interface FantasyWorldProps {
   kind?: WorldKind;
   player?: Appearance;
   playerAttribute?: string;
+  /** Jenis kelamin karakter pemain untuk bingkai rambut chibi. */
+  gender?: Gender;
   className?: string;
 }
 
-/** Lanskap dunia low-poly orisinal (SVG) dengan lembah, kastil, dan desa. */
-export function FantasyWorld({ kind = 'life', player, playerAttribute, className }: FantasyWorldProps) {
-  const id = useId().replace(/:/g, '');
+/** Lanskap desa pixel datar orisinal: pegunungan, rumah beratap merah, menara, dan chibi pemain. */
+export function FantasyWorld({ kind = 'life', player, playerAttribute, gender, className }: FantasyWorldProps) {
+  const sky = SKY[KIND_SKY[kind]];
+  const showTower = kind === 'ceremony' || kind === 'map' || kind === 'home';
+  const arena = kind === 'arena';
+
   return (
     <div className={`fantasy-world world-${kind} ${className ?? ''}`} aria-hidden="true">
-      <svg className="scene-backdrop" viewBox="0 0 1100 650" preserveAspectRatio="xMidYMax slice">
-        <defs>
-          <linearGradient id={`${id}-sky`} x1="0" y1="0" x2="0" y2="1">
-            <stop stopColor={kind === 'home' ? '#71a9bc' : '#8ac9ca'} />
-            <stop offset="1" stopColor="#c4ded5" />
-          </linearGradient>
-          <linearGradient id={`${id}-land`} x1="0" y1="0" x2="0" y2="1">
-            <stop stopColor="#649885" />
-            <stop offset="1" stopColor="#234f4c" />
-          </linearGradient>
-          <linearGradient id={`${id}-water`} x1="0" y1="0" x2="1" y2="1">
-            <stop stopColor="#70dddd" />
-            <stop offset="1" stopColor="#2e7297" />
-          </linearGradient>
-          <linearGradient id={`${id}-fade`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset=".6" stopColor="#0c1b23" stopOpacity="0" />
-            <stop offset="1" stopColor="#0c1b23" stopOpacity=".82" />
-          </linearGradient>
-        </defs>
-        <path d="M0 0h1100v650H0Z" fill={`url(#${id}-sky)`} />
-        <path d="M78 147h90l38-22h84l49 20h70v17H78Zm709 89h57l34-24h65l46 28h74v19H787Z" fill="#d8e7d7" opacity=".62" />
-        <path d="m0 328 165-150 99 59 102-105 129 141 96-79 76 67 158-119 101 135 74-47v332H0Z" fill="#668d8d" />
-        <path d="m165 150 99 59-70 55Zm201-18 129 141-109 27ZM697 113l101 135-100 46Zm-239 112 84-78 76 67-58 61Z" fill="#90aaa3" />
-        <path d="M0 342 145 325l120 42 162-21 142 30 212-55 148 61 171-15v283H0Z" fill={`url(#${id}-land)`} />
-        <path d="m0 411 201-31 102 26 158-15 158 30 203-42 184 24 94 66-331 90-106 191H0Z" fill="#547e61" />
-        <path d="m363 429 96-16 156-33-77 58-68 19-46 38-46-22-145 21Z" fill="#7fa87c" opacity=".76" />
-        <path
-          d="M666 650c-8-80 171-126 188-178 11-34-48-52-129-54l-145-21 41-16 189 48c110 32 7 125-59 165-42 26 68 56 93 56Z"
-          fill={`url(#${id}-water)`}
-          opacity=".83"
-        />
-        <path d="m747 496 41 9-72 36-81 7-56 61-57 27 18-44 86-70Z" fill="#afd6c8" opacity=".66" />
-        <path d="m40 482 99-16 44 34-15 25-75 12-64-20Zm720-101 115-44 63 6 14 42-89 22Z" fill="#55776b" />
-        <path d="m51 470 79-15 25 17-60 23-56-11Z" fill="#96b697" />
-        <path d="m810 344 98-32 61 28-77 20-81-8Z" fill="#92b9a2" />
-        <g transform="translate(735 215)">
-          <path d="M44 2h59v112H40V9Z" fill="#798e93" />
-          <path d="m103 2 31-15v114l-31 13Z" fill="#526d75" />
-          <path d="m70-60 77 41-104 24-38-32Z" fill="#5e6995" />
-          <path d="m70-60 3 72 74 43Z" fill="#364863" />
-          <path d="m70-60-35 41 9 29 26-30Z" fill="#9da5bf" />
-          <path d="M53 42h11v19H53Zm29 0h11v19H82Zm-29 38h11v36H53Z" fill="#bfede0" opacity=".7" />
+      <svg className="scene-backdrop" viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" shapeRendering="crispEdges">
+        <rect x="0" y="0" width="320" height="180" fill={sky.sky} />
+
+        {/* Bintang saat malam */}
+        {KIND_SKY[kind] === 'night' && (
+          <g fill="#f5e6a8">
+            {[
+              [26, 18], [62, 34], [102, 12], [150, 26], [196, 14], [238, 30], [282, 18], [306, 40],
+            ].map(([x, y], i) => (
+              <rect key={i} x={x} y={y} width="2" height="2" opacity={i % 2 === 0 ? 0.9 : 0.55} />
+            ))}
+          </g>
+        )}
+
+        {/* Matahari dan awan */}
+        <g fill={sky.sun}>
+          <rect x="264" y="22" width="22" height="22" />
+          <rect x="270" y="16" width="10" height="34" />
+          <rect x="258" y="28" width="34" height="10" />
         </g>
-        <g transform="translate(195 351)">
-          <path d="M0 35 61 14l70 18v83H0Z" fill="#bdc2a1" />
-          <path d="m61 14 70 18v83l-29 8V47Z" fill="#8a987d" />
-          <path d="m-12 40 73-62 82 58-101 29Z" fill="#82635c" />
-          <path d="m61-22 82 58-30 16-52-30Z" fill="#574c50" />
-          <path d="M24 75h24v38H24Zm53-21 20 6v24L77 88Z" fill="#354d50" />
-          <path d="M-1 115h109l-26 26H43l-56-16Z" fill="#343c47" />
+        <g fill={sky.cloud} opacity="0.85">
+          <rect x="28" y="28" width="50" height="8" />
+          <rect x="40" y="20" width="26" height="8" />
+          <rect x="184" y="42" width="44" height="8" />
+          <rect x="196" y="34" width="22" height="8" />
         </g>
-        <g transform="translate(940 374) scale(.75)">
-          <path d="M0 35 61 14l70 18v83H0Z" fill="#b8b89a" />
-          <path d="m61 14 70 18v83l-29 8V47Z" fill="#81906c" />
-          <path d="m-12 40 73-62 82 58-101 29Z" fill="#776553" />
-          <path d="m61-22 82 58-30 16-52-30Z" fill="#4f4742" />
-          <path d="M24 75h24v38H24Zm53-21 20 6v24L77 88Z" fill="#354d50" />
-        </g>
-        <BlockTree x={35} y={420} scale={1.3} />
-        <BlockTree x={145} y={380} scale={0.83} />
-        <BlockTree x={1030} y={442} scale={1.8} />
-        <BlockTree x={958} y={530} scale={1.1} />
-        <BlockTree x={564} y={377} scale={0.6} />
-        <BlockTree x={400} y={367} scale={0.55} />
-        <BlockTree x={15} y={560} scale={1.3} />
-        <g fill="#397454">
-          {[[81, 543], [192, 501], [342, 470], [972, 406], [696, 363], [458, 548]].map(([x, y], i) => (
-            <path key={i} d={`m${x} ${y}-18 5 3-32 11 6 2 36Z`} />
-          ))}
-        </g>
-        <g fill="#c3e0b9">
-          {[[307, 459], [647, 382], [145, 508], [813, 505], [525, 446], [901, 539]].map(([x, y], i) => (
-            <path key={i} d={`m${x} ${y}-7 7 9-12 8 14Z`} />
-          ))}
-        </g>
-        <g fill="#edf7ce">
-          {[[150, 219], [695, 118], [920, 379], [411, 282], [331, 518], [624, 339], [874, 261], [171, 436]].map(([x, y], i) => (
-            <path key={i} className="world-mote" d={`m${x} ${y - 5} 3 5-3 5-3-5Z`} opacity={i % 3 === 0 ? 0.95 : 0.6} />
-          ))}
-        </g>
-        <path d="M0 0h1100v650H0Z" fill={`url(#${id}-fade)`} />
+
+        {/* Pegunungan */}
+        <path d="M0 124 L40 78 L74 108 L112 64 L152 112 L190 84 L232 116 L270 74 L304 108 L320 92 V180 H0Z" fill={sky.far} />
+        <path d="M112 64 L128 88 L108 100 L96 84 Z" fill={sky.near} />
+        <path d="M270 74 L288 100 L268 112 L256 94 Z" fill={sky.near} />
+
+        {/* Perbukitan dan padang rumput */}
+        <path d="M0 144 L52 128 L108 140 L172 124 L236 136 L284 126 L320 132 V180 H0Z" fill={GRASS} />
+        <rect x="0" y="156" width="320" height="24" fill={GRASS} />
+        <rect x="0" y="156" width="320" height="4" fill={GRASS_LIGHT} />
+        <rect x="0" y="172" width="320" height="8" fill={GRASS_DARK} />
+        <path d="M128 180 L160 156 L192 180 Z" fill={HOUSE_SIDE} opacity="0.8" />
+
+        {arena ? (
+          <g>
+            <rect x="52" y="108" width="216" height="48" fill={STONE} />
+            <rect x="52" y="108" width="216" height="8" fill={STONE_DARK} />
+            {[60, 108, 156, 204, 252].map((x) => (
+              <g key={x}>
+                <rect x={x} y="88" width="14" height="68" fill={STONE_DARK} />
+                <rect x={x - 3} y="84" width="20" height="6" fill={STONE} />
+              </g>
+            ))}
+            <path d="M112 116 L160 92 L208 116 L208 124 H112 Z" fill={ROOF} />
+            <rect x="148" y="124" width="24" height="32" fill={DOOR} />
+            <rect x="116" y="116" width="8" height="20" fill="#f2c96b" />
+            <rect x="196" y="116" width="8" height="20" fill="#f2c96b" />
+            <rect x="52" y="152" width="216" height="8" fill={GRASS_DARK} />
+          </g>
+        ) : (
+          <g>
+            <House x={40} y={124} />
+            <House x={100} y={132} w={28} h={20} />
+            <House x={224} y={128} w={32} h={22} />
+            {showTower && <Tower x={168} y={66} flag="#f2c96b" />}
+          </g>
+        )}
+
+        <Tree x={8} y={136} />
+        <Tree x={292} y={140} />
       </svg>
       {player && (
-        <div className="scene-player">
-          <PixelPortrait appearance={player} attribute={playerAttribute} variant="full" />
+        <div className="scene-player bob">
+          <PixelPortrait appearance={player} attribute={playerAttribute} gender={gender} variant="full" />
         </div>
       )}
     </div>

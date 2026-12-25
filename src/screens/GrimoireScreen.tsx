@@ -43,7 +43,7 @@ export function GrimoireScreen() {
               <div className="relative mx-auto mt-8 w-fit">
                 <span className="absolute -inset-10 rounded-full opacity-40 blur-3xl" style={{ backgroundColor: attr.color }} aria-hidden="true" />
                 <span className="absolute -inset-4 animate-pulseRing rounded-3xl border-2" style={{ borderColor: attr.color }} aria-hidden="true" />
-                <div className="relative h-64 w-48 overflow-hidden rounded-l-2xl rounded-r-md border-2 border-gold/60 shadow-[0_28px_60px_-18px_rgba(0,0,0,0.95)]" style={{ background: 'linear-gradient(135deg, #2b1846 0%, #1a1029 55%, #08060d 100%)' }}>
+                <div className="relative h-64 w-48 overflow-hidden rounded-l-2xl rounded-r-md border-2 border-gold/60 shadow-[0_28px_60px_-18px_rgba(0,0,0,0.95)]" style={{ background: 'linear-gradient(135deg, #1d4a3e 0%, #102622 55%, #081210 100%)' }}>
                   <div className="absolute inset-y-0 left-0 w-5 bg-gradient-to-r from-black/70 to-transparent" />
                   <div className="absolute inset-3 rounded-xl border border-gold/35" />
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
@@ -125,7 +125,7 @@ export function GrimoireScreen() {
                     <span className="chip !border-gold/40 !text-gold">Peluang atribut {attrPct(attr.weight)}</span>
                     <span className="chip">Kekuatan ×{attr.powerMultiplier.toFixed(2)}</span>
                   </div>
-                  <p className="mt-2 text-[11px] leading-relaxed text-[#a9f0cf]"><span className="font-semibold">Kuat: </span>{attr.strengths}</p>
+                  <p className="mt-2 text-[11px] leading-relaxed text-[#c5f0dc]"><span className="font-semibold">Kuat: </span>{attr.strengths}</p>
                   <p className="mt-0.5 text-[11px] leading-relaxed text-rose"><span className="font-semibold">Lemah: </span>{attr.weaknesses}</p>
                   {g.whatIf ? (
                     <p className="mt-3 rounded-xl border border-gold/40 bg-gold/10 px-3 py-2 text-xs leading-relaxed text-[#fbeab8]">

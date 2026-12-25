@@ -68,7 +68,7 @@ export function PlayerCard({ state, onOpenCharacter }: PlayerCardProps) {
           title="Buka Character"
           aria-label={`Potret ${c.name}`}
         >
-          <PixelPortrait appearance={c.appearance} attribute={c.attribute} />
+          <PixelPortrait appearance={c.appearance} attribute={c.attribute} gender={c.gender} />
         </button>
         <div className="min-w-0 flex-1">
           <button type="button" onClick={onOpenCharacter} className="block w-full text-left" title="Buka Character">
@@ -97,8 +97,8 @@ export function PlayerCard({ state, onOpenCharacter }: PlayerCardProps) {
 
       <div className="mt-2 space-y-1.5">
         <Meter label="Health" icon="heart" value={c.stats.hp} max={c.stats.maxHp} color="#ef476f" />
-        <Meter label="Kebahagiaan" icon="smile" value={state.actions.happiness} max={100} color="#f2c94c" />
-        <Meter label="EXP" icon="star" value={c.exp} max={Math.max(1, expToNext(c.level))} color="#43d69b" />
+        <Meter label="Kebahagiaan" icon="smile" value={state.actions.happiness} max={100} color="#f2c96b" />
+        <Meter label="EXP" icon="star" value={c.exp} max={Math.max(1, expToNext(c.level))} color="#7ff0bd" />
       </div>
 
       <div className="mt-2 grid grid-cols-3 gap-1">

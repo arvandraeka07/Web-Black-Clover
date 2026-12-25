@@ -99,7 +99,7 @@ export function TimingModal({ title, onCancel, onDone }: TimingModalProps) {
             <p
               role="status"
               className={`font-display text-xl font-bold ${
-                result === 2 ? 'text-gold' : result === 1 ? 'text-[#a9f0cf]' : 'text-rose'
+                result === 2 ? 'text-gold' : result === 1 ? 'text-[#c5f0dc]' : 'text-rose'
               }`}
             >
               {RESULT_TEXT[result]}

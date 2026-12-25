@@ -68,8 +68,8 @@ export function Logo({ size = 72, className }: LogoProps) {
         </radialGradient>
       </defs>
       <rect x="0" y="0" width="16" height="16" fill={`url(#lg-bg-${id})`} />
-      <path d={toPath(RING)} fill="#43d69b" />
-      <path d={toPath(CLOVER, 3, 3)} fill="#f2c94c" />
+      <path d={toPath(RING)} fill="#7ff0bd" />
+      <path d={toPath(CLOVER, 3, 3)} fill="#f2c96b" />
     </svg>
   );
 }

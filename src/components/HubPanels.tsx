@@ -104,7 +104,7 @@ export function HubPanelModal({ panel, onClose, inline = false }: HubPanelModalP
       <Modal inline={inline} title="Character" subtitle="Identitas dan statistik karakter" icon="user" onClose={onClose} size="lg">
         <div className="flex flex-col gap-4 sm:flex-row">
           <div className="flex shrink-0 flex-col items-center gap-2">
-            <PixelAvatar appearance={c.appearance} size={128} accent={attr.color} attribute={c.attribute} />
+            <PixelAvatar appearance={c.appearance} gender={c.gender} size={128} accent={attr.color} attribute={c.attribute} />
             <span className="chip"><Icon name="star" size={12} className="text-gold" /> Lv {c.level}</span>
           </div>
           <div className="min-w-0 flex-1">
@@ -195,7 +195,7 @@ export function HubPanelModal({ panel, onClose, inline = false }: HubPanelModalP
             </button>
           </div>
           <p className="mb-1 text-xs leading-relaxed text-steel">{attr.style}</p>
-          <p className="mb-1 text-[11px] leading-relaxed text-[#a9f0cf]"><span className="font-semibold">Kuat: </span>{attr.strengths}</p>
+          <p className="mb-1 text-[11px] leading-relaxed text-[#c5f0dc]"><span className="font-semibold">Kuat: </span>{attr.strengths}</p>
           <p className="mb-3 text-[11px] leading-relaxed text-rose"><span className="font-semibold">Lemah: </span>{attr.weaknesses}</p>
           <SkillList attribute={c.attribute} level={c.level} mastery={c.skillMastery} />
           <p className="mt-3 rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-[11px] leading-relaxed text-steel">
@@ -219,7 +219,7 @@ export function HubPanelModal({ panel, onClose, inline = false }: HubPanelModalP
             <p className="mt-2 text-sm leading-relaxed text-silver/90">{squad.description}</p>
             <dl className="mt-3 space-y-1.5 text-xs">
               <div className="stat-tile"><dt className="text-steel">Gaya pasukan</dt><dd className="font-semibold text-silver">{squad.style}</dd></div>
-              <div className="stat-tile"><dt className="text-steel">Bonus pasukan</dt><dd className="font-semibold text-[#a9f0cf]">{squad.bonus}</dd></div>
+              <div className="stat-tile"><dt className="text-steel">Bonus pasukan</dt><dd className="font-semibold text-[#c5f0dc]">{squad.bonus}</dd></div>
               <div className="stat-tile"><dt className="text-steel">Aturan tawaran</dt><dd className="text-silver/90">{squad.offerRule}</dd></div>
             </dl>
             <p className="mt-3 text-[11px] leading-relaxed text-steel">
@@ -296,7 +296,7 @@ export function HubPanelModal({ panel, onClose, inline = false }: HubPanelModalP
               {lineage && Object.keys(lineage.effects).length > 0 && (
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {Object.entries(lineage.effects).map(([k, v]) => (
-                    <span key={k} className="chip !border-[#5fe0a0]/40 !bg-[#5fe0a0]/10 !text-[#a9f0cf]">{k} {v && v > 0 ? `+${v}` : v}</span>
+                    <span key={k} className="chip !border-[#7ff0bd]/40 !bg-[#7ff0bd]/10 !text-[#c5f0dc]">{k} {v && v > 0 ? `+${v}` : v}</span>
                   ))}
                 </div>
               )}
@@ -380,15 +380,15 @@ export function HubPanelModal({ panel, onClose, inline = false }: HubPanelModalP
           <li
             key={goal.label}
             className={`flex items-center gap-2.5 rounded-xl border px-3 py-2 text-sm ${
-              goal.done ? 'border-[#5fe0a0]/40 bg-[#5fe0a0]/10 text-silver' : goal.locked ? 'border-dashed border-amethyst/50 bg-night/40 text-steel' : 'border-amethyst/50 bg-plum/40 text-silver'
+              goal.done ? 'border-[#7ff0bd]/40 bg-[#7ff0bd]/10 text-silver' : goal.locked ? 'border-dashed border-amethyst/50 bg-night/40 text-steel' : 'border-amethyst/50 bg-plum/40 text-silver'
             }`}
           >
-            <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border ${goal.done ? 'border-[#5fe0a0]/60 text-[#5fe0a0]' : 'border-amethyst/60 text-steel'}`}>
+            <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border ${goal.done ? 'border-[#7ff0bd]/60 text-[#7ff0bd]' : 'border-amethyst/60 text-steel'}`}>
               <Icon name={goal.locked ? 'lock' : goal.done ? 'check' : 'clock'} size={13} />
             </span>
             <span className="min-w-0 flex-1">{goal.label}</span>
             {goal.locked && <span className="chip !px-2 !py-0 !text-[10px]">Tahap berikutnya</span>}
-            {goal.done && <span className="text-[11px] font-bold text-[#a9f0cf]">Selesai</span>}
+            {goal.done && <span className="text-[11px] font-bold text-[#c5f0dc]">Selesai</span>}
           </li>
         ))}
       </ul>

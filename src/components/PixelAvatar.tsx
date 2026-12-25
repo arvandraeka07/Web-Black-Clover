@@ -1,21 +1,23 @@
 import { PixelPortrait } from '../art/PixelPortrait';
-import type { Appearance } from '../types/game';
+import type { Appearance, Gender } from '../types/game';
 
 export interface PixelAvatarProps {
   appearance: Appearance;
   size?: number;
   className?: string;
-  /** Warna aksen elemen (dipakai sebagai hash warna jubah bila atribut tidak diberikan). */
+  /** Warna aksen elemen (dipertahankan untuk kompatibilitas). */
   accent?: string;
-  /** Atribut sihir untuk memilih warna jubah potret piksel. */
+  /** Atribut sihir (dipertahankan untuk kompatibilitas). */
   attribute?: string;
+  /** Membuat bingkai rambut belakang ala karakter perempuan. */
+  gender?: Gender;
 }
 
-/** Potret piksel karakter: pembungkus PixelPortrait berukuran tetap agar selaras dengan seluruh seni piksel. */
-export function PixelAvatar({ appearance, size = 96, className, accent = '#74e0c4', attribute }: PixelAvatarProps) {
+/** Potret piksel chibi karakter: pembungkus PixelPortrait berukuran tetap. */
+export function PixelAvatar({ appearance, size = 96, className, accent = '#74e0c4', attribute, gender }: PixelAvatarProps) {
   return (
     <div className={`overflow-hidden ${className ?? ''}`} style={{ width: size }}>
-      <PixelPortrait appearance={appearance} attribute={attribute ?? accent} />
+      <PixelPortrait appearance={appearance} attribute={attribute ?? accent} gender={gender} />
     </div>
   );
 }

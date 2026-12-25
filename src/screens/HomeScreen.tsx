@@ -2,13 +2,14 @@ import { useState } from 'react';
 import { HOME_HINT } from '../game/hints';
 import { slotSummary } from '../game/labels';
 import { useGame } from '../state/GameContext';
-import { FantasyWorld } from '../art/FantasyWorld';
+import type { Appearance } from '../types/game';
 import { Icon } from '../components/Icon';
 import { Logo } from '../components/Logo';
 import { Modal } from '../components/Modal';
 import { SaveModal } from '../components/SaveModal';
 import { SettingsModal } from '../components/SettingsModal';
 import { HintModal } from '../components/HintModal';
+import { PixelAvatar } from '../components/PixelAvatar';
 
 export interface HomeScreenProps {
   onNewGame: () => void;
@@ -16,7 +17,18 @@ export interface HomeScreenProps {
 
 type HomeModal = null | 'load' | 'settings' | 'credits' | 'hint' | 'confirm-new';
 
-/** Halaman judul: latar dunia fantasi, menu utama, dan ringkasan fitur Tahap 1. */
+const SHOWCASE: { appearance: Appearance; gender: 'male' | 'female' }[] = [
+  {
+    appearance: { hairColor: '#b9c2da', skinColor: '#ffd9b0', eyeColor: '#2f7ae0', hairStyle: 'spiky' },
+    gender: 'male',
+  },
+  {
+    appearance: { hairColor: '#e9b93f', skinColor: '#ffd9b0', eyeColor: '#27a862', hairStyle: 'long' },
+    gender: 'female',
+  },
+];
+
+/** Halaman judul: menu utama di kiri dan panggung chibi "Main Sendiri" di kanan. */
 export function HomeScreen({ onNewGame }: HomeScreenProps) {
   const { continueGame, autosaveInfo, settings, refreshAutosaveInfo, play } = useGame();
   const [modal, setModal] = useState<HomeModal>(null);
@@ -35,117 +47,75 @@ export function HomeScreen({ onNewGame }: HomeScreenProps) {
 
   return (
     <div className="relative min-h-screen overflow-hidden">
-      <div className="absolute inset-0" aria-hidden="true">
-        <FantasyWorld kind="home" />
-      </div>
-      <div className="absolute inset-0 bg-gradient-to-r from-night/90 via-night/55 to-night/30" aria-hidden="true" />
-
-      <main className="relative z-10 mx-auto flex min-h-screen w-full max-w-6xl flex-col px-4 pb-10 pt-6 sm:px-6">
-        <header className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <Logo size={44} />
-            <div className="leading-tight">
-              <p className="font-display text-xl text-gold">Kitab Takdirku</p>
-              <p className="text-[10px] uppercase tracking-[0.24em] text-steel">Fan-made · Tahap 1</p>
+      <main className="relative z-10 mx-auto flex min-h-screen w-full max-w-5xl flex-col px-4 pb-10 pt-6 sm:px-6 sm:pt-10">
+        <header className="flex flex-wrap items-start justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <Logo size={52} />
+            <div>
+              <h1 className="font-display text-3xl leading-none text-gold sm:text-4xl">Kitab Takdirku</h1>
+              <p className="mt-2 text-sm text-[#cfe0d9]">Kisah penyihir lintas generasi. Fan game non-komersial.</p>
             </div>
           </div>
           <div className="flex items-center gap-1.5">
             {settings.showHints && (
-              <button type="button" className="btn-icon !h-9 !w-9" onClick={() => setModal('hint')} aria-label="Langkah berikutnya">
+              <button type="button" className="btn-icon" onClick={() => setModal('hint')} aria-label="Langkah berikutnya">
                 <Icon name="info" size={16} />
               </button>
             )}
-            <button type="button" className="btn-icon !h-9 !w-9" onClick={() => setModal('settings')} aria-label="Pengaturan">
+            <button type="button" className="btn-icon" onClick={() => setModal('settings')} aria-label="Pengaturan">
               <Icon name="settings" size={16} />
             </button>
           </div>
         </header>
 
-        <section className="grid flex-1 items-center gap-8 py-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
-          {/* Hero */}
-          <div className="anim-rise">
-            <p className="section-label mb-2 flex items-center gap-2">
-              <span className="inline-block h-px w-8 bg-gold/60" />
-              Kerajaan Clover menanti
-            </p>
-            <h1 className="font-display text-[3.2rem] leading-[0.9] text-silver drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)] sm:text-7xl lg:text-[5.4rem]">
-              Black <span className="text-gold text-shadow-gold">Clover</span>
-            </h1>
-            <p className="mt-2 font-display text-3xl text-rose text-shadow-glow sm:text-4xl">Kitab Takdirku</p>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-silver/90 sm:text-base">
-              Sebuah RPG kehidupan fantasi: jalani masa kecil di Desa Hage, terima grimoire di usia lima belas, ikuti
-              ujian masuk Magic Knights, bertarung di arena, dan pilih pasukan yang akan membentuk takdirmu.
-            </p>
-
-            <div className="mt-5 flex flex-wrap gap-2">
-              <span className="chip"><Icon name="clover" size={13} className="text-gold" /> Masa kecil usia 6–14</span>
-              <span className="chip"><Icon name="bookOpen" size={13} className="text-gold" /> 95 atribut grimoire · 3 &amp; 4 daun</span>
-              <span className="chip"><Icon name="sparkles" size={13} className="text-gold" /> 27 sifat · 34 garis keturunan</span>
-              <span className="chip"><Icon name="swords" size={13} className="text-gold" /> Ujian 5 bagian · 100 poin</span>
-              <span className="chip"><Icon name="flag" size={13} className="text-gold" /> 9 pasukan Magic Knights</span>
-            </div>
-
-            <div className="mt-7 grid gap-2 sm:grid-cols-3">
-              {[
-                { icon: 'footprints' as const, title: 'Babak 1 · Masa Kecil', text: '18 peristiwa, 6 latihan, dan takdir yang mulai terbentuk.' },
-                { icon: 'bookOpen' as const, title: 'Babak 2 · Grimoire & Ujian', text: 'Chapter 1 lima adegan, ujian praktik, dan duel 1v1.' },
-                { icon: 'flag' as const, title: 'Babak 3 · Pasukan', text: 'Tawaran pasukan sesuai pilihanmu, lalu dasbor karakter.' },
-              ].map((card) => (
-                <div key={card.title} className="panel-soft px-3.5 py-3">
-                  <span className="mb-1.5 inline-grid h-8 w-8 place-items-center rounded-lg border border-gold/30 bg-gold/10 text-gold">
-                    <Icon name={card.icon} size={16} />
-                  </span>
-                  <p className="text-[13px] font-bold text-silver">{card.title}</p>
-                  <p className="mt-0.5 text-xs leading-relaxed text-steel">{card.text}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Menu utama */}
-          <div className="panel anim-rise relative overflow-hidden p-4 sm:p-5" style={{ animationDelay: '120ms' }}>
-            <p className="section-label mb-3">Menu Utama</p>
-
+        <section className="mt-6 grid flex-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
+          {/* Panel menu */}
+          <div className="panel anim-rise p-3.5 sm:p-4">
+            <p className="section-label mb-2.5 px-1">Menu Utama</p>
             <div className="space-y-2.5">
               <button
                 type="button"
-                className="btn-gold w-full !justify-start !px-4 !py-3 !text-left"
+                className="btn-primary w-full !justify-start !px-4 !py-3 !text-left"
                 onClick={onContinue}
                 disabled={!autosaveInfo}
               >
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-ink/15">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[6px] bg-white/15">
                   <Icon name="play" size={17} filled />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] font-bold">Lanjutkan</span>
-                  <span className="block truncate text-[11px] font-medium opacity-80">
+                  <span className="block truncate text-[11px] font-medium opacity-85">
                     {autosaveInfo ? slotSummary(autosaveInfo) : 'Belum ada simpanan otomatis'}
                   </span>
                 </span>
-                <Icon name="arrowRight" size={17} className="shrink-0 opacity-70" />
+                <Icon name="arrowRight" size={17} className="shrink-0 opacity-80" />
               </button>
 
-              <button type="button" className="btn-primary w-full !justify-start !px-4 !py-3 !text-left" onClick={() => (autosaveInfo ? setModal('confirm-new') : onNewGame())}>
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-white/10">
+              <button
+                type="button"
+                className="btn-gold w-full !justify-start !px-4 !py-3 !text-left"
+                onClick={() => (autosaveInfo ? setModal('confirm-new') : onNewGame())}
+              >
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[6px] bg-[#231800]/15">
                   <Icon name="sparkles" size={17} />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] font-bold">Game Baru</span>
-                  <span className="block text-[11px] font-medium opacity-85">Buat karakter dan mulai dari usia 6 tahun</span>
+                  <span className="block text-[11px] font-medium opacity-80">Buat karakter dan mulai dari usia 6 tahun</span>
                 </span>
                 <Icon name="arrowRight" size={17} className="shrink-0 opacity-70" />
               </button>
 
               <div className="grid grid-cols-2 gap-2.5">
-                <button type="button" className="btn-ghost !justify-start !px-3.5 !py-3" onClick={() => setModal('load')}>
-                  <Icon name="upload" size={16} className="text-gold" />
+                <button type="button" className="btn-ghost !justify-start !px-3 !py-2.5" onClick={() => setModal('load')}>
+                  <Icon name="upload" size={16} className="shrink-0 text-gold" />
                   <span className="text-left leading-tight">
                     <span className="block text-sm font-bold">Muat Game</span>
                     <span className="block text-[10px] font-medium text-steel">3 slot &amp; impor JSON</span>
                   </span>
                 </button>
-                <button type="button" className="btn-ghost !justify-start !px-3.5 !py-3" onClick={() => setModal('settings')}>
-                  <Icon name="settings" size={16} className="text-gold" />
+                <button type="button" className="btn-ghost !justify-start !px-3 !py-2.5" onClick={() => setModal('settings')}>
+                  <Icon name="settings" size={16} className="shrink-0 text-gold" />
                   <span className="text-left leading-tight">
                     <span className="block text-sm font-bold">Pengaturan</span>
                     <span className="block text-[10px] font-medium text-steel">Suara &amp; animasi</span>
@@ -153,18 +123,18 @@ export function HomeScreen({ onNewGame }: HomeScreenProps) {
                 </button>
               </div>
 
-              <button type="button" className="btn-soft w-full !justify-start !px-3.5 !py-3" onClick={() => setModal('credits')}>
+              <button type="button" className="btn-soft w-full !justify-start !px-3.5 !py-2.5" onClick={() => setModal('credits')}>
                 <Icon name="star" size={16} className="text-gold" />
                 <span className="flex-1 text-left text-sm font-bold">Kredit</span>
                 <Icon name="chevronRight" size={15} className="opacity-60" />
               </button>
 
               <div
-                className="flex w-full items-center gap-3 rounded-[3px] border border-dashed border-amethyst bg-night/40 px-3.5 py-3 opacity-70"
+                className="flex w-full items-center gap-3 rounded-[10px] border border-dashed border-amethyst/50 bg-night/40 px-3.5 py-3 opacity-70"
                 aria-disabled="true"
                 title="Sandbox tersedia pada tahap pengembangan berikutnya"
               >
-                <Icon name="lock" size={16} className="text-steel" />
+                <Icon name="lock" size={16} className="shrink-0 text-steel" />
                 <span className="min-w-0 flex-1 text-left leading-tight">
                   <span className="block text-sm font-bold text-steel">Sandbox</span>
                   <span className="block text-[10px] font-medium text-steel/80">Tahap berikutnya — belum tersedia di Tahap 1</span>
@@ -173,7 +143,7 @@ export function HomeScreen({ onNewGame }: HomeScreenProps) {
             </div>
 
             {error && (
-              <p role="alert" className="mt-3 flex items-start gap-2 rounded-[3px] border border-blood/60 bg-blood/20 px-3 py-2 text-xs text-rose">
+              <p role="alert" className="mt-3 flex items-start gap-2 rounded-[6px] border border-blood/60 bg-blood/20 px-3 py-2 text-xs text-[#ffb3b3]">
                 <Icon name="alert" size={14} className="mt-0.5 shrink-0" /> {error}
               </p>
             )}
@@ -184,9 +154,30 @@ export function HomeScreen({ onNewGame }: HomeScreenProps) {
               “Lanjutkan” untuk meneruskan.
             </p>
           </div>
+
+          {/* Panggung chibi */}
+          <div className="panel anim-rise relative overflow-hidden px-4 py-6 text-center sm:px-6" style={{ animationDelay: '100ms' }}>
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[#123a2c]" aria-hidden="true" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-24 h-1 bg-[#2f6b45]" aria-hidden="true" />
+
+            <div className="relative mx-auto flex max-w-md items-end justify-center gap-6 pb-2 pt-4 sm:gap-10 sm:pb-4">
+              {SHOWCASE.map(({ appearance, gender }) => (
+                <div key={gender} className="bob" style={{ animationDelay: gender === 'female' ? '0.4s' : undefined }}>
+                  <PixelAvatar appearance={appearance} gender={gender} size={128} className="sm:!w-[152px]" />
+                </div>
+              ))}
+            </div>
+
+            <h2 className="relative mt-2 font-display text-2xl font-bold text-silver">Main Sendiri</h2>
+            <p className="relative mt-1.5 text-sm text-[#cfe0d9]">Lahir, tumbuh, dan kejar takdirmu.</p>
+            <p className="relative mx-auto mt-3 max-w-sm text-xs leading-relaxed text-steel">
+              Jalani masa kecil di Desa Hage, terima grimoire di usia lima belas, ikuti ujian masuk Magic Knights,
+              bertarung di arena, dan pilih pasukan yang akan membentuk takdirmu.
+            </p>
+          </div>
         </section>
 
-        <footer className="border-t border-amethyst/30 pt-4 text-center text-[11px] leading-relaxed text-steel/80">
+        <footer className="mt-8 border-t border-amethyst/30 pt-4 text-center text-[11px] leading-relaxed text-steel/80">
           Black Clover: Kitab Takdirku — game web fan-made non-komersial buatan penggemar. Seluruh teks, lambang, potret,
           ikon, dan efek dibuat orisinal; tidak memakai aset resmi dan tidak berafiliasi dengan pemegang hak cipta.
         </footer>
@@ -209,7 +200,7 @@ export function HomeScreen({ onNewGame }: HomeScreenProps) {
               dan efek suara dibuat orisinal di dalam kode.
             </p>
             <ul className="list-inside list-disc space-y-1 text-steel">
-              <li>Font judul: Pixelify Sans · font isi: Inter (Google Fonts, lisensi terbuka).</li>
+              <li>Font judul: Pixelify Sans · font isi: Nunito (Google Fonts, lisensi terbuka).</li>
               <li>Ikon piksel: Pixelarticons (MIT, © Gerrit Halfmann).</li>
               <li>Teknologi: React, TypeScript, Vite, Tailwind CSS, Vitest.</li>
               <li>Efek suara: disintesis langsung dengan Web Audio API.</li>

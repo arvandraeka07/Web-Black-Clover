@@ -75,7 +75,7 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
         <div className="absolute inset-0 bg-gradient-to-t from-night via-night/80 to-night/45" aria-hidden="true" />
         <div className="relative z-10 flex flex-col gap-4 p-4 sm:flex-row sm:items-end sm:p-5">
           <div className="relative w-[104px] shrink-0 drop-shadow-[0_14px_18px_rgba(0,0,0,0.65)]">
-            <PixelPortrait appearance={c.appearance} attribute={c.attribute} label={`Potret ${c.name}`} />
+            <PixelPortrait appearance={c.appearance} attribute={c.attribute} gender={c.gender} label={`Potret ${c.name}`} />
           </div>
           <div className="min-w-0 flex-1">
             <p className="section-label">Dasbor Karakter · Kehidupan</p>
@@ -184,7 +184,7 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
                     </span>
                     <span className="block text-xs font-bold text-silver">{STAT_LABELS[stat]}</span>
                     <span className="mt-0.5 block text-[11px] tabular-nums text-steel">Sekarang {c.stats[stat]}</span>
-                    <span className="mt-1 inline-block rounded-md border border-[#5fe0a0]/30 bg-[#5fe0a0]/10 px-2 py-0.5 text-[10px] font-semibold text-[#a9f0cf]">
+                    <span className="mt-1 inline-block rounded-md border border-[#7ff0bd]/30 bg-[#7ff0bd]/10 px-2 py-0.5 text-[10px] font-semibold text-[#c5f0dc]">
                       {ALLOC_PERKS[stat]}
                     </span>
                   </button>
@@ -270,7 +270,7 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="text-sm font-bold text-gold">Awal Takdir</span>
-                      <span className="chip !border-[#5fe0a0]/50 !bg-[#5fe0a0]/10 !px-2 !py-0 !text-[10px] !text-[#a9f0cf]"><Icon name="check" size={10} /> Selesai</span>
+                      <span className="chip !border-[#7ff0bd]/50 !bg-[#7ff0bd]/10 !px-2 !py-0 !text-[10px] !text-[#c5f0dc]"><Icon name="check" size={10} /> Selesai</span>
                     </div>
                     <p className="mt-0.5 text-[11px] leading-relaxed text-steel">Upacara grimoire dan ujian masuk Magic Knights — tamat di Tahap 1.</p>
                   </div>

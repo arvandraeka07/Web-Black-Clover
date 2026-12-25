@@ -255,7 +255,7 @@ export function CodexModal({ initialTab = 'grimoire', onClose }: CodexModalProps
                           <span className="text-[11px] text-steel">· cadangan: {getSquad(n.fallbackSquad)?.name ?? n.fallbackSquad}</span>
                         </div>
                         <p className="mt-0.5 text-[11px] leading-relaxed text-steel">{n.description}</p>
-                        <p className="mt-1 text-[11px] font-semibold text-[#a9f0cf]">{n.effectText}</p>
+                        <p className="mt-1 text-[11px] font-semibold text-[#c5f0dc]">{n.effectText}</p>
                       </div>
                       <div className="flex shrink-0 flex-col items-end gap-1">
                         <RarityChip rarity={n.rarity} />
@@ -300,7 +300,7 @@ export function CodexModal({ initialTab = 'grimoire', onClose }: CodexModalProps
                           {!l.hidden && effects.length > 0 && (
                             <div className="mt-1 flex flex-wrap gap-1">
                               {effects.map((line) => (
-                                <span key={line} className="chip !border-[#5fe0a0]/40 !bg-[#5fe0a0]/10 !px-2 !py-0 !text-[10px] !text-[#a9f0cf]">
+                                <span key={line} className="chip !border-[#7ff0bd]/40 !bg-[#7ff0bd]/10 !px-2 !py-0 !text-[10px] !text-[#c5f0dc]">
                                   {line}
                                 </span>
                               ))}
@@ -333,11 +333,11 @@ export function CodexModal({ initialTab = 'grimoire', onClose }: CodexModalProps
 function rarityToneClass(r: Rarity): string {
   switch (r) {
     case 'tidak-biasa':
-      return 'border-[#5fe0a0]/70 bg-[#5fe0a0]/10 text-[#a9f0cf]';
+      return 'border-[#7ff0bd]/70 bg-[#7ff0bd]/10 text-[#c5f0dc]';
     case 'langka':
-      return 'border-[#7fd0ff]/70 bg-[#7fd0ff]/10 text-[#bfe6ff]';
+      return 'border-[#6fb7e0]/70 bg-[#6fb7e0]/10 text-[#c5e8f8]';
     case 'epik':
-      return 'border-[#b18cff]/70 bg-[#b18cff]/15 text-[#d9c8ff]';
+      return 'border-[#e8b24a]/70 bg-[#e8b24a]/15 text-[#ffe2a8]';
     case 'legendaris':
       return 'border-gold/70 bg-gold/15 text-gold';
     case 'mitos':

@@ -102,7 +102,7 @@ export function FatePanel({ onClose, inline = false }: FatePanelProps) {
         </div>
         <div className="stat-tile">
           <p className="text-[10px] uppercase tracking-wider text-steel">Jaminan Epik+</p>
-          <p className="font-display text-xl font-bold text-[#a9f0cf]">
+          <p className="font-display text-xl font-bold text-[#c5f0dc]">
             {a.pity >= PITY_LIMIT - 1 ? 'Siap!' : `${PITY_LIMIT - a.pity} putaran`}
           </p>
         </div>
@@ -135,7 +135,7 @@ export function FatePanel({ onClose, inline = false }: FatePanelProps) {
               <p className="font-display text-[17px] font-bold leading-tight" style={{ color }}>
                 {card ? card.name : 'Belum diputar'}
               </p>
-              <p className="mt-1 text-[10px] font-bold uppercase tracking-wider" style={{ color: card ? color : '#7d8a94' }}>
+              <p className="mt-1 text-[10px] font-bold uppercase tracking-wider" style={{ color: card ? color : '#9db8ae' }}>
                 {card ? RARITY_LABELS[card.rarity] : 'Tekan Putar'}
               </p>
               <button

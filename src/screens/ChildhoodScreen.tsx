@@ -41,7 +41,7 @@ export function ChildhoodScreen() {
   return (
     <div className="relative">
       <div className="pointer-events-none absolute inset-x-0 -top-4 -z-10 h-[420px] overflow-hidden rounded-3xl">
-        <SceneBackground variant="village" accent="#5fe0a0" />
+        <SceneBackground variant="village" accent="#7ff0bd" />
       </div>
 
       <div className="space-y-4 px-0.5">
@@ -63,7 +63,7 @@ export function ChildhoodScreen() {
                   i === stepIndex
                     ? 'border-gold/70 bg-gold/15 text-gold'
                     : i < stepIndex
-                      ? 'border-[#5fe0a0]/40 bg-[#5fe0a0]/10 text-[#a9f0cf]'
+                      ? 'border-[#7ff0bd]/40 bg-[#7ff0bd]/10 text-[#c5f0dc]'
                       : 'border-amethyst/40 bg-night/40 text-steel'
                 }`}
               >
@@ -79,7 +79,7 @@ export function ChildhoodScreen() {
             {childhood.step === 'event' && event && (
               <section className="panel anim-rise overflow-hidden" aria-labelledby="event-title">
                 <div className="flex items-start gap-3 border-b border-amethyst/40 bg-gradient-to-r from-grape/50 via-transparent to-transparent px-4 py-3.5">
-                  <NpcPortrait name={event.judul} size={64} accent="#5fe0a0" className="shrink-0 rounded-2xl" />
+                  <NpcPortrait name={event.judul} size={64} accent="#7ff0bd" className="shrink-0 rounded-2xl" />
                   <div className="min-w-0">
                     <p className="section-label">Peristiwa Tahun Ini</p>
                     <h2 id="event-title" className="font-display text-2xl leading-tight text-gold sm:text-3xl">{event.judul}</h2>
@@ -150,7 +150,7 @@ export function ChildhoodScreen() {
                     {result.length > 0 && (
                       <div className="mt-3 flex flex-wrap gap-1.5">
                         {result.map((line) => (
-                          <span key={line} className="chip !border-[#5fe0a0]/40 !bg-[#5fe0a0]/10 !text-[#a9f0cf]">
+                          <span key={line} className="chip !border-[#7ff0bd]/40 !bg-[#7ff0bd]/10 !text-[#c5f0dc]">
                             <Icon name="sparkles" size={11} /> {line}
                           </span>
                         ))}
@@ -211,7 +211,7 @@ export function ChildhoodScreen() {
                           <span className="min-w-0 flex-1">
                             <span className="flex items-center justify-between gap-2">
                               <span className="text-sm font-bold text-silver group-hover:text-white">{training.name}</span>
-                              {picked && <span className="chip !border-[#5fe0a0]/40 !bg-[#5fe0a0]/10 !px-2 !py-0.5 !text-[10px] !text-[#a9f0cf]">Sudah dipilih</span>}
+                              {picked && <span className="chip !border-[#7ff0bd]/40 !bg-[#7ff0bd]/10 !px-2 !py-0.5 !text-[10px] !text-[#c5f0dc]">Sudah dipilih</span>}
                             </span>
                             <span className="mt-0.5 block text-xs leading-relaxed text-steel">{training.description}</span>
                             <span className="mt-1.5 flex flex-wrap gap-1">
@@ -250,7 +250,7 @@ export function ChildhoodScreen() {
                     <ul className="space-y-1.5">
                       {childhood.yearSummary.map((line, i) => (
                         <li key={i} className="flex items-start gap-2 rounded-lg border border-amethyst/40 bg-night/50 px-3 py-1.5 text-sm text-silver">
-                          <Icon name="check" size={15} className="mt-0.5 shrink-0 text-[#5fe0a0]" />
+                          <Icon name="check" size={15} className="mt-0.5 shrink-0 text-[#7ff0bd]" />
                           {line}
                         </li>
                       ))}

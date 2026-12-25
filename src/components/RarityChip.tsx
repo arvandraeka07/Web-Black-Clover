@@ -3,9 +3,9 @@ import type { Rarity } from '../types/game';
 
 const TONE: Record<Rarity, string> = {
   umum: 'border-steel/60 bg-night/60 text-silver',
-  'tidak-biasa': 'border-[#5fe0a0]/60 bg-[#5fe0a0]/10 text-[#a9f0cf]',
-  langka: 'border-[#7fd0ff]/60 bg-[#7fd0ff]/10 text-[#bfe6ff]',
-  epik: 'border-[#b18cff]/60 bg-[#b18cff]/15 text-[#d9c8ff]',
+  'tidak-biasa': 'border-[#7ff0bd]/60 bg-[#7ff0bd]/10 text-[#c5f0dc]',
+  langka: 'border-[#6fb7e0]/60 bg-[#6fb7e0]/10 text-[#c5e8f8]',
+  epik: 'border-[#e8b24a]/60 bg-[#e8b24a]/15 text-[#ffe2a8]',
   legendaris: 'border-gold/70 bg-gold/15 text-gold',
   mitos: 'border-magenta/70 bg-magenta/15 text-rose',
 };

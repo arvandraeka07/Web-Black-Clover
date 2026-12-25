@@ -5,8 +5,8 @@ export type BarTone = 'hp' | 'mana' | 'exp' | 'mastery' | 'enemyHp';
 const TONE_CLASS: Record<BarTone, string> = {
   hp: 'from-[#59e39b] via-[#2fbf7a] to-[#177a52]',
   enemyHp: 'from-[#ff8a5a] via-[#ff3d5a] to-[#a30f3a]',
-  mana: 'from-[#7fd0ff] via-[#3d8bff] to-[#2a3fd0]',
-  exp: 'from-[#f7e3a8] via-[#e8c36a] to-[#b98a2e]',
+  mana: 'from-[#6fb7e0] via-[#3d8bff] to-[#2a3fd0]',
+  exp: 'from-[#f7e3a8] via-[#f2c96b] to-[#b98a2e]',
   mastery: 'from-[#ff6fb0] via-[#ff2e88] to-[#a3125a]',
 };
 

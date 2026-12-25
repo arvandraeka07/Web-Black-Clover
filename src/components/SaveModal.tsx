@@ -158,7 +158,7 @@ export function SaveModal({ mode, onClose }: SaveModalProps) {
         <p
           role={notice.tone === 'err' ? 'alert' : 'status'}
           className={`mb-3 flex items-start gap-2 rounded-xl border px-3 py-2 text-sm ${
-            notice.tone === 'err' ? 'border-blood/60 bg-blood/20 text-rose' : 'border-[#5fe0a0]/40 bg-[#5fe0a0]/10 text-[#a9f0cf]'
+            notice.tone === 'err' ? 'border-blood/60 bg-blood/20 text-rose' : 'border-[#7ff0bd]/40 bg-[#7ff0bd]/10 text-[#c5f0dc]'
           }`}
         >
           <Icon name={notice.tone === 'err' ? 'alert' : 'check'} size={16} className="mt-0.5 shrink-0" />
@@ -167,7 +167,7 @@ export function SaveModal({ mode, onClose }: SaveModalProps) {
       )}
 
       <section aria-label="Simpanan otomatis" className="panel-soft mb-4 flex flex-wrap items-center gap-3 px-3.5 py-3">
-        <span className="grid h-9 w-9 place-items-center rounded-lg border border-[#5fe0a0]/40 bg-[#5fe0a0]/10 text-[#5fe0a0]">
+        <span className="grid h-9 w-9 place-items-center rounded-lg border border-[#7ff0bd]/40 bg-[#7ff0bd]/10 text-[#7ff0bd]">
           <Icon name="refresh" size={17} />
         </span>
         <div className="min-w-0 flex-1">

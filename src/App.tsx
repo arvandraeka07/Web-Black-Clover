@@ -116,8 +116,6 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen">
-      <div className="ambient" aria-hidden="true" />
-
       <TopBar
         state={state}
         onToggleNav={() => setNavOpen(true)}

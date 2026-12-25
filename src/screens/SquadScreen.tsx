@@ -33,7 +33,7 @@ export function SquadScreen() {
       {/* Adegan pengumuman */}
       <section className="relative overflow-hidden rounded-2xl border border-amethyst/50" aria-label={`Adegan: ${scene.title}`}>
         <div className="relative min-h-[250px] sm:min-h-[300px]">
-          <SceneBackground variant="squad" accent="#e8c36a" />
+          <SceneBackground variant="squad" accent="#f2c96b" />
           <div className="absolute inset-0 flex flex-col">
             <div className="flex flex-wrap items-center gap-2 px-4 pt-3">
               <span className="chip !border-gold/50 !bg-night/70 !text-gold"><Icon name="clover" size={12} /> Adegan 5 dari 5</span>
@@ -43,7 +43,7 @@ export function SquadScreen() {
             <div className="flex flex-1 items-end justify-center gap-4 px-4 pb-1 pt-3 sm:justify-end sm:pe-10">
               {current?.type === 'dialog' && current.speaker && (
                 <div key={revealed} className="anim-rise flex flex-col items-center">
-                  <NpcPortrait name={current.speaker} size={104} accent="#e8c36a" className="drop-shadow-[0_18px_24px_rgba(0,0,0,0.7)]" />
+                  <NpcPortrait name={current.speaker} size={104} accent="#f2c96b" className="drop-shadow-[0_18px_24px_rgba(0,0,0,0.7)]" />
                   <span className="mt-1 rounded-full border border-gold/50 bg-night/85 px-3 py-0.5 text-xs font-bold text-gold">{current.speaker}</span>
                 </div>
               )}
@@ -149,7 +149,7 @@ export function SquadScreen() {
                     }}
                   >
                     <span className="flex items-start gap-3">
-                      <NpcPortrait name={squad.captain} size={56} accent="#e8c36a" className="shrink-0 rounded-xl" />
+                      <NpcPortrait name={squad.captain} size={56} accent="#f2c96b" className="shrink-0 rounded-xl" />
                       <span className="min-w-0 flex-1">
                         <span className="flex flex-wrap items-center gap-2">
                           <span className="text-base font-bold text-silver group-hover:text-white">{squad.name}</span>
@@ -182,11 +182,11 @@ export function SquadScreen() {
           <p className="section-label">Kamu resmi bergabung</p>
           <h2 id="joined-title" className="mt-1 font-display text-3xl leading-tight text-gold text-shadow-gold sm:text-4xl">{chosenSquad.name}</h2>
           <div className="mt-3 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-            <NpcPortrait name={chosenSquad.captain} size={70} accent="#e8c36a" className="rounded-2xl" />
+            <NpcPortrait name={chosenSquad.captain} size={70} accent="#f2c96b" className="rounded-2xl" />
             <div className="max-w-md text-left">
               <p className="text-sm font-semibold text-silver">Kapten {chosenSquad.captain}</p>
               <p className="mt-0.5 text-xs leading-relaxed text-steel">{chosenSquad.description}</p>
-              <p className="mt-1 text-xs text-[#a9f0cf]">Ciri pasukan: {chosenSquad.bonus}</p>
+              <p className="mt-1 text-xs text-[#c5f0dc]">Ciri pasukan: {chosenSquad.bonus}</p>
             </div>
           </div>
           <div className="mt-4 flex flex-wrap justify-center gap-1.5">

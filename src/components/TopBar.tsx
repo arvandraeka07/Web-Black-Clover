@@ -84,7 +84,7 @@ export function TopBar({
 
         {/* Pip AP & Mana */}
         <div className="ms-2 hidden flex-col gap-1 md:flex">
-          <Pip icon="bolt" value={ap} max={apMax} color="#43d69b" />
+          <Pip icon="bolt" value={ap} max={apMax} color="#7ff0bd" />
           <Pip icon="sparkles" value={character.stats.mana} max={character.stats.maxMana} color="#e06aa0" />
         </div>
 

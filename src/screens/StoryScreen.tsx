@@ -139,7 +139,7 @@ export function StoryScreen() {
             <div className="flex flex-1 items-end justify-center gap-6 px-4 pb-1 pt-3 sm:justify-end sm:pe-10">
               {current?.type === 'dialog' && current.speaker && (
                 <div key={`npc-${revealed}`} className="anim-rise flex flex-col items-center">
-                  <NpcPortrait name={current.speaker} size={112} accent="#e8c36a" className="drop-shadow-[0_18px_24px_rgba(0,0,0,0.7)]" />
+                  <NpcPortrait name={current.speaker} size={112} accent="#f2c96b" className="drop-shadow-[0_18px_24px_rgba(0,0,0,0.7)]" />
                   <span className="mt-1 rounded-full border border-gold/50 bg-night/85 px-3 py-0.5 text-xs font-bold text-gold">
                     {current.speaker}
                   </span>
@@ -147,8 +147,8 @@ export function StoryScreen() {
               )}
               {current?.type === 'thought' && (
                 <div key={`me-${revealed}`} className="anim-rise flex flex-col items-center">
-                  <PixelAvatar appearance={character.appearance} size={112} accent={attr.color} attribute={character.attribute} className="drop-shadow-[0_10px_0_rgba(0,0,0,0.4)]" />
-                  <span className="mt-1 rounded-full border px-3 py-0.5 text-xs font-bold" style={{ borderColor: attr.color, color: attr.color, backgroundColor: 'rgba(8,6,13,0.85)' }}>
+                  <PixelAvatar appearance={character.appearance} gender={character.gender} size={112} accent={attr.color} attribute={character.attribute} className="drop-shadow-[0_10px_0_rgba(0,0,0,0.4)]" />
+                  <span className="mt-1 rounded-full border px-3 py-0.5 text-xs font-bold" style={{ borderColor: attr.color, color: attr.color, backgroundColor: 'rgba(8,18,16,0.85)' }}>
                     {character.name}
                   </span>
                 </div>
@@ -258,7 +258,7 @@ export function StoryScreen() {
           {formatEffectSummary(chosen.efekStat).length > 0 && (
             <div className="mt-3 flex flex-wrap gap-1.5">
               {formatEffectSummary(chosen.efekStat).map((line) => (
-                <span key={line} className="chip !border-[#5fe0a0]/40 !bg-[#5fe0a0]/10 !text-[#a9f0cf]">
+                <span key={line} className="chip !border-[#7ff0bd]/40 !bg-[#7ff0bd]/10 !text-[#c5f0dc]">
                   <Icon name="sparkles" size={11} /> {line}
                 </span>
               ))}

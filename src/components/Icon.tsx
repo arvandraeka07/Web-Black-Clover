@@ -549,5 +549,5 @@ export function attributeIcon(attribute: string): IconName {
 
 /** Gradien latar CSS dari warna atribut (dipakai di kartu & banner). */
 export function attributeGradientStyle(color: string): { backgroundImage: string } {
-  return { backgroundImage: `linear-gradient(135deg, ${color} 0%, #1a1029 55%, #08060d 100%)` };
+  return { backgroundImage: `linear-gradient(135deg, ${color} 0%, #102622 55%, #081210 100%)` };
 }

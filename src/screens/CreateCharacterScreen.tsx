@@ -19,12 +19,11 @@ import { Icon, attributeGradientStyle, attributeIcon } from '../components/Icon'
 import { Logo } from '../components/Logo';
 import { PixelAvatar } from '../components/PixelAvatar';
 import { RarityChip } from '../components/RarityChip';
-import { SceneBackground } from '../components/SceneBackground';
 import { StatsPanel } from '../components/StatsPanel';
 
-const HAIR_COLORS = ['#2b1846', '#5b2c1d', '#e8c36a', '#cfd6e4', '#a3125a', '#3fcf8e', '#3d8bff', '#b3123f'];
+const HAIR_COLORS = ['#3b2a1e', '#5b2c1d', '#f2c96b', '#cfd6e4', '#a3125a', '#3fcf8e', '#3d8bff', '#b3123f'];
 const SKIN_COLORS = ['#f2d7bb', '#e8c39e', '#d9a878', '#b57f56', '#8a5a3b'];
-const EYE_COLORS = ['#4a2b74', '#2f6fd0', '#1f8f63', '#a3125a', '#7a4a12', '#5c6070'];
+const EYE_COLORS = ['#2f8f74', '#2f6fd0', '#1f8f63', '#a3125a', '#7a4a12', '#5c6070'];
 const HAIR_STYLES: { id: Appearance['hairStyle']; label: string }[] = [
   { id: 'short', label: 'Pendek' },
   { id: 'long', label: 'Panjang' },
@@ -37,6 +36,9 @@ const GENDERS: { id: Gender; label: string; icon: 'user' | 'heart' | 'star' }[] 
 ];
 
 const RANK: Record<Rarity, number> = { umum: 0, 'tidak-biasa': 1, langka: 2, epik: 3, legendaris: 4, mitos: 5 };
+
+const PILL_ON = 'border-gold bg-[#d9a62e]/20 text-gold';
+const PILL_OFF = 'border-amethyst/45 bg-night/50 text-steel hover:border-amethyst hover:text-silver';
 
 function pickOne<T>(items: readonly T[]): T {
   return items[Math.floor(Math.random() * items.length)]!;
@@ -63,7 +65,7 @@ function RarityFilter({ value, onChange }: { value: Rarity | 'semua'; onChange: 
       <button
         type="button"
         aria-pressed={value === 'semua'}
-        className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${value === 'semua' ? 'border-gold/70 bg-gold/15 text-gold' : 'border-amethyst/50 bg-night/50 text-steel hover:text-silver'}`}
+        className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors ${value === 'semua' ? PILL_ON : PILL_OFF}`}
         onClick={() => onChange('semua')}
       >
         Semua
@@ -73,7 +75,7 @@ function RarityFilter({ value, onChange }: { value: Rarity | 'semua'; onChange: 
           key={r}
           type="button"
           aria-pressed={value === r}
-          className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${value === r ? 'border-gold/70 bg-gold/15 text-gold ring-1 ring-gold/40' : 'border-amethyst/50 bg-night/50 text-steel hover:text-silver'}`}
+          className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors ${value === r ? PILL_ON : PILL_OFF}`}
           onClick={() => onChange(r)}
         >
           {RARITY_LABELS[r]}
@@ -87,7 +89,7 @@ export interface CreateCharacterScreenProps {
   onCancel: () => void;
 }
 
-/** Layar pembuatan karakter: potret besar di kiri, formulir lengkap di kanan. */
+/** Layar pembuatan karakter: panel "Buat Karakter" dengan potret chibi besar, pemilih ringkas, dan bagian takdir. */
 export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) {
   const { startNewGame, play } = useGame();
   const [name, setName] = useState('');
@@ -177,89 +179,53 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden">
-      <SceneBackground variant="hub" accent={attr.color} />
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-28 pt-4 sm:px-6">
+    <div className="relative min-h-screen">
+      <main className="relative z-10 mx-auto w-full max-w-5xl px-4 pb-32 pt-4 sm:px-6">
         <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <Logo size={40} />
-            <div className="leading-tight">
-              <p className="font-display text-xl text-gold">Kitab Takdirku</p>
-              <p className="text-[10px] uppercase tracking-[0.22em] text-steel">Membuat karakter · Takdir dimulai di usia 6</p>
-            </div>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-3">
             <button
               type="button"
-              className="btn-soft !text-xs"
-              onClick={() => {
-                play('click');
-                setCodexTab('grimoire');
-              }}
+              className="btn-soft !px-3 !py-2 !text-xs"
+              onClick={onCancel}
+              aria-label="Kembali ke beranda"
             >
-              <Icon name="bookOpen" size={15} /> Ensiklopedia Takdir
+              <Icon name="arrowLeft" size={15} /> Kembali
             </button>
-            <button type="button" className="btn-soft !text-xs" onClick={onCancel}>
-              <Icon name="arrowLeft" size={15} /> Kembali ke Beranda
-            </button>
+            <div className="flex items-center gap-2">
+              <Logo size={34} />
+              <span className="font-display text-xl leading-none text-gold">Kitab Takdirku</span>
+            </div>
           </div>
+          <button
+            type="button"
+            className="btn-soft !px-3 !py-2 !text-xs"
+            onClick={() => {
+              play('click');
+              setCodexTab('grimoire');
+            }}
+          >
+            <Icon name="bookOpen" size={15} /> Ensiklopedia Takdir
+          </button>
         </header>
 
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:items-start">
-          {/* Potret besar */}
-          <aside className="panel sticky top-4 overflow-hidden p-4">
-            <div className="relative mx-auto w-fit rounded-[4px] border-2 border-magenta/70 bg-[#0f211c] p-2">
-              <div className="pointer-events-none absolute inset-0" style={{ boxShadow: `inset 0 -28px 0 -24px ${attr.color}55` }} aria-hidden="true" />
-              <PixelAvatar appearance={appearance} size={188} accent={attr.color} attribute={attribute} className="relative" />
+        {/* Panel utama: nama, potret chibi besar, dan pemilih penampilan ringkas */}
+        <section className="panel p-4 sm:p-5" aria-labelledby="judul-buat">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h1 id="judul-buat" className="font-display text-3xl leading-none text-gold sm:text-4xl">Buat Karakter</h1>
+              <p className="mt-1.5 text-xs text-steel">Takdir dimulai di usia 6 tahun. Pilih nama, penampilan, dan jalan sihirmu.</p>
             </div>
-            <div className="mt-4 text-center">
-              <h2 className="truncate font-display text-3xl leading-none text-gold">{name.trim() || 'Tanpa Nama'}</h2>
-              <div className="mt-2 flex flex-wrap justify-center gap-1.5">
-                <span className="chip"><Icon name={attributeIcon(attribute)} size={12} /> {attr.name}</span>
-                <span className="chip">{getOrigin(origin)?.name}</span>
-                <span className="chip">{getNature(nature)?.name}</span>
-              </div>
-              <p className="mt-2 text-xs leading-relaxed text-steel">
-                Grimoire: <span className="text-silver">{attr.grimoireName}</span>
-              </p>
-              <div className="mt-1 flex justify-center">
-                <RarityChip rarity={attr.rarity} />
-              </div>
-              <p className="mt-2 text-xs leading-relaxed text-steel">Garis keturunan diundi saat takdir dimulai.</p>
-            </div>
-            <div className="mt-3 rounded-[4px] border-2 border-gold/70 bg-gold/5 p-2.5 text-center">
-              <p className="section-label !text-gold">Putaran Takdir · sisa {spinsLeft}</p>
-              <button
-                type="button"
-                className="btn-gold mt-1.5 w-full !py-2 !text-[13px]"
-                disabled={spinsLeft <= 0}
-                onClick={spinDestiny}
-                title="Acak Asal, Sifat, dan Atribut sekaligus"
-              >
-                <Icon name="refresh" size={14} /> {spinsLeft > 0 ? 'Putar Takdir' : 'Putaran habis'}
-              </button>
-              {spinResult && <p className="mt-1.5 text-[11px] leading-snug text-rose">{spinResult}</p>}
-            </div>
-            <div className="mt-4">
-              <p className="section-label mb-2">Perkiraan Statistik Awal</p>
-              <StatsPanel stats={previewStats} compact />
-              <p className="mt-2 text-[10px] leading-relaxed text-steel">
-                Belum termasuk bonus garis keturunan yang diundi saat kamu menekan “Mulai Petualangan”.
-              </p>
-            </div>
-          </aside>
+            <span className="chip !border-amethyst/50"><Icon name="sparkles" size={12} className="text-gold" /> Tahap 1</span>
+          </div>
 
-          {/* Formulir */}
-          <div className="space-y-4">
-            {/* Identitas */}
-            <section className="panel p-4" aria-labelledby="sec-identitas">
-              <h2 id="sec-identitas" className="section-label mb-2">1 · Identitas</h2>
+          <div className="mt-4 flex items-stretch gap-2">
+            <div className="min-w-0 flex-1">
               <label htmlFor="char-name" className="mb-1 block text-sm font-semibold text-silver">Nama karakter</label>
               <input
                 id="char-name"
                 type="text"
                 className="field-input"
-                placeholder="mis. Aria"
+                placeholder="Nama"
                 autoComplete="off"
                 maxLength={20}
                 value={name}
@@ -267,103 +233,139 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
                 aria-describedby="char-name-help"
                 aria-invalid={attempted && Boolean(error)}
               />
-              <p id="char-name-help" className="mt-1 text-[11px] text-steel">
-                2–20 karakter. Nama panggilanmu sepanjang petualangan.
-              </p>
+            </div>
+            <button
+              type="button"
+              className="btn self-end !px-5"
+              onClick={randomAppearance}
+              title="Acak penampilan"
+            >
+              <Icon name="refresh" size={15} /> Acak
+            </button>
+          </div>
+          <p id="char-name-help" className="mt-1 text-[11px] text-steel">
+            2–20 karakter. Nama panggilanmu sepanjang petualangan.
+          </p>
 
-              <div className="mt-3">
-                <p className="mb-1.5 text-sm font-semibold text-silver">Jenis kelamin</p>
+          <div className="mt-4 grid gap-4 md:grid-cols-[200px_minmax(0,1fr)] md:items-start">
+            {/* Potret chibi besar */}
+            <div className="panel-soft mx-auto flex w-full max-w-[220px] flex-col items-center px-3 pb-3 pt-4 md:max-w-none">
+              <div className="bob">
+                <PixelAvatar appearance={appearance} gender={gender} size={164} />
+              </div>
+              <h2 className="mt-2 max-w-full truncate font-display text-2xl leading-none text-gold">
+                {name.trim() || 'Tanpa Nama'}
+              </h2>
+              <div className="mt-2 flex flex-wrap justify-center gap-1.5">
+                <span className="chip !px-2 !py-0.5 !text-[10px]"><Icon name={attributeIcon(attribute)} size={11} /> {attr.name}</span>
+                <span className="chip !px-2 !py-0.5 !text-[10px]">{getOrigin(origin)?.name}</span>
+                <span className="chip !px-2 !py-0.5 !text-[10px]">{getNature(nature)?.name}</span>
+              </div>
+              <p className="mt-1.5 text-center text-[10px] leading-relaxed text-steel">
+                Grimoire: <span className="text-silver">{attr.grimoireName}</span>
+              </p>
+              <RarityChip rarity={attr.rarity} className="mt-1" />
+              <p className="mt-1.5 text-center text-[10px] leading-relaxed text-steel">Garis keturunan diundi saat takdir dimulai.</p>
+            </div>
+
+            {/* Pemilih ringkas */}
+            <div className="space-y-3">
+              <div>
+                <p className="mb-1.5 text-xs font-semibold text-steel">Jenis kelamin</p>
                 <div className="flex flex-wrap gap-2" role="group" aria-label="Jenis kelamin">
                   {GENDERS.map((g) => (
                     <button
                       key={g.id}
                       type="button"
                       aria-pressed={gender === g.id}
-                      className={`btn ${gender === g.id ? 'border border-gold/70 bg-gold/15 text-gold' : 'border border-amethyst/60 bg-plum/50 text-steel hover:text-silver'}`}
+                      className={`inline-flex items-center gap-1.5 rounded-[6px] border px-3 py-1.5 text-xs font-semibold transition-colors ${gender === g.id ? PILL_ON : PILL_OFF}`}
                       onClick={() => setGender(g.id)}
                     >
-                      <Icon name={g.icon} size={15} /> {g.label}
+                      <Icon name={g.icon} size={14} /> {g.label}
                     </button>
                   ))}
                 </div>
               </div>
-            </section>
 
-            {/* Penampilan */}
-            <section className="panel p-4" aria-labelledby="sec-penampilan">
-              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <h2 id="sec-penampilan" className="section-label">2 · Penampilan</h2>
-                <button type="button" className="btn-soft !px-3 !py-1.5 !text-xs" onClick={randomAppearance}>
-                  <Icon name="refresh" size={14} /> Acak Penampilan
-                </button>
+              <div>
+                <p className="mb-1.5 text-xs font-semibold text-steel">Gaya rambut</p>
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Gaya rambut">
+                  {HAIR_STYLES.map((s) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      aria-pressed={appearance.hairStyle === s.id}
+                      className={`rounded-[6px] border px-3 py-1.5 text-xs font-semibold transition-colors ${appearance.hairStyle === s.id ? PILL_ON : PILL_OFF}`}
+                      onClick={() => setAppearance((prev) => ({ ...prev, hairStyle: s.id }))}
+                    >
+                      {s.label}
+                    </button>
+                  ))}
+                </div>
               </div>
 
-              <p className="mb-1.5 text-xs font-semibold text-steel">Gaya rambut</p>
-              <div className="flex flex-wrap gap-2" role="group" aria-label="Gaya rambut">
-                {HAIR_STYLES.map((s) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    aria-pressed={appearance.hairStyle === s.id}
-                    className={`btn !px-3.5 !py-2 !text-xs ${appearance.hairStyle === s.id ? 'border border-gold/70 bg-gold/15 text-gold' : 'border border-amethyst/60 bg-plum/50 text-steel hover:text-silver'}`}
-                    onClick={() => setAppearance((prev) => ({ ...prev, hairStyle: s.id }))}
-                  >
-                    {s.label}
-                  </button>
-                ))}
+              <div>
+                <p className="mb-1.5 text-xs font-semibold text-steel">Warna rambut</p>
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Warna rambut">
+                  {HAIR_COLORS.map((color) => (
+                    <button
+                      key={color}
+                      type="button"
+                      aria-label={`Warna rambut ${color}`}
+                      aria-pressed={appearance.hairColor === color}
+                      className={`h-8 w-8 rounded-[6px] border-2 transition-transform hover:scale-105 ${appearance.hairColor === color ? 'border-white ring-2 ring-gold' : 'border-amethyst/40'}`}
+                      style={{ backgroundColor: color }}
+                      onClick={() => setAppearance((prev) => ({ ...prev, hairColor: color }))}
+                    />
+                  ))}
+                </div>
               </div>
 
-              <p className="mb-1.5 mt-3 text-xs font-semibold text-steel">Warna rambut</p>
-              <div className="flex flex-wrap gap-2" role="group" aria-label="Warna rambut">
-                {HAIR_COLORS.map((color) => (
-                  <button
-                    key={color}
-                    type="button"
-                    aria-label={`Warna rambut ${color}`}
-                    aria-pressed={appearance.hairColor === color}
-                    className={`h-9 w-9 rounded-xl border-2 transition-transform hover:scale-110 ${appearance.hairColor === color ? 'border-gold ring-2 ring-gold/40' : 'border-night'}`}
-                    style={{ backgroundColor: color }}
-                    onClick={() => setAppearance((prev) => ({ ...prev, hairColor: color }))}
-                  />
-                ))}
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <p className="mb-1.5 text-xs font-semibold text-steel">Warna mata</p>
+                  <div className="flex flex-wrap gap-2" role="group" aria-label="Warna mata">
+                    {EYE_COLORS.map((color) => (
+                      <button
+                        key={color}
+                        type="button"
+                        aria-label={`Warna mata ${color}`}
+                        aria-pressed={appearance.eyeColor === color}
+                        className={`h-8 w-8 rounded-full border-2 transition-transform hover:scale-105 ${appearance.eyeColor === color ? 'border-white ring-2 ring-gold' : 'border-amethyst/40'}`}
+                        style={{ backgroundColor: color }}
+                        onClick={() => setAppearance((prev) => ({ ...prev, eyeColor: color }))}
+                      />
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <p className="mb-1.5 text-xs font-semibold text-steel">Warna kulit</p>
+                  <div className="flex flex-wrap gap-2" role="group" aria-label="Warna kulit">
+                    {SKIN_COLORS.map((color) => (
+                      <button
+                        key={color}
+                        type="button"
+                        aria-label={`Warna kulit ${color}`}
+                        aria-pressed={appearance.skinColor === color}
+                        className={`h-8 w-8 rounded-full border-2 transition-transform hover:scale-105 ${appearance.skinColor === color ? 'border-white ring-2 ring-gold' : 'border-amethyst/40'}`}
+                        style={{ backgroundColor: color }}
+                        onClick={() => setAppearance((prev) => ({ ...prev, skinColor: color }))}
+                      />
+                    ))}
+                  </div>
+                </div>
               </div>
+            </div>
+          </div>
+        </section>
 
-              <p className="mb-1.5 mt-3 text-xs font-semibold text-steel">Warna mata</p>
-              <div className="flex flex-wrap gap-2" role="group" aria-label="Warna mata">
-                {EYE_COLORS.map((color) => (
-                  <button
-                    key={color}
-                    type="button"
-                    aria-label={`Warna mata ${color}`}
-                    aria-pressed={appearance.eyeColor === color}
-                    className={`h-9 w-9 rounded-full border-2 transition-transform hover:scale-110 ${appearance.eyeColor === color ? 'border-gold ring-2 ring-gold/40' : 'border-night'}`}
-                    style={{ backgroundColor: color }}
-                    onClick={() => setAppearance((prev) => ({ ...prev, eyeColor: color }))}
-                  />
-                ))}
-              </div>
-
-              <p className="mb-1.5 mt-3 text-xs font-semibold text-steel">Warna kulit</p>
-              <div className="flex flex-wrap gap-2" role="group" aria-label="Warna kulit">
-                {SKIN_COLORS.map((color) => (
-                  <button
-                    key={color}
-                    type="button"
-                    aria-label={`Warna kulit ${color}`}
-                    aria-pressed={appearance.skinColor === color}
-                    className={`h-9 w-9 rounded-full border-2 transition-transform hover:scale-110 ${appearance.skinColor === color ? 'border-gold ring-2 ring-gold/40' : 'border-night'}`}
-                    style={{ backgroundColor: color }}
-                    onClick={() => setAppearance((prev) => ({ ...prev, skinColor: color }))}
-                  />
-                ))}
-              </div>
-            </section>
-
+        <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,1fr)_286px] lg:items-start">
+          <div className="space-y-4">
             {/* Sifat */}
             <section className="panel p-4" aria-labelledby="sec-sifat">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 id="sec-sifat" className="section-label">3 · Sifat (Nature) — {NATURES.length} pilihan</h2>
+                  <h2 id="sec-sifat" className="section-label">2 · Sifat (Nature) — {NATURES.length} pilihan</h2>
                   <p className="mt-0.5 text-[11px] text-steel">Dipilih bebas; “Acak Sifat” mengambil menurut peluang di bawah.</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -384,7 +386,7 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
                       key={n.id}
                       type="button"
                       aria-pressed={selected}
-                      className={`choice-card group !p-3 ${selected ? '!border-gold/70 !bg-gold/10' : ''}`}
+                      className={`choice-card group !p-3 ${selected ? '!border-gold !bg-gold/10' : ''}`}
                       onClick={() => setNature(n.id)}
                     >
                       <span className="flex items-center justify-between gap-2">
@@ -396,7 +398,7 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
                       </span>
                       <span className="mt-0.5 block text-[11px] leading-relaxed text-steel">{n.description}</span>
                       <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                        <span className="inline-block rounded-md border border-[#5fe0a0]/30 bg-[#5fe0a0]/10 px-2 py-0.5 text-[11px] font-semibold text-[#a9f0cf]">
+                        <span className="inline-block rounded-[4px] border border-amethyst/50 bg-grape/60 px-2 py-0.5 text-[11px] font-semibold text-rose">
                           {n.effectText}
                         </span>
                         <span className="text-[10px] tabular-nums text-steel">Acak: {formatPct(n.weight, NATURE_WEIGHT_TOTAL)}</span>
@@ -412,7 +414,7 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
 
             {/* Asal keluarga */}
             <section className="panel p-4" aria-labelledby="sec-asal">
-              <h2 id="sec-asal" className="section-label mb-2">4 · Asal Keluarga</h2>
+              <h2 id="sec-asal" className="section-label mb-2">3 · Asal Keluarga</h2>
               <div className="grid gap-2 sm:grid-cols-2" role="group" aria-label="Asal keluarga">
                 {ORIGINS.map((o) => {
                   const selected = origin === o.id;
@@ -421,7 +423,7 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
                       key={o.id}
                       type="button"
                       aria-pressed={selected}
-                      className={`choice-card group !p-3.5 ${selected ? '!border-gold/70 !bg-gold/10' : ''}`}
+                      className={`choice-card group !p-3.5 ${selected ? '!border-gold !bg-gold/10' : ''}`}
                       onClick={() => setOrigin(o.id)}
                     >
                       <span className="flex items-center justify-between gap-2">
@@ -430,9 +432,9 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
                       </span>
                       <span className="mt-1 block text-xs leading-relaxed text-steel">{o.short}</span>
                       <span className="mt-2 flex flex-wrap gap-1.5">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#5fe0a0]">Kelebihan</span>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-rose">Kelebihan</span>
                         <span className="w-full text-[11px] leading-relaxed text-silver/90">{o.strengths}</span>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-rose">Kekurangan</span>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-blood">Kekurangan</span>
                         <span className="w-full text-[11px] leading-relaxed text-silver/90">{o.weaknesses}</span>
                       </span>
                       <span className="mt-2 flex flex-wrap gap-1">
@@ -450,7 +452,7 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
             <section className="panel p-4" aria-labelledby="sec-atribut">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 id="sec-atribut" className="section-label">5 · Atribut Grimoire — {ATTRIBUTES.length} pilihan</h2>
+                  <h2 id="sec-atribut" className="section-label">4 · Atribut Grimoire — {ATTRIBUTES.length} pilihan</h2>
                   <p className="mt-0.5 text-[11px] text-steel">35 atribut dari daftar referensi + 60 atribut kanon anime/manga.</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -475,7 +477,7 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
                     key={id}
                     type="button"
                     aria-pressed={attrSource === id}
-                    className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold ${attrSource === id ? 'border-gold/70 bg-gold/15 text-gold' : 'border-amethyst/50 bg-night/50 text-steel hover:text-silver'}`}
+                    className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors ${attrSource === id ? PILL_ON : PILL_OFF}`}
                     onClick={() => setAttrSource(id)}
                   >
                     {label}
@@ -486,7 +488,7 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
               <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3" role="group" aria-label="Atribut grimoire">
                 {visibleAttributes.map((a) => {
                   const selected = attribute === a.id;
-                  const style: CSSProperties = selected ? { borderColor: a.color, boxShadow: `0 0 26px -10px ${a.color}` } : {};
+                  const style: CSSProperties = selected ? { borderColor: a.color } : {};
                   return (
                     <button
                       key={a.id}
@@ -498,7 +500,7 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
                     >
                       <span className="flex items-center gap-2.5">
                         <span
-                          className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-white/10 text-white"
+                          className="grid h-9 w-9 shrink-0 place-items-center rounded-[6px] border border-white/10 text-white"
                           style={attributeGradientStyle(a.color)}
                         >
                           <Icon name={attributeIcon(a.id)} size={17} />
@@ -524,10 +526,10 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
               </div>
 
               {/* Detail atribut terpilih */}
-              <div className="mt-3 rounded-xl border px-3.5 py-3" style={{ borderColor: `${attr.color}66`, backgroundColor: 'rgba(13,9,22,0.6)' }}>
+              <div className="mt-3 rounded-[10px] border-2 px-3.5 py-3" style={{ borderColor: `${attr.color}80`, backgroundColor: 'rgba(8,18,16,0.6)' }}>
                 <div className="flex flex-wrap items-center gap-2">
                   <span
-                    className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 text-white"
+                    className="grid h-11 w-11 shrink-0 place-items-center rounded-[6px] border border-white/10 text-white"
                     style={attributeGradientStyle(attr.color)}
                   >
                     <Icon name={attributeIcon(attr.id)} size={21} />
@@ -537,7 +539,7 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
                       <span className="text-base font-bold text-silver">{attr.name}</span>
                       <RarityChip rarity={attr.rarity} />
                       {attr.canon && (
-                        <span className="rounded-full border border-amethyst/60 bg-night/60 px-1.5 py-0 text-[9px] font-bold uppercase tracking-wider text-steel">
+                        <span className="rounded-[4px] border border-amethyst/60 bg-night/60 px-1.5 py-0 text-[9px] font-bold uppercase tracking-wider text-steel">
                           Kanon
                         </span>
                       )}
@@ -550,8 +552,8 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
                   </div>
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-silver/90">{attr.style}</p>
-                <p className="mt-1.5 text-[11px] leading-relaxed text-[#a9f0cf]"><span className="font-semibold">Kuat: </span>{attr.strengths}</p>
-                <p className="mt-0.5 text-[11px] leading-relaxed text-rose"><span className="font-semibold">Lemah: </span>{attr.weaknesses}</p>
+                <p className="mt-1.5 text-[11px] leading-relaxed text-rose"><span className="font-semibold">Kuat: </span>{attr.strengths}</p>
+                <p className="mt-0.5 text-[11px] leading-relaxed text-blood"><span className="font-semibold">Lemah: </span>{attr.weaknesses}</p>
                 <p className="mt-1.5 text-[11px] leading-relaxed text-steel">
                   Jurus: {attr.skills.map((s) => s.name).join(', ')} · Ultimate Lv 3: <span className="text-gold">{attr.ultimate.name}</span>
                 </p>
@@ -561,14 +563,14 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
             {/* Garis keturunan & trait */}
             <section className="panel p-4" aria-labelledby="sec-takdir">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <h2 id="sec-takdir" className="section-label">6 · Garis Keturunan &amp; Trait</h2>
+                <h2 id="sec-takdir" className="section-label">5 · Garis Keturunan &amp; Trait</h2>
                 <button type="button" className="btn-soft !px-3 !py-1.5 !text-xs" onClick={() => setCodexTab('lineage')}>
                   <Icon name="clover" size={14} /> Lihat Peluang Garis Keturunan
                 </button>
               </div>
               <div className="grid gap-2 sm:grid-cols-2">
                 <div className="panel-soft flex items-start gap-3 px-3.5 py-3">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-gold/30 bg-gold/10 text-gold">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[6px] border border-gold/40 bg-gold/10 text-gold">
                     <Icon name="clover" size={17} />
                   </span>
                   <div>
@@ -581,7 +583,7 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
                   </div>
                 </div>
                 <div className="panel-soft flex items-start gap-3 px-3.5 py-3">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-gold/30 bg-gold/10 text-gold">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[6px] border border-gold/40 bg-gold/10 text-gold">
                     <Icon name="sparkles" size={17} />
                   </span>
                   <div>
@@ -595,21 +597,47 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
               </div>
             </section>
           </div>
+
+          {/* Aside: Putaran Takdir dan perkiraan statistik */}
+          <aside className="space-y-4 lg:sticky lg:top-4">
+            <section className="panel-gold p-4" aria-labelledby="sec-putaran">
+              <h2 id="sec-putaran" className="section-label !text-gold">Putaran Takdir · sisa {spinsLeft}</h2>
+              <p className="mt-1 text-[11px] leading-relaxed text-steel">Acak Asal Keluarga, Sifat, dan Atribut Grimoire sekaligus.</p>
+              <button
+                type="button"
+                className="btn-gold mt-2 w-full !py-2.5 !text-sm"
+                disabled={spinsLeft <= 0}
+                onClick={spinDestiny}
+                title="Acak Asal, Sifat, dan Atribut sekaligus"
+              >
+                <Icon name="refresh" size={15} /> {spinsLeft > 0 ? 'Putar Takdir' : 'Putaran habis'}
+              </button>
+              {spinResult && <p className="mt-2 text-[11px] leading-snug text-rose">{spinResult}</p>}
+            </section>
+
+            <section className="panel p-4" aria-labelledby="sec-statistik">
+              <h2 id="sec-statistik" className="section-label mb-2">Perkiraan Statistik Awal</h2>
+              <StatsPanel stats={previewStats} compact />
+              <p className="mt-2 text-[10px] leading-relaxed text-steel">
+                Belum termasuk bonus garis keturunan yang diundi saat kamu menekan “Mulai Petualangan”.
+              </p>
+            </section>
+          </aside>
         </div>
-      </div>
+      </main>
 
       {/* Bilah aksi bawah */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-amethyst/50 bg-night/95 safe-bottom">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-3 px-4 pt-3 sm:px-6">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t-2 border-amethyst/60 bg-abyss/95 safe-bottom">
+        <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-3 px-4 pt-3 sm:px-6">
           <div className="min-w-0 flex-1">
             {(attempted || name.length > 0) && error ? (
-              <p role="alert" className="flex items-center gap-2 text-sm font-semibold text-rose">
+              <p role="alert" className="flex items-center gap-2 text-sm font-semibold text-blood">
                 <Icon name="alert" size={16} className="shrink-0" /> {error}
               </p>
             ) : (
               <p className="flex items-center gap-2 text-xs text-steel">
                 <Icon name="info" size={14} className="shrink-0" />
-                {error ? 'Isi nama 2–20 karakter untuk memulai.' : 'Semua pilihan siap. Periksa ringkasan di kiri, lalu mulai.'}
+                {error ? 'Isi nama 2–20 karakter untuk memulai.' : 'Semua pilihan siap. Periksa ringkasan, lalu mulai.'}
               </p>
             )}
           </div>

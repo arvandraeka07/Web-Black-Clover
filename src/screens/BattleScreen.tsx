@@ -29,7 +29,7 @@ const KIND_ICON: Record<BattleLogEntry['kind'], 'swords' | 'sparkles' | 'bolt' |
 /** Bar HP gaya Pokémon: hijau → kuning → merah saat menipis. */
 function HpBar({ value, max }: { value: number; max: number }) {
   const ratio = max > 0 ? Math.max(0, Math.min(1, value / max)) : 0;
-  const color = ratio > 0.5 ? '#43d69b' : ratio > 0.22 ? '#f2c94c' : '#ef476f';
+  const color = ratio > 0.5 ? '#7ff0bd' : ratio > 0.22 ? '#f2c96b' : '#ef476f';
   return (
     <span className="block h-[10px] flex-1 overflow-hidden rounded-[2px] border-2 border-ink bg-black/80 p-[1px]">
       <span className="block h-full rounded-[1px] transition-[width] duration-300" style={{ width: `${ratio * 100}%`, backgroundColor: color }} />
@@ -229,7 +229,7 @@ export function BattleScreen() {
           <div className="absolute inset-x-0 bottom-2.5 flex items-end justify-between gap-2 px-3 sm:px-5">
             <div className={`relative w-[96px] shrink-0 sm:w-[128px] ${shakePlayer ? 'anim-shake' : ''}`}>
               {floatFor('player')}
-              <PixelPortrait appearance={state.character.appearance} attribute={player.attribute} variant="full" label={`${player.name} di arena`} />
+              <PixelPortrait appearance={state.character.appearance} attribute={player.attribute} gender={state.character.gender} variant="full" label={`${player.name} di arena`} />
             </div>
 
             <div className="w-[210px] rounded-[4px] border-2 border-magenta/70 bg-night/95 px-2.5 py-2 shadow-[0_3px_0_0_rgba(0,0,0,0.55)] sm:w-[266px]">

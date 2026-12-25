@@ -87,7 +87,7 @@ export function ExamScreen() {
                     <span className="text-lg text-steel">/ {pending.maxScore}</span>
                   </div>
                   <div className="min-w-0">
-                    <span className={`chip ${pending.score >= pending.maxScore - 2 ? '!border-gold/70 !bg-gold/15 !text-gold' : pending.score >= 10 ? '!border-[#5fe0a0]/50 !bg-[#5fe0a0]/10 !text-[#a9f0cf]' : ''}`}>
+                    <span className={`chip ${pending.score >= pending.maxScore - 2 ? '!border-gold/70 !bg-gold/15 !text-gold' : pending.score >= 10 ? '!border-[#7ff0bd]/50 !bg-[#7ff0bd]/10 !text-[#c5f0dc]' : ''}`}>
                       <Icon name="star" size={12} /> {examScoreTier(pending.score)}
                     </span>
                     <p className="mt-1 text-xs text-steel">Skor ujian praktik ini akan dijumlahkan dengan tiga ujian lain dan duel (40 poin).</p>
@@ -175,14 +175,14 @@ export function ExamScreen() {
                       key={t.id}
                       className={`flex items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs ${
                         done
-                          ? 'border-[#5fe0a0]/40 bg-[#5fe0a0]/10 text-silver'
+                          ? 'border-[#7ff0bd]/40 bg-[#7ff0bd]/10 text-silver'
                           : active
                             ? 'border-gold/60 bg-gold/10 text-silver'
                             : 'border-amethyst/40 bg-night/40 text-steel'
                       }`}
                     >
                       {done ? (
-                        <Icon name="check" size={14} className="shrink-0 text-[#5fe0a0]" />
+                        <Icon name="check" size={14} className="shrink-0 text-[#7ff0bd]" />
                       ) : active ? (
                         <Icon name="play" size={13} className="shrink-0 text-gold" />
                       ) : (
