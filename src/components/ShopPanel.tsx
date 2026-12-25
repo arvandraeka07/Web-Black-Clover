@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { SHOP_ITEMS } from '../data';
-import { shopItemEffectLabel, shopLockReason } from '../game/shop';
+import { shopItemCost, shopItemEffectLabel, shopLockReason } from '../game/shop';
 import { useGame } from '../state/GameContext';
 import type { ShopItemDef } from '../types/game';
 import { Icon, type IconName } from './Icon';
@@ -27,9 +27,10 @@ export function ShopPanel({ onClose, inline = false }: ShopPanelProps) {
 
   const onBuy = (item: ShopItemDef) => {
     if (shopLockReason(state, item.id)) return;
+    const cost = shopItemCost(state, item);
     dispatch({ type: 'BUY_ITEM', itemId: item.id });
     play('coin');
-    setToast(`${item.name} dibeli (${item.cost} Clover): ${shopItemEffectLabel(item)}.`);
+    setToast(`${item.name} dibeli (${cost} Clover): ${shopItemEffectLabel(item)}.`);
   };
 
   return (
@@ -59,6 +60,7 @@ export function ShopPanel({ onClose, inline = false }: ShopPanelProps) {
       <ul className="mt-3 space-y-2">
         {SHOP_ITEMS.map((item) => {
           const reason = shopLockReason(state, item.id);
+          const cost = shopItemCost(state, item);
           return (
             <li key={item.id} className="panel-soft flex flex-wrap items-start gap-3 px-3 py-2.5 sm:flex-nowrap sm:items-center">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[3px] border-2 border-gold/50 bg-gold/10 text-gold">
@@ -75,13 +77,13 @@ export function ShopPanel({ onClose, inline = false }: ShopPanelProps) {
               </div>
               <div className="flex w-full shrink-0 items-center justify-end gap-2 sm:w-auto">
                 <span className="inline-flex items-center gap-1 text-xs font-bold tabular-nums text-magenta">
-                  <Icon name="clover" size={12} /> {item.cost}
+                  <Icon name="clover" size={12} /> {cost}
                 </span>
                 <button
                   type="button"
                   className="btn-primary !px-3 !py-1.5 !text-xs"
                   disabled={reason !== null}
-                  title={reason ?? `Beli ${item.name} dengan ${item.cost} Clover`}
+                  title={reason ?? `Beli ${item.name} dengan ${cost} Clover`}
                   onClick={() => onBuy(item)}
                 >
                   <Icon name="coin" size={13} /> Beli

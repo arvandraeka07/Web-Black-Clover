@@ -660,6 +660,10 @@ export interface MissionDef {
   /** Indeks pangkat minimum pada RANKS untuk dapat mengambil misi ini. */
   minRank: number;
   effects: EffectMap;
+  /** Clover yang didapat setiap kali misi ini selesai. */
+  clovers?: number;
+  /** Bonus Clover sekali saja saat misi ini pertama kali diselesaikan per kehidupan. */
+  firstClearBonus?: number;
 }
 
 /** Hadiah kode (mirip fitur Codes di BitGrimoire). */
@@ -695,7 +699,7 @@ export interface FateCategoryDef {
 }
 
 /** Efek barang di Toko Clover. */
-export type ShopEffect = 'ap' | 'spins' | 'blessedSpins' | 'stat';
+export type ShopEffect = 'ap' | 'spins' | 'blessedSpins' | 'stat' | 'exp';
 
 /** Barang yang dapat dibeli dengan Clover di Toko Clover. */
 export interface ShopItemDef {
@@ -742,6 +746,10 @@ export interface ActionState {
   fateLocks: boolean[];
   /** Barang sekali-beli yang sudah dimiliki (mis. pedang, zirah). */
   gear: string[];
+  /** Misi yang sudah pernah diselesaikan pada kehidupan ini (untuk bonus pertama). */
+  clearedMissions: string[];
+  /** Jumlah pembelian AP Ekstra bulan ini (menaikkan harga bertingkat). */
+  apPurchases: number;
 }
 
 export type Phase =

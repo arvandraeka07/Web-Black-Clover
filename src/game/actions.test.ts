@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { CharacterInput, GameState } from '../types/game';
+import { MISSIONS, getMission } from '../data';
 import {
   AP_MAX,
   HAPPINESS_START,
@@ -7,8 +8,11 @@ import {
   calendarLabel,
   createActionState,
   doActivity,
+  doMission,
   endMonth,
+  missionLockReason,
 } from './actions';
+import { rankName } from './ranks';
 import { createNewGame, gameReducer } from './reducer';
 
 const INPUT: CharacterInput = {
@@ -48,6 +52,8 @@ describe('Actions bulanan', () => {
       fateCards: [],
       fateLocks: [false, false, false, false],
       gear: [],
+      clearedMissions: [],
+      apPurchases: 0,
     });
     expect(AP_MAX).toBe(3);
     expect(calendarLabel(createActionState())).toBe('Tahun 1 · Bulan 1');
@@ -132,6 +138,61 @@ describe('Actions bulanan', () => {
     expect(s.actions.year).toBe(2);
     expect(s.actions.month).toBe(1);
     expect(s.character.age).toBe(age0 + 1);
+  });
+
+  it('misi memberi Clover tetap plus bonus pertama sekali per kehidupan', () => {
+    const base = dashboard();
+    const def = getMission('patroli-perbatasan')!;
+    const s: GameState = {
+      ...base,
+      character: { ...base.character, squad: 'golden-dawn' },
+      actions: { ...base.actions, clovers: 0, ap: 3, apMax: 4 },
+    };
+    // Cukup AP untuk dua misi berturut-turut (def.apCost = 2).
+    const first = doMission({ ...s, actions: { ...s.actions, ap: 4 } }, def.id);
+    expect(first.actions.clovers).toBe((def.clovers ?? 0) + (def.firstClearBonus ?? 0));
+    expect(first.actions.clearedMissions).toContain(def.id);
+    expect(first.journal[first.journal.length - 1]!.teks).toContain('bonus pertama');
+
+    expect(first.actions.ap).toBe(2);
+    // Tanpa AP yang cukup, misi berikutnya ditolak dan state tidak berubah.
+    expect(doMission({ ...first, actions: { ...first.actions, ap: 1 } }, def.id)).toMatchObject({
+      actions: { clovers: first.actions.clovers },
+    });
+    const second = doMission({ ...first, actions: { ...first.actions, ap: 2 } }, def.id);
+    expect(second.actions.clovers).toBe(first.actions.clovers + (def.clovers ?? 0));
+    expect(second.actions.clearedMissions.filter((m) => m === def.id)).toHaveLength(1);
+    expect(second.journal[second.journal.length - 1]!.teks).not.toContain('bonus pertama');
+  });
+
+  it('misi tanpa firstClearBonus tidak mengubah daftar clearedMissions', () => {
+    const base = dashboard();
+    const bare = MISSIONS.find((m) => !m.firstClearBonus);
+    if (!bare) return;
+    const s: GameState = {
+      ...base,
+      character: { ...base.character, squad: 'golden-dawn', rank: rankName(Math.max(0, bare.minRank)) },
+      actions: { ...base.actions, clovers: 0, ap: 3 },
+    };
+    const next = doMission(s, bare.id);
+    expect(next.actions.clovers).toBe(bare.clovers ?? 0);
+    expect(next.actions.clearedMissions).toEqual([]);
+  });
+
+  it('misi butuh pasukan dan AP yang cukup', () => {
+    const base = dashboard();
+    expect(missionLockReason(base, 'patroli-perbatasan')).toContain('pasukan');
+    const withSquad: GameState = { ...base, character: { ...base.character, squad: 'golden-dawn' } };
+    expect(missionLockReason(withSquad, 'patroli-perbatasan')).toBeNull();
+    const noAp: GameState = { ...withSquad, actions: { ...withSquad.actions, ap: 0 } };
+    expect(missionLockReason(noAp, 'patroli-perbatasan')).toContain('AP');
+    expect(doMission(noAp, 'patroli-perbatasan')).toBe(noAp);
+  });
+
+  it('endMonth mereset apPurchases', () => {
+    const base = dashboard();
+    const s: GameState = { ...base, actions: { ...base.actions, apPurchases: 3 } };
+    expect(endMonth(s).actions.apPurchases).toBe(0);
   });
 
   it('reducer DO_ACTIVITY & END_MONTH memanggil logika murni', () => {

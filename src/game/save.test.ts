@@ -109,6 +109,52 @@ describe('format simpan', () => {
     }
   });
 
+  it('simpan v5 tanpa clearedMissions dimigrasi ke v6 dengan daftar kosong', () => {
+    const base = newState();
+    const v5 = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
+    v5.version = 5;
+    const actions = v5.actions as Record<string, unknown>;
+    delete actions.clearedMissions;
+    delete actions.apPurchases;
+    const res = parseSave({ version: 5, savedAt: '2026-01-06T00:00:00.000Z', state: v5 });
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.migratedFrom).toBe(5);
+      expect(res.state.version).toBe(SAVE_VERSION);
+      expect(res.state.actions.clearedMissions).toEqual([]);
+      expect(res.state.actions.apPurchases).toBe(0);
+    }
+  });
+
+  it('simpan v6 tanpa apPurchases dimigrasi ke v7 dengan penghitung 0 dan clearedMissions dipertahankan', () => {
+    const base = newState();
+    const v6 = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
+    v6.version = 6;
+    const actions = v6.actions as Record<string, unknown>;
+    actions.clearedMissions = ['patroli-perbatasan', 'basmi-monster'];
+    delete actions.apPurchases;
+    const res = parseSave({ version: 6, savedAt: '2026-01-07T00:00:00.000Z', state: v6 });
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.migratedFrom).toBe(6);
+      expect(res.state.actions.apPurchases).toBe(0);
+      expect(res.state.actions.clearedMissions).toEqual(['patroli-perbatasan', 'basmi-monster']);
+    }
+  });
+
+  it('apPurchases rusak ditolak saat validasi', () => {
+    const base = newState();
+    const mutate = (value: unknown): unknown => {
+      const copy = JSON.parse(JSON.stringify(base)) as GameState;
+      (copy.actions as unknown as Record<string, unknown>).apPurchases = value;
+      return { version: SAVE_VERSION, savedAt: 'x', state: copy };
+    };
+    for (const bad of [-1, 1.5, 'dua', null]) {
+      expect(parseSave(mutate(bad)).ok).toBe(false);
+    }
+    expect(parseSave(mutate(4)).ok).toBe(true);
+  });
+
   it('simpan v4 tanpa field legacy dimigrasi ke v5 dengan warisan kosong', () => {
     const base = newState();
     const v4 = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;

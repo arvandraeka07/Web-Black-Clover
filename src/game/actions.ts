@@ -56,6 +56,8 @@ export function createActionState(): ActionState {
     fateCards: [],
     fateLocks: createFateLocks(),
     gear: [],
+    clearedMissions: [],
+    apPurchases: 0,
   };
 }
 
@@ -160,14 +162,14 @@ export function endMonth(state: GameState): GameState {
   const { year, month, apMax } = state.actions;
   let next: GameState;
   if (month < MONTHS_PER_YEAR) {
-    next = { ...state, actions: { ...state.actions, month: month + 1, ap: apMax } };
+    next = { ...state, actions: { ...state.actions, month: month + 1, ap: apMax, apPurchases: 0 } };
   } else {
     const nextYear = year + 1;
     const age = state.character.age + 1;
     next = {
       ...state,
       character: { ...state.character, age },
-      actions: { ...state.actions, year: nextYear, month: 1, ap: apMax },
+      actions: { ...state.actions, year: nextYear, month: 1, ap: apMax, apPurchases: 0 },
     };
     next = appendJournal(next, {
       yang: 'Tonggak',
@@ -245,6 +247,9 @@ export function doMission(state: GameState, missionId: string): GameState {
   if (!def || missionLockReason(state, missionId)) return state;
 
   const applied = applyEffects(state.character, def.effects, raceMissionExpMultiplier(state));
+  // Clover: hadiah tetap per misi + bonus sekali saat pertama kali diselesaikan per kehidupan.
+  const firstClear = Boolean(def.firstClearBonus) && !state.actions.clearedMissions.includes(def.id);
+  const clovers = (def.clovers ?? 0) + (firstClear ? (def.firstClearBonus ?? 0) : 0);
   let next: GameState = {
     ...state,
     character: applied.levelResult.character,
@@ -252,9 +257,12 @@ export function doMission(state: GameState, missionId: string): GameState {
       ...state.actions,
       ap: state.actions.ap - def.apCost,
       missionsDone: state.actions.missionsDone + 1,
+      clovers: state.actions.clovers + clovers,
+      clearedMissions: firstClear ? [...state.actions.clearedMissions, def.id] : state.actions.clearedMissions,
     },
   };
   const summary = formatEffectSummary(def.effects);
+  if (clovers > 0) summary.push(`${clovers} Clover${firstClear ? ' (bonus pertama)' : ''}`);
   next = appendJournal(next, {
     yang: 'Misi',
     judul: def.name,

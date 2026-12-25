@@ -87,7 +87,17 @@ function ActivityCard({ def, locked, onPick }: { def: ActivityDef; locked: strin
   );
 }
 
-function MissionCard({ def, locked, onPick }: { def: MissionDef; locked: string | null; onPick: () => void }) {
+function MissionCard({
+  def,
+  locked,
+  firstClear,
+  onPick,
+}: {
+  def: MissionDef;
+  locked: string | null;
+  firstClear: boolean;
+  onPick: () => void;
+}) {
   const rewards = formatEffectSummary(def.effects);
   return (
     <button
@@ -119,6 +129,16 @@ function MissionCard({ def, locked, onPick }: { def: MissionDef; locked: string 
             {r}
           </span>
         ))}
+        {(def.clovers ?? 0) > 0 && (
+          <span className="pixel-pill border-gold/60 bg-gold/10 text-gold">
+            <Icon name="clover" size={10} /> +{def.clovers} Clover
+          </span>
+        )}
+        {firstClear && (def.firstClearBonus ?? 0) > 0 && (
+          <span className="pixel-pill border-emerald/70 bg-emerald/15 text-emerald">
+            <Icon name="star" size={10} /> Bonus pertama +{def.firstClearBonus}
+          </span>
+        )}
       </span>
       {locked && <span className="block text-[10px] font-semibold text-rose/90">{locked}</span>}
     </button>
@@ -278,7 +298,17 @@ export function ActionsPanel() {
         <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
           {MISSIONS.map((def) => {
             const reason = missionLockReason(state, def.id);
-            return <MissionCard key={def.id} def={def} locked={reason} onPick={() => onMission(def)} />;
+            const firstClear =
+              (def.firstClearBonus ?? 0) > 0 && !state.actions.clearedMissions.includes(def.id);
+            return (
+              <MissionCard
+                key={def.id}
+                def={def}
+                locked={reason}
+                firstClear={firstClear}
+                onPick={() => onMission(def)}
+              />
+            );
           })}
         </div>
       ) : (

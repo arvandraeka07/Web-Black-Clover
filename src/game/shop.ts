@@ -3,9 +3,20 @@
 
 import { SHOP_ITEMS, getShopItem } from '../data';
 import type { EffectMap, GameState, JournalEntry, ShopItemDef } from '../types/game';
+import { applyEffects } from './events';
 import { applyStatEffects, formatEffectSummary } from './progression';
 
 export { SHOP_ITEMS };
+
+/** Harga AP Ekstra naik bertingkat per pembelian dalam satu bulan. */
+const AP_COST_STEPS = [5, 10, 20, 40];
+
+/** Harga barang saat ini (AP Ekstra memakai harga bertingkat per bulan). */
+export function shopItemCost(state: GameState, item: ShopItemDef): number {
+  if (item.effect !== 'ap') return item.cost;
+  const step = Math.min(state.actions.apPurchases ?? 0, AP_COST_STEPS.length - 1);
+  return AP_COST_STEPS[step]!;
+}
 
 /** Alasan barang belum bisa dibeli, atau null bila boleh. */
 export function shopLockReason(state: GameState, itemId: string): string | null {
@@ -13,8 +24,9 @@ export function shopLockReason(state: GameState, itemId: string): string | null 
   const item = getShopItem(itemId);
   if (!item) return 'Barang tidak dikenal.';
   if (item.once && state.actions.gear.includes(item.id)) return 'Sudah dimiliki (sekali beli).';
-  if (state.actions.clovers < item.cost) {
-    return `Clover kurang ${item.cost - state.actions.clovers}. Butuh ${item.cost} Clover.`;
+  const cost = shopItemCost(state, item);
+  if (state.actions.clovers < cost) {
+    return `Clover kurang ${cost - state.actions.clovers}. Butuh ${cost} Clover.`;
   }
   if (item.effect === 'ap' && state.actions.ap >= state.actions.apMax) return 'AP bulan ini masih penuh.';
   return null;
@@ -31,6 +43,8 @@ export function shopItemEffectLabel(item: ShopItemDef): string {
       return `+${item.amount} Putaran Diberkati`;
     case 'stat':
       return item.stat ? formatEffectSummary({ [item.stat]: item.amount } as EffectMap).join(', ') : `+${item.amount}`;
+    case 'exp':
+      return `+${item.amount} EXP`;
     default:
       return '';
   }
@@ -40,16 +54,18 @@ export function shopItemEffectLabel(item: ShopItemDef): string {
 export function buyItem(state: GameState, itemId: string): GameState {
   if (shopLockReason(state, itemId)) return state;
   const item = getShopItem(itemId)!;
+  const cost = shopItemCost(state, item);
   let character = state.character;
   const actions = {
     ...state.actions,
-    clovers: state.actions.clovers - item.cost,
+    clovers: state.actions.clovers - cost,
     gear: item.once ? [...state.actions.gear, item.id] : state.actions.gear,
   };
 
   switch (item.effect) {
     case 'ap':
       actions.ap = Math.min(actions.apMax, actions.ap + item.amount);
+      actions.apPurchases = (state.actions.apPurchases ?? 0) + 1;
       break;
     case 'spins':
       actions.spins += item.amount;
@@ -62,6 +78,11 @@ export function buyItem(state: GameState, itemId: string): GameState {
         character = { ...character, stats: applyStatEffects(character.stats, { [item.stat]: item.amount }) };
       }
       break;
+    case 'exp': {
+      const applied = applyEffects(character, { exp: item.amount });
+      character = applied.levelResult.character;
+      break;
+    }
   }
 
   const id = `j${state.journalCounter + 1}`;
@@ -69,7 +90,7 @@ export function buyItem(state: GameState, itemId: string): GameState {
     id,
     yang: 'Toko',
     judul: item.name,
-    teks: `Membeli ${item.name} (${item.cost} Clover): ${shopItemEffectLabel(item)}.`,
+    teks: `Membeli ${item.name} (${cost} Clover): ${shopItemEffectLabel(item)}.`,
     usia: state.character.age,
   };
   return {

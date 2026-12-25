@@ -5,7 +5,7 @@ import { emptyLegacy } from './legacy';
 import { STAT_KEYS } from './progression';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 5;
+export const SAVE_VERSION = 7;
 
 const VALID_PHASES: Phase[] = [
   'create',
@@ -111,6 +111,14 @@ function validateActions(a: unknown): string | null {
     return 'Kunci takdir tidak valid.';
   }
   if (!Array.isArray(a.gear) || a.gear.some((g) => typeof g !== 'string')) return 'Daftar perlengkapan tidak valid.';
+  // Fase 5 (v6): misi yang sudah diselesaikan pada kehidupan ini (bonus pertama).
+  if (!Array.isArray(a.clearedMissions) || a.clearedMissions.some((m) => typeof m !== 'string')) {
+    return 'Daftar misi yang diselesaikan tidak valid.';
+  }
+  // v7: jumlah pembelian AP Ekstra bulan ini (harga bertingkat).
+  if (!isNum(a.apPurchases) || !Number.isInteger(a.apPurchases) || a.apPurchases < 0) {
+    return 'Data aksi (apPurchases) tidak valid.';
+  }
   return null;
 }
 
@@ -182,10 +190,12 @@ type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string }
  * Migrasi struktur simpan lama ke versi terbaru.
  * - v1 → v4: tambah kalender aksi bulanan default (Tahun 1 Bulan 1, AP penuh) + field denyut kehidupan + Takdir/Toko.
  * - v2/v3 → v4: pertahankan kalender/riwayat lama, lengkapi field baru (Takdir, Toko, dan field yang belum ada).
+ * - v5 → v6: daftar misi yang sudah diselesaikan (bonus pertama Clover).
+ * - v6 → v7: penghitung pembelian AP Ekstra per bulan (harga bertingkat).
  */
 function migrateState(state: unknown, fromVersion: number): MigrateResult {
   if (fromVersion === SAVE_VERSION) return { ok: true, state };
-  if (fromVersion < 1 || fromVersion > 4) {
+  if (fromVersion < 1 || fromVersion > 6) {
     return { ok: false, error: `Versi simpan v${fromVersion} tidak didukung.` };
   }
   if (!isRecord(state)) return { ok: false, error: `State simpan v${fromVersion} tidak valid.` };
@@ -194,7 +204,14 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
   const actions = fromVersion === 1 || !isRecord(existing) ? defaults : { ...defaults, ...existing };
   // v5: warisan lintas kehidupan (default kosong untuk simpan lama).
   const legacy = isRecord(state.legacy) ? state.legacy : emptyLegacy();
-  return { ok: true, state: { ...state, version: SAVE_VERSION, actions, legacy } };
+  // v6: daftar misi yang sudah diselesaikan pada kehidupan ini (bonus pertama Clover).
+  const clearedMissions = Array.isArray(actions.clearedMissions) ? actions.clearedMissions : [];
+  // v7: penghitung pembelian AP Ekstra pada bulan berjalan.
+  const apPurchases = isNum(actions.apPurchases) && actions.apPurchases >= 0 ? actions.apPurchases : 0;
+  return {
+    ok: true,
+    state: { ...state, version: SAVE_VERSION, actions: { ...actions, clearedMissions, apPurchases }, legacy },
+  };
 }
 
 export function createEnvelope(state: GameState, savedAt: string = new Date().toISOString()): SaveEnvelope {
