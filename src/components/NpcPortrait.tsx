@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
+import { PixelPortrait } from '../art/PixelPortrait';
 import type { Appearance } from '../types/game';
-import { PixelAvatar } from './PixelAvatar';
 
 const HAIR = ['#2b1846', '#5b2c1d', '#e8c36a', '#cfd6e4', '#a3125a', '#3fcf8e', '#3d8bff', '#b3123f'];
 const SKIN = ['#e8c39e', '#d9a878', '#b57f56', '#8a5a3b', '#f2d7bb'];
@@ -16,6 +16,17 @@ function hashName(name: string): number {
   return h >>> 0;
 }
 
+/** Penampilan NPC yang deterministik dari namanya (tanpa aset resmi). */
+export function npcAppearance(name: string): Appearance {
+  const h = hashName(name || 'NPC');
+  return {
+    hairColor: HAIR[h % HAIR.length]!,
+    skinColor: SKIN[(h >>> 3) % SKIN.length]!,
+    eyeColor: EYE[(h >>> 7) % EYE.length]!,
+    hairStyle: STYLES[(h >>> 11) % STYLES.length]!,
+  };
+}
+
 export interface NpcPortraitProps {
   name: string;
   size?: number;
@@ -23,17 +34,12 @@ export interface NpcPortraitProps {
   className?: string;
 }
 
-/** Potret NPC orisinal yang deterministik dari namanya (tanpa aset resmi). */
+/** Potret piksel NPC orisinal yang deterministik dari namanya (tanpa aset resmi). */
 export function NpcPortrait({ name, size = 64, accent = '#e8c36a', className }: NpcPortraitProps) {
-  const appearance = useMemo<Appearance>(() => {
-    const h = hashName(name || 'NPC');
-    return {
-      hairColor: HAIR[h % HAIR.length]!,
-      skinColor: SKIN[(h >>> 3) % SKIN.length]!,
-      eyeColor: EYE[(h >>> 7) % EYE.length]!,
-      hairStyle: STYLES[(h >>> 11) % STYLES.length]!,
-    };
-  }, [name]);
-
-  return <PixelAvatar appearance={appearance} size={size} accent={accent} className={className} />;
+  const appearance = useMemo(() => npcAppearance(name), [name]);
+  return (
+    <div className={`overflow-hidden ${className ?? ''}`} style={{ width: size }}>
+      <PixelPortrait appearance={appearance} attribute={`${name}:${accent}`} />
+    </div>
+  );
 }

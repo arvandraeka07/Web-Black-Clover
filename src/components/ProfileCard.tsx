@@ -29,7 +29,7 @@ export function ProfileCard({ state, onOpenSave, onOpenJournal, onOpenSettings, 
       <div className="relative overflow-hidden rounded-xl border border-amethyst/50 bg-night/70">
         <div className="absolute inset-0 opacity-20" style={attributeGradientStyle(attr.color)} />
         <div className="relative flex items-center gap-3 p-3">
-          <PixelAvatar appearance={c.appearance} size={78} accent={attr.color} className="shrink-0 rounded-2xl" />
+          <PixelAvatar appearance={c.appearance} size={78} accent={attr.color} attribute={c.attribute} className="shrink-0" />
           <div className="min-w-0">
             <h2 className="truncate font-display text-2xl leading-none text-gold">{c.name || 'Tanpa Nama'}</h2>
             <p className="mt-1 flex items-center gap-1 text-[11px] text-steel">

@@ -1,15 +1,14 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import { findSkillDef, getAttribute, getEnemy } from '../data';
 import { critChancePercent } from '../game/combat';
 import { getEffectiveness } from '../game/elements';
 import { toRoman } from '../game/roman';
 import { useGame } from '../state/GameContext';
-import type { BattleAction, BattleLogEntry, Combatant } from '../types/game';
-import { StatBar } from '../components/Bars';
+import type { BattleAction, BattleLogEntry } from '../types/game';
+import { PixelPortrait } from '../art/PixelPortrait';
+import { BattleField } from '../components/BattleField';
 import { Icon, attributeIcon } from '../components/Icon';
-import { NpcPortrait } from '../components/NpcPortrait';
-import { PixelAvatar } from '../components/PixelAvatar';
-import { SceneBackground } from '../components/SceneBackground';
+import { npcAppearance } from '../components/NpcPortrait';
 
 const EFF_TEXT: Record<string, string> = {
   strong: 'Unggul ×1,3',
@@ -27,87 +26,70 @@ const KIND_ICON: Record<BattleLogEntry['kind'], 'swords' | 'sparkles' | 'bolt' |
   end: 'star',
 };
 
-function FighterPanel({
-  side,
-  combatant,
-  accent,
-  avatar,
-  shaking,
-  flash,
-}: {
-  side: 'player' | 'enemy';
-  combatant: Combatant;
-  accent: string;
-  avatar: ReactNode;
-  shaking: boolean;
-  flash: BattleLogEntry | null;
-}) {
-  const attr = getAttribute(combatant.attribute);
-  const showFloat = flash && flash.target === side && flash.damage !== undefined;
+/** Bar HP gaya Pokémon: hijau → kuning → merah saat menipis. */
+function HpBar({ value, max }: { value: number; max: number }) {
+  const ratio = max > 0 ? Math.max(0, Math.min(1, value / max)) : 0;
+  const color = ratio > 0.5 ? '#43d69b' : ratio > 0.22 ? '#f2c94c' : '#ef476f';
   return (
-    <div className={`relative flex min-w-0 flex-1 flex-col ${side === 'enemy' ? 'items-end text-right' : 'items-start text-left'} ${shaking ? 'anim-shake' : ''}`}>
-      {/* Angka damage melayang */}
-      {showFloat && (
-        <div key={flash.id} className="pointer-events-none absolute -top-5 left-1/2 z-20 -translate-x-1/2 text-center" aria-live="polite">
-          <span className={`block animate-floatUp font-display text-4xl leading-none text-shadow-glow ${flash.crit ? 'text-gold' : 'text-rose'}`}>
-            -{flash.damage}
-          </span>
-          <span className="mt-0.5 flex flex-wrap justify-center gap-1">
-            {flash.crit && <span className="chip !border-gold/70 !bg-gold/20 !px-1.5 !py-0 !text-[10px] !text-gold">KRITIS ×1,5</span>}
-            {flash.effectiveness === 'strong' && <span className="chip !border-[#5fe0a0]/70 !bg-[#5fe0a0]/15 !px-1.5 !py-0 !text-[10px] !text-[#a9f0cf]">×1,3</span>}
-            {flash.effectiveness === 'weak' && <span className="chip !border-blood/70 !bg-blood/20 !px-1.5 !py-0 !text-[10px] !text-rose">×0,7</span>}
-          </span>
-        </div>
-      )}
-
-      {/* Kartu nama tempur */}
-      <div className="w-full max-w-[260px] rounded-[3px] border border-amethyst/60 bg-night/90 p-2.5" style={{ borderColor: `${accent}66` }}>
-        <div className="flex items-center gap-2">
-          {side === 'player' ? (
-            <>
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br text-white" style={{ backgroundColor: accent }}>
-                <Icon name={attributeIcon(combatant.attribute)} size={16} />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-bold text-silver">{combatant.name}</p>
-                <p className="text-[10px] text-steel">{attr.name} · Lv {combatant.level}</p>
-              </div>
-            </>
-          ) : (
-            <>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-bold text-silver">{combatant.name}</p>
-                <p className="text-[10px] text-steel">{attr.name} · Lv {combatant.level}</p>
-              </div>
-              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br text-white" style={{ backgroundColor: accent }}>
-                <Icon name={attributeIcon(combatant.attribute)} size={16} />
-              </span>
-            </>
-          )}
-        </div>
-        <div className="mt-2 space-y-1.5">
-          <StatBar label="HP" value={Math.max(0, combatant.hp)} max={combatant.maxHp} tone={side === 'player' ? 'hp' : 'enemyHp'} size="sm" icon="heart" />
-          <StatBar label="Mana" value={combatant.mana} max={combatant.maxMana} tone="mana" size="sm" icon="sparkles" />
-        </div>
-        <div className="mt-1.5 flex flex-wrap gap-1">
-          {combatant.defending && <span className="chip !border-[#7fd0ff]/50 !bg-[#7fd0ff]/10 !px-2 !py-0 !text-[10px] !text-[#bfe6ff]"><Icon name="shield" size={10} /> Bertahan</span>}
-          {combatant.ultimateUsed && <span className="chip !px-2 !py-0 !text-[10px]">Ultimate terpakai</span>}
-        </div>
-      </div>
-
-      {/* Avatar tempur */}
-      <div className="relative mt-3">
-        {avatar}
-        <span className="absolute -bottom-1 left-1/2 h-3 w-24 -translate-x-1/2 rounded-full bg-black/60 blur-md" aria-hidden="true" />
-      </div>
-    </div>
+    <span className="block h-[10px] flex-1 overflow-hidden rounded-[2px] border-2 border-ink bg-black/80 p-[1px]">
+      <span className="block h-full rounded-[1px] transition-[width] duration-300" style={{ width: `${ratio * 100}%`, backgroundColor: color }} />
+    </span>
   );
 }
 
-/** Duel ujian 1v1 bergaya arena RPG: giliran, jurus, ultimate, log, dan efek damage. */
+function ThinBar({ value, max, color }: { value: number; max: number; color: string }) {
+  const ratio = max > 0 ? Math.max(0, Math.min(1, value / max)) : 0;
+  return (
+    <span className="block h-[6px] flex-1 overflow-hidden rounded-[1px] border border-ink bg-black/80">
+      <span className="block h-full" style={{ width: `${ratio * 100}%`, backgroundColor: color }} />
+    </span>
+  );
+}
+
+/** Tombol jurus pada menu 2×2 ala Pokémon. */
+function MoveButton({
+  icon,
+  label,
+  sub,
+  onClick,
+  disabled = false,
+  tone = 'mint',
+}: {
+  icon: 'swords' | 'sparkles' | 'shield' | 'bolt';
+  label: string;
+  sub: string;
+  onClick: () => void;
+  disabled?: boolean;
+  tone?: 'mint' | 'gold' | 'blue';
+}) {
+  const tones: Record<string, string> = {
+    mint: 'border-magenta/70 bg-[#0f221c] hover:bg-[#16352a] text-silver',
+    gold: 'border-gold/70 bg-gold/10 hover:bg-gold/20 text-gold',
+    blue: 'border-sky/70 bg-sky/10 hover:bg-sky/20 text-sky',
+  };
+  return (
+    <button
+      type="button"
+      className={`flex min-h-[52px] items-center gap-2 rounded-[3px] border-2 px-2.5 py-1.5 text-left transition-colors active:translate-y-px disabled:cursor-not-allowed disabled:opacity-40 ${tones[tone]}`}
+      disabled={disabled}
+      onClick={onClick}
+    >
+      <span className="grid h-7 w-7 shrink-0 place-items-center rounded-[2px] border border-current/40 bg-black/30">
+        <Icon name={icon} size={15} />
+      </span>
+      <span className="min-w-0 leading-tight">
+        <span className="block truncate font-display text-[13px] font-bold uppercase tracking-wide">{label}</span>
+        <span className="block truncate text-[10px] text-steel">{sub}</span>
+      </span>
+    </button>
+  );
+}
+
+/** Layar duel 1v1 bergaya Pokémon: sprite lawan di kanan-atas, sprite pemain di kiri-bawah, kotak HP, kotak pesan, dan menu 4 gerakan. */
 export function BattleScreen() {
   const { state, dispatch, play } = useGame();
   const battle = state?.battle ?? null;
+  const [menu, setMenu] = useState<'root' | 'skills'>('root');
 
   // Efek suara mengikuti peristiwa pertarungan terakhir.
   const lastEvent = battle?.lastEvent ?? null;
@@ -125,10 +107,16 @@ export function BattleScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lastId]);
 
+  // Kembalikan menu ke pilihan utama setiap kali giliran berpindah.
+  const queueHead = battle?.queue[0] ?? null;
+  const round = battle?.round ?? 0;
+  useEffect(() => {
+    if (queueHead !== 'player') setMenu('root');
+  }, [queueHead, round]);
+
   if (!state || state.phase !== 'battle' || !battle) return null;
 
   const { player, enemy } = battle;
-  const playerAccent = getAttribute(player.attribute).color;
   const enemyAccent = getAttribute(enemy.attribute).color;
   const enemyDef = getEnemy(battle.enemyDefId);
   const ongoing = battle.status === 'ongoing';
@@ -140,8 +128,13 @@ export function BattleScreen() {
   });
   const ultimateDef = player.ultimateId ? findSkillDef(player.attribute, player.ultimateId) : undefined;
   const floatEvent = lastEvent && lastEvent.damage !== undefined ? lastEvent : null;
+  const lastLog = battle.log[battle.log.length - 1] ?? null;
+  const logs = [...battle.log].reverse();
 
-  const act = (action: BattleAction) => dispatch({ type: 'BATTLE_ACTION', action });
+  const act = (action: BattleAction) => {
+    setMenu('root');
+    dispatch({ type: 'BATTLE_ACTION', action });
+  };
 
   const resultTitle = battle.status === 'won' ? 'Kemenangan!' : battle.status === 'fled' ? 'Mundur dari Duel' : 'Duel Berakhir';
   const resultText =
@@ -152,66 +145,200 @@ export function BattleScreen() {
         : 'Kamu kalah kali ini. Damage yang kamu timpakan tetap dihargai sebagai keberanian.';
   const damageDealt = Math.max(0, enemy.maxHp - enemy.hp);
 
+  const floatFor = (side: 'player' | 'enemy') => {
+    if (!floatEvent || floatEvent.target !== side) return null;
+    return (
+      <div key={floatEvent.id} className="pointer-events-none absolute -top-6 left-1/2 z-20 -translate-x-1/2 text-center" aria-live="polite">
+        <span className={`block animate-floatUp font-display text-[34px] font-bold leading-none text-shadow-glow ${floatEvent.crit ? 'text-gold' : 'text-rose'}`}>
+          -{floatEvent.damage}
+        </span>
+        <span className="mt-0.5 flex flex-wrap justify-center gap-1">
+          {floatEvent.crit && <span className="pixel-pill border-gold/70 bg-gold/20 text-gold">KRITIS</span>}
+          {floatEvent.effectiveness === 'strong' && <span className="pixel-pill border-magenta/70 bg-magenta/15 text-rose">×1,3</span>}
+          {floatEvent.effectiveness === 'weak' && <span className="pixel-pill border-blood/70 bg-blood/20 text-rose">×0,7</span>}
+        </span>
+      </div>
+    );
+  };
+
+  const canUltimate = Boolean(ultimateDef) && !player.ultimateUsed && player.mana >= (ultimateDef?.manaCost ?? 0);
+  const shakePlayer = Boolean(floatEvent && floatEvent.target === 'player' && lastEvent?.actor === 'enemy');
+  const shakeEnemy = Boolean(floatEvent && floatEvent.target === 'enemy' && lastEvent?.actor === 'player');
+  const enemyAttr = getAttribute(enemy.attribute);
+  const playerAttr = getAttribute(player.attribute);
+  const enemyLook = npcAppearance(enemy.name);
+
   return (
     <div className="space-y-3">
-      {/* Arena */}
-      <section className="relative overflow-hidden rounded-2xl border border-amethyst/60" aria-label="Arena duel ujian">
-        <div className="relative min-h-[430px] sm:min-h-[460px]">
-          <SceneBackground variant="arena" accent={enemyAccent} />
-          <div className="relative z-10 flex h-full min-h-[430px] flex-col sm:min-h-[460px]">
-            {/* Bar atas arena */}
-            <div className="flex flex-wrap items-center gap-2 px-4 pt-3">
-              <span className="chip !border-gold/50 !bg-night/70 !text-gold"><Icon name="swords" size={12} /> Duel Ujian</span>
-              <span className="chip !bg-night/70">Ronde {toRoman(battle.round)}</span>
-              <span className={`chip !bg-night/70 ${eff === 'strong' ? '!border-[#5fe0a0]/60 !text-[#a9f0cf]' : eff === 'weak' ? '!border-blood/60 !text-rose' : ''}`}>
-                <Icon name={attributeIcon(player.attribute)} size={12} /> vs <Icon name={attributeIcon(enemy.attribute)} size={12} /> · {EFF_TEXT[eff]}
-              </span>
-              <span className="chip ms-auto hidden !bg-night/70 sm:inline-flex">
-                <Icon name="target" size={12} /> Peluang kritis ±{critChancePercent(player.luck)}%
-              </span>
-            </div>
+      {/* ===== Layar duel ala Pokémon ===== */}
+      <section className="relative overflow-hidden rounded-[4px] border-2 border-magenta/70 bg-[#0b1a16]" aria-label="Arena duel ujian">
+        <div className="relative h-[400px] sm:h-[460px]">
+          <div className="absolute inset-0">
+            <BattleField accent={enemyAccent} />
+          </div>
 
-            {/* Urutan giliran */}
-            <div className="flex flex-wrap items-center gap-1.5 px-4 pt-2.5" aria-label="Urutan giliran ronde ini">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-steel">Giliran</span>
-              {battle.queue.map((side, i) => (
-                <span
-                  key={`${side}-${i}`}
-                  className={`chip !px-2 !py-0.5 !text-[10px] ${
-                    i === 0 ? '!border-gold/70 !bg-gold/15 !text-gold' : '!bg-night/70 !text-steel'
-                  }`}
-                >
-                  {i === 0 && <Icon name="play" size={10} />}
-                  {side === 'player' ? player.name : enemy.name}
-                </span>
-              ))}
-            </div>
+          {/* HUD atas: jenis duel, ronde, elemen, peluang kritis */}
+          <div className="absolute inset-x-0 top-0 z-10 flex flex-wrap items-center gap-1.5 p-2.5">
+            <span className="chip !border-gold/60 !bg-night/90 !text-gold">
+              <Icon name="swords" size={12} /> Duel Ujian
+            </span>
+            <span className="chip !bg-night/90">Ronde {toRoman(battle.round)}</span>
+            <span
+              className={`chip !bg-night/90 ${eff === 'strong' ? '!border-magenta/60 !text-rose' : eff === 'weak' ? '!border-blood/60 !text-rose' : ''}`}
+            >
+              <Icon name={attributeIcon(player.attribute)} size={12} /> vs <Icon name={attributeIcon(enemy.attribute)} size={12} /> · {EFF_TEXT[eff]}
+            </span>
+            <span className="chip ms-auto hidden !bg-night/90 sm:inline-flex">
+              <Icon name="target" size={12} /> Peluang kritis ±{critChancePercent(player.luck)}%
+            </span>
+          </div>
 
-            {/* Petarung */}
-            <div className="flex flex-1 items-end justify-between gap-2 px-4 pb-6 pt-10 sm:gap-6 sm:px-8">
-              <FighterPanel
-                side="player"
-                combatant={player}
-                accent={playerAccent}
-                shaking={Boolean(floatEvent && floatEvent.target === 'player' && lastEvent?.actor === 'enemy')}
-                flash={floatEvent}
-                avatar={<PixelAvatar appearance={state.character.appearance} size={130} accent={playerAccent} className="rounded-3xl drop-shadow-[0_18px_24px_rgba(0,0,0,0.75)]" />}
-              />
-
-              <div className="mb-10 hidden shrink-0 flex-col items-center gap-1 sm:flex" aria-hidden="true">
-                <span className="grid h-12 w-12 place-items-center rounded-full border border-gold/50 bg-night/80 font-display text-xl text-gold shadow-goldglow">VS</span>
-                <span className="text-[10px] uppercase tracking-[0.25em] text-steel">Ronde {toRoman(battle.round)}</span>
+          {/* ===== Lawan: kotak HP kiri-atas, sprite kanan-atas ===== */}
+          <div className="absolute inset-x-0 top-[46px] flex items-start justify-between gap-2 px-3 sm:px-5">
+            <div className="w-[188px] rounded-[4px] border-2 border-gold/70 bg-night/95 px-2.5 py-2 shadow-[0_3px_0_0_rgba(0,0,0,0.55)] sm:w-[248px]">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="truncate font-display text-[15px] font-bold text-silver">{enemy.name}</span>
+                <span className="shrink-0 text-[10px] font-bold text-gold">Lv {enemy.level}</span>
               </div>
-
-              <FighterPanel
-                side="enemy"
-                combatant={enemy}
-                accent={enemyAccent}
-                shaking={Boolean(floatEvent && floatEvent.target === 'enemy' && lastEvent?.actor === 'player')}
-                flash={floatEvent}
-                avatar={<NpcPortrait name={enemy.name} size={130} accent={enemyAccent} className="rounded-3xl drop-shadow-[0_18px_24px_rgba(0,0,0,0.75)]" />}
-              />
+              <div className="mt-1.5 flex items-center gap-1.5">
+                <span className="text-[9px] font-bold text-steel">HP</span>
+                <HpBar value={Math.max(0, enemy.hp)} max={enemy.maxHp} />
+                <span className="w-[46px] text-right text-[10px] font-semibold tabular-nums text-steel sm:w-[58px]">
+                  {Math.max(0, Math.ceil(enemy.hp))}/{enemy.maxHp}
+                </span>
+              </div>
+              <div className="mt-1.5 flex flex-wrap gap-1">
+                <span className="pixel-pill border-amethyst bg-night/80 text-steel">
+                  <Icon name={attributeIcon(enemy.attribute)} size={10} /> {enemyAttr.name}
+                </span>
+                {enemy.defending && (
+                  <span className="pixel-pill border-sky/60 bg-sky/10 text-sky">
+                    <Icon name="shield" size={10} /> Bertahan
+                  </span>
+                )}
+              </div>
             </div>
+
+            <div className={`relative mt-1 w-[112px] shrink-0 sm:w-[150px] ${shakeEnemy ? 'anim-shake' : ''}`}>
+              {floatFor('enemy')}
+              <PixelPortrait appearance={enemyLook} attribute={enemy.attribute} variant="portrait" label={`${enemy.name} di arena`} />
+            </div>
+          </div>
+
+          {/* ===== Pemain: sprite kiri-bawah, kotak HP kanan-bawah ===== */}
+          <div className="absolute inset-x-0 bottom-2.5 flex items-end justify-between gap-2 px-3 sm:px-5">
+            <div className={`relative w-[96px] shrink-0 sm:w-[128px] ${shakePlayer ? 'anim-shake' : ''}`}>
+              {floatFor('player')}
+              <PixelPortrait appearance={state.character.appearance} attribute={player.attribute} variant="full" label={`${player.name} di arena`} />
+            </div>
+
+            <div className="w-[210px] rounded-[4px] border-2 border-magenta/70 bg-night/95 px-2.5 py-2 shadow-[0_3px_0_0_rgba(0,0,0,0.55)] sm:w-[266px]">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="truncate font-display text-[15px] font-bold text-silver">{player.name}</span>
+                <span className="shrink-0 text-[10px] font-bold text-gold">Lv {player.level}</span>
+              </div>
+              <div className="mt-1.5 flex items-center gap-1.5">
+                <span className="text-[9px] font-bold text-steel">HP</span>
+                <HpBar value={Math.max(0, player.hp)} max={player.maxHp} />
+                <span className="w-[52px] text-right text-[10px] font-semibold tabular-nums text-steel sm:w-[64px]">
+                  {Math.max(0, Math.ceil(player.hp))}/{player.maxHp}
+                </span>
+              </div>
+              <div className="mt-1 flex items-center gap-1.5">
+                <Icon name="sparkles" size={10} className="shrink-0 text-sky" />
+                <ThinBar value={player.mana} max={Math.max(1, player.maxMana)} color="#38c6e8" />
+                <span className="w-[52px] text-right text-[10px] font-semibold tabular-nums text-sky sm:w-[64px]">
+                  {player.mana}/{player.maxMana}
+                </span>
+              </div>
+              <div className="mt-1 flex flex-wrap items-center gap-1">
+                <span className="pixel-pill border-amethyst bg-night/80 text-steel">
+                  <Icon name={attributeIcon(player.attribute)} size={10} /> {playerAttr.name}
+                </span>
+                {player.defending && (
+                  <span className="pixel-pill border-sky/60 bg-sky/10 text-sky">
+                    <Icon name="shield" size={10} /> Bertahan
+                  </span>
+                )}
+                {player.ultimateUsed && <span className="pixel-pill border-amethyst bg-night/80 text-steel">Ultimate terpakai</span>}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ===== Kotak pesan + menu gerakan ala Pokémon ===== */}
+        <div className="grid border-t-2 border-magenta/70 bg-[#0b1512] sm:grid-cols-[minmax(0,1fr)_352px]">
+          <div className="border-b-2 border-amethyst/70 p-3 sm:border-b-0 sm:border-e-2" aria-live="polite">
+            <p className="flex items-start gap-1.5 text-[13px] font-semibold leading-relaxed text-silver">
+              <span aria-hidden="true" className="text-gold">
+                ▸
+              </span>
+              <span className="min-w-0">{lastLog ? lastLog.text : 'Layar duel telah siap.'}</span>
+            </p>
+            <p className="mt-1.5 text-[12px] text-steel">
+              {ongoing
+                ? myTurn
+                  ? `Apa yang akan dilakukan ${player.name}?`
+                  : `Menunggu giliran ${enemy.name}…`
+                : 'Duel selesai — lihat hasilnya pada banner di atas.'}
+            </p>
+          </div>
+
+          <div className="p-2.5">
+            {!ongoing ? (
+              <p className="grid h-full min-h-[112px] place-items-center text-[12px] text-steel">Duel telah berakhir.</p>
+            ) : !myTurn ? (
+              <p className="grid h-full min-h-[112px] place-items-center text-[12px] text-steel">Musuh sedang bergerak…</p>
+            ) : menu === 'root' ? (
+              <div>
+                <div className="grid grid-cols-2 gap-1.5">
+                  <MoveButton icon="swords" label="Serangan" sub="Tanpa mana · ×0,85" onClick={() => act({ type: 'basic' })} />
+                  <MoveButton icon="sparkles" label="Jurus Sihir" sub={`${skills.length} jurus`} onClick={() => setMenu('skills')} />
+                  <MoveButton icon="shield" label="Bertahan" sub="Damage −50%" tone="blue" onClick={() => act({ type: 'defend' })} />
+                  <MoveButton
+                    icon="bolt"
+                    label="Ultimate"
+                    sub={!ultimateDef ? 'Belum terbuka' : player.ultimateUsed ? 'Sudah dipakai' : player.mana < ultimateDef.manaCost ? 'Mana kurang' : 'Sekali per duel'}
+                    tone="gold"
+                    disabled={!canUltimate}
+                    onClick={() => act({ type: 'ultimate' })}
+                  />
+                </div>
+                <button type="button" className="btn-danger mt-1.5 w-full !py-1.5 !text-[11px]" onClick={() => act({ type: 'flee' })}>
+                  <Icon name="flag" size={12} /> Kabur dari duel
+                </button>
+              </div>
+            ) : (
+              <div>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {skills.map((skill) => {
+                    const enough = player.mana >= skill.manaCost;
+                    return (
+                      <button
+                        key={skill.id}
+                        type="button"
+                        className="choice-card !p-2.5 text-left"
+                        disabled={!enough}
+                        title={skill.description}
+                        onClick={() => act({ type: 'skill', skillId: skill.id })}
+                      >
+                        <span className="flex items-center justify-between gap-1">
+                          <span className="truncate font-display text-[13px] font-bold uppercase tracking-wide text-silver">{skill.name}</span>
+                          {!enough && <Icon name="lock" size={12} className="shrink-0 text-rose" />}
+                        </span>
+                        <span className="mt-0.5 flex flex-wrap gap-1">
+                          <span className="pixel-pill border-gold/60 bg-gold/10 text-gold">×{skill.power.toFixed(2)}</span>
+                          <span className="pixel-pill border-sky/60 bg-sky/10 text-sky">{skill.manaCost} mana</span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <button type="button" className="btn-soft mt-1.5 w-full !py-1.5 !text-[11px]" onClick={() => setMenu('root')}>
+                  <Icon name="arrowLeft" size={12} /> Kembali
+                </button>
+              </div>
+            )}
           </div>
         </div>
 
@@ -219,7 +346,7 @@ export function BattleScreen() {
         {!ongoing && (
           <div className="anim-fade absolute inset-0 z-30 flex items-center justify-center bg-black/85 p-4">
             <div className="panel-gold anim-rise w-full max-w-md p-5 text-center">
-              <span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-gold/50 bg-gold/15 text-gold">
+              <span className="mx-auto grid h-14 w-14 place-items-center rounded-[4px] border-2 border-gold/60 bg-gold/15 text-gold">
                 <Icon name={battle.status === 'won' ? 'star' : battle.status === 'fled' ? 'flag' : 'shield'} size={26} />
               </span>
               <h2 className="mt-3 font-display text-4xl leading-none text-gold text-shadow-gold">{resultTitle}</h2>
@@ -253,131 +380,27 @@ export function BattleScreen() {
         )}
       </section>
 
-      {/* Aksi + log */}
+      {/* ===== Catatan pertarungan & tips ===== */}
       <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
-        <section className="panel p-3.5" aria-labelledby="battle-actions-title">
-          <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-            <h2 id="battle-actions-title" className="section-label">
-              {ongoing ? (myTurn ? `Giliran ${player.name}` : 'Menunggu giliran musuh…') : 'Duel selesai'}
+        <section className="panel p-3.5" aria-labelledby="battle-log-title">
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <h2 id="battle-log-title" className="section-label">
+              Catatan Pertarungan
             </h2>
             <span className="text-[11px] text-steel">Mana pulih ±5% setiap awal giliran · Bertahan memotong damage setengah</span>
           </div>
-
-          {myTurn ? (
-            <div className="space-y-3">
-              <div>
-                <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-steel">Jurus Sihir</p>
-                <div className="grid gap-2 sm:grid-cols-2">
-                  {skills.map((skill) => {
-                    const enough = player.mana >= skill.manaCost;
-                    return (
-                      <button
-                        key={skill.id}
-                        type="button"
-                        className="choice-card group !p-3"
-                        disabled={!enough}
-                        title={skill.description}
-                        onClick={() => act({ type: 'skill', skillId: skill.id })}
-                      >
-                        <span className="flex items-center gap-2.5">
-                          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-amethyst/60 bg-night/60 text-gold">
-                            <Icon name={attributeIcon(player.attribute)} size={17} />
-                          </span>
-                          <span className="min-w-0 flex-1">
-                            <span className="block truncate text-sm font-bold text-silver group-hover:text-white">{skill.name}</span>
-                            <span className="mt-0.5 block text-[11px] text-steel">
-                              Kekuatan ×{skill.power.toFixed(2)} · Mana {skill.manaCost}
-                            </span>
-                          </span>
-                          {!enough && <Icon name="lock" size={14} className="shrink-0 text-rose" />}
-                        </span>
-                      </button>
-                    );
-                  })}
-                  {ultimateDef && (
-                    <button
-                      type="button"
-                      className={`choice-card group !p-3 sm:col-span-2 ${player.ultimateUsed || player.mana < ultimateDef.manaCost ? '' : '!border-gold/60 !bg-gold/10'}`}
-                      disabled={player.ultimateUsed || player.mana < ultimateDef.manaCost}
-                      title={ultimateDef.description}
-                      onClick={() => act({ type: 'ultimate' })}
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-gold/50 bg-gold/15 text-gold">
-                          <Icon name="bolt" size={17} />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="flex flex-wrap items-center gap-2">
-                            <span className="truncate text-sm font-bold text-gold">{ultimateDef.name}</span>
-                            <span className="chip !border-gold/50 !px-2 !py-0 !text-[10px] !text-gold">ULTIMATE</span>
-                          </span>
-                          <span className="mt-0.5 block text-[11px] text-steel">
-                            Kekuatan ×{ultimateDef.power.toFixed(2)} · Mana {ultimateDef.manaCost} · Sekali per duel
-                            {player.ultimateUsed ? ' · sudah dipakai' : player.mana < ultimateDef.manaCost ? ' · mana kurang' : ''}
-                          </span>
-                        </span>
-                      </span>
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              <div>
-                <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-steel">Aksi Dasar</p>
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                  <button type="button" className="btn-ghost !justify-start !px-3 !py-2.5" onClick={() => act({ type: 'basic' })}>
-                    <Icon name="swords" size={16} className="text-gold" />
-                    <span className="text-left leading-tight">
-                      <span className="block text-xs font-bold">Serangan Dasar</span>
-                      <span className="block text-[10px] font-medium text-steel">Tanpa mana · ×0,85</span>
-                    </span>
-                  </button>
-                  <button type="button" className="btn-ghost !justify-start !px-3 !py-2.5" onClick={() => act({ type: 'defend' })}>
-                    <Icon name="shield" size={16} className="text-[#7fd0ff]" />
-                    <span className="text-left leading-tight">
-                      <span className="block text-xs font-bold">Bertahan</span>
-                      <span className="block text-[10px] font-medium text-steel">Damage masuk −50%</span>
-                    </span>
-                  </button>
-                  <button type="button" className="btn-danger col-span-2 !justify-start !px-3 !py-2.5 sm:col-span-1" onClick={() => act({ type: 'flee' })}>
-                    <Icon name="flag" size={16} />
-                    <span className="text-left leading-tight">
-                      <span className="block text-xs font-bold">Kabur</span>
-                      <span className="block text-[10px] font-medium opacity-80">Nilai duel rendah</span>
-                    </span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <p className="text-sm text-steel">
-              {ongoing
-                ? 'Musuh sedang bergerak. Bila pesan ini menetap, muat ulang simpanan otomatis.'
-                : 'Gulir ke atas untuk melihat banner hasil duel, lalu tekan “Lihat Hasil Ujian”.'}
-            </p>
-          )}
-
-          {enemyDef?.hint && (
-            <p className="mt-3 flex items-start gap-2 rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-[11px] leading-relaxed text-steel">
-              <Icon name="info" size={14} className="mt-0.5 shrink-0 text-gold" /> {enemyDef.hint}
-            </p>
-          )}
-        </section>
-
-        <section className="panel flex max-h-[420px] min-h-[200px] flex-col p-3.5" aria-labelledby="battle-log-title">
-          <h2 id="battle-log-title" className="section-label mb-2">Catatan Pertarungan</h2>
-          <ol className="min-h-0 flex-1 space-y-1.5 overflow-y-auto pe-1" aria-live="polite">
-            {[...battle.log].reverse().map((entry) => (
+          <ol className="max-h-[220px] space-y-1.5 overflow-y-auto pe-1" aria-live="polite">
+            {logs.map((entry) => (
               <li
                 key={entry.id}
-                className={`rounded-lg border px-2.5 py-1.5 text-xs leading-relaxed ${
+                className={`rounded-[3px] border px-2.5 py-1.5 text-xs leading-relaxed ${
                   entry.kind === 'end'
                     ? 'border-gold/50 bg-gold/10 text-gold'
                     : entry.kind === 'ultimate'
                       ? 'border-magenta/50 bg-magenta/10 text-rose'
                       : entry.actor === 'player'
-                        ? 'border-[#5fe0a0]/25 bg-[#5fe0a0]/5 text-silver'
-                        : 'border-amethyst/40 bg-night/50 text-silver/90'
+                        ? 'border-magenta/25 bg-magenta/5 text-silver'
+                        : 'border-amethyst bg-night/50 text-silver/90'
                 }`}
               >
                 <span className="me-1.5 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-steel">
@@ -386,12 +409,39 @@ export function BattleScreen() {
                 {entry.text}
                 {entry.damage !== undefined && (
                   <span className="ms-1 whitespace-nowrap font-bold text-rose">
-                    (-{entry.damage}{entry.crit ? ' KRITIS' : ''}{entry.effectiveness === 'strong' ? ' ×1,3' : entry.effectiveness === 'weak' ? ' ×0,7' : ''})
+                    (-{entry.damage}
+                    {entry.crit ? ' KRITIS' : ''}
+                    {entry.effectiveness === 'strong' ? ' ×1,3' : entry.effectiveness === 'weak' ? ' ×0,7' : ''})
                   </span>
                 )}
               </li>
             ))}
           </ol>
+        </section>
+
+        <section className="panel p-3.5" aria-labelledby="battle-tips-title">
+          <h2 id="battle-tips-title" className="section-label mb-2">
+            Info Duel
+          </h2>
+          <ul className="space-y-2 text-[11px] leading-relaxed text-steel">
+            <li>
+              <strong className="text-silver">Segitiga elemen:</strong> Api → Angin → Air → Api. Elemen unggul memberi ×1,3, elemah ×0,7.
+            </li>
+            <li>
+              <strong className="text-silver">Mana</strong> mengisi ±5% tiap awal giliran. Jurus kuat butuh mana lebih besar.
+            </li>
+            <li>
+              <strong className="text-silver">Bertahan</strong> memotong damage berikutnya setengah dan tetap memulihkan mana.
+            </li>
+            <li>
+              <strong className="text-gold">Ultimate</strong> hanya sekali per duel dan butuh mana penuh.
+            </li>
+          </ul>
+          {enemyDef?.hint && (
+            <p className="mt-3 flex items-start gap-2 rounded-[3px] border border-gold/50 bg-gold/10 px-3 py-2 text-[11px] leading-relaxed text-gold">
+              <Icon name="info" size={14} className="mt-0.5 shrink-0" /> {enemyDef.hint}
+            </p>
+          )}
         </section>
       </div>
     </div>

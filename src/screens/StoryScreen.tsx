@@ -147,7 +147,7 @@ export function StoryScreen() {
               )}
               {current?.type === 'thought' && (
                 <div key={`me-${revealed}`} className="anim-rise flex flex-col items-center">
-                  <PixelAvatar appearance={character.appearance} size={112} accent={attr.color} className="drop-shadow-[0_18px_24px_rgba(0,0,0,0.7)]" />
+                  <PixelAvatar appearance={character.appearance} size={112} accent={attr.color} attribute={character.attribute} className="drop-shadow-[0_10px_0_rgba(0,0,0,0.4)]" />
                   <span className="mt-1 rounded-full border px-3 py-0.5 text-xs font-bold" style={{ borderColor: attr.color, color: attr.color, backgroundColor: 'rgba(8,6,13,0.85)' }}>
                     {character.name}
                   </span>

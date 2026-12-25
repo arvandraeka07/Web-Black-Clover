@@ -70,7 +70,7 @@ export function PixelPortrait({ appearance, attribute, variant = 'portrait', lab
   return (
     <svg
       className={`pixel-portrait ${className ?? ''}`}
-      viewBox="0 0 128 230"
+      viewBox={variant === 'portrait' ? '20 4 120 150' : '48 20 72 94'}
       role={label ? 'img' : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}

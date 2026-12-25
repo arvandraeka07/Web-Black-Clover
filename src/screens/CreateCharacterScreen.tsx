@@ -208,14 +208,9 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
         <div className="grid gap-4 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:items-start">
           {/* Potret besar */}
           <aside className="panel sticky top-4 overflow-hidden p-4">
-            <div className="relative mx-auto w-fit">
-              <div
-                className="absolute -inset-6 rounded-full opacity-50 blur-2xl"
-                style={{ backgroundColor: attr.color }}
-                aria-hidden="true"
-              />
-              <PixelAvatar appearance={appearance} size={224} accent={attr.color} className="relative rounded-[28px]" />
-              <span className="animate-pulseRing pointer-events-none absolute -inset-3 rounded-[32px] border-2" style={{ borderColor: attr.color }} aria-hidden="true" />
+            <div className="relative mx-auto w-fit rounded-[4px] border-2 border-magenta/70 bg-[#0f211c] p-2">
+              <div className="pointer-events-none absolute inset-0" style={{ boxShadow: `inset 0 -28px 0 -24px ${attr.color}55` }} aria-hidden="true" />
+              <PixelAvatar appearance={appearance} size={188} accent={attr.color} attribute={attribute} className="relative" />
             </div>
             <div className="mt-4 text-center">
               <h2 className="truncate font-display text-3xl leading-none text-gold">{name.trim() || 'Tanpa Nama'}</h2>

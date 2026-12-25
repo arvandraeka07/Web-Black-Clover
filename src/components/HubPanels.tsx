@@ -101,7 +101,7 @@ export function HubPanelModal({ panel, onClose, inline = false }: HubPanelModalP
       <Modal inline={inline} title="Character" subtitle="Identitas dan statistik karakter" icon="user" onClose={onClose} size="lg">
         <div className="flex flex-col gap-4 sm:flex-row">
           <div className="flex shrink-0 flex-col items-center gap-2">
-            <PixelAvatar appearance={c.appearance} size={128} accent={attr.color} className="rounded-3xl" />
+            <PixelAvatar appearance={c.appearance} size={128} accent={attr.color} attribute={c.attribute} />
             <span className="chip"><Icon name="star" size={12} className="text-gold" /> Lv {c.level}</span>
           </div>
           <div className="min-w-0 flex-1">
