@@ -274,8 +274,9 @@ export function CodexModal({ initialTab = 'grimoire', onClose }: CodexModalProps
           <>
             <p className="mb-2 rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-[11px] leading-relaxed text-steel">
               <Icon name="info" size={12} className="me-1 inline text-gold" />
-              Garis keturunan diundi sekali saat takdir dimulai (tidak dapat dipilih). Daftar berisi 29 keluarga dari
-              referensi (Peluang — Keluarga) ditambah 5 garis generik, termasuk satu garis tersembunyi.
+              Garis keturunan diundi sekali saat takdir dimulai (tidak dapat dipilih). Daftar berisi{' '}
+              {LINEAGES.length - LINEAGES.filter((l) => l.hidden).length} keluarga dari referensi (Peluang — Keluarga)
+              ditambah garis generik, serta {LINEAGES.filter((l) => l.hidden).length} garis tersembunyi.
             </p>
             {lineages.length === 0 ? (
               <p className="py-6 text-center text-sm text-steel">Tidak ada garis keturunan yang cocok dengan filter.</p>

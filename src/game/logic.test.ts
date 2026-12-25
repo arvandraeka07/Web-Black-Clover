@@ -236,7 +236,7 @@ describe('progresi & statistik', () => {
 describe('garis keturunan, grimoire, karakter', () => {
   it('bobot garis keturunan mencakup keluarga referensi dan Elf tersembunyi', () => {
     const total = LINEAGES.reduce((sum, l) => sum + l.weight, 0);
-    expect(total).toBeCloseTo(113.08, 3);
+    expect(total).toBeCloseTo(145.24, 3);
     const elf = LINEAGES.find((l) => l.id === 'elf');
     expect(elf?.hidden).toBe(true);
     expect(elf?.weight).toBe(0.5);

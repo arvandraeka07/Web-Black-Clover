@@ -63,6 +63,7 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
   const nature = getNature(c.nature);
   const squad = c.squad ? getSquad(c.squad) : undefined;
   const lineage = getLineage(c.lineage.id);
+  const lineageHidden = c.lineage.hidden && !c.lineage.revealed;
   const nextExp = expToNext(c.level);
   const exam = state.exam;
   const recentJournal = [...state.journal].reverse().slice(0, 4);
@@ -311,17 +312,22 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
                 ['Atribut sihir', attr.name],
                 ['Grimoire', `${state.grimoire.name} (${state.grimoire.leafCount} daun)`],
                 ['Ras', raceName(state) ?? 'Belum diundi'],
-                ['Garis keturunan', c.lineage.hidden && !c.lineage.revealed ? '???' : (lineage?.name ?? 'Tidak diketahui')],
+                ['Garis keturunan', lineageHidden ? '???' : (lineage?.name ?? 'Tidak diketahui')],
                 ['Pasukan', squad?.name ?? 'Belum ada'],
                 ['Pangkat', c.rank],
               ].map(([k, v]) => (
                 <div key={k} className="flex items-start justify-between gap-3 border-b border-amethyst/25 pb-1.5 last:border-0 last:pb-0">
                   <dt className="shrink-0 text-xs text-steel">{k}</dt>
-                  <dd className="text-right text-xs font-semibold text-silver">{v}</dd>
+                  <dd className="flex flex-wrap items-center justify-end gap-1 text-right text-xs font-semibold text-silver">
+                    <span>{v}</span>
+                    {k === 'Garis keturunan' && lineage && !lineageHidden && (
+                      <RarityChip rarity={lineage.rarity} />
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>
-            {c.lineage.hidden && !c.lineage.revealed && (
+            {lineageHidden && (
               <p className="mt-2 text-[11px] leading-relaxed text-steel">
                 Garis keturunanmu tersembunyi dan baru akan terungkap pada tahap cerita berikutnya.
               </p>

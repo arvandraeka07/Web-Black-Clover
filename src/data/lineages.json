@@ -249,8 +249,8 @@
       "rarity": "langka",
       "effects": {
         "intelligence": 3,
-        "maxMana": 6,
-        "mana": 6
+        "maxMana": 7,
+        "mana": 7
       }
     },
     {
@@ -400,6 +400,118 @@
         "luck": 5,
         "maxMana": 8,
         "mana": 8
+      }
+    },
+    {
+      "id": "payung-hujan",
+      "name": "Payung Hujan",
+      "description": "Keluarga pengantar barang yang tak pernah telat meski jalan berlumpur.",
+      "weight": 8.4,
+      "rarity": "umum",
+      "effects": {
+        "speed": 2,
+        "maxHp": 4,
+        "hp": 4
+      }
+    },
+    {
+      "id": "lumbung",
+      "name": "Lumbung",
+      "description": "Keluarga penjaga persediaan desa: kuat mengangkat, sabar menunggu panen.",
+      "weight": 8.4,
+      "rarity": "umum",
+      "effects": {
+        "maxHp": 6,
+        "hp": 6,
+        "defense": 1
+      }
+    },
+    {
+      "id": "gerabah",
+      "name": "Gerabah",
+      "description": "Keluarga pembuat tembikar dengan tangan teliti dan hitungan rapi.",
+      "weight": 7.6,
+      "rarity": "umum",
+      "effects": {
+        "intelligence": 1,
+        "defense": 2,
+        "yul": 20
+      }
+    },
+    {
+      "id": "papan-tulis",
+      "name": "Papan Tulis",
+      "description": "Keluarga juru tulis sekolah desa yang disegani warga.",
+      "weight": 3.8,
+      "rarity": "tidak-biasa",
+      "effects": {
+        "intelligence": 2,
+        "reputation": 2
+      }
+    },
+    {
+      "id": "dapur-besi",
+      "name": "Dapur Besi",
+      "description": "Keluarga pandai tempa yang tangannya kebal bara dan palu.",
+      "weight": 3.4,
+      "rarity": "tidak-biasa",
+      "effects": {
+        "strength": 3,
+        "defense": 1
+      }
+    },
+    {
+      "id": "menara-gading",
+      "name": "Menara Gading",
+      "description": "Keluarga cendekia kuno yang menyimpan catatan mantra sebelum kerajaan berdiri.",
+      "weight": 0.22,
+      "rarity": "legendaris",
+      "effects": {
+        "intelligence": 5,
+        "magicPower": 4,
+        "maxMana": 6,
+        "mana": 6
+      }
+    },
+    {
+      "id": "bara-abadi",
+      "name": "Bara Abadi",
+      "description": "Penjaga api abadi istana; tubuh mereka tumbuh bersama panas yang tak pernah padam.",
+      "weight": 0.2,
+      "rarity": "legendaris",
+      "effects": {
+        "magicPower": 5,
+        "strength": 4,
+        "maxHp": 8,
+        "hp": 8
+      }
+    },
+    {
+      "id": "tabir-fajar",
+      "name": "Tabir Fajar",
+      "description": "Keluarga yang konon menjaga batas antara malam dan pagi pertama dunia.",
+      "weight": 0.07,
+      "rarity": "mitos",
+      "effects": {
+        "magicPower": 7,
+        "speed": 5,
+        "luck": 4,
+        "maxMana": 6,
+        "mana": 6
+      }
+    },
+    {
+      "id": "akar-dunia",
+      "name": "Akar Dunia",
+      "description": "Darah tua yang dipercaya mengalir di bawah tanah kerajaan sebelum manusia menapakinya.",
+      "weight": 0.07,
+      "rarity": "mitos",
+      "effects": {
+        "magicPower": 6,
+        "defense": 4,
+        "maxHp": 14,
+        "hp": 14,
+        "luck": 2
       }
     }
   ]

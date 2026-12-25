@@ -5,6 +5,7 @@ import type { GameState } from '../types/game';
 import { StatBar } from './Bars';
 import { Icon, attributeGradientStyle, attributeIcon } from './Icon';
 import { PixelAvatar } from './PixelAvatar';
+import { RarityChip } from './RarityChip';
 
 export interface ProfileCardProps {
   state: GameState;
@@ -86,10 +87,15 @@ export function ProfileCard({ state, onOpenSave, onOpenJournal, onOpenSettings, 
           <span className="text-steel">Ras</span>
           <span className="truncate text-silver">{raceName(state) ?? 'Belum diundi'}</span>
         </p>
-        <p className="flex justify-between gap-2">
+        <p className="flex items-center justify-between gap-2">
           <span className="text-steel">Garis keturunan</span>
-          <span className="truncate text-silver">
-            {c.lineage.hidden && !c.lineage.revealed ? '???' : (lineage?.name ?? 'Tidak diketahui')}
+          <span className="flex min-w-0 items-center justify-end gap-1 text-silver">
+            <span className="truncate">
+              {c.lineage.hidden && !c.lineage.revealed ? '???' : (lineage?.name ?? 'Tidak diketahui')}
+            </span>
+            {lineage && !(c.lineage.hidden && !c.lineage.revealed) && (
+              <RarityChip rarity={lineage.rarity} className="!px-1.5 !py-0 !text-[9px]" />
+            )}
           </span>
         </p>
       </div>
