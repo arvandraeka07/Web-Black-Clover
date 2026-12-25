@@ -223,9 +223,10 @@ describe('Tubuh Tanpa Mana & pengali aktivitas', () => {
 
 describe('Toko Clover', () => {
   it('katalog berisi 12 barang dengan biaya dasar sesuai', () => {
-    expect(SHOP_ITEMS).toHaveLength(12);
+    expect(SHOP_ITEMS).toHaveLength(13);
     expect(SHOP_ITEMS.map((i) => i.id)).toEqual([
       'ap',
+      'ramuan-obat',
       'tiket',
       'tiket-besar',
       'berkah',
@@ -238,7 +239,7 @@ describe('Toko Clover', () => {
       'sepatu',
       'jimat',
     ]);
-    expect(SHOP_ITEMS.map((i) => i.cost)).toEqual([5, 15, 40, 60, 150, 10, 25, 60, 25, 60, 30, 35]);
+    expect(SHOP_ITEMS.map((i) => i.cost)).toEqual([5, 6, 15, 40, 60, 150, 10, 25, 60, 25, 60, 30, 35]);
   });
 
   it('membeli tiket menambah 10 Putaran Takdir dan mengurangi Clover', () => {

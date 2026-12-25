@@ -8,6 +8,7 @@ import { formatEffectSummary } from './progression';
 import { earnedRankIndex, rankIndex, rankName } from './ranks';
 import { weightedIndex } from './rng';
 import { normalizeTimingMultiplier } from './timing';
+import { drainVitality, monthlyRecovery } from './vitality';
 
 export const AP_MAX = 3;
 export const MONTHS_PER_YEAR = 12;
@@ -15,6 +16,9 @@ export const RECENT_LIMIT = 6;
 export const HAPPINESS_START = 70;
 /** Tiket Takdir awal untuk mengundi kartu takdir. */
 export const TICKETS_START = 30;
+
+/** HP yang terkuras per 1 AP biaya misi. */
+export const MISSION_HP_PER_AP = 4;
 
 export const ACTIVITY_CATEGORIES: ActivityCategory[] = ['latihan', 'pekerjaan', 'istirahat', 'belajar'];
 
@@ -58,6 +62,7 @@ export function createActionState(): ActionState {
     gear: [],
     clearedMissions: [],
     apPurchases: 0,
+    wounds: 0,
   };
 }
 
@@ -136,6 +141,10 @@ export function doActivity(state: GameState, activityId: string, multiplier = 1)
     teks: `${def.name}: ${summary.join(', ') || 'tidak ada perubahan'}.`,
   });
   next = appendLevelJournal(next, applied.levelResult.levelsGained);
+  // Vitalitas: aktivitas berat menguras HP; HP tepat 0 membuat pingsan (bukan mati).
+  if (def.hpCost && def.hpCost > 0) {
+    next = drainVitality(next, def.hpCost, `menjalani ${def.name}`);
+  }
   return next;
 }
 
@@ -181,6 +190,8 @@ export function endMonth(state: GameState): GameState {
     // Usia tua: kehidupan ditutup dan warisannya diteruskan.
     return retireLife(next, 'usia tua');
   }
+  // Vitalitas: tubuh pulih sedikit tiap awal bulan (tidak melewati plafon luka).
+  next = monthlyRecovery(next);
   if (!next.actions.pendingEventId) {
     const lastEventId = typeof next.flags.monthlyLastEventId === 'string' ? next.flags.monthlyLastEventId : null;
     const picked = pickMonthlyEvent(next.rngState, next.character.age, lastEventId);
@@ -269,6 +280,8 @@ export function doMission(state: GameState, missionId: string): GameState {
     teks: `${def.name} selesai: ${summary.join(', ') || 'tidak ada perubahan'}.`,
   });
   next = appendLevelJournal(next, applied.levelResult.levelsGained);
+  // Vitalitas: makin berat misinya (AP), makin banyak HP terkuras.
+  next = drainVitality(next, def.apCost * MISSION_HP_PER_AP, `menjalani misi ${def.name}`);
 
   const beforeIndex = rankIndex(next.character.rank);
   const earned = earnedRankIndex(next.actions.missionsDone, next.character.stats.reputation);

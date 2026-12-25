@@ -28,9 +28,9 @@ function apItem(): ShopItemDef {
 }
 
 describe('Toko Clover', () => {
-  it('isi toko lengkap 12 barang dengan id unik', () => {
-    expect(SHOP_ITEMS).toHaveLength(12);
-    expect(new Set(SHOP_ITEMS.map((i) => i.id)).size).toBe(12);
+  it('isi toko lengkap 13 barang dengan id unik', () => {
+    expect(SHOP_ITEMS).toHaveLength(13);
+    expect(new Set(SHOP_ITEMS.map((i) => i.id)).size).toBe(13);
   });
 
   it('harga AP Ekstra naik bertingkat 5 → 10 → 20 → 40 lalu tetap 40', () => {
@@ -137,6 +137,27 @@ describe('Toko Clover', () => {
     const childhood = createNewGame(INPUT, 1);
     expect(shopLockReason(childhood, 'ap')).toContain('fase kehidupan');
     expect(buyItem(childhood, 'ap')).toBe(childhood);
+  });
+
+  it('Ramuan Penyembuh menutup satu luka dan memulihkan HP sampai plafon baru', () => {
+    const base = withClovers(dashboard(), 100);
+    const sakit: GameState = {
+      ...base,
+      character: { ...base.character, stats: { ...base.character.stats, hp: 20, maxHp: 100 } },
+      actions: { ...base.actions, wounds: 2 },
+    };
+    const sembuh = buyItem(sakit, 'ramuan-obat');
+    expect(sembuh.actions.clovers).toBe(100 - getShopItem('ramuan-obat')!.cost);
+    expect(sembuh.actions.wounds).toBe(1);
+    expect(sembuh.character.stats.hp).toBe(85);
+    expect(sembuh.journal[sembuh.journal.length - 1]!.teks).toContain('Pulihkan HP & tutup 1 luka');
+  });
+
+  it('Ramuan Penyembuh terkunci saat kondisi sudah penuh', () => {
+    const sehat = withClovers(dashboard(), 100);
+    expect(shopLockReason(sehat, 'ramuan-obat')).toBe('Kondisi sudah pulih sepenuhnya.');
+    expect(buyItem(sehat, 'ramuan-obat')).toBe(sehat);
+    expect(shopItemEffectLabel(getShopItem('ramuan-obat')!)).toBe('Pulihkan HP & tutup 1 luka');
   });
 
   it('barang tidak dikenal ditolak', () => {

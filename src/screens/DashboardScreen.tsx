@@ -15,6 +15,7 @@ import { SkillList } from '../components/SkillList';
 import { StatsPanel } from '../components/StatsPanel';
 import { MonthlyEventCard } from '../components/MonthlyEventCard';
 import { LegacyCard } from '../components/LegacyCard';
+import { VitalityPanel } from '../components/VitalityPanel';
 import { raceName } from '../game/race';
 
 const ALLOC_ICON: Record<string, IconName> = {
@@ -103,6 +104,9 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
           </div>
         </div>
       </section>
+
+      {/* Vitalitas (Tahap 3c): HP, luka, plafon, dan tombol Berobat */}
+      <VitalityPanel />
 
       {/* Peristiwa bulanan (Fase 2): pilihan yang mengubah cerita hidup */}
       <MonthlyEventCard />

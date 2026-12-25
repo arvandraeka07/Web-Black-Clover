@@ -54,6 +54,7 @@ describe('Actions bulanan', () => {
       gear: [],
       clearedMissions: [],
       apPurchases: 0,
+      wounds: 0,
     });
     expect(AP_MAX).toBe(3);
     expect(calendarLabel(createActionState())).toBe('Tahun 1 · Bulan 1');

@@ -142,6 +142,37 @@ describe('format simpan', () => {
     }
   });
 
+  it('simpan v7 tanpa wounds dimigrasi ke v8 dengan luka 0', () => {
+    const base = newState();
+    const v7 = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
+    v7.version = 7;
+    const actions = v7.actions as Record<string, unknown>;
+    actions.gear = ['latihan-berat'];
+    delete actions.wounds;
+    const res = parseSave({ version: 7, savedAt: '2026-01-08T00:00:00.000Z', state: v7 });
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.migratedFrom).toBe(7);
+      expect(res.state.version).toBe(SAVE_VERSION);
+      expect(res.state.actions.wounds).toBe(0);
+      expect(res.state.actions.gear).toEqual(['latihan-berat']);
+    }
+  });
+
+  it('simpan dengan wounds valid dimuat apa adanya, wounds rusak ditolak', () => {
+    const base = newState();
+    const lukaDua: GameState = { ...base, actions: { ...base.actions, wounds: 2 } };
+    const ok = parseSave({ version: SAVE_VERSION, savedAt: 'x', state: lukaDua });
+    expect(ok.ok).toBe(true);
+    if (ok.ok) expect(ok.state.actions.wounds).toBe(2);
+
+    for (const bad of [-1, 1.5, 4, 'dua', null]) {
+      const copy = JSON.parse(JSON.stringify(base)) as GameState;
+      (copy.actions as unknown as Record<string, unknown>).wounds = bad;
+      expect(parseSave({ version: SAVE_VERSION, savedAt: 'x', state: copy }).ok).toBe(false);
+    }
+  });
+
   it('apPurchases rusak ditolak saat validasi', () => {
     const base = newState();
     const mutate = (value: unknown): unknown => {

@@ -16,6 +16,7 @@ import type { ActivityCategory, ActivityDef, EffectMap, MissionDef } from '../ty
 import { Icon, type IconName } from './Icon';
 import { MonthlyEventCard } from './MonthlyEventCard';
 import { TimingModal } from './TimingModal';
+import { VitalityPanel } from './VitalityPanel';
 
 type Filter = 'semua' | 'misi' | ActivityCategory;
 
@@ -52,14 +53,15 @@ function ApPips({ ap, apMax }: { ap: number; apMax: number }) {
 
 function ActivityCard({ def, locked, onPick }: { def: ActivityDef; locked: string | null; onPick: () => void }) {
   const rewards = formatEffectSummary(def.effects);
+  const hpCost = def.hpCost ?? 0;
   return (
     <button
       type="button"
       className="action-card"
       disabled={locked !== null}
       onClick={onPick}
-      title={locked ?? `${def.name} — biaya 1 AP`}
-      aria-label={`${def.name}. Hadiah: ${rewards.join(', ')}. Biaya 1 AP.`}
+      title={locked ?? `${def.name} — biaya 1 AP${hpCost > 0 ? ` dan ${hpCost} HP` : ''}`}
+      aria-label={`${def.name}. Hadiah: ${rewards.join(', ')}. Biaya 1 AP${hpCost > 0 ? ` dan ${hpCost} HP` : ''}.`}
     >
       <span className="flex items-start gap-2.5">
         <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-[3px] border-2 ${CATEGORY_TINT[def.category]}`}>
@@ -71,8 +73,15 @@ function ActivityCard({ def, locked, onPick }: { def: ActivityDef; locked: strin
             {ACTIVITY_CATEGORY_LABELS[def.category]}
           </span>
         </span>
-        <span className="pixel-pill shrink-0 border-gold/70 bg-gold/10 text-gold">
-          <Icon name="bolt" size={10} /> 1
+        <span className="flex shrink-0 flex-col items-end gap-1">
+          <span className="pixel-pill border-gold/70 bg-gold/10 text-gold">
+            <Icon name="bolt" size={10} /> 1
+          </span>
+          {hpCost > 0 && (
+            <span className="pixel-pill border-blood/60 bg-blood/20 text-rose" title={`Menguras ${hpCost} HP`}>
+              <Icon name="heart" size={10} /> −{hpCost}
+            </span>
+          )}
         </span>
       </span>
       <span className="block text-[11px] leading-relaxed text-steel">{def.description}</span>
@@ -235,6 +244,7 @@ export function ActionsPanel() {
 
   return (
     <div className="space-y-4">
+      <VitalityPanel compact />
       <MonthlyEventCard />
       {/* Kalender & AP */}
       <section className="flex flex-wrap items-center justify-between gap-3 rounded-[4px] border-2 border-magenta/60 bg-abyss/90 px-4 py-3">

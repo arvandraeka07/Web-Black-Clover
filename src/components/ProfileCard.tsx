@@ -1,6 +1,7 @@
 import { getAttribute, getLineage, getNature, getOrigin, getSquad } from '../data';
 import { expToNext } from '../game/progression';
 import { raceName } from '../game/race';
+import { MAX_WOUNDS, isFainted, vitalityCap, woundCount } from '../game/vitality';
 import type { GameState } from '../types/game';
 import { StatBar } from './Bars';
 import { Icon, attributeGradientStyle, attributeIcon } from './Icon';
@@ -25,6 +26,8 @@ export function ProfileCard({ state, onOpenSave, onOpenJournal, onOpenSettings, 
   const squad = c.squad ? getSquad(c.squad) : undefined;
   const lineage = getLineage(c.lineage.id);
   const nextExp = expToNext(c.level);
+  const wounds = woundCount(state.actions);
+  const fainted = isFainted(state);
 
   return (
     <aside className={`panel flex flex-col gap-3 p-3 ${className ?? ''}`} aria-label="Profil karakter">
@@ -47,7 +50,21 @@ export function ProfileCard({ state, onOpenSave, onOpenJournal, onOpenSettings, 
       </div>
 
       <div className="space-y-2">
-        <StatBar label="HP" value={c.stats.hp} max={c.stats.maxHp} tone="hp" icon="heart" size="sm" />
+        <StatBar label="HP" value={c.stats.hp} max={vitalityCap(state)} tone="hp" icon="heart" size="sm" />
+        {(wounds > 0 || fainted) && (
+          <p className="flex flex-wrap gap-1">
+            {wounds > 0 && (
+              <span className="chip !border-blood/60 !bg-blood/20 !px-2 !py-0.5 !text-[10px] !text-rose">
+                <Icon name="alert" size={10} /> Luka {wounds}/{MAX_WOUNDS}
+              </span>
+            )}
+            {fainted && (
+              <span className="chip !border-blood/70 !bg-blood/25 !px-2 !py-0.5 !text-[10px] !text-rose">
+                <Icon name="skull" size={10} /> Pingsan
+              </span>
+            )}
+          </p>
+        )}
         <StatBar label="Mana" value={c.stats.mana} max={c.stats.maxMana} tone="mana" icon="sparkles" size="sm" />
         <StatBar label="EXP" value={c.exp} max={nextExp} tone="exp" icon="star" size="sm" />
       </div>

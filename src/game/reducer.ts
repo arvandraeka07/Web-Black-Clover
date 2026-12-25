@@ -33,6 +33,7 @@ import {
   trainingExpMultiplier,
 } from './events';
 import { computeExamTotal, computeSquadOffers, makeDuelResult, resolveExamTest } from './exam';
+import { drainVitality, healAtClinic } from './vitality';
 import {
   applyStatEffects,
   allocateAttrPoint,
@@ -69,6 +70,7 @@ export type GameAction =
   | { type: 'FATE_BLESSED_SPIN' }
   | { type: 'TOGGLE_FATE_LOCK'; slot: number }
   | { type: 'BUY_ITEM'; itemId: string }
+  | { type: 'HEAL_CLINIC' }
   | { type: 'RETIRE_LIFE'; reason?: 'pensiun' | 'usia tua' }
   | { type: 'INHERIT_LIFE' };
 
@@ -551,6 +553,12 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         judul: 'Duel Ujian',
         teks: `${state.character.name} ${duelText} duel melawan ${battle.enemy.name} dalam ${duel.rounds} ronde. Skor duel ${duel.score}/40; total ujian ${total}/100.`,
       });
+      // Vitalitas (Tahap 3c): luka duel terbawa ke kehidupan — sebesar HP yang hilang
+      // di arena. Dievaluasi setelah duel tuntas, jadi tidak pernah memotong di tengah ujian.
+      const hpHilang = Math.max(0, Math.round(battle.player.maxHp - battle.player.hp));
+      if (hpHilang > 0) {
+        next = drainVitality(next, hpHilang, `bertarung melawan ${battle.enemy.name}`);
+      }
       return next;
     }
 
@@ -615,6 +623,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return toggleFateLock(state, action.slot);
     case 'BUY_ITEM':
       return buyItem(state, action.itemId);
+    case 'HEAL_CLINIC':
+      return healAtClinic(state);
     default:
       return state;
   }

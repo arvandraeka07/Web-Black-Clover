@@ -10,6 +10,16 @@
     "once": false
   },
   {
+    "id": "ramuan-obat",
+    "name": "Ramuan Penyembuh",
+    "description": "Obat tabib desa: menutup satu luka dan memulihkan HP sampai plafonnya.",
+    "icon": "droplet",
+    "cost": 6,
+    "effect": "heal",
+    "amount": 1,
+    "once": false
+  },
+  {
     "id": "tiket",
     "name": "10 Tiket Takdir",
     "description": "10 Putaran Takdir untuk mengundi kartu takdir.",

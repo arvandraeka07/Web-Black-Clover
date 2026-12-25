@@ -5,6 +5,7 @@
     "name": "Latihan Fisik",
     "description": "Push-up, lari keliling desa, dan angkat beban kayu. Dasar semua penyihir yang tahan banting.",
     "icon": "sword",
+    "hpCost": 8,
     "effects": { "strength": 2, "defense": 1, "exp": 8 }
   },
   {
@@ -13,6 +14,7 @@
     "name": "Latihan Sihir",
     "description": "Melepaskan mantra dasar berulang kali sampai aliran mana terasa ringan.",
     "icon": "flame",
+    "hpCost": 5,
     "effects": { "magicPower": 2, "maxMana": 1, "mana": 2, "exp": 10 }
   },
   {
@@ -21,6 +23,7 @@
     "name": "Bantu Warga",
     "description": "Mengangkat air, memperbaiki pagar, dan mengantar pesan keliling desa.",
     "icon": "flag",
+    "hpCost": 3,
     "effects": { "yul": 5, "reputation": 2, "exp": 6 }
   },
   {
@@ -29,6 +32,7 @@
     "name": "Jaga Kedai",
     "description": "Menjaga kedai makan milik warga sampai matahari terbenam.",
     "icon": "food",
+    "hpCost": 2,
     "effects": { "yul": 8, "luck": 1, "exp": 4 }
   },
   {
@@ -61,6 +65,7 @@
     "name": "Latih Mantra",
     "description": "Membedah satu jurus pelan-pelan, dari bentuk mana sampai eksekusinya.",
     "icon": "sparkles",
+    "hpCost": 3,
     "effects": { "magicPower": 1, "maxMana": 1, "intelligence": 1, "exp": 8 }
   }
 ]

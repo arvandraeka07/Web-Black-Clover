@@ -5,6 +5,7 @@ import { SHOP_ITEMS, getShopItem } from '../data';
 import type { EffectMap, GameState, JournalEntry, ShopItemDef } from '../types/game';
 import { applyEffects } from './events';
 import { applyStatEffects, formatEffectSummary } from './progression';
+import { vitalityCap, woundCount } from './vitality';
 
 export { SHOP_ITEMS };
 
@@ -29,6 +30,9 @@ export function shopLockReason(state: GameState, itemId: string): string | null 
     return `Clover kurang ${cost - state.actions.clovers}. Butuh ${cost} Clover.`;
   }
   if (item.effect === 'ap' && state.actions.ap >= state.actions.apMax) return 'AP bulan ini masih penuh.';
+  if (item.effect === 'heal' && state.character.stats.hp >= vitalityCap(state) && woundCount(state.actions) === 0) {
+    return 'Kondisi sudah pulih sepenuhnya.';
+  }
   return null;
 }
 
@@ -45,6 +49,8 @@ export function shopItemEffectLabel(item: ShopItemDef): string {
       return item.stat ? formatEffectSummary({ [item.stat]: item.amount } as EffectMap).join(', ') : `+${item.amount}`;
     case 'exp':
       return `+${item.amount} EXP`;
+    case 'heal':
+      return 'Pulihkan HP & tutup 1 luka';
     default:
       return '';
   }
@@ -81,6 +87,12 @@ export function buyItem(state: GameState, itemId: string): GameState {
     case 'exp': {
       const applied = applyEffects(character, { exp: item.amount });
       character = applied.levelResult.character;
+      break;
+    }
+    case 'heal': {
+      actions.wounds = Math.max(0, woundCount(state.actions) - item.amount);
+      const cap = vitalityCap({ ...state, actions });
+      character = { ...character, stats: { ...character.stats, hp: cap } };
       break;
     }
   }

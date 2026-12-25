@@ -619,6 +619,8 @@ export interface ActivityDef {
   description: string;
   icon: string;
   effects: EffectMap;
+  /** HP yang terkuras oleh aktivitas ini (0/kosong = tidak menguras). */
+  hpCost?: number;
 }
 
 export interface ActivityLogEntry {
@@ -699,7 +701,7 @@ export interface FateCategoryDef {
 }
 
 /** Efek barang di Toko Clover. */
-export type ShopEffect = 'ap' | 'spins' | 'blessedSpins' | 'stat' | 'exp';
+export type ShopEffect = 'ap' | 'spins' | 'blessedSpins' | 'stat' | 'exp' | 'heal';
 
 /** Barang yang dapat dibeli dengan Clover di Toko Clover. */
 export interface ShopItemDef {
@@ -750,6 +752,8 @@ export interface ActionState {
   clearedMissions: string[];
   /** Jumlah pembelian AP Ekstra bulan ini (menaikkan harga bertingkat). */
   apPurchases: number;
+  /** Luka yang ditanggung (0..3): menurunkan plafon HP sampai diobati. */
+  wounds: number;
 }
 
 export type Phase =

@@ -5,7 +5,7 @@ import { emptyLegacy } from './legacy';
 import { STAT_KEYS } from './progression';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 7;
+export const SAVE_VERSION = 8;
 
 const VALID_PHASES: Phase[] = [
   'create',
@@ -119,6 +119,10 @@ function validateActions(a: unknown): string | null {
   if (!isNum(a.apPurchases) || !Number.isInteger(a.apPurchases) || a.apPurchases < 0) {
     return 'Data aksi (apPurchases) tidak valid.';
   }
+  // v8: luka yang ditanggung (0..3).
+  if (!isNum(a.wounds) || !Number.isInteger(a.wounds) || a.wounds < 0 || a.wounds > 3) {
+    return 'Data aksi (wounds) tidak valid.';
+  }
   return null;
 }
 
@@ -192,10 +196,11 @@ type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string }
  * - v2/v3 → v4: pertahankan kalender/riwayat lama, lengkapi field baru (Takdir, Toko, dan field yang belum ada).
  * - v5 → v6: daftar misi yang sudah diselesaikan (bonus pertama Clover).
  * - v6 → v7: penghitung pembelian AP Ekstra per bulan (harga bertingkat).
+ * - v7 → v8: jumlah luka (vitalitas); simpan lama dianggap tanpa luka.
  */
 function migrateState(state: unknown, fromVersion: number): MigrateResult {
   if (fromVersion === SAVE_VERSION) return { ok: true, state };
-  if (fromVersion < 1 || fromVersion > 6) {
+  if (fromVersion < 1 || fromVersion > 7) {
     return { ok: false, error: `Versi simpan v${fromVersion} tidak didukung.` };
   }
   if (!isRecord(state)) return { ok: false, error: `State simpan v${fromVersion} tidak valid.` };
@@ -208,9 +213,16 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
   const clearedMissions = Array.isArray(actions.clearedMissions) ? actions.clearedMissions : [];
   // v7: penghitung pembelian AP Ekstra pada bulan berjalan.
   const apPurchases = isNum(actions.apPurchases) && actions.apPurchases >= 0 ? actions.apPurchases : 0;
+  // v8: luka vitalitas (simpan lama dianggap tanpa luka).
+  const wounds = isNum(actions.wounds) ? Math.max(0, Math.min(3, Math.round(actions.wounds))) : 0;
   return {
     ok: true,
-    state: { ...state, version: SAVE_VERSION, actions: { ...actions, clearedMissions, apPurchases }, legacy },
+    state: {
+      ...state,
+      version: SAVE_VERSION,
+      actions: { ...actions, clearedMissions, apPurchases, wounds },
+      legacy,
+    },
   };
 }
 
