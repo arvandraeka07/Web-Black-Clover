@@ -27,8 +27,8 @@ import { SquadScreen } from './screens/SquadScreen';
 import { DashboardScreen } from './screens/DashboardScreen';
 
 type GameModal = null | 'journal' | 'settings' | 'save' | 'hint';
-type HubKey = 'actions' | 'character' | 'status' | 'grimoire' | 'squad' | 'relationships' | 'lineage' | 'local' | 'goals' | 'codes';
-const HUB_KEYS: HubKey[] = ['actions', 'character', 'status', 'grimoire', 'squad', 'relationships', 'lineage', 'local', 'goals', 'codes'];
+type HubKey = 'actions' | 'character' | 'status' | 'grimoire' | 'squad' | 'relationships' | 'lineage' | 'local' | 'goals' | 'codes' | 'fate' | 'shop';
+const HUB_KEYS: HubKey[] = ['actions', 'character', 'status', 'grimoire', 'squad', 'relationships', 'lineage', 'local', 'goals', 'codes', 'fate', 'shop'];
 function isHubKey(key: NavKey): key is HubKey {
   return (HUB_KEYS as string[]).includes(key);
 }

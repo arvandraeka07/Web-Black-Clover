@@ -13,6 +13,8 @@ import activitiesJson from './activities.json';
 import monthlyEventsJson from './monthlyEvents.json';
 import missionsJson from './missions.json';
 import codesJson from './codes.json';
+import fateCardsJson from './fateCards.json';
+import shopJson from './shop.json';
 import type {
   ActivityDef,
   AttributeDef,
@@ -22,6 +24,7 @@ import type {
   ElementChart,
   EnemyDef,
   ExamData,
+  FateCategoryDef,
   GameEvent,
   LineageDef,
   MissionDef,
@@ -29,6 +32,7 @@ import type {
   NatureDef,
   OriginDef,
   Rarity,
+  ShopItemDef,
   SquadDef,
   SquadId,
   TrainingDef,
@@ -49,6 +53,8 @@ export const ACTIVITIES = activitiesJson as unknown as ActivityDef[];
 export const MONTHLY_EVENTS = monthlyEventsJson as unknown as MonthlyEventDef[];
 export const MISSIONS = missionsJson as unknown as MissionDef[];
 export const CODES = codesJson as unknown as CodeDef[];
+export const FATE_CARDS = fateCardsJson as unknown as FateCategoryDef[];
+export const SHOP_ITEMS = shopJson as unknown as ShopItemDef[];
 
 /** Seluruh atribut grimoire yang dapat dipilih pemain (95 atribut: 35 referensi + 60 kanon; Anti-Sihir tidak termasuk). */
 export const SELECTABLE_ATTRIBUTES: AttributeId[] = ATTRIBUTES.map((a) => a.id);
@@ -158,6 +164,10 @@ export function getMission(id: string): MissionDef | undefined {
 export function getCode(input: string): CodeDef | undefined {
   const normalized = input.trim().toUpperCase();
   return CODES.find((c) => c.code === normalized);
+}
+
+export function getShopItem(id: string): ShopItemDef | undefined {
+  return SHOP_ITEMS.find((i) => i.id === id);
 }
 
 /** Cari definisi jurus (termasuk ultimate) berdasarkan id pada atribut tertentu. */

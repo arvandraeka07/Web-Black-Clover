@@ -19,6 +19,8 @@ import type {
   StatKey,
 } from '../types/game';
 import { createActionState, doActivity, doMission, endMonth, redeemCode, resolveMonthlyEvent } from './actions';
+import { fateBlessedSpin, fateSpin, toggleFateLock } from './fate';
+import { buyItem } from './shop';
 import { allSkillIds, createCharacter } from './character';
 import { performPlayerAction, startBattle } from './combat';
 import {
@@ -56,11 +58,15 @@ export type GameAction =
   | { type: 'SQUAD_CHOOSE'; index: number }
   | { type: 'SQUAD_CONTINUE' }
   | { type: 'ALLOCATE_STAT'; stat: StatKey }
-  | { type: 'DO_ACTIVITY'; activityId: string }
+  | { type: 'DO_ACTIVITY'; activityId: string; multiplier?: number }
   | { type: 'END_MONTH' }
   | { type: 'RESOLVE_EVENT'; choiceIndex: number }
   | { type: 'DO_MISSION'; missionId: string }
-  | { type: 'REDEEM_CODE'; code: string };
+  | { type: 'REDEEM_CODE'; code: string }
+  | { type: 'FATE_SPIN' }
+  | { type: 'FATE_BLESSED_SPIN' }
+  | { type: 'TOGGLE_FATE_LOCK'; slot: number }
+  | { type: 'BUY_ITEM'; itemId: string };
 
 export const DUEL_ENEMY_ID = ENEMIES[0]?.id ?? 'kael';
 export const CHILDHOOD_START_AGE = 6;
@@ -566,7 +572,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return { ...state, character };
     }
     case 'DO_ACTIVITY':
-      return doActivity(state, action.activityId);
+      return doActivity(state, action.activityId, action.multiplier);
     case 'END_MONTH':
       return endMonth(state);
     case 'RESOLVE_EVENT':
@@ -575,6 +581,14 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return doMission(state, action.missionId);
     case 'REDEEM_CODE':
       return redeemCode(state, action.code);
+    case 'FATE_SPIN':
+      return fateSpin(state);
+    case 'FATE_BLESSED_SPIN':
+      return fateBlessedSpin(state);
+    case 'TOGGLE_FATE_LOCK':
+      return toggleFateLock(state, action.slot);
+    case 'BUY_ITEM':
+      return buyItem(state, action.itemId);
     default:
       return state;
   }

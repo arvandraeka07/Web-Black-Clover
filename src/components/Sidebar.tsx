@@ -18,7 +18,9 @@ export type PanelKey =
   | 'kingdom'
   | 'market'
   | 'actions'
-  | 'codes';
+  | 'codes'
+  | 'fate'
+  | 'shop';
 
 interface NavEntry {
   key: PanelKey | 'life';
@@ -33,6 +35,7 @@ const SECTIONS: { title: string; items: NavEntry[] }[] = [
     items: [
       { key: 'life', label: 'Life', icon: 'home', stage: 1 },
       { key: 'actions', label: 'Actions', icon: 'bolt', stage: 1 },
+      { key: 'fate', label: 'Takdir', icon: 'orbit', stage: 1 },
     ],
   },
   {
@@ -66,6 +69,7 @@ const SECTIONS: { title: string; items: NavEntry[] }[] = [
   {
     title: 'Permainan',
     items: [
+      { key: 'shop', label: 'Toko Clover', icon: 'coin', stage: 1 },
       { key: 'codes', label: 'Kode Hadiah', icon: 'gift', stage: 1 },
       { key: 'settings', label: 'Settings', icon: 'settings', stage: 1 },
     ],

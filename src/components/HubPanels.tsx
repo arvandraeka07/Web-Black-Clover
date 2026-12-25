@@ -14,6 +14,9 @@ import { RarityChip } from './RarityChip';
 import { SkillList } from './SkillList';
 import { StatsPanel } from './StatsPanel';
 import { CodesPanel } from './CodesPanel';
+import { FatePanel } from './FatePanel';
+import { ShopPanel } from './ShopPanel';
+import { RadarStats } from './RadarStats';
 import { currentLocation } from './TopBar';
 import type { PanelKey } from './Sidebar';
 import { rankIndex } from '../game/ranks';
@@ -132,6 +135,10 @@ export function HubPanelModal({ panel, onClose, inline = false }: HubPanelModalP
         <div className="mt-4">
           <p className="section-label mb-2">Statistik</p>
           <StatsPanel stats={c.stats} />
+        </div>
+        <div className="mt-4">
+          <p className="section-label mb-2">Radar Statistik</p>
+          <RadarStats stats={c.stats} happiness={state.actions.happiness} />
         </div>
       </Modal>
     );
@@ -346,6 +353,14 @@ export function HubPanelModal({ panel, onClose, inline = false }: HubPanelModalP
         </p>
       </Modal>
     );
+  }
+
+  if (panel === 'fate') {
+    return <FatePanel inline={inline} onClose={onClose} />;
+  }
+
+  if (panel === 'shop') {
+    return <ShopPanel inline={inline} onClose={onClose} />;
   }
 
   if (panel === 'codes') {

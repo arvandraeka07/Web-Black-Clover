@@ -676,7 +676,38 @@ export interface CodeDef {
   keterangan: string;
 }
 
-/** Kalender, AP bulanan, dan denyut kehidupan di fase dashboard (v3). */
+/** Satu kartu takdir (Ras, Keluarga, Tempat Lahir, Sifat) dengan bobot dan kelangkaan. */
+export interface FateCardDef {
+  name: string;
+  rarity: Rarity;
+  weight: number;
+}
+
+/** Kategori kartu takdir beserta daftar kartunya (urutan = slot 0..3). */
+export interface FateCategoryDef {
+  id: string;
+  name: string;
+  cards: FateCardDef[];
+}
+
+/** Efek barang di Toko Clover. */
+export type ShopEffect = 'ap' | 'spins' | 'blessedSpins' | 'stat';
+
+/** Barang yang dapat dibeli dengan Clover di Toko Clover. */
+export interface ShopItemDef {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+  cost: number;
+  effect: ShopEffect;
+  amount: number;
+  stat?: StatKey;
+  /** true = hanya bisa dibeli sekali (tercatat di `gear`). */
+  once: boolean;
+}
+
+/** Kalender, AP bulanan, dan denyut kehidupan di fase dashboard (v4: Takdir & Toko Clover). */
 export interface ActionState {
   year: number;
   month: number; // 1..12
@@ -689,14 +720,24 @@ export interface ActionState {
   pendingEventId: string | null;
   /** Mata uang Clover (didapat dari event dan kode). */
   clovers: number;
-  /** Putaran Takdir biasa. */
+  /** Putaran Takdir biasa (token putaran gratis). */
   spins: number;
-  /** Putaran Diberkati (hasil minimal Langka). */
+  /** Putaran Diberkati (hasil minimal Legendaris). */
   blessedSpins: number;
   /** Total misi pasukan yang telah diselesaikan. */
   missionsDone: number;
   /** Kode yang sudah ditukar (tidak bisa ditukar dua kali). */
   codesRedeemed: string[];
+  /** Tiket Takdir untuk mengundi kartu takdir. */
+  tickets: number;
+  /** Jumlah putaran tanpa Epik+ (jaminan aktif saat mencapai 10). */
+  pity: number;
+  /** Indeks kartu hasil undian per slot kategori takdir (kosong = belum diundi). */
+  fateCards: number[];
+  /** Kunci per slot kategori takdir (slot terkunci tidak ikut diundi ulang). */
+  fateLocks: boolean[];
+  /** Barang sekali-beli yang sudah dimiliki (mis. pedang, zirah). */
+  gear: string[];
 }
 
 export type Phase =

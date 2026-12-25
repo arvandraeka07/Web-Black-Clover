@@ -7,12 +7,15 @@ import {
   calendarLabel,
   missionLockReason,
 } from '../game/actions';
-import { RANKS, rankIndex, rankName } from '../game/ranks';
+import { sifatRarityBonus, isNoManaSifat } from '../game/fate';
 import { formatEffectSummary } from '../game/progression';
-import type { ActivityCategory, ActivityDef, MissionDef } from '../types/game';
+import { RANKS, rankIndex, rankName } from '../game/ranks';
+import type { TimingMultiplier } from '../game/timing';
 import { useGame } from '../state/GameContext';
+import type { ActivityCategory, ActivityDef, EffectMap, MissionDef } from '../types/game';
 import { Icon, type IconName } from './Icon';
 import { MonthlyEventCard } from './MonthlyEventCard';
+import { TimingModal } from './TimingModal';
 
 type Filter = 'semua' | 'misi' | ActivityCategory;
 
@@ -128,6 +131,8 @@ export function ActionsPanel() {
   const [filter, setFilter] = useState<Filter>('semua');
   const [toast, setToast] = useState<string | null>(null);
   const [confirmEnd, setConfirmEnd] = useState(false);
+  /** Aktivitas yang menunggu hasil mini-game Timing (null = tidak ada). */
+  const [pending, setPending] = useState<ActivityDef | null>(null);
 
   useEffect(() => {
     if (!toast) return;
@@ -143,12 +148,37 @@ export function ActionsPanel() {
   const rankNow = rankIndex(state.character.rank);
 
   const onPick = (def: ActivityDef) => {
-    dispatch({ type: 'DO_ACTIVITY', activityId: def.id });
-    play(def.effects.yul ? 'coin' : def.effects.exp ? 'levelup' : 'confirm');
-    const rewards = formatEffectSummary(def.effects);
+    if (activityLockReason(state, def.id)) return;
+    setPending(def);
+    play('click');
+  };
+
+  const onTimingCancel = () => {
+    setPending(null);
+    play('click');
+  };
+
+  /** Terapkan aktivitas dengan pengali dari mini-game Timing (Sempurna 2×, Bagus 1×, Meleset 0.5×). */
+  const onTimingDone = (multiplier: TimingMultiplier) => {
+    const def = pending;
+    setPending(null);
+    if (!def) return;
+    dispatch({ type: 'DO_ACTIVITY', activityId: def.id, multiplier });
+    play(multiplier === 2 ? 'victory' : def.effects.yul ? 'coin' : def.effects.exp ? 'levelup' : 'confirm');
+
+    const factor = multiplier * (1 + sifatRarityBonus(state));
+    const noMana = isNoManaSifat(state);
+    const scaled: EffectMap = {};
+    for (const [key, value] of Object.entries(def.effects) as [keyof EffectMap, number | undefined][]) {
+      if (typeof value !== 'number' || value === 0) continue;
+      if (noMana && (key === 'mana' || key === 'maxMana') && value > 0) continue;
+      scaled[key] = value > 0 ? Math.round(value * factor) : value;
+    }
+    const rewards = formatEffectSummary(scaled);
+    const timingLabel = multiplier === 2 ? 'Sempurna 2×' : multiplier === 1 ? 'Bagus 1×' : 'Meleset 0.5×';
     const after = Math.max(0, actions.ap - 1);
     setToast(
-      `${def.name} selesai: ${rewards.join(', ') || 'tidak ada perubahan'}. ${after > 0 ? `Sisa AP ${after}.` : 'AP habis — akhiri bulan untuk mengisi ulang.'}`,
+      `${def.name} (${timingLabel}): ${rewards.join(', ') || 'tidak ada perubahan'}. ${after > 0 ? `Sisa AP ${after}.` : 'AP habis — akhiri bulan untuk mengisi ulang.'}`,
     );
   };
 
@@ -333,6 +363,8 @@ export function ActionsPanel() {
           </ul>
         </section>
       )}
+
+      {pending && <TimingModal title={pending.name} onCancel={onTimingCancel} onDone={onTimingDone} />}
     </div>
   );
 }

@@ -1,0 +1,51 @@
+[
+  {
+    "id": "ras",
+    "name": "Ras",
+    "cards": [
+      { "name": "Manusia", "rarity": "umum", "weight": 60 },
+      { "name": "Kurcaci", "rarity": "tidak-biasa", "weight": 20 },
+      { "name": "Penyihir Hutan", "rarity": "langka", "weight": 13 },
+      { "name": "Elf", "rarity": "legendaris", "weight": 4 },
+      { "name": "Setengah Iblis", "rarity": "mitos", "weight": 3 }
+    ]
+  },
+  {
+    "id": "keluarga",
+    "name": "Keluarga",
+    "cards": [
+      { "name": "Rakyat Kecil", "rarity": "umum", "weight": 50 },
+      { "name": "Keluarga Arunika", "rarity": "tidak-biasa", "weight": 25 },
+      { "name": "Keluarga Senandika", "rarity": "langka", "weight": 14 },
+      { "name": "Silva", "rarity": "epik", "weight": 4 },
+      { "name": "Vermillion", "rarity": "epik", "weight": 4 },
+      { "name": "Yami", "rarity": "legendaris", "weight": 2 },
+      { "name": "Novachrono", "rarity": "mitos", "weight": 1 }
+    ]
+  },
+  {
+    "id": "tempat-lahir",
+    "name": "Tempat Lahir",
+    "cards": [
+      { "name": "Hage", "rarity": "umum", "weight": 30 },
+      { "name": "Ibu Kota Clover", "rarity": "tidak-biasa", "weight": 20 },
+      { "name": "Diamond", "rarity": "tidak-biasa", "weight": 14 },
+      { "name": "Heart", "rarity": "langka", "weight": 12 },
+      { "name": "Spade", "rarity": "langka", "weight": 12 },
+      { "name": "Hutan Penyihir", "rarity": "epik", "weight": 8 },
+      { "name": "Hino", "rarity": "legendaris", "weight": 4 }
+    ]
+  },
+  {
+    "id": "sifat",
+    "name": "Sifat",
+    "cards": [
+      { "name": "Bertekad", "rarity": "umum", "weight": 30 },
+      { "name": "Penasaran", "rarity": "tidak-biasa", "weight": 27 },
+      { "name": "Ahli Strategi", "rarity": "langka", "weight": 20 },
+      { "name": "Perasa Ki", "rarity": "epik", "weight": 12 },
+      { "name": "Dicintai Roh", "rarity": "legendaris", "weight": 7 },
+      { "name": "Tubuh Tanpa Mana", "rarity": "mitos", "weight": 4 }
+    ]
+  }
+]

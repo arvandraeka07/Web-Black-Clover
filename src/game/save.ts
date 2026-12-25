@@ -1,10 +1,10 @@
-import { ATTRIBUTES, NATURES, ORIGINS } from '../data';
+import { ATTRIBUTES, FATE_CARDS, NATURES, ORIGINS } from '../data';
 import type { GameState, Phase, SaveEnvelope } from '../types/game';
 import { createActionState } from './actions';
 import { STAT_KEYS } from './progression';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 4;
 
 const VALID_PHASES: Phase[] = ['create', 'childhood', 'grimoire', 'story', 'exam', 'battle', 'squad', 'dashboard'];
 const VALID_ATTRIBUTES: string[] = ATTRIBUTES.map((a) => a.id);
@@ -79,6 +79,27 @@ function validateActions(a: unknown): string | null {
     if (!isNum(a[key]) || !Number.isInteger(a[key]) || (a[key] as number) < 0) return `Data aksi (${key}) tidak valid.`;
   }
   if (!Array.isArray(a.codesRedeemed) || a.codesRedeemed.some((c) => typeof c !== 'string')) return 'Daftar kode tidak valid.';
+  // Fase 4: Takdir (tiket, pity, kartu, kunci) dan Toko Clover (gear).
+  if (!isNum(a.tickets) || !Number.isInteger(a.tickets) || a.tickets < 0) return 'Data aksi (tickets) tidak valid.';
+  if (!isNum(a.pity) || !Number.isInteger(a.pity) || a.pity < 0 || a.pity > 10) return 'Data aksi (pity) tidak valid.';
+  const fateCards = a.fateCards;
+  if (!Array.isArray(fateCards) || (fateCards.length !== 0 && fateCards.length !== FATE_CARDS.length)) {
+    return 'Kartu takdir tidak valid.';
+  }
+  for (let i = 0; i < fateCards.length; i++) {
+    const idx = fateCards[i];
+    if (!isNum(idx) || !Number.isInteger(idx) || idx < 0 || idx >= (FATE_CARDS[i]?.cards.length ?? 0)) {
+      return 'Kartu takdir tidak valid.';
+    }
+  }
+  if (
+    !Array.isArray(a.fateLocks) ||
+    a.fateLocks.length !== FATE_CARDS.length ||
+    a.fateLocks.some((v) => typeof v !== 'boolean')
+  ) {
+    return 'Kunci takdir tidak valid.';
+  }
+  if (!Array.isArray(a.gear) || a.gear.some((g) => typeof g !== 'string')) return 'Daftar perlengkapan tidak valid.';
   return null;
 }
 
@@ -135,12 +156,14 @@ type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string }
 
 /**
  * Migrasi struktur simpan lama ke versi terbaru.
- * - v1 → v3: tambah kalender aksi bulanan default (Tahun 1 Bulan 1, AP penuh) + field denyut kehidupan.
- * - v2 → v3: pertahankan kalender/riwayat lama, lengkapi field baru (kebahagiaan, event, Clover, Putaran, misi, kode).
+ * - v1 → v4: tambah kalender aksi bulanan default (Tahun 1 Bulan 1, AP penuh) + field denyut kehidupan + Takdir/Toko.
+ * - v2/v3 → v4: pertahankan kalender/riwayat lama, lengkapi field baru (Takdir, Toko, dan field yang belum ada).
  */
 function migrateState(state: unknown, fromVersion: number): MigrateResult {
   if (fromVersion === SAVE_VERSION) return { ok: true, state };
-  if (fromVersion !== 1 && fromVersion !== 2) return { ok: false, error: `Versi simpan v${fromVersion} tidak didukung.` };
+  if (fromVersion !== 1 && fromVersion !== 2 && fromVersion !== 3) {
+    return { ok: false, error: `Versi simpan v${fromVersion} tidak didukung.` };
+  }
   if (!isRecord(state)) return { ok: false, error: `State simpan v${fromVersion} tidak valid.` };
   const defaults = createActionState();
   const existing = state.actions;

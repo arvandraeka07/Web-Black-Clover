@@ -1,0 +1,54 @@
+[
+  {
+    "id": "ap",
+    "name": "AP Ekstra",
+    "description": "+1 AP sekarang untuk bulan ini.",
+    "icon": "bolt",
+    "cost": 5,
+    "effect": "ap",
+    "amount": 1,
+    "once": false
+  },
+  {
+    "id": "tiket",
+    "name": "10 Tiket Takdir",
+    "description": "10 Putaran Takdir untuk mengundi kartu takdir.",
+    "icon": "refresh",
+    "cost": 15,
+    "effect": "spins",
+    "amount": 10,
+    "once": false
+  },
+  {
+    "id": "berkah",
+    "name": "Putaran Berkah",
+    "description": "1 Putaran Diberkati — dijamin Legendaris atau Mitos.",
+    "icon": "sparkles",
+    "cost": 60,
+    "effect": "blessedSpins",
+    "amount": 1,
+    "once": false
+  },
+  {
+    "id": "pedang",
+    "name": "Pedang Latihan",
+    "description": "Strength +10 (permanen, sekali beli).",
+    "icon": "swords",
+    "cost": 25,
+    "effect": "stat",
+    "stat": "strength",
+    "amount": 10,
+    "once": true
+  },
+  {
+    "id": "zirah",
+    "name": "Zirah Kulit",
+    "description": "Defense +10 (permanen, sekali beli).",
+    "icon": "shield",
+    "cost": 25,
+    "effect": "stat",
+    "stat": "defense",
+    "amount": 10,
+    "once": true
+  }
+]

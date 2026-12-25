@@ -43,6 +43,11 @@ describe('Actions bulanan', () => {
       blessedSpins: 0,
       missionsDone: 0,
       codesRedeemed: [],
+      tickets: 30,
+      pity: 0,
+      fateCards: [],
+      fateLocks: [false, false, false, false],
+      gear: [],
     });
     expect(AP_MAX).toBe(3);
     expect(calendarLabel(createActionState())).toBe('Tahun 1 · Bulan 1');

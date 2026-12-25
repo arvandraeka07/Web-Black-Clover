@@ -1,14 +1,18 @@
 import { MONTHLY_EVENTS, getActivity, getCode, getMission, getMonthlyEvent } from '../data';
-import type { ActionState, ActivityCategory, CodeDef, GameState, JournalEntry, MissionDef, MonthlyEventDef } from '../types/game';
+import type { ActionState, ActivityCategory, CodeDef, EffectMap, GameState, JournalEntry, MissionDef, MonthlyEventDef } from '../types/game';
 import { applyEffects } from './events';
+import { createFateLocks, isNoManaSifat, sifatRarityBonus } from './fate';
 import { formatEffectSummary } from './progression';
 import { earnedRankIndex, rankIndex, rankName } from './ranks';
 import { weightedIndex } from './rng';
+import { normalizeTimingMultiplier } from './timing';
 
 export const AP_MAX = 3;
 export const MONTHS_PER_YEAR = 12;
 export const RECENT_LIMIT = 6;
 export const HAPPINESS_START = 70;
+/** Tiket Takdir awal untuk mengundi kartu takdir. */
+export const TICKETS_START = 30;
 
 export const ACTIVITY_CATEGORIES: ActivityCategory[] = ['latihan', 'pekerjaan', 'istirahat', 'belajar'];
 
@@ -45,6 +49,11 @@ export function createActionState(): ActionState {
     blessedSpins: 0,
     missionsDone: 0,
     codesRedeemed: [],
+    tickets: TICKETS_START,
+    pity: 0,
+    fateCards: [],
+    fateLocks: createFateLocks(),
+    gear: [],
   };
 }
 
@@ -78,13 +87,26 @@ function appendLevelJournal(state: GameState, levelsGained: number[]): GameState
   return next;
 }
 
-/** Lakukan satu aktivitas (biaya 1 AP). Hadiah tetap dan deterministik. Fungsi murni. */
-export function doActivity(state: GameState, activityId: string): GameState {
+/**
+ * Lakukan satu aktivitas (biaya 1 AP). Hadiah tetap dan deterministik.
+ * `multiplier` berasal dari mini-game Timing (2 = Sempurna, 1 = Bagus, 0.5 = meleset);
+ * bonus kelangkaan kartu Sifat (+10% per tingkat) ikut mengalikan efek positif.
+ */
+export function doActivity(state: GameState, activityId: string, multiplier = 1): GameState {
   const def = getActivity(activityId);
   if (!def || activityLockReason(state, activityId)) return state;
 
-  const applied = applyEffects(state.character, def.effects);
-  const summary = formatEffectSummary(def.effects);
+  const factor = normalizeTimingMultiplier(multiplier) * (1 + sifatRarityBonus(state));
+  const noMana = isNoManaSifat(state);
+  const effects: EffectMap = {};
+  for (const [key, value] of Object.entries(def.effects) as [keyof EffectMap, number | undefined][]) {
+    if (typeof value !== 'number' || value === 0) continue;
+    if (noMana && (key === 'mana' || key === 'maxMana') && value > 0) continue;
+    effects[key] = value > 0 ? Math.round(value * factor) : value;
+  }
+
+  const applied = applyEffects(state.character, effects);
+  const summary = formatEffectSummary(effects);
   let next: GameState = {
     ...state,
     character: applied.levelResult.character,
