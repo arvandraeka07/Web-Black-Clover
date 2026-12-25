@@ -15,6 +15,7 @@ import { SkillList } from '../components/SkillList';
 import { StatsPanel } from '../components/StatsPanel';
 import { MonthlyEventCard } from '../components/MonthlyEventCard';
 import { LegacyCard } from '../components/LegacyCard';
+import { raceName } from '../game/race';
 
 const ALLOC_ICON: Record<string, IconName> = {
   maxHp: 'heart',
@@ -309,6 +310,7 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
                 ['Sifat', nature?.name ?? c.nature],
                 ['Atribut sihir', attr.name],
                 ['Grimoire', `${state.grimoire.name} (${state.grimoire.leafCount} daun)`],
+                ['Ras', raceName(state) ?? 'Belum diundi'],
                 ['Garis keturunan', c.lineage.hidden && !c.lineage.revealed ? '???' : (lineage?.name ?? 'Tidak diketahui')],
                 ['Pasukan', squad?.name ?? 'Belum ada'],
                 ['Pangkat', c.rank],

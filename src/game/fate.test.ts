@@ -171,8 +171,13 @@ describe('Takdir: Putaran Diberkati', () => {
     const next = fateBlessedSpin(withActions(s, { blessedSpins: 1 }));
     expect(next.actions.blessedSpins).toBe(0);
     expect(next.actions.fateCards).toHaveLength(FATE_CARDS.length);
-    const high = next.actions.fateCards.filter(
-      (idx, i) => fateRarityRank(FATE_CARDS[i]!.cards[idx]!.rarity) >= BLESSED_MIN_RANK,
+    // Hanya satu slot yang diundi oleh Putaran Berkah; slot lain tetap kosong (-1).
+    const rolled = next.actions.fateCards
+      .map((idx, i) => ({ idx, i }))
+      .filter(({ idx }) => idx >= 0);
+    expect(rolled).toHaveLength(1);
+    const high = rolled.filter(
+      ({ idx, i }) => fateRarityRank(FATE_CARDS[i]!.cards[idx]!.rarity) >= BLESSED_MIN_RANK,
     );
     expect(high).toHaveLength(1);
     expect(next.actions.pity).toBe(s.actions.pity);

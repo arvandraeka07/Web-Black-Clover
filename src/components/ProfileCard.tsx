@@ -1,5 +1,6 @@
 import { getAttribute, getLineage, getNature, getOrigin, getSquad } from '../data';
 import { expToNext } from '../game/progression';
+import { raceName } from '../game/race';
 import type { GameState } from '../types/game';
 import { StatBar } from './Bars';
 import { Icon, attributeGradientStyle, attributeIcon } from './Icon';
@@ -80,6 +81,10 @@ export function ProfileCard({ state, onOpenSave, onOpenJournal, onOpenSettings, 
         <p className="flex justify-between gap-2">
           <span className="text-steel">Pasukan</span>
           <span className="truncate text-silver">{squad?.name ?? 'Belum ada'}</span>
+        </p>
+        <p className="flex justify-between gap-2">
+          <span className="text-steel">Ras</span>
+          <span className="truncate text-silver">{raceName(state) ?? 'Belum diundi'}</span>
         </p>
         <p className="flex justify-between gap-2">
           <span className="text-steel">Garis keturunan</span>

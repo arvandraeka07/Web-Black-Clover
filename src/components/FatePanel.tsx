@@ -15,6 +15,8 @@ import {
   fateSpinLockReason,
   sifatRarityBonus,
 } from '../game/fate';
+import { formatEffectSummary } from '../game/progression';
+import { RACE_SLOT, raceTraitOf } from '../game/race';
 import { useGame } from '../state/GameContext';
 import { Icon } from './Icon';
 import { Modal } from './Modal';
@@ -138,6 +140,21 @@ export function FatePanel({ onClose, inline = false }: FatePanelProps) {
               <p className="mt-1 text-[10px] font-bold uppercase tracking-wider" style={{ color: card ? color : '#9db8ae' }}>
                 {card ? RARITY_LABELS[card.rarity] : 'Tekan Putar'}
               </p>
+              {i === RACE_SLOT && card && (
+                <div className="mt-1.5 space-y-1">
+                  {card.effects && (
+                    <p className="text-[10px] font-semibold leading-relaxed" style={{ color }}>
+                      {formatEffectSummary(card.effects).join(', ')}
+                    </p>
+                  )}
+                  {raceTraitOf(card) && (
+                    <p className="text-[10px] leading-relaxed text-steel">{raceTraitOf(card)!.text}</p>
+                  )}
+                  {card.description && (
+                    <p className="text-[10px] italic leading-relaxed text-steel/80">{card.description}</p>
+                  )}
+                </div>
+              )}
               <button
                 type="button"
                 className={`${locked ? 'btn-gold' : 'btn-soft'} !mt-2.5 !w-full !px-2 !py-1 !text-[11px]`}

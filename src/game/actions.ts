@@ -3,6 +3,7 @@ import type { ActionState, ActivityCategory, CodeDef, EffectMap, GameState, Jour
 import { applyEffects } from './events';
 import { createFateLocks, isNoManaSifat, sifatRarityBonus } from './fate';
 import { OLD_AGE_LIMIT, retireLife } from './legacy';
+import { raceActivityBonus, raceMissionExpMultiplier, raceTrainingExpMultiplier, raceYulMultiplier } from './race';
 import { formatEffectSummary } from './progression';
 import { earnedRankIndex, rankIndex, rankName } from './ranks';
 import { weightedIndex } from './rng';
@@ -97,16 +98,22 @@ export function doActivity(state: GameState, activityId: string, multiplier = 1)
   const def = getActivity(activityId);
   if (!def || activityLockReason(state, activityId)) return state;
 
-  const factor = normalizeTimingMultiplier(multiplier) * (1 + sifatRarityBonus(state));
+  const factor = normalizeTimingMultiplier(multiplier) * (1 + sifatRarityBonus(state) + raceActivityBonus(state));
   const noMana = isNoManaSifat(state);
+  const yulFactor = raceYulMultiplier(state);
+  const expFactor = raceTrainingExpMultiplier(state);
   const effects: EffectMap = {};
   for (const [key, value] of Object.entries(def.effects) as [keyof EffectMap, number | undefined][]) {
     if (typeof value !== 'number' || value === 0) continue;
     if (noMana && (key === 'mana' || key === 'maxMana') && value > 0) continue;
+    if (key === 'yul' && value > 0) {
+      effects[key] = Math.round(value * factor * yulFactor);
+      continue;
+    }
     effects[key] = value > 0 ? Math.round(value * factor) : value;
   }
 
-  const applied = applyEffects(state.character, effects);
+  const applied = applyEffects(state.character, effects, expFactor);
   const summary = formatEffectSummary(effects);
   let next: GameState = {
     ...state,
@@ -237,7 +244,7 @@ export function doMission(state: GameState, missionId: string): GameState {
   const def: MissionDef | undefined = getMission(missionId);
   if (!def || missionLockReason(state, missionId)) return state;
 
-  const applied = applyEffects(state.character, def.effects);
+  const applied = applyEffects(state.character, def.effects, raceMissionExpMultiplier(state));
   let next: GameState = {
     ...state,
     character: applied.levelResult.character,

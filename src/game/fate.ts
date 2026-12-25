@@ -5,6 +5,7 @@
 import { FATE_CARDS, RARITY_LABELS, RARITY_ORDER } from '../data';
 import type { FateCardDef, FateCategoryDef, GameState, JournalEntry, Rarity, Stats } from '../types/game';
 import { applyStatEffects } from './progression';
+import { applyRaceChange, raceCardFrom, RACE_SLOT } from './race';
 import { nextFloat } from './rng';
 
 /** Kartu dengan peringkat >= ini dihitung "langka" untuk jaminan. */
@@ -159,7 +160,9 @@ export function fateSpin(state: GameState): GameState {
   const useSpinToken = state.actions.spins > 0;
   const prevSifat = prevCards[FATE_SIFAT_SLOT] === undefined ? null : (FATE_CARDS[FATE_SIFAT_SLOT]!.cards[prevCards[FATE_SIFAT_SLOT]!] ?? null);
   const nextSifat = FATE_CARDS[FATE_SIFAT_SLOT]!.cards[cards[FATE_SIFAT_SLOT]!] ?? null;
-  const stats = applySifatCardEffect(state.character.stats, prevSifat, nextSifat);
+  // Ras: kembalikan bonus lama, lalu terapkan ras baru.
+  const afterSifat = applySifatCardEffect(state.character.stats, prevSifat, nextSifat);
+  const stats = applyRaceChange(afterSifat, raceCardFrom(prevCards), raceCardFrom(cards));
 
   const next: GameState = {
     ...state,
@@ -198,13 +201,18 @@ export function fateBlessedSpin(state: GameState): GameState {
   };
   const slot = open[Math.floor(roll() * open.length)] ?? open[0]!;
   const prevCards = Array.isArray(state.actions.fateCards) ? state.actions.fateCards : [];
-  const cards = prevCards.length === FATE_CARDS.length ? [...prevCards] : FATE_CARDS.map(() => 0);
+  const cards = prevCards.length === FATE_CARDS.length ? [...prevCards] : FATE_CARDS.map(() => -1);
   const picked = pickWeighted(FATE_CARDS[slot]!, roll(), BLESSED_MIN_RANK);
   cards[slot] = picked;
 
   const prevSifat = prevCards[slot] === undefined ? null : (FATE_CARDS[slot]!.cards[prevCards[slot]!] ?? null);
   const nextSifat = FATE_CARDS[slot]!.cards[picked] ?? null;
-  const stats = slot === FATE_SIFAT_SLOT ? applySifatCardEffect(state.character.stats, prevSifat, nextSifat) : state.character.stats;
+  let stats = slot === FATE_SIFAT_SLOT ? applySifatCardEffect(state.character.stats, prevSifat, nextSifat) : state.character.stats;
+  // Hanya ubah bonus ras bila undian ini benar-benar mengubah slot ras.
+  if (slot === RACE_SLOT) {
+    const prevRace = prevCards.length === FATE_CARDS.length ? raceCardFrom(prevCards) : null;
+    stats = applyRaceChange(stats, prevRace, raceCardFrom(cards));
+  }
 
   const next: GameState = {
     ...state,

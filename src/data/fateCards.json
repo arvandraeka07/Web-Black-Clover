@@ -3,11 +3,41 @@
     "id": "ras",
     "name": "Ras",
     "cards": [
-      { "name": "Manusia", "rarity": "umum", "weight": 60 },
-      { "name": "Kurcaci", "rarity": "tidak-biasa", "weight": 20 },
-      { "name": "Penyihir Hutan", "rarity": "langka", "weight": 13 },
-      { "name": "Elf", "rarity": "legendaris", "weight": 4 },
-      { "name": "Setengah Iblis", "rarity": "mitos", "weight": 3 }
+      {
+        "name": "Manusia",
+        "rarity": "umum",
+        "weight": 60,
+        "description": "Ras paling seimbang di Clover. Tidak punya keunggulan khusus, tetapi juga tanpa kelemahan.",
+        "effects": { "luck": 1 }
+      },
+      {
+        "name": "Kurcaci",
+        "rarity": "tidak-biasa",
+        "weight": 20,
+        "description": "Tulang rapat dan tangan terampil. Lebih tangguh dan lebih pandai mengumpulkan Yul.",
+        "effects": { "defense": 3, "maxHp": 4 }
+      },
+      {
+        "name": "Penyihir Hutan",
+        "rarity": "langka",
+        "weight": 13,
+        "description": "Menyatu dengan hutan; aliran mana mereka lebih besar dan hasil kerja lebih berkah.",
+        "effects": { "maxMana": 6, "magicPower": 2 }
+      },
+      {
+        "name": "Elf",
+        "rarity": "legendaris",
+        "weight": 4,
+        "description": "Bangsa kuno dengan penguasaan mana luar biasa. Cepat belajar dari setiap misi.",
+        "effects": { "magicPower": 4, "maxMana": 8, "intelligence": 3 }
+      },
+      {
+        "name": "Setengah Iblis",
+        "rarity": "mitos",
+        "weight": 3,
+        "description": "Darah iblis mengalir tipis. Kekuatan menakutkan, tetapi bikin dompet cepat kosong.",
+        "effects": { "magicPower": 5, "strength": 4, "maxHp": 10 }
+      }
     ]
   },
   {
