@@ -139,3 +139,18 @@ kontrak save.
 - Mengganti komponen art ke milik River harus mempertahankan tipe `Character` yang ada; bila
   field warna tidak cocok, dibuat fungsi pemetaan di `src/game/presentation.ts`.
 - Migrasi save: v1 tetap sumber kebenaran bentuk data; field baru hanya `actions`.
+
+## 8. Revisi v0.4 — Tahap 4 (Kronik Kerajaan & timeline paralel)
+
+Desain lengkap: `docs/superpowers/specs/2026-12-26-revisi-bitgrimoire-overhaul-design.md` (disetujui pengguna 26 Des 2026,
+dikerjakan bertahap Tahap 4–8). Tahap 4 selesai:
+
+- **Save v9**: `GameState.world: WorldState { locationId, chronicle, flags, factionStandings, firedWorldEvents }`.
+  v1–v8 dimigrasi otomatis (v8 mendapat dunia default); `world` rusak ditolak validasi (`src/game/save.ts`).
+- **Data**: `src/data/worldTimeline.json` (`WORLD_TIMELINE`) — peristiwa bertanggal era Asta/Yuno; kanon `[BC]`, usulan `[USULAN]`.
+- **Mesin murni** `src/game/world.ts`: `advanceWorld(state, timeline?)` dipanggil `endMonth` setelah bulan maju, tanpa
+  menduplikasi peristiwa yang sudah tercatat; `chronicleForDisplay` mengurutkan terbaru lebih dulu + filter jenis.
+- **UI**: `ChroniclePanel` (judul "Kronik Kerajaan", filter Semua/Kanon/Terjadi/Alternatif, catatan kaki arti jenis) lewat
+  `Sidebar` ("Kisah Anda"), `HubPanels`, dan whitelist `HubKey` di `App.tsx`; tes `world.test.ts`, `save.test.ts`,
+  `actions.test.ts`, `ChroniclePanel.test.tsx`.
+- **Responsif 360 px**: `TopBar` menyembunyikan pill Yul dan tombol jurnal di < 640 px (kalender tetap membuka jurnal).

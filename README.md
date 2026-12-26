@@ -66,11 +66,10 @@ Petunjuk kontekstual tersedia lewat tombol **“Langkah Berikutnya”** (ikon �
 
 ## Penyimpanan
 
-- LocalStorage key: `bcktk:autosave` (otomatis), `bcktk:slot:1`…`bcktk:slot:3` (manual), `bcktk:settings` (pengaturan).
-- Format simpan ber-versi (`{"version":3,"savedAt":"...","state":{...}}`). Simpanan **v1 dan v2 tetap bisa diimpor** dan
-  otomatis dimigrasi ke v3: v1 mendapat Actions awal (Tahun 1 Bulan 1, AP 3/3) + field denyut kehidupan; v2 mempertahankan
-  kalender/riwayat lalu dilengkapi kebahagiaan, event tertunda, Clover, Putaran, misi, dan kode. Data rusak/versi tak dikenal
-  ditolak dengan pesan, bukan crash (`src/game/save.ts`, diuji di `save.test.ts` dan `life.test.ts`).
+- LocalStorage key: `bcktk:autosave` (otomatis), `bcktk:slot:1`…`bcktk:slot:3` (manual), `bcktk:settings` (pengaturan), `bcktk:legacy` (warisan).
+- Format simpan ber-versi. Versi saat ini **v9** (`src/game/save.ts`): simpanan **v1–v8 tetap bisa diimpor** dan otomatis dimigrasi
+  ke v9; v8 mendapat `world` default (lokasi `hage`, kronik kosong, flags, pengaruh faksi, peristiwa dunia terpicu kosong).
+  Data rusak/versi tak dikenal ditolak dengan pesan, bukan crash (`src/game/save.ts`, diuji di `save.test.ts` dan `world.test.ts`).
 - Ekspor/impor JSON tersedia di dialog **Simpan & Muat Game**.
 - Pengaturan: efek suara Web Audio (mute), kurangi animasi (`data-reduce` di `<html>`), tampilkan tombol petunjuk.
 
@@ -127,6 +126,15 @@ dan belum diuji ada di **[DOKUMENTASI-TAHAP-1.md](./DOKUMENTASI-TAHAP-1.md)**.
   Silvamillion) + 5 garis generik (Darah Biasa, Mana Melimpah, Perasa Ki, Darah Penyihir Hutan, Keturunan Elf tersembunyi).
 - Rincian peluang, kelangkaan, efek, dan teks lengkap ada di `DOKUMENTASI-TAHAP-1.md` bagian 11 dan di dalam game lewat
   tombol **Ensiklopedia Takdir**.
+
+## Tahap 4 — Kronik Kerajaan & timeline paralel
+
+- `src/data/worldTimeline.json` berisi peristiwa dunia berjangkar kalender era Asta/Yuno (kanon `[BC]` dan usulan `[USULAN]`).
+- `src/game/world.ts` (murni): `emptyWorldState`, `worldEventEligible`, `advanceWorld`, `chronicleForDisplay`. `advanceWorld`
+  dipanggil `endMonth` setelah kalender maju; peristiwa yang sudah terpicu tidak diulang dan syarat yang belum terpenuhi dilewati.
+- `GameState.world` (`WorldState`: `locationId`, `chronicle`, `flags`, `factionStandings`, `firedWorldEvents`) disimpan di save v9.
+- Panel **Kronik Kerajaan** di sidebar grup "Kisah Anda" dengan filter Semua / Kanon / Terjadi / Alternatif.
+- Bilah atas dipadatkan di layar < 640 px (pill Yul dan tombol jurnal disembunyikan; kalender tetap membuka jurnal) agar muat di 360 px.
 
 ## Batasan
 

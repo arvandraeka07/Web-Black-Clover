@@ -1,0 +1,196 @@
+# Revisi Kitab Takdirku ke arah BitGrimoire (Clover Overhaul) — Desain
+
+Tanggal: 26 Desember 2026
+Status: disetujui pengguna (26 Des 2026); Tahap 4 selesai, Tahap 5–8 menyusul.
+Sumber: `BitGrimoire_Web_v0.3_Design_and_OpenCode_Prompt.md` (isi: Pembaruan Rancangan v0.4) + keputusan pengguna di sesi ini.
+
+## 1. Maksud dan alasan
+
+Pengguna ingin game yang sudah berjalan (`D:\Black Clover Game`, **Black Clover: Kitab Takdirku**, Tahap 3c, commit `f45da55`) direvisi agar mengikuti arah dokumen v0.4 dan terasa mirip referensi **Shazamverse — [CLOVER OVERHAUL!] BitGrimoire** (Roblox).
+
+Dokumen v0.4 menetapkan delapan keputusan:
+
+| Aspek | Keputusan v0.4 |
+|---|---|
+| Timeline | Paralel, era yang sama dengan Asta dan Yuno |
+| Karakter pemain | Original, bukan Asta/Yuno |
+| Karakter kanon | Interaksi penuh (relasi, event, rival, mentor, squad, misi) |
+| Dunia | Penuh sejak desain (4 kerajaan, wilayah, lokasi, dungeon), akses lewat progres |
+| Kebebasan cerita | Alternate timeline; pilihan pemain mengubah dunia |
+| Kematian | Legacy; perjalanan berlanjut lewat keturunan/penerus |
+| Visual | Hybrid; pertahankan struktur referensi, perbaiki responsivitas & aksesibilitas |
+| Kedalaman | Sistem saling terhubung, konsekuensi jangka panjang |
+
+Pengguna memilih **Opsi A — revisi di basis yang ada**: mempertahankan React 18 + `useReducer` + JSON typed + localStorage + Vitest/save v8, lalu merevisi gameplay secara bertahap ke arah v0.4.
+
+## 2. Tujuan
+
+1. Setiap pilar v0.4 (timeline paralel, karakter kanon, dunia penuh, alternate timeline, kematian + legacy) punya sistem nyata di game, dimainkan lewat UI yang ada.
+2. Save lama (v1..v8) tetap bisa dimuat/diimpor dan dimigrasi; key `bcktk:*` tetap.
+3. Tidak ada tombol mati/fitur setengah jadi; menu yang belum digarap tetap ikon gembok "tahap berikutnya".
+4. Tiap tahap selesai dengan `npx tsc -b` 0, `npx vitest run` hijau, `npm run build` 0, QA browser preview 4173 tanpa error konsol, lalu commit & push ke `origin/main`.
+5. Bahasa visual dan susunan shell yang sekarang dipertahankan (lihat §7.7).
+
+## 3. Non-goal dan anti-goal
+
+- **Bukan** ganti stack: tidak memakai Zustand, Dexie/IndexedDB, Zod, Phaser, atau Playwright pada revisi ini (lihat §6 keputusan saya).
+- **Bukan** ganti model waktu: AP harian 3, 6 hari/tahun, mulai usia 10 dari v0.4 tidak dipakai; kalender bulanan yang ada dipertahankan.
+- **Bukan** ganti nama game: tetap "Black Clover: Kitab Takdirku"; "BitGrimoire Web" hanya nama brief/referensi.
+- **Bukan** salinan aset, logo, musik, screenshot, atau dialog panjang milik referensi; semua teks, ikon, potret, latar, dan angka baru dibuat orisinal dan berlabel sumber.
+- **Bukan** action RPG real-time, visual novel linear, idle/clicker, atau pertarungan auto satu klik.
+- **Bukan** multiplayer, akun, backend, iklan, atau transaksi uang nyata.
+- Jangan menghapus save otomatis saat karakter meninggal.
+- Jangan memunculkan interaksi palsu yang tidak mengubah state.
+
+## 4. Batasan (constraints)
+
+- React 18 + TypeScript + Vite + Tailwind; logika murni di `src/game/`; konten JSON typed di `src/data/`; state lewat reducer di `src/game/reducer.ts`; UI membaca `useGame()`.
+- Simpan: localStorage `bcktk:autosave`, `bcktk:slot:1..3`, `bcktk:settings`, `bcktk:legacy`; envelope ber-versi (`SAVE_VERSION = 8` saat ini); `parseSave` menerima v1..v8 dan menolak data rusak/versi asing dengan pesan.
+- Determinisme: hasil penting memakai `rngState` ber-seed yang tersimpan di state.
+- Performa: laptop RAM 8 GB; animasi ringan; tanpa dependency berat baru.
+- Mobile-first: viewport 360 px tanpa geser horizontal; target sentuh memadai.
+- Visual: latar hijau hutan, panel `#0e1b19f2` border 2 px `#2f8f74` radius 10 px, judul Pixelify Sans emas `#f2c96b`, body Nunito, sprite chibi; ikon open-source `pixelarticons`.
+- Label sumber di data: `[REF]` fakta publik referensi, `[BC]` kanon Black Clover, `[USULAN]` angka/aturan proyek. Jangan mengarang data kanon; tandai provisional.
+- Ekonomi utama Yul; Clover dan Putaran Takdir sebagai hadiah.
+- Pengguna sudah pernah meminta: ikuti arahan "semirip overhaul BitGrimoire" saat ragu memilih desain.
+
+## 5. Pendekatan yang dipertimbangkan
+
+| Pendekatan | Isi | Trade-off | Hasil |
+|---|---|---|---|
+| **A. Revisi di basis yang ada** | Tetap React/useReducer/localStorage/Vitest; tambah pilar v0.4 per tahap | Save & 242 tes terjaga; konten v0.4 (Zustand/Phaser/AP harian) tidak dipakai | **Dipilih pengguna** |
+| B. Proyek baru "BitGrimoire Web" | Folder baru, stack v0.4 (Zustand, Dexie, Zod, Phaser, Playwright), AP harian, mulai usia 10 | Membuang game Tahap 1–3c, save lama tidak terbawa, tulis ulang besar | Ditolak pengguna |
+| C. Dokumen dulu saja | Tulis `PEMAHAMAN.md` + dokumen desain, tanpa kode | Tidak memenuhi maksud "revisi" | Ditolak pengguna |
+
+## 6. Keputusan yang sudah diambil pengguna
+
+- **Opsi A** (revisi di basis yang ada).
+- Keputusan-keputusan lama yang tetap berlaku: `useReducer`, logika murni di `src/game/`, JSON typed, Vitest, mobile-first, aset orisinal, ekonomi Yul + Clover/Putaran, tidak ada tombol mati, menu terkunci tetap ikon gembok, save lama wajib aman, laporan singkat bahasa Indonesia, commit & push tiap tahap.
+
+## 7. Rancangan
+
+### 7.1 Kalender, AP, dan usia — tetap bulanan (keputusan saya)
+
+- 12 bulan = 1 tahun, `character.age` naik di bulan 12; **3 AP/bulan** (`AP_MAX`), isi ulang saat Akhiri Bulan. "Satu hari" di v0.4 dipetakan ke satu putaran bulanan; "Akhiri Hari" v0.4 = **Akhiri Bulan**.
+- Masa kecil 6–14 tahun, upacara grimoire usia 15, ujian masuk, pilih pasukan, lalu dasbor — tidak berubah.
+- Alasan: mengganti ke AP harian/6 hari per tahun/mulai usia 10 bertentangan dengan save, `childhood`, ujian, dan 242 tes yang ada; tidak sepadan dengan manfaatnya.
+
+### 7.2 Timeline paralel dan Kingdom Chronicles (Tahap 4)
+
+- **Data** `src/data/worldTimeline.json`: daftar peristiwa dunia berjangkar kalender — `{ id, year, month, title, canon: boolean, ringkasan, syarat?, efek?, varian? }`. Fakta kanon ditandai `canon: true` + label sumber; yang `[USULAN]` ditandai.
+- **State** baru di `GameState`:
+  ```ts
+  interface WorldState {
+    locationId: string;                       // lokasi sekarang (lihat §7.4)
+    chronicle: ChronicleEntry[];              // kronik dunia, terpisah dari journal pribadi
+    flags: Record<string, number | boolean>;  // world/timeline flags
+    factionStandings: Record<string, number>; // pasukan + kerajaan/org
+    firedWorldEvents: string[];               // peristiwa dunia yang sudah terjadi
+  }
+  ```
+  `ChronicleEntry`: `{ id, tahun, bulan, judul, teks, jenis: 'kanon' | 'terjadi' | 'alternatif', sebab?: string }`.
+- **Mesin**: saat `endMonth` (setelah bulan maju), `advanceWorld` mengevaluasi peristiwa yang bertanggal bulan itu dan syaratnya terpenuhi; peristiwa dunia bisa terjadi walau pemain tidak hadir. Hasil dicatat di `world.chronicle` dengan cara membedakan:
+  - **kanon** — peristiwa dunia yang memang terjadi;
+  - **terjadi** — apa yang terjadi di save ini;
+  - **alternatif** — akibat pilihan pemain (Tahap 7).
+- **UI**: panel baru **Kronik Kerajaan** (`chronicle`) di grup "Kisah Anda"; menampilkan kronik dunia (terbaru di atas) + filter `semua/kanon/terjadi/alternatif`. Jurnal pribadi tetap.
+- **Selesai bila**: 12 bulan penuh memicu minimal 2 peristiwa dunia bertanggal; kronik mencatatnya; save v8→v9 termigrasi; tes lulus.
+
+### 7.3 Karakter kanon dengan interaksi penuh (Tahap 5)
+
+- **Data** `src/data/canonCharacters.json`: per karakter `{ id, name, squad, profil, personalityTags[], goals[], availability: { bulan?: number[], lokasi?: string[] }, relationshipRules: { suka: string[], tidakSuka: string[] }, dialog: DialogNode[], eventTriggers[], sumber: '[BC]' | '[REF]' | '[USULAN]', provisional?: true }`.
+- **State** per karakter (di `GameState`): `canonRelations: Record<string, { affinity: number; trust: number; met: boolean; alive: boolean; lastMonth?: number }>`; relasi lama `relationships` tetap untuk NPC lama.
+- **Aturan**:
+  - Karakter kanon punya jadwal, tujuan, batasan, dan prioritas; hanya bisa diajak bicara saat tersedia (bulan & lokasi cocok).
+  - Interaksi = 1 AP; tampil dialog bercabang; tiap pilihan punya daftar efek eksplisit (affinity/trust/reputation/flags/item/akses) — tidak ada pilihan tanpa konsekuensi.
+  - Karakter bisa menolak, netral, atau tidak menyukai pemain; hindari semua kanon otomatis menyukai pemain; tidak ada romance paksa; sesuai usia & konteks.
+  - Interaksi tercatat di Jurnal (`yang: 'Relasi'`) dan/atau Kronik bila mengubah dunia.
+  - Relasi bisa membuka misi, latihan bersama, duel, event, akses lokasi.
+- **UI**: perluas panel **Relationships** (daftar karakter kanon yang sudah ditemui: affinity/trust, status hidup, jadwal/tempat bila diketahui, tombol "Temui" bila tersedia). Dialog memakai modal yang ada dengan pilihan respons + ringkasan efek.
+- **Selesai bila**: ≥ 6 karakter kanon terdata; pemain bisa menemui ≥ 1 karakter di dasbor, memilih respons, melihat perubahan affinity/trust, tercatat di jurnal, dan efeknya memengaruhi state (mis. membuka misi/flag); tes lulus.
+
+### 7.4 Dunia penuh dengan gerbang progres + perjalanan (Tahap 6)
+
+- **Data** `src/data/world.json`:
+  - 4 kerajaan: Clover, Diamond, Heart, Spade.
+  - Wilayah Clover: Noble Realm, Common Realm, Forsaken Realm (termasuk Hage).
+  - Lokasi `{ id, name, kingdom, realm, deskripsi, tampilan?, travel: { ap, yul }, gates: { usiaMin?, pangkatMin?, reputasiMin?, misi?, izin?, relasi? }, aktivitasLokal[]?, misiLokal[]?, market?, bahaya? }`.
+  - Semua wilayah utama ada sejak data, tapi akses dibuka lewat gate.
+- **State**: `world.locationId` (mulai di Hage / lokasi awal).
+- **Perjalanan**: dari panel **Kingdom** (peta) atau daftar lokasi; biaya AP (ketuk 1–2 AP) + Yul sesuai jarak; tidak bisa kalau AP kurang atau gate belum terpenuhi. Lokasi terkunci tetap tampil beserta syarat pembukaannya.
+- **Lokal**: panel **Local** menampilkan lokasi saat ini — aktivitas lokal, misi lokal, market lokal (bila ada), deskripsi + risiko. Misi/aktivitas global tetap ada.
+- **Waktu**: perjalanan memakai AP bulan berjalan (tidak melompati bulan); risiko perjalanan dapat muncul lewat event (Tahap 7).
+- **UI**: buka tab **Kingdom** (ikon gembok diganti peta); peta harus bisa dipakai mouse & sentuh; memakai ulang komponen panel/kartu yang ada.
+- **Selesai bila**: peta menampilkan 4 kerajaan + ≥ 8 lokasi; ≥ 1 lokasi terkunci dengan alasan jelas; pemain bisa bepergian ke lokasi terbuka, AP/Yul terpotong, `Local` berubah; mobile 360 px tanpa overflow; tes lulus.
+
+### 7.5 Alternate timeline (Tahap 7)
+
+- **Mesin event dunia**: `src/data/worldEvents.json` — `{ id, bulan/tahun? atau pemicu, syarat { flags?, factionStandings?, canonRelations?, locationId? }, pilihan: [{ teks, efek: {...} }], hasilPerPilihan?, fallback }`. Menambah event baru tidak mengubah engine.
+- **Efek**: mengubah `world.flags`, `factionStandings`, `canonRelations` (termasuk `alive`), akses lokasi, harga/toko, atau peristiwa dunia berikutnya. Efek harus dapat dilacak sebab-akibatnya; tidak ada perubahan acak tanpa alasan.
+- **Konsekuensi**: dunia bisa berubah karena konflik, pilihan pemain, event timeline, ekonomi, faksi — dan tidak selalu menguntungkan pemain.
+- **Kronik**: entri `alternatif` menyebut sebabnya (pilihan/event id).
+- **Selesai bila**: satu event dunia bercabang punya minimal 2 hasil berbeda yang mengubah state & kronik menurut pilihan pemain, keduanya persisten setelah save/load; fallback jalan bila syarat tak terpenuhi; tes lulus.
+
+### 7.6 Kematian dan Legacy (Tahap 8)
+
+- **Kematian**:
+  - Usia tua (`OLD_AGE_LIMIT = 60` / pensiun manual) tetap ada seperti sekarang.
+  - Kematian akibat permainan hanya pada **pertarungan berisiko mematikan yang diberi peringatan jelas sebelum masuk** (mis. dungeon/encounter khusus dengan `lethal: true`). Aktivitas biasa, misi normal, dan duel ujian tetap hanya cedera/pingsan seperti Tahap 3c — tidak ada permadeath mendadak.
+  - Pengaturan `deathRisk: 'legacy' | 'safe'` di `Settings` (default `legacy`): `safe` menonaktifkan encounter mematikan (kalah = pingsan/cedera).
+- **Saat meninggal**: `phase: 'epilogue'` dengan data penyebab; tampilkan **ringkasan hidup** — nama, umur, pangkat, pencapaian, gelar, relasi penting, aset, catatan sejarah; lalu pilihan: teruskan via keturunan (warisan) atau kembali ke menu simpan.
+- **Yang diwariskan** (transparan di layar): nama keluarga & garis keturunan, sebagian aset (porsi Yul/heirloom), reputasi & gelar keluarga, konsekuensi relasi keluarga, catatan sejarah/pencapaian, trait keturunan dengan peluang, sebagian pengetahuan/item keluarga.
+- **Yang tidak diwariskan**: seluruh level/HP/mana/skill/kekuatan, semua relasi personal, semua pangkat/jabatan/akses, semua item pribadi.
+- **State**: `LegacyState` diperluas (mis. `titles`, `heirlooms`, `inheritedYul`, `causeOfDeath`, `ageAtDeath`, `chronicleHighlights`); `epilogue` menyimpan sang mendiang di `GameState` agar save tidak hilang; `INHERIT_LIFE` membuat keturunan.
+- **Selesai bila**: pemain bisa mencapai kematian (lewat encounter mematikan atau dev/usia tua), melihat ringkasan, membuat penerus yang menerima subset warisan, save tidak terhapus, save lama termigrasi; tes lulus.
+
+### 7.7 UI hybrid (berlaku di semua tahap)
+
+Susunan yang dipertahankan (sudah sesuai dokumen v0.4):
+- Top bar (jam dunia, AP, HP, Mana, Yul, Clover) + sidebar kiri (kelompok nav) + panel utama + kolom kanan (Identitas, Jurnal Terbaru, Legacy) + modal; mobile: top bar ringkas + bottom nav + drawer.
+- Panel baru (`Kronik Kerajaan`, `Relationships` diperluas, peta `Kingdom`, ringkasan epilog) memakai gaya panel yang ada: `panel`, `chip`, `pixel-tab`, `SectionLabel`, ikon `Icon`.
+- Tab terkunci yang tersisa setelah tiap tahap tetap ikon gembok, tanpa tombol mati.
+- Tab yang akan dibuka: `Kingdom` (Tahap 6). `Equipment`, `Career`, `Market` tetap terkunci sampai tahap ekonomi berikutnya (di luar cakupan revisi ini, kecuali disetujui).
+
+### 7.8 Konten yang mengikuti (di luar lima tahap pilar)
+
+- `Equipment`, `Career`, `Market`, property, dan ekonomi lanjutan adalah bagian v0.4 yang belum masuk cakupan ini; datanya sudah ada (`shop.json`, `gear`), tetapi sistemnya belum. Usulan: jadi Tahap 9 setelah Tahap 8 lulus, dengan persetujuan pengguna.
+
+## 8. Kontrak data dan save
+
+- Semua field baru adalah field opsional yang diisi nilai default oleh migrasi; field lama tidak dihapus.
+- Setiap tahap yang menambah field persisten menaikkan `SAVE_VERSION` (Tahap 4 → v9, dst.) dan memperbarui `validateGameState` + `migrateState` (v1..versi lama → versi baru).
+- Key localStorage tidak berubah: `bcktk:autosave`, `bcktk:slot:1..3`, `bcktk:settings`, `bcktk:legacy`.
+- Determinisme: semua hasil acak penting memakai `rngState`; `worldEvents` yang dipicu keadaan tidak memakai `Math.random()` langsung.
+
+## 9. Tahapan, kriteria lulus, verifikasi
+
+| Tahap | Isi | Selesai bila |
+|---|---|---|
+| 4 | Dunia: `WorldState`, `worldTimeline.json`, mesin peristiwa dunia di `endMonth`, panel Kronik Kerajaan, save v9 | Peristiwa dunia bertanggal terpicu dan tercatat (kanon/terjadi/alternatif); migrasi v8→v9; tes hijau |
+| 5 | Karakter kanon: `canonCharacters.json`, `canonRelations`, dialog bercabang berefek, panel Relationships diperluas | ≥ 6 karakter; interaksi berefek nyata, tercatat; save v10; tes hijau |
+| 6 | Dunia & perjalanan: `world.json`, peta Kingdom, gate, biaya AP/Yul, `Local` per lokasi | 4 kerajaan + ≥ 8 lokasi; lokasi terkunci beralasan; perjalanan mengubah lokasi & menu lokal; mobile aman; save v11; tes hijau |
+| 7 | Alternate timeline: flags, faction standings, `worldEvents.json` bercabang, sebab-akibat di Kronik | 1 event bercabang dengan ≥ 2 hasil berbeda, persisten setelah save/load; fallback; tes hijau |
+| 8 | Kematian & Legacy: encounter mematikan berperingatan, ringkasan hidup, warisan diperluas, penerus, `deathRisk` | Kematian bisa dicapai, ringkasan tampil, penerus mewarisi subset, save tidak terhapus; save versi terakhir; tes hijau |
+
+Tiap tahap ditutup dengan urutan: `npx tsc -b` → `npx vitest run` → `npm run build` → QA preview 4173 (desktop + 360 px, cek konsol) → commit & push ke `origin/main`. Tidak ada tahap yang menggabungkan dua pilar sekaligus agar drain/kematian tidak pernah aktif tanpa jalan pemulihan.
+
+## 10. Risiko dan mitigasi
+
+- **Save pecah**: field baru selalu opsional + migrasi + tes v1..v_lama → terbaru; tanpa menghapus key.
+- **Konten kanon salah**: semua data kanon diberi label sumber & `provisional`; dialog ditulis orisinal; tidak menyalin dialog panjang.
+- **Game membengkak di RAM 8 GB**: data JSON dimuat statis, tanpa library baru, animasi ringan.
+- **UI sempit di 360 px**: tiap panel baru diuji di 360 px; pakai grid yang ada, tidak ada lebar tetap.
+- **Keseimbangan**: efek interaksi/event di data, mudah disetel; semua efek eksplisit & terlihat sebelum dipilih.
+
+## 11. Yang diserahkan ke builder
+
+- Nama field/berkas persis, bentuk tipe TypeScript, dan isi konten tiap JSON (nama karakter, teks dialog, angka efek, tanggal peristiwa).
+- Rincian UI: tata letak peta, komponen dialog, filter kronik.
+- Urutan commit di dalam satu tahap, daftar kasus uji, dan skema migrasi rinci.
+- Apakah `canonRelations` memakai id yang sama dengan `relationships` atau peta terpisah.
+
+---
+
+## Catatan sesi
+
+Pilihan pengguna "A" atas tiga pendekatan (A revisi di basis ada / B proyek baru / C dokumen saja) ditetapkan 26 Des 2026. Dokumen ini belum disetujui sampai pengguna menyatakan setuju.
