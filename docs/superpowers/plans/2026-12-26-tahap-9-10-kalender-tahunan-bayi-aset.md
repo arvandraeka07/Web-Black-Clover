@@ -1,0 +1,138 @@
+# Tahap 9–10 — Kalender Tahunan, Masa Bayi (save v14) & Aset Pixel-Art
+
+> Hasil kerja setelah Tahap 8, mengikuti permintaan pengguna: "time skip per tahun, mulai dari umur 0/bayi"
+> dan paket aset `aset-pixel-art.zip`.
+
+## Tahap 9 — Kalender tahunan & masa bayi (save v14)
+
+1. **Mulai dari bayi (usia 0–5)**
+   - `CHILDHOOD_START_AGE = 0`, `BABY_END_AGE = 5`, `CHILDHOOD_END_AGE = 14`.
+   - Data baru `src/data/babyEvents.json` (`BABY_EVENTS`, `getBabyEvent(age)`, `[USULAN]`): 6 peristiwa
+     `bayi-0`…`bayi-5` (Tangisan Pertama, Langkah Pertama, Kata Pertama, Bermain di Ladang,
+     Melihat Anak-Anak Berlatih, Mimpi Pertama), masing-masing 2 pilihan dengan efek kecil & flag.
+   - `createNewGame`: karakter & masa kecil mulai usia 0 dengan `eventId: 'bayi-0'`.
+   - Reducer: `CHILDHOOD_CONTINUE` di usia ≤ 5 langsung ke `year-end` (tanpa latihan tahunan);
+     `CHILDHOOD_TRAIN` ditolak di usia ≤ 5; `CHILDHOOD_NEXT_YEAR` di usia 1–5 memakai `bayi-<usia>`
+     (tetap, tanpa undian), usia 6–14 kembali memakai undian `CHILDHOOD_EVENTS` seperti sebelumnya.
+   - `ChildhoodScreen`/`getChildhoodEvent` melayani event bayi; usia 15 tetap masuk Chapter 1 & grimoire.
+2. **Satu giliran = satu tahun**
+   - `AP_MAX = 12` per tahun; `createActionState` tetap `month: 1` (bulan tidak lagi ditampilkan).
+   - `calendarLabel(actions)` → `Tahun X`.
+   - `endYear(state)` (menggantikan `endMonth`; aksi reducer `END_YEAR`): Tahun +1, usia +1, bulan 1,
+     AP penuh, `apPurchases` direset, jurnal tonggak "Usia N Tahun", `advanceWorldYear(next, completedYear)`
+     (semua peristiwa dunia bertanggal tahun yang selesai dicatat berurutan menurut bulannya),
+     `advanceWorldBranches(next, undefined, 'tahun')` (peristiwa bercabang jatuh tempo bila `def.year <= tahun`
+     atau flag pemicu aktif), cek usia tua (`OLD_AGE_LIMIT = 60`), `yearlyRecovery` (20% Max HP / tahun),
+     lalu satu peristiwa tahunan (`pendingEventId`) digulir.
+   - `src/game/world.ts`: `advanceWorldYear(state, year, timeline)`; `advanceWorld` (bulanan) tetap ada untuk
+     pengujian langsung.
+   - `src/game/worldEvents.ts`: `WorldBranchSchedule = 'bulan' | 'tahun'`; `worldBranchDue`,
+     `dueWorldBranchEvent`, `advanceWorldBranches` menerima mode (bawaan `'bulan'` agar API lama tetap).
+   - `src/game/vitality.ts`: `YEARLY_RECOVERY_RATIO = 0.2`, `yearlyRecovery` (fungsi bulanan tetap).
+   - `src/game/canon.ts`: kalender tahunan — jadwal `bulan` data kanon dibaca "sepanjang tahun"
+     (`canonScheduleLabel` → "Setiap tahun · …", `canonLockReason` tanpa kunci bulan; sekali temu per tahun,
+     pesan "tahun ini"/"AP tahun ini habis. Akhiri tahun …").
+3. **Simpan v14** (`src/game/save.ts`)
+   - `SAVE_VERSION = 14`; migrasi v1..v13 → v14: `actions.month = 1`, `apMax = max(AP_MAX, apMax lama)` (12),
+     sisa AP dijepit ke `apMax`. Field lain dipertahankan.
+4. **UI**
+   - Semua label bulanan → tahunan: "Akhiri Tahun" (Rail kanan, ActionsPanel, ChroniclePanel),
+     "Tahun X" (TopBar, WorldFeed, LocalPanel, DashboardScreen), "Aksi Tahun Ini"/"Peristiwa Tahun Ini"
+     (DashboardScreen, MonthlyEventCard), "poin aksi tahun ini", "Pemulihan alami 20% / tahun",
+     "sisa AP tahun ini hangus" (VitalityPanel, BattleScreen), RelationshipsPanel, ShopPanel
+     ("AP tahun ini masih penuh."), pesan kunci aktivitas/misi.
+5. **Uji**
+   - `actions.test.ts` (endYear: 1 giliran = 1 tahun; tahun 1 mencatat 8 peristiwa dunia berurutan, flag festival
+     & pengaruh Clover; tahun 2 hanya peristiwa tahun 2; AP 12), `reducer.test.ts` (masa bayi 0–5 tanpa latihan,
+     usia 6 mulai undian, masa bayi+kecil penuh 0..14 → usia 15), `world.test.ts` (advanceWorldYear lewat endYear),
+     `save.test.ts` (v14, migrasi & clamp AP), `life.test.ts` (migrasi v2 → v14), `canon.test.ts` &
+     `RelationshipsPanel.test.tsx` (jadwal tahunan), `ShopPanel/LocalPanel/VitalityPanel` (angka & teks baru),
+     `fate.test.ts` (pity dibuat tidak bergantung seed), `legacy.test.ts` (usia tua lewat endYear).
+
+## Tahap 10 — Aset pixel-art orisinal
+
+1. **Aset** (`public/pixel-assets/`, 322 berkas dari `aset-pixel-art.zip` + `manifest.json`,
+   `README_OPENCODE.md`): 7 karakter (raka, sekar, bima, ratih, jati, lintang, kael — idle/run/attack/cast/hurt/ko
+   + portrait 32×32), 5 monster 2 frame (slime, wolf, golem, wraith, bandit), efek 8 unsur × 5 jenis
+   (projectile, slash, impact, shield, heal; 4 frame 48×48), ikon atribut 95, ikon barang 13, ikon UI 10,
+   grimoire atribut 95, grimoire kelangkaan 12 (tertutup/terbuka).
+2. **Pembaca manifest** (`src/art/assets.ts`, manifest disalin ke `src/art/pixelAssetsManifest.json`)
+   - `pixelAssetUrl`, `pixelAssetMeta`, `hasPixelAsset`.
+   - `playerSpriteKey` (gender + gaya rambut → raka/bima/lintang/ratih/sekar/jati), `characterSpriteSprite`,
+     `monsterSpriteSprite`, `characterPortrait`, `enemySpriteKey` (Kael → karakter kael; iblis → monster wraith;
+     lainnya → monster deterministik).
+   - `effectElementFor(attribute)` (atribut utama ke 8 unsur; lainnya deterministik) + `effectSprite`.
+   - `attributeIconKey`, `itemIconKey`, `uiIconKey`, `grimoireAttributeKey`, `grimoireRarityKey`.
+3. **Komponen**
+   - `src/art/PixelSprite.tsx`: sprite sheet horizontal, `image-rendering: pixelated`, skala bulat (2x/3x),
+     balik horizontal untuk musuh, frame dimajukan timer sesuai `fps` manifest, `loop`/`playKey`,
+     berhenti di frame terakhir untuk animasi sekali (attack/cast/hurt/ko).
+   - `src/components/PixelIcon.tsx`: `PixelImage` (fallback ke ikon lama via `onError`), `AttributeIcon`,
+     `ItemIcon`, `UiIcon`, `GrimoireArt`, `GrimoireRarityArt`.
+4. **Integrasi (tanpa mengubah logika game)**
+   - `BattleScreen`: sprite pemain & lawan (idle/attack/cast/hurt/ko/run mengikuti `lastEvent`/status),
+     efek serangan (slash/projectile/impact/shield sesuai unsur atribut), tombol gerakan memakai ikon UI
+     (attack/skill/defend/ultimate), ikon atribut chip elemen; `PixelPortrait` lama tetap di belakang sprite
+     sebagai fallback bila gambar gagal dimuat.
+   - `ShopPanel`: ikon barang pixel (13 item) dengan fallback ikon lama.
+   - `GrimoireScreen`: gambar grimoire atribut (48×48 diperbesar 2×) & sampul grimoire kelangkaan sebelum dibuka.
+   - Ikon atribut pixel di `CreateCharacterScreen`, `DashboardScreen`, `ProfileCard`, `SkillList`,
+     `HubPanels`, `CodexModal`.
+   - `src/index.css`: `.pixel-sprite`, `.pixel-icon-img` (`image-rendering: pixelated`).
+5. **Uji**
+   - Baru: `src/art/assets.test.ts` (7 tes) — manifest ≥ 300 aset inti, pemetaan sprite pemain/lawan,
+     metadata frame, efek 8 unsur × 5 jenis, kelengkapan ikon atribut/barang/UI, grimoire kelangkaan.
+
+## Tahap 11 — Paket aset lanjutan (zip 1–8) & karakter kapten
+
+1. **Paket aset terbaru** (`aset-pixel-art (6).zip` lalu `(8).zip`, superset dari `(1)`–`(7)`): seluruh
+   `public/pixel-assets/` diganti dengan paket terbaru (626 berkas): frame karakter/monster/efek **64×64**,
+   16 unsur efek, 5 monster beranimasi (idle/attack/hurt), 8 NPC (potret + idle 4 frame), 6 latar 320×180,
+   peta dunia `maps/dunia.png`, 19 potongan UI 9-slice, 12 grimoire kelangkaan + 36 grimoire kerajaan
+   (sampul, terbuka, animasi `*-buka` & `*-melayang`), 95 ikon atribut + 95 grimoire atribut, 13 ikon barang,
+   10 ikon UI, 10 ikon status (belum dipakai — belum ada status di logika game).
+   - **Bos** 128×128: `golem-lumut`, `hantu-merah`, `raja-lendir`, `serigala-bara` (idle/attack/hurt).
+     Musuh `iblis-reruntuhan` kini memakai bos **hantu-merah** (skala 1 = 128 px, dibalik horizontal).
+   - **Kapten original beranimasi** `captains/kapten-01`…`kapten-09` (idle/attack/cast/hurt + potret 44×44),
+     dipetakan satu per pasukan lewat `SQUAD_CAPTAIN_SPRITE` (golden-dawn → kapten-01, … aqua-deer → kapten-09);
+     `SquadScreen` memakai potret kapten kanon bila ada, lalu kapten original beranimasi, lalu `NpcPortrait` lama.
+   - **Senjata** 6 jenis × 6 kelangkaan (`senjata/{dagger,hammer,spear,staff,sword,wand}/{umum…mitos}.png`),
+     **bangunan** (markas, penginapan, rumah, toko) & **benda** (peti, koin, pohon, papan misi, dll.): helper
+     `weaponKey`, `buildingKey`, `bendaKey` tersedia (dipakai saat tempatnya ada di game).
+   - **Cuaca** 4 sprite sheet 8 frame 160×96 (`bara`, `daun`, `hujan`, `salju`): overlay di latar pertarungan
+     sesuai kerajaan (Heart = hujan, Spade = salju, Diamond = bara, Clover/hutan = daun) dan dihormati
+     dengan mematikan animasi saat Pengaturan → "Kurangi animasi" aktif.
+2. **Karakter kapten dari lembar gambar** (`Karakter Kapten Sihir.jpeg`): 11 kapten kanon (Asta, Yuno, Yami,
+   Nozel, Charlotte, Fuegoleon, William, Dorothy, Jack, Rill, Kaiser) dipotong otomatis dari lembar JPEG
+   (segmentasi latar → bounding box sprite, latar dibuat transparan) ke `public/pixel-assets/captains/{slug}.png`.
+   - `captainSlugFor(nama/id)` memetakan nama kapten pasukan (`squads.json`) ke slug; `CaptainPortrait` menampilkan
+     potret di **SquadScreen** (tawaran & konfirmasi), panel **Squad**, dan avatar **Relationships** untuk Asta & Yuno;
+     Gueldre Poizot (tanpa potret) jatuh ke kapten original beranimasi pasukannya (`kapten-08`).
+3. **Integrasi lanjutan**
+   - `BattleScreen`: latar pertarungan memakai `backgrounds/{arena-ujian|clover|diamond|heart|spade|hutan-malam}.png`
+     (`object-fit: cover`, pixelated) di atas `BattleField` (fallback bila gambar gagal), overlay cuaca, sprite
+     pemain/lawan skala 2 (2×64 = 128 px), bos skala 1, efek skala 2; `onError` menyembunyikan gambar latar
+     sehingga `BattleField` lama tampil.
+   - `GrimoireScreen`: sampul grimoire kerajaan Clover (`GrimoireKingdomArt`) sebelum dibuka, gambar grimoire atribut
+     sesudah terbuka.
+   - Layar pembuatan karakter: teks "Takdir dimulai sejak bayi (usia 0)"; `ChildhoodScreen` menampilkan
+     "Masa Bayi · Desa Hage" dan "Usia 0 Tahun · Bayi" untuk usia 0–5 (3 tahap tanpa Latihan).
+   - `App.tsx`: fase `create` (setelah `INHERIT_LIFE`) membuka `CreateCharacterScreen` untuk penerus (sebelumnya
+     jatuh ke dasbor); batal mengembalikan ke Beranda.
+4. **Uji**
+   - `src/art/assets.test.ts` diperluas menjadi 11 tes: manifest ≥ 400 aset, bos 128 px, kapten original beranimasi
+     & potret, cuaca per latar, senjata 6×6, bangunan/benda, potret kapten lembar kanon.
+   - Total tes: 351 tes, 26 berkas.
+
+## Verifikasi
+
+- `npx tsc -b` exit 0
+- `npx vitest run` → 348/348 hijau (26 berkas)
+- `npm run build` exit 0 (dist memuat 322 berkas `dist/pixel-assets/`)
+- QA preview `http://127.0.0.1:4188`: game baru mulai di usia 0 (bayi), penutup "Akhiri Tahun",
+  sprite & ikon pixel termuat (HTTP 200), fallback tetap aman, konsol bersih.
+
+## Belum
+
+- Ekonomi (Equipment/Career/Market) tetap terkunci.
+- Sprite petarung belum memetakan monster khusus ke tiap musuh (baru iblis → wraith; lainnya fallback).

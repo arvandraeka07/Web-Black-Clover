@@ -1,0 +1,170 @@
+[
+  {
+    "id": "bayi-0",
+    "jenis": "personal",
+    "chapter": 0,
+    "judul": "Tangisan Pertama",
+    "syarat": { "minAge": 0, "maxAge": 0 },
+    "bobot": 10,
+    "cooldown": 99,
+    "teks": "Bayi mungil lahir di Desa Hage. Di tengah suara tangis pertama, tangan kecil itu meraih apa pun yang ada di dekatnya — jari-jari hangat keluarga atau cahaya pagi di jendela gereja tua.",
+    "pilihan": [
+      {
+        "teks": "Menggenggam jari ibumu erat-erat",
+        "efekStat": { "luck": 2, "reputation": 1 },
+        "efekHubungan": { "keluarga": 4 },
+        "flag": "bayi_genggam_keluarga",
+        "journal": "Sebagai bayi, menggenggam erat jari keluarga pertamamu.",
+        "hasil": "Genggaman mungil itu membuat seisi ruangan tersenyum. Keluargamu langsung menyayangimu sepenuh hati."
+      },
+      {
+        "teks": "Menatap cahaya di jendela tanpa berkedip",
+        "efekStat": { "mana": 2, "intelligence": 1 },
+        "efekHubungan": { "warga": 1 },
+        "flag": "bayi_menatap_cahaya",
+        "journal": "Sebagai bayi, menatap cahaya pagi di jendela dengan penuh rasa ingin tahu.",
+        "hasil": "Matamu menangkap kilau manis di udara yang tidak dilihat orang lain. Seorang tetangga tua bergumam pelan, lalu tersenyum."
+      }
+    ]
+  },
+  {
+    "id": "bayi-1",
+    "jenis": "personal",
+    "chapter": 0,
+    "judul": "Langkah Pertama",
+    "syarat": { "minAge": 1, "maxAge": 1 },
+    "bobot": 10,
+    "cooldown": 99,
+    "teks": "Usia satu tahun. Anak-anak lain sudah mulai berjalan berpegangan meja. Kamu berdiri goyah di lantai kayu, lalu memilih ke mana langkah pertamamu akan dibawa.",
+    "pilihan": [
+      {
+        "teks": "Melangkah ke arah pintu halaman",
+        "efekStat": { "speed": 2, "strength": 1 },
+        "efekHubungan": { "keluarga": 2 },
+        "flag": "bayi_langkah_pintu",
+        "journal": "Langkah pertamamu diarahkan ke halaman rumah.",
+        "hasil": "Tiga langkah goyah, lalu kamu duduk terengah-engah di kenal tanah. Tawamu terdengar sampai ke jalan desa."
+      },
+      {
+        "teks": "Melangkah ke arah rak buku di sudut ruangan",
+        "efekStat": { "intelligence": 2, "luck": 1 },
+        "efekHubungan": { "keluarga": 1 },
+        "flag": "bayi_langkah_buku",
+        "journal": "Langkah pertamamu diarahkan ke rak buku tua.",
+        "hasil": "Kamu menjatuhkan satu buku tebal dan tertawa puas. Huruf-huruf di sampulnya belum bisa kamu baca, tetapi bentuknya menarik."
+      }
+    ]
+  },
+  {
+    "id": "bayi-2",
+    "jenis": "personal",
+    "chapter": 0,
+    "judul": "Kata Pertama",
+    "syarat": { "minAge": 2, "maxAge": 2 },
+    "bobot": 10,
+    "cooldown": 99,
+    "teks": "Usia dua tahun. Kata pertamamu keluar saat seluruh keluarga berkumpul di meja makan. Semua mata menatapmu menunggu.",
+    "pilihan": [
+      {
+        "teks": "Menyebut nama keluargamu dengan lantang",
+        "efekStat": { "reputation": 2, "mana": 1 },
+        "efekHubungan": { "keluarga": 5 },
+        "flag": "bayi_kata_keluarga",
+        "journal": "Kata pertamamu adalah nama keluargamu.",
+        "hasil": "Seisi meja bersorak kecil. Sejak hari itu namamu sering dipanggil dengan nada bangga."
+      },
+      {
+        "teks": "Mengoceh kata mirip nama sihir",
+        "efekStat": { "magicPower": 2, "intelligence": 1 },
+        "efekHubungan": { "warga": 2 },
+        "flag": "bayi_kata_sihir",
+        "journal": "Kata pertamamu terdengar seperti kata sihir.",
+        "hasil": "Kata itu aneh dan sulit diucapkan, tetapi membuat lilin di meja berkedip sesaat. Semua orang saling pandang."
+      }
+    ]
+  },
+  {
+    "id": "bayi-3",
+    "jenis": "random",
+    "chapter": 0,
+    "judul": "Bermain di Ladang",
+    "syarat": { "minAge": 3, "maxAge": 3 },
+    "bobot": 10,
+    "cooldown": 99,
+    "teks": "Usia tiga tahun. Ladang gandum di tepi desa dipenuhi anak-anak. Kamu ikut lari-lari kecil di antara batang gandum yang lebih tinggi dari tubuhmu.",
+    "pilihan": [
+      {
+        "teks": "Berlari kejar-kejaran sampai jatuh",
+        "efekStat": { "hp": -2, "strength": 2, "speed": 1 },
+        "efekHubungan": { "warga": 3 },
+        "flag": "bayi_ladang_lari",
+        "journal": "Berlari di ladang gandum dan jatuh terguling.",
+        "hasil": "Lututmu lecet, tetapi kamu tertawa paling keras di ladang itu."
+      },
+      {
+        "teks": "Mengamati serangga dan batu di pematang",
+        "efekStat": { "intelligence": 2, "luck": 1 },
+        "efekHubungan": { "keluarga": 2 },
+        "flag": "bayi_ladang_amati",
+        "journal": "Mengamati serangga dan batu-batu di pematang ladang.",
+        "hasil": "Kamu menghabiskan sore dengan mengumpulkan batu berkilau di kantong kecilmu."
+      }
+    ]
+  },
+  {
+    "id": "bayi-4",
+    "jenis": "random",
+    "chapter": 0,
+    "judul": "Melihat Anak-Anak Berlatih",
+    "syarat": { "minAge": 4, "maxAge": 4 },
+    "bobot": 10,
+    "cooldown": 99,
+    "teks": "Usia empat tahun. Di lapangan dekat gereja, anak-anak yang lebih besar — salah satunya bocah berambut abu-abu cerah — berlatih ayunan pedang kayu dengan semangat.",
+    "pilihan": [
+      {
+        "teks": "Menirukan ayunan mereka dengan ranting",
+        "efekStat": { "strength": 2, "exp": 8 },
+        "efekHubungan": { "asta": 1, "warga": 2 },
+        "flag": "bayi_niru_ayunan",
+        "journal": "Menirukan latihan pedang anak-anak desa dengan ranting.",
+        "hasil": "Rantingmu patah, tetapi bocah berambut abu-abu itu tertawa dan mengacungkan jempol padamu."
+      },
+      {
+        "teks": "Duduk menonton sambil menghitung ayunan",
+        "efekStat": { "intelligence": 1, "luck": 2, "exp": 6 },
+        "efekHubungan": { "asta": 1 },
+        "flag": "bayi_hitung_ayunan",
+        "journal": "Menonton latihan dan menghitung ayunan satu per satu.",
+        "hasil": "Kamu menemukan pola yang tidak disadari anak-anak itu: ayunan ketiga selalu meleset."
+      }
+    ]
+  },
+  {
+    "id": "bayi-5",
+    "jenis": "personal",
+    "chapter": 0,
+    "judul": "Mimpi Pertama",
+    "syarat": { "minAge": 5, "maxAge": 5 },
+    "bobot": 10,
+    "cooldown": 99,
+    "teks": "Usia lima tahun. Malam sebelum musim dingin, kamu bermimpi berdiri di depan gerbang besar dengan clover emas di atasnya. Keesokan paginya kamu menceritakannya kepada keluarga.",
+    "pilihan": [
+      {
+        "teks": "Berkata ingin menjadi Magic Knight",
+        "efekStat": { "reputation": 2, "magicPower": 1, "exp": 8 },
+        "efekHubungan": { "keluarga": 3 },
+        "flag": "bayi_mimpi_magic_knight",
+        "journal": "Bermimpi menjadi Magic Knight dan menceritakannya kepada keluarga.",
+        "hasil": "Keluargamu tertawa kecil, lalu dengan serius menjawab: 'Kalau itu mimpimu, mulai besok kita berlatih.'"
+      },
+      {
+        "teks": "Berkata ingin membaca semua buku sihir",
+        "efekStat": { "intelligence": 2, "mana": 1, "exp": 8 },
+        "efekHubungan": { "keluarga": 2 },
+        "flag": "bayi_mimpi_buku",
+        "journal": "Bermimpi membaca semua buku sihir di gerbang besar.",
+        "hasil": "Sejak pagi itu kamu mulai menatap buku-buku di rak keluarga dengan cara yang berbeda."
+      }
+    ]
+  }
+]

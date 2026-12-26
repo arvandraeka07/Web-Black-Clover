@@ -94,6 +94,17 @@ export default function App() {
     if (creating) return <CreateCharacterScreen onCancel={() => setCreating(false)} />;
     return <HomeScreen onNewGame={() => setCreating(true)} />;
   }
+  // Tahap 8: warisan — setelah epilog, fase 'create' membuka layar pembuatan karakter penerus.
+  if (state.phase === 'create') {
+    return (
+      <CreateCharacterScreen
+        onCancel={() => {
+          setCreating(false);
+          exitToHome();
+        }}
+      />
+    );
+  }
 
   const onSelect = (key: NavKey) => {
     if (key === 'life') {

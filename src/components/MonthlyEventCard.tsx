@@ -3,7 +3,7 @@ import { formatEffectSummary } from '../game/progression';
 import { useGame } from '../state/GameContext';
 import { Icon } from './Icon';
 
-/** Kartu peristiwa bulanan (Fase 2): muncul di awal bulan, pemain memilih satu dari dua opsi. */
+/** Kartu peristiwa tahunan (Fase 2): muncul di awal tahun, pemain memilih satu dari dua opsi. */
 export function MonthlyEventCard() {
   const { state, dispatch, play } = useGame();
   if (!state || state.phase !== 'dashboard') return null;
@@ -22,7 +22,7 @@ export function MonthlyEventCard() {
           <Icon name="parchment" size={20} />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="section-label !text-gold">Peristiwa Bulan Ini</p>
+          <p className="section-label !text-gold">Peristiwa Tahun Ini</p>
           <h2 id="monthly-event-title" className="font-display text-[22px] font-bold leading-tight text-silver">
             {event.judul}
           </h2>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { CharacterInput, GameState, ShopItemDef } from '../types/game';
 import { SHOP_ITEMS, getShopItem } from '../data';
-import { endMonth } from './actions';
+import { endYear } from './actions';
 import { createNewGame } from './reducer';
 import { buyItem, shopItemCost, shopItemEffectLabel, shopLockReason } from './shop';
 
@@ -81,14 +81,14 @@ describe('Toko Clover', () => {
     expect(buyItem(raised, 'ap')).toBe(raised);
   });
 
-  it('endMonth mereset apPurchases sehingga harga kembali 5', () => {
+  it('endYear mereset apPurchases sehingga harga kembali 5', () => {
     const base = withClovers(dashboard(), 500);
     let state = base;
     for (let i = 0; i < 3; i++) {
       state = buyItem({ ...state, actions: { ...state.actions, ap: 0 } }, 'ap');
     }
     expect(shopItemCost(state, apItem())).toBe(40);
-    const next = endMonth(state);
+    const next = endYear(state);
     expect(next.actions.apPurchases).toBe(0);
     expect(shopItemCost(next, apItem())).toBe(5);
   });

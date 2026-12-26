@@ -1,0 +1,3449 @@
+{
+ "icons/attributes/fire.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Api"
+ },
+ "icons/attributes/wind.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Angin"
+ },
+ "icons/attributes/earth.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Tanah"
+ },
+ "icons/attributes/water.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Air"
+ },
+ "icons/attributes/plant.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Tanaman"
+ },
+ "icons/attributes/ice.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Es"
+ },
+ "icons/attributes/sand.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Pasir"
+ },
+ "icons/attributes/ash.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Abu"
+ },
+ "icons/attributes/cotton.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Kapas"
+ },
+ "icons/attributes/bronze.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Perunggu"
+ },
+ "icons/attributes/lightning.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Petir"
+ },
+ "icons/attributes/steel.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Baja"
+ },
+ "icons/attributes/spatial.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Spasial"
+ },
+ "icons/attributes/mirror.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Cermin"
+ },
+ "icons/attributes/poison.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Racun"
+ },
+ "icons/attributes/healing.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Penyembuhan"
+ },
+ "icons/attributes/illusion.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Ilusi"
+ },
+ "icons/attributes/thread.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Benang"
+ },
+ "icons/attributes/reconstruction.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Rekonstruksi"
+ },
+ "icons/attributes/rose.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Mawar"
+ },
+ "icons/attributes/paint.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Cat"
+ },
+ "icons/attributes/dream.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Mimpi"
+ },
+ "icons/attributes/shadow.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Bayangan"
+ },
+ "icons/attributes/blood.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Darah"
+ },
+ "icons/attributes/sealing.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Penyegelan"
+ },
+ "icons/attributes/scale.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Skala"
+ },
+ "icons/attributes/clairvoyance.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Penglihatan Jauh"
+ },
+ "icons/attributes/world-tree.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Pohon Dunia"
+ },
+ "icons/attributes/dark.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Kegelapan"
+ },
+ "icons/attributes/light.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Cahaya"
+ },
+ "icons/attributes/curse.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Kutukan"
+ },
+ "icons/attributes/star.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Bintang"
+ },
+ "icons/attributes/time.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Waktu"
+ },
+ "icons/attributes/gravity.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Gravitasi"
+ },
+ "icons/attributes/body.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Tubuh"
+ },
+ "icons/attributes/air.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Udara"
+ },
+ "icons/attributes/bubble.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Gelembung"
+ },
+ "icons/attributes/copper.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Tembaga"
+ },
+ "icons/attributes/food.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Makanan"
+ },
+ "icons/attributes/hair.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Rambut"
+ },
+ "icons/attributes/iron.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Besi"
+ },
+ "icons/attributes/mud.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Lumpur"
+ },
+ "icons/attributes/rock.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Batu"
+ },
+ "icons/attributes/sandstone.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Batu Pasir"
+ },
+ "icons/attributes/smoke.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Asap"
+ },
+ "icons/attributes/snow.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Salju"
+ },
+ "icons/attributes/stone.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Bebatuan"
+ },
+ "icons/attributes/vine.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Sulur"
+ },
+ "icons/attributes/wing.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Sayap"
+ },
+ "icons/attributes/key.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Kunci"
+ },
+ "icons/attributes/dice.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Dadu"
+ },
+ "icons/attributes/nail.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Kuku"
+ },
+ "icons/attributes/skin.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Kulit"
+ },
+ "icons/attributes/tongue.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Lidah"
+ },
+ "icons/attributes/spike.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Paku"
+ },
+ "icons/attributes/barrier.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Penghalang"
+ },
+ "icons/attributes/chain.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Rantai"
+ },
+ "icons/attributes/compass.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Kompas"
+ },
+ "icons/attributes/gel.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Gel"
+ },
+ "icons/attributes/glass.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Kaca"
+ },
+ "icons/attributes/ice-wedge.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Baji Es"
+ },
+ "icons/attributes/mist.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Kabut"
+ },
+ "icons/attributes/permeation.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Penetrasi"
+ },
+ "icons/attributes/slash.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Tebasan"
+ },
+ "icons/attributes/sound.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Suara"
+ },
+ "icons/attributes/song.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Nyanyian"
+ },
+ "icons/attributes/vortex.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Pusaran"
+ },
+ "icons/attributes/tree.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Pohon"
+ },
+ "icons/attributes/sword.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Pedang"
+ },
+ "icons/attributes/bone.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Tulang"
+ },
+ "icons/attributes/mucus.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Lendir"
+ },
+ "icons/attributes/mineral.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Mineral"
+ },
+ "icons/attributes/eye.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Mata"
+ },
+ "icons/attributes/butoh.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Tari Butoh"
+ },
+ "icons/attributes/beast.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Binatang"
+ },
+ "icons/attributes/briar.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Duri"
+ },
+ "icons/attributes/cherry-blossom.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Bunga Sakura"
+ },
+ "icons/attributes/crystal.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Kristal"
+ },
+ "icons/attributes/curse-warding.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Penangkal Kutukan"
+ },
+ "icons/attributes/eyeball.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Bola Mata"
+ },
+ "icons/attributes/fungus.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Jamur"
+ },
+ "icons/attributes/game.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Permainan"
+ },
+ "icons/attributes/imitation.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Tiruan"
+ },
+ "icons/attributes/memory.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Ingatan"
+ },
+ "icons/attributes/modification.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Modifikasi"
+ },
+ "icons/attributes/poison-plant.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Tanaman Racun"
+ },
+ "icons/attributes/red-ochre.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Oker Merah"
+ },
+ "icons/attributes/shakudo.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Shakudo"
+ },
+ "icons/attributes/switching.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Pertukaran"
+ },
+ "icons/attributes/transmutation.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Transmutasi"
+ },
+ "icons/attributes/kotodama.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Kotodama"
+ },
+ "icons/attributes/black-oil.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Minyak Hitam"
+ },
+ "icons/attributes/mercury.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Raksa"
+ },
+ "icons/attributes/legion.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Legiun"
+ },
+ "icons/attributes/soul.png": {
+  "w": 24,
+  "h": 24,
+  "nama": "Jiwa"
+ },
+ "grimoires/rarity/umum.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/rarity/umum-open.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/rarity/tidak-biasa.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/rarity/tidak-biasa-open.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/rarity/langka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/rarity/langka-open.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/rarity/epik.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/rarity/epik-open.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/rarity/legendaris.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/rarity/legendaris-open.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/rarity/mitos.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/rarity/mitos-open.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/fire.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/wind.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/earth.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/water.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/plant.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/ice.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/sand.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/ash.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/cotton.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/bronze.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/lightning.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/steel.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/spatial.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/mirror.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/poison.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/healing.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/illusion.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/thread.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/reconstruction.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/rose.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/paint.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/dream.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/shadow.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/blood.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/sealing.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/scale.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/clairvoyance.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/world-tree.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/dark.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/light.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/curse.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/star.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/time.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/gravity.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/body.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/air.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/bubble.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/copper.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/food.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/hair.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/iron.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/mud.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/rock.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/sandstone.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/smoke.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/snow.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/stone.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/vine.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/wing.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/key.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/dice.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/nail.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/skin.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/tongue.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/spike.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/barrier.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/chain.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/compass.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/gel.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/glass.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/ice-wedge.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/mist.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/permeation.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/slash.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/sound.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/song.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/vortex.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/tree.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/sword.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/bone.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/mucus.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/mineral.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/eye.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/butoh.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/beast.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/briar.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/cherry-blossom.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/crystal.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/curse-warding.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/eyeball.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/fungus.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/game.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/imitation.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/memory.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/modification.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/poison-plant.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/red-ochre.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/shakudo.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/switching.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/transmutation.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/kotodama.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/black-oil.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/mercury.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/legion.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/attributes/soul.png": {
+  "w": 48,
+  "h": 48
+ },
+ "icons/items/ap.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/items/ramuan-obat.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/items/tiket.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/items/tiket-besar.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/items/berkah.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/items/berkah-tiga.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/items/ramuan.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/items/pedang.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/items/pedang-perak.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/items/zirah.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/items/zirah-baja.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/items/sepatu.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/items/jimat.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/ui/hp.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/ui/mana.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/ui/attack.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/ui/defend.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/ui/skill.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/ui/ultimate.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/ui/flee.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/ui/quest.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/ui/time.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/ui/lock.png": {
+  "w": 24,
+  "h": 24
+ },
+ "grimoires/kingdoms/clover/umum.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/clover/tidak-biasa.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/clover/langka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/clover/epik.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/clover/legendaris.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/clover/mitos.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/clover/terbuka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/clover/clover-buka.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 8
+ },
+ "grimoires/kingdoms/clover/clover-melayang.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 6
+ },
+ "grimoires/kingdoms/heart/umum.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/heart/tidak-biasa.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/heart/langka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/heart/epik.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/heart/legendaris.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/heart/mitos.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/heart/terbuka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/heart/heart-buka.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 8
+ },
+ "grimoires/kingdoms/heart/heart-melayang.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 6
+ },
+ "grimoires/kingdoms/spade/umum.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/spade/tidak-biasa.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/spade/langka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/spade/epik.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/spade/legendaris.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/spade/mitos.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/spade/terbuka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/spade/spade-buka.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 8
+ },
+ "grimoires/kingdoms/spade/spade-melayang.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 6
+ },
+ "grimoires/kingdoms/diamond/umum.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/diamond/tidak-biasa.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/diamond/langka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/diamond/epik.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/diamond/legendaris.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/diamond/mitos.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/diamond/terbuka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/kingdoms/diamond/diamond-buka.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 8
+ },
+ "grimoires/kingdoms/diamond/diamond-melayang.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 6
+ },
+ "grimoires/lainnya/kuno.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/lainnya/kuno-terbuka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/lainnya/kuno-buka.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 8
+ },
+ "grimoires/lainnya/kuno-melayang.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 6
+ },
+ "grimoires/lainnya/terkutuk.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/lainnya/terkutuk-terbuka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/lainnya/terkutuk-buka.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 8
+ },
+ "grimoires/lainnya/terkutuk-melayang.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 6
+ },
+ "grimoires/lainnya/roh.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/lainnya/roh-terbuka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/lainnya/roh-buka.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 8
+ },
+ "grimoires/lainnya/roh-melayang.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 6
+ },
+ "grimoires/lainnya/tersegel.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/lainnya/tersegel-terbuka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/lainnya/tersegel-buka.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 8
+ },
+ "grimoires/lainnya/tersegel-melayang.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 6
+ },
+ "grimoires/lainnya/kosong.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/lainnya/kosong-terbuka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/lainnya/kosong-buka.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 8
+ },
+ "grimoires/lainnya/kosong-melayang.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 6
+ },
+ "grimoires/lainnya/usang.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/lainnya/usang-terbuka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/lainnya/usang-buka.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 8
+ },
+ "grimoires/lainnya/usang-melayang.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 6
+ },
+ "grimoires/lainnya/suci.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/lainnya/suci-terbuka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/lainnya/suci-buka.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 8
+ },
+ "grimoires/lainnya/suci-melayang.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 6
+ },
+ "grimoires/lainnya/kegelapan.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/lainnya/kegelapan-terbuka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/lainnya/kegelapan-buka.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 8
+ },
+ "grimoires/lainnya/kegelapan-melayang.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 6
+ },
+ "grimoires/lainnya/tanpa_kerajaan.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/lainnya/tanpa_kerajaan-terbuka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "grimoires/lainnya/tanpa_kerajaan-buka.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 8
+ },
+ "grimoires/lainnya/tanpa_kerajaan-melayang.png": {
+  "w": 192,
+  "h": 48,
+  "frameWidth": 48,
+  "frameHeight": 48,
+  "frames": 4,
+  "fps": 6
+ },
+ "characters/raka/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "characters/raka/run.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "characters/raka/attack.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "characters/raka/cast.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 10
+ },
+ "characters/raka/hurt.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "characters/raka/ko.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "characters/raka/portrait.png": {
+  "w": 40,
+  "h": 40
+ },
+ "characters/sekar/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "characters/sekar/run.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "characters/sekar/attack.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "characters/sekar/cast.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 10
+ },
+ "characters/sekar/hurt.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "characters/sekar/ko.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "characters/sekar/portrait.png": {
+  "w": 40,
+  "h": 40
+ },
+ "characters/bima/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "characters/bima/run.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "characters/bima/attack.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "characters/bima/cast.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 10
+ },
+ "characters/bima/hurt.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "characters/bima/ko.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "characters/bima/portrait.png": {
+  "w": 40,
+  "h": 40
+ },
+ "characters/ratih/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "characters/ratih/run.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "characters/ratih/attack.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "characters/ratih/cast.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 10
+ },
+ "characters/ratih/hurt.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "characters/ratih/ko.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "characters/ratih/portrait.png": {
+  "w": 40,
+  "h": 40
+ },
+ "characters/jati/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "characters/jati/run.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "characters/jati/attack.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "characters/jati/cast.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 10
+ },
+ "characters/jati/hurt.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "characters/jati/ko.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "characters/jati/portrait.png": {
+  "w": 40,
+  "h": 40
+ },
+ "characters/lintang/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "characters/lintang/run.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "characters/lintang/attack.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "characters/lintang/cast.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 10
+ },
+ "characters/lintang/hurt.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "characters/lintang/ko.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "characters/lintang/portrait.png": {
+  "w": 40,
+  "h": 40
+ },
+ "characters/kael/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "characters/kael/run.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "characters/kael/attack.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "characters/kael/cast.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 10
+ },
+ "characters/kael/hurt.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "characters/kael/ko.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "characters/kael/portrait.png": {
+  "w": 40,
+  "h": 40
+ },
+ "monsters/slime/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 5
+ },
+ "monsters/slime/attack.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 10
+ },
+ "monsters/slime/hurt.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "monsters/wolf/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 5
+ },
+ "monsters/wolf/attack.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 10
+ },
+ "monsters/wolf/hurt.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "monsters/golem/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 5
+ },
+ "monsters/golem/attack.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 10
+ },
+ "monsters/golem/hurt.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "monsters/wraith/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 5
+ },
+ "monsters/wraith/attack.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 10
+ },
+ "monsters/wraith/hurt.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "monsters/bandit/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "monsters/bandit/attack.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "monsters/bandit/hurt.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "effects/fire/projectile.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/fire/slash.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/fire/impact.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/fire/shield.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/fire/heal.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/water/projectile.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/water/slash.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/water/impact.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/water/shield.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/water/heal.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/wind/projectile.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/wind/slash.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/wind/impact.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/wind/shield.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/wind/heal.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/earth/projectile.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/earth/slash.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/earth/impact.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/earth/shield.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/earth/heal.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/lightning/projectile.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/lightning/slash.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/lightning/impact.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/lightning/shield.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/lightning/heal.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/ice/projectile.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/ice/slash.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/ice/impact.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/ice/shield.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/ice/heal.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/light/projectile.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/light/slash.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/light/impact.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/light/shield.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/light/heal.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/dark/projectile.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/dark/slash.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/dark/impact.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/dark/shield.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/dark/heal.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/plant/projectile.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/plant/slash.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/plant/impact.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/plant/shield.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/plant/heal.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/sand/projectile.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/sand/slash.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/sand/impact.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/sand/shield.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/sand/heal.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/poison/projectile.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/poison/slash.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/poison/impact.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/poison/shield.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/poison/heal.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/steel/projectile.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/steel/slash.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/steel/impact.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/steel/shield.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/steel/heal.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/blood/projectile.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/blood/slash.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/blood/impact.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/blood/shield.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/blood/heal.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/time/projectile.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/time/slash.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/time/impact.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/time/shield.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/time/heal.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/spatial/projectile.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/spatial/slash.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/spatial/impact.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/spatial/shield.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/spatial/heal.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/healing/projectile.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/healing/slash.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/healing/impact.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/healing/shield.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "effects/healing/heal.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 14
+ },
+ "backgrounds/clover.png": {
+  "w": 320,
+  "h": 180
+ },
+ "backgrounds/heart.png": {
+  "w": 320,
+  "h": 180
+ },
+ "backgrounds/spade.png": {
+  "w": 320,
+  "h": 180
+ },
+ "backgrounds/diamond.png": {
+  "w": 320,
+  "h": 180
+ },
+ "backgrounds/arena-ujian.png": {
+  "w": 320,
+  "h": 180
+ },
+ "backgrounds/hutan-malam.png": {
+  "w": 320,
+  "h": 180
+ },
+ "ui/panel.png": {
+  "w": 48,
+  "h": 48,
+  "slice": 8
+ },
+ "ui/panel-emas.png": {
+  "w": 48,
+  "h": 48,
+  "slice": 8
+ },
+ "ui/panel-bahaya.png": {
+  "w": 48,
+  "h": 48,
+  "slice": 8
+ },
+ "ui/tombol/utama-normal.png": {
+  "w": 64,
+  "h": 24,
+  "slice": 6
+ },
+ "ui/tombol/utama-hover.png": {
+  "w": 64,
+  "h": 24,
+  "slice": 6
+ },
+ "ui/tombol/utama-tekan.png": {
+  "w": 64,
+  "h": 24,
+  "slice": 6
+ },
+ "ui/tombol/utama-mati.png": {
+  "w": 64,
+  "h": 24,
+  "slice": 6
+ },
+ "ui/tombol/emas-normal.png": {
+  "w": 64,
+  "h": 24,
+  "slice": 6
+ },
+ "ui/tombol/emas-hover.png": {
+  "w": 64,
+  "h": 24,
+  "slice": 6
+ },
+ "ui/tombol/emas-tekan.png": {
+  "w": 64,
+  "h": 24,
+  "slice": 6
+ },
+ "ui/tombol/emas-mati.png": {
+  "w": 64,
+  "h": 24,
+  "slice": 6
+ },
+ "ui/tombol/bahaya-normal.png": {
+  "w": 64,
+  "h": 24,
+  "slice": 6
+ },
+ "ui/tombol/bahaya-hover.png": {
+  "w": 64,
+  "h": 24,
+  "slice": 6
+ },
+ "ui/tombol/bahaya-tekan.png": {
+  "w": 64,
+  "h": 24,
+  "slice": 6
+ },
+ "ui/tombol/bahaya-mati.png": {
+  "w": 64,
+  "h": 24,
+  "slice": 6
+ },
+ "ui/bar/bingkai.png": {
+  "w": 96,
+  "h": 12,
+  "slice": 3
+ },
+ "ui/bar/hp.png": {
+  "w": 92,
+  "h": 8
+ },
+ "ui/bar/mana.png": {
+  "w": 92,
+  "h": 8
+ },
+ "ui/bar/xp.png": {
+  "w": 92,
+  "h": 8
+ },
+ "npc/tetua/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "npc/tetua/potret.png": {
+  "w": 40,
+  "h": 40
+ },
+ "npc/pedagang/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "npc/pedagang/potret.png": {
+  "w": 40,
+  "h": 40
+ },
+ "npc/guru/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "npc/guru/potret.png": {
+  "w": 40,
+  "h": 40
+ },
+ "npc/penjaga/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "npc/penjaga/potret.png": {
+  "w": 40,
+  "h": 40
+ },
+ "npc/tabib/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "npc/tabib/potret.png": {
+  "w": 40,
+  "h": 40
+ },
+ "npc/anak/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "npc/anak/potret.png": {
+  "w": 40,
+  "h": 40
+ },
+ "npc/pengelana/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "npc/pengelana/potret.png": {
+  "w": 40,
+  "h": 40
+ },
+ "npc/bangsawan/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "npc/bangsawan/potret.png": {
+  "w": 40,
+  "h": 40
+ },
+ "maps/dunia.png": {
+  "w": 320,
+  "h": 220
+ },
+ "icons/status/terbakar.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/status/beku.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/status/racun.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/status/lumpuh.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/status/tidur.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/status/pendarahan.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/status/serang-naik.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/status/tahan-naik.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/status/pulih.png": {
+  "w": 24,
+  "h": 24
+ },
+ "icons/status/terikat.png": {
+  "w": 24,
+  "h": 24
+ },
+ "captains/kapten-01/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "captains/kapten-01/potret.png": {
+  "w": 44,
+  "h": 44
+ },
+ "captains/kapten-01/attack.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "captains/kapten-01/cast.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 10
+ },
+ "captains/kapten-01/hurt.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "captains/kapten-02/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "captains/kapten-02/potret.png": {
+  "w": 44,
+  "h": 44
+ },
+ "captains/kapten-02/attack.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "captains/kapten-02/cast.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 10
+ },
+ "captains/kapten-02/hurt.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "captains/kapten-03/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "captains/kapten-03/potret.png": {
+  "w": 44,
+  "h": 44
+ },
+ "captains/kapten-03/attack.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "captains/kapten-03/cast.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 10
+ },
+ "captains/kapten-03/hurt.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "captains/kapten-04/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "captains/kapten-04/potret.png": {
+  "w": 44,
+  "h": 44
+ },
+ "captains/kapten-04/attack.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "captains/kapten-04/cast.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 10
+ },
+ "captains/kapten-04/hurt.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "captains/kapten-05/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "captains/kapten-05/potret.png": {
+  "w": 44,
+  "h": 44
+ },
+ "captains/kapten-05/attack.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "captains/kapten-05/cast.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 10
+ },
+ "captains/kapten-05/hurt.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "captains/kapten-06/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "captains/kapten-06/potret.png": {
+  "w": 44,
+  "h": 44
+ },
+ "captains/kapten-06/attack.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "captains/kapten-06/cast.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 10
+ },
+ "captains/kapten-06/hurt.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "captains/kapten-07/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "captains/kapten-07/potret.png": {
+  "w": 44,
+  "h": 44
+ },
+ "captains/kapten-07/attack.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "captains/kapten-07/cast.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 10
+ },
+ "captains/kapten-07/hurt.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "captains/kapten-08/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "captains/kapten-08/potret.png": {
+  "w": 44,
+  "h": 44
+ },
+ "captains/kapten-08/attack.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "captains/kapten-08/cast.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 10
+ },
+ "captains/kapten-08/hurt.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "captains/kapten-09/idle.png": {
+  "w": 256,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 4,
+  "fps": 4
+ },
+ "captains/kapten-09/potret.png": {
+  "w": 44,
+  "h": 44
+ },
+ "captains/kapten-09/attack.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 12
+ },
+ "captains/kapten-09/cast.png": {
+  "w": 384,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 6,
+  "fps": 10
+ },
+ "captains/kapten-09/hurt.png": {
+  "w": 64,
+  "h": 64,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "frames": 1,
+  "fps": 1
+ },
+ "bos/raja-lendir/idle.png": {
+  "w": 512,
+  "h": 128,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "frames": 4,
+  "fps": 4
+ },
+ "bos/raja-lendir/attack.png": {
+  "w": 512,
+  "h": 128,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "frames": 4,
+  "fps": 9
+ },
+ "bos/raja-lendir/hurt.png": {
+  "w": 128,
+  "h": 128,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "frames": 1,
+  "fps": 1
+ },
+ "bos/serigala-bara/idle.png": {
+  "w": 512,
+  "h": 128,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "frames": 4,
+  "fps": 4
+ },
+ "bos/serigala-bara/attack.png": {
+  "w": 512,
+  "h": 128,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "frames": 4,
+  "fps": 9
+ },
+ "bos/serigala-bara/hurt.png": {
+  "w": 128,
+  "h": 128,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "frames": 1,
+  "fps": 1
+ },
+ "bos/golem-lumut/idle.png": {
+  "w": 512,
+  "h": 128,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "frames": 4,
+  "fps": 4
+ },
+ "bos/golem-lumut/attack.png": {
+  "w": 512,
+  "h": 128,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "frames": 4,
+  "fps": 9
+ },
+ "bos/golem-lumut/hurt.png": {
+  "w": 128,
+  "h": 128,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "frames": 1,
+  "fps": 1
+ },
+ "bos/hantu-merah/idle.png": {
+  "w": 512,
+  "h": 128,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "frames": 4,
+  "fps": 4
+ },
+ "bos/hantu-merah/attack.png": {
+  "w": 512,
+  "h": 128,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "frames": 4,
+  "fps": 9
+ },
+ "bos/hantu-merah/hurt.png": {
+  "w": 128,
+  "h": 128,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "frames": 1,
+  "fps": 1
+ },
+ "bangunan/rumah.png": {
+  "w": 96,
+  "h": 96
+ },
+ "bangunan/toko.png": {
+  "w": 96,
+  "h": 96
+ },
+ "bangunan/markas.png": {
+  "w": 96,
+  "h": 96
+ },
+ "bangunan/penginapan.png": {
+  "w": 96,
+  "h": 96
+ },
+ "benda/peti-kayu-tutup.png": {
+  "w": 48,
+  "h": 48
+ },
+ "benda/peti-kayu-buka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "benda/peti-perak-tutup.png": {
+  "w": 48,
+  "h": 48
+ },
+ "benda/peti-perak-buka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "benda/peti-emas-tutup.png": {
+  "w": 48,
+  "h": 48
+ },
+ "benda/peti-emas-buka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "benda/peti-kuno-tutup.png": {
+  "w": 48,
+  "h": 48
+ },
+ "benda/peti-kuno-buka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "benda/pohon.png": {
+  "w": 64,
+  "h": 64
+ },
+ "benda/batu.png": {
+  "w": 64,
+  "h": 64
+ },
+ "benda/semak.png": {
+  "w": 64,
+  "h": 64
+ },
+ "benda/api-unggun.png": {
+  "w": 64,
+  "h": 64
+ },
+ "benda/papan-misi.png": {
+  "w": 64,
+  "h": 64
+ },
+ "benda/tong.png": {
+  "w": 64,
+  "h": 64
+ },
+ "benda/koin-emas.png": {
+  "w": 24,
+  "h": 24
+ },
+ "benda/koin-perak.png": {
+  "w": 24,
+  "h": 24
+ },
+ "benda/koin-perunggu.png": {
+  "w": 24,
+  "h": 24
+ },
+ "senjata/sword/umum.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/sword/tidak-biasa.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/sword/langka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/sword/epik.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/sword/legendaris.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/sword/mitos.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/staff/umum.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/staff/tidak-biasa.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/staff/langka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/staff/epik.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/staff/legendaris.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/staff/mitos.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/spear/umum.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/spear/tidak-biasa.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/spear/langka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/spear/epik.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/spear/legendaris.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/spear/mitos.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/dagger/umum.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/dagger/tidak-biasa.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/dagger/langka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/dagger/epik.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/dagger/legendaris.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/dagger/mitos.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/hammer/umum.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/hammer/tidak-biasa.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/hammer/langka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/hammer/epik.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/hammer/legendaris.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/hammer/mitos.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/wand/umum.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/wand/tidak-biasa.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/wand/langka.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/wand/epik.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/wand/legendaris.png": {
+  "w": 48,
+  "h": 48
+ },
+ "senjata/wand/mitos.png": {
+  "w": 48,
+  "h": 48
+ },
+ "cuaca/hujan.png": {
+  "w": 1280,
+  "h": 96,
+  "frameWidth": 160,
+  "frameHeight": 96,
+  "frames": 8,
+  "fps": 12
+ },
+ "cuaca/salju.png": {
+  "w": 1280,
+  "h": 96,
+  "frameWidth": 160,
+  "frameHeight": 96,
+  "frames": 8,
+  "fps": 12
+ },
+ "cuaca/daun.png": {
+  "w": 1280,
+  "h": 96,
+  "frameWidth": 160,
+  "frameHeight": 96,
+  "frames": 8,
+  "fps": 12
+ },
+ "cuaca/bara.png": {
+  "w": 1280,
+  "h": 96,
+  "frameWidth": 160,
+  "frameHeight": 96,
+  "frames": 8,
+  "fps": 12
+ }
+}

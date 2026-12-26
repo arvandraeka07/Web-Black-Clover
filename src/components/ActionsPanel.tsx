@@ -231,7 +231,7 @@ export function ActionsPanel() {
     const timingLabel = multiplier === 2 ? 'Sempurna 2×' : multiplier === 1 ? 'Bagus 1×' : 'Meleset 0.5×';
     const after = Math.max(0, actions.ap - 1);
     setToast(
-      `${def.name} (${timingLabel}): ${rewards.join(', ') || 'tidak ada perubahan'}. ${after > 0 ? `Sisa AP ${after}.` : 'AP habis — akhiri bulan untuk mengisi ulang.'}`,
+      `${def.name} (${timingLabel}): ${rewards.join(', ') || 'tidak ada perubahan'}. ${after > 0 ? `Sisa AP ${after}.` : 'AP habis — akhiri tahun untuk mengisi ulang.'}`,
     );
   };
 
@@ -256,25 +256,22 @@ export function ActionsPanel() {
     const beforeRank = rankIndex(state.character.rank);
     setToast(
       `${missionDef?.name ?? def.name} selesai: ${rewards.join(', ') || 'tidak ada perubahan'}. ${
-        after > 0 ? `Sisa AP ${after}.` : 'AP habis — akhiri bulan untuk mengisi ulang.'
+        after > 0 ? `Sisa AP ${after}.` : 'AP habis — akhiri tahun untuk mengisi ulang.'
       } ${beforeRank < RANKS.length - 1 ? 'Cek promosi pangkat di Jurnal.' : ''}`,
     );
   };
 
-  const onEndMonth = () => {
+  const onEndYear = () => {
     if (!confirmEnd && actions.ap > 0) {
       setConfirmEnd(true);
       play('click');
       return;
     }
-    const wasLastMonth = actions.month === 12;
-    dispatch({ type: 'END_MONTH' });
+    dispatch({ type: 'END_YEAR' });
     play('victory');
     setConfirmEnd(false);
     setToast(
-      wasLastMonth
-        ? `Tahun ${actions.year + 1} dimulai. Usia bertambah menjadi ${state.character.age + 1}, AP penuh kembali.`
-        : `Bulan ${actions.month + 1} dimulai. AP diisi ulang menjadi ${actions.apMax}/${actions.apMax}.`,
+      `Tahun ${actions.year + 1} dimulai. Usia bertambah menjadi ${state.character.age + 1} tahun; AP diisi ulang menjadi ${actions.apMax}/${actions.apMax}.`,
     );
   };
 
@@ -294,7 +291,7 @@ export function ActionsPanel() {
         </div>
         <div className="flex flex-col items-end gap-1">
           <ApPips ap={actions.ap} apMax={actions.apMax} />
-          <span className="text-[10px] text-steel">poin aksi bulan ini</span>
+          <span className="text-[10px] text-steel">poin aksi tahun ini</span>
           <span className="flex flex-wrap justify-end gap-1.5 text-[10px] font-semibold">
             <span className="inline-flex items-center gap-1 text-magenta" title="Clover — mata uang event & kode">
               <Icon name="clover" size={11} /> {actions.clovers}
@@ -393,13 +390,13 @@ export function ActionsPanel() {
         )}
       </div>
 
-      {/* Akhiri bulan */}
+      {/* Akhiri tahun */}
       <footer className="flex flex-col gap-2 rounded-[4px] border border-amethyst bg-abyss/90 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="text-[11px] leading-relaxed text-steel">
-          <p className="font-semibold text-silver">Akhiri Bulan</p>
+          <p className="font-semibold text-silver">Akhiri Tahun</p>
           <p>
-            AP diisi ulang menjadi {actions.apMax}. Melewati Bulan 12 menaikkan usia menjadi {state.character.age + 1} dan
-            memulai Tahun {actions.year + 1}.
+            Lompati satu tahun: AP diisi ulang menjadi {actions.apMax}, usia bertambah menjadi {state.character.age + 1}{' '}
+            tahun, dan Tahun {actions.year + 1} dimulai.
           </p>
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
@@ -415,11 +412,11 @@ export function ActionsPanel() {
             type="button"
             className="btn-gold !px-4 !py-2.5 !text-xs"
             disabled={!inLife}
-            onClick={onEndMonth}
-            title={inLife ? 'Majukan kalender ke bulan berikutnya' : 'Tersedia di fase kehidupan'}
+            onClick={onEndYear}
+            title={inLife ? 'Lompati satu tahun: usia +1, periode baru dimulai' : 'Tersedia di fase kehidupan'}
           >
             <Icon name="hourglass" size={14} />
-            {confirmEnd ? 'Ya, akhiri bulan' : 'Akhiri Bulan'}
+            {confirmEnd ? 'Ya, akhiri tahun' : 'Akhiri Tahun'}
           </button>
         </div>
       </footer>
@@ -434,7 +431,7 @@ export function ActionsPanel() {
                 <Icon name={(getActivity(entry.activityId)?.icon as IconName) ?? 'bolt'} size={11} className="text-magenta" />
                 {getActivity(entry.activityId)?.name ?? entry.activityId}
                 <span className="text-steel">
-                  · B{entry.month}/T{entry.year}
+                  · Tahun {entry.year}
                 </span>
               </li>
             ))}

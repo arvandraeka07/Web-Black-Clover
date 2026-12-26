@@ -1,13 +1,13 @@
 import { ATTRIBUTES, FATE_CARDS, NATURES, ORIGINS } from '../data';
 import type { GameState, Phase, SaveEnvelope } from '../types/game';
-import { createActionState } from './actions';
+import { AP_MAX, createActionState } from './actions';
 import { CANON_AFFINITY_MAX, CANON_AFFINITY_MIN, emptyCanonRelations } from './canon';
 import { buildEpilogueSummary, emptyLegacy } from './legacy';
 import { STAT_KEYS } from './progression';
 import { emptyWorldState } from './world';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 13;
+export const SAVE_VERSION = 14;
 
 const VALID_PHASES: Phase[] = [
   'create',
@@ -331,6 +331,8 @@ type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string }
  * - v11 → v12: peristiwa dunia bercabang yang tertunda (`actions.pendingWorldEventId`, default null).
  * - v12 → v13: warisan diperluas (gelar, pusaka, porsi Yul, sebab kematian, usia, catatan sejarah) dan
  *   ringkasan epilog (`epilogue`, default null; simpan lama yang sudah di fase epilog disusun ulang).
+ * - v13 → v14: kalender tahunan (Tahap 9) — bulan selalu 1, AP tahunan (`apMax` = 12, sisa AP lama dijepit),
+ *   dan state masa bayi mulai usia 0 untuk permainan baru.
  */
 function migrateState(state: unknown, fromVersion: number): MigrateResult {
   if (fromVersion === SAVE_VERSION) return { ok: true, state };
@@ -374,10 +376,15 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
     typeof actions.pendingWorldEventId === 'string' && actions.pendingWorldEventId
       ? actions.pendingWorldEventId
       : null;
+  // v14: kalender tahunan — bulan dinormalkan ke 1, AP tahunan dipastikan minimal AP_MAX, sisa AP dijepit.
+  const legacyApMax = isNum(actions.apMax) && actions.apMax >= 1 ? actions.apMax : AP_MAX;
+  const legacyAp = isNum(actions.ap) && actions.ap >= 0 ? actions.ap : legacyApMax;
+  const apMax = Math.max(AP_MAX, Math.round(legacyApMax));
+  const ap = Math.max(0, Math.min(apMax, Math.round(legacyAp)));
   const base = {
     ...state,
     version: SAVE_VERSION,
-    actions: { ...actions, clearedMissions, apPurchases, wounds, pendingWorldEventId },
+    actions: { ...actions, month: 1, ap, apMax, clearedMissions, apPurchases, wounds, pendingWorldEventId },
     legacy,
     world,
     canonRelations,

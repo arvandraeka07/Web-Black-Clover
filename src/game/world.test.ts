@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { CharacterInput, ChronicleEntry, GameState, WorldEventDef } from '../types/game';
 import { WORLD_TIMELINE } from '../data';
-import { endMonth } from './actions';
+import { endYear } from './actions';
 import { createNewGame } from './reducer';
 import { parseSave, serializeState } from './save';
 import {
@@ -158,16 +158,17 @@ describe('mesin dunia', () => {
   });
 
   it('kronik tidak terduplikasi setelah save/load dan pemanggilan ulang', () => {
-    const s = endMonth(dashboard());
+    const s = endYear(dashboard());
+    // Tahun 1 berakhir: seluruh peristiwa dunia tahun 1 tercatat berurutan dalam sekali giliran.
+    expect(s.world.chronicle.filter((e) => e.tahun === 1 && e.jenis !== 'alternatif')).toHaveLength(8);
     const loaded = parseSave(serializeState(s));
     expect(loaded.ok).toBe(true);
     if (!loaded.ok) return;
-    expect(advanceWorld(loaded.state)).toBe(loaded.state);
+    expect(endYear(loaded.state).world.chronicle.filter((e) => e.id === 'world-misi-pertama-asta-yuno')).toHaveLength(1);
 
-    const next = endMonth(loaded.state);
-    expect(next.world.chronicle).toHaveLength(2);
-    expect(next.world.chronicle.filter((e) => e.id === 'world-misi-pertama-asta-yuno')).toHaveLength(1);
-    expect(next.world.chronicle[1]).toMatchObject({
+    const next = endYear(loaded.state);
+    expect(next.world.chronicle.filter((e) => e.tahun === 2)).toHaveLength(4);
+    expect(next.world.chronicle.find((e) => e.id === 'world-festival-panen-hage')).toMatchObject({
       id: 'world-festival-panen-hage',
       tahun: 1,
       bulan: 3,
@@ -175,12 +176,12 @@ describe('mesin dunia', () => {
     });
   });
 
-  it('12 kali Akhiri Bulan memicu minimal 2 peristiwa dunia dan mencatatnya', () => {
+  it('Akhiri Tahun memicu peristiwa dunia tahun yang selesai dan mencatatnya di Kronik', () => {
     let s = dashboard();
-    for (let i = 0; i < 12; i++) s = endMonth(s);
+    s = endYear(s);
     expect(s.world.chronicle.length).toBeGreaterThanOrEqual(2);
     expect(s.world.chronicle.some((e) => e.judul === 'Misi Pertama Asta dan Yuno')).toBe(true);
-    expect(s.world.chronicle.every((e) => e.jenis === 'kanon' || e.jenis === 'terjadi')).toBe(true);
+    expect(s.world.chronicle.every((e) => e.jenis === 'kanon' || e.jenis === 'terjadi' || e.jenis === 'alternatif')).toBe(true);
     expect(s.world.flags.festivalPanenHage).toBe(true);
     expect(s.world.factionStandings.clover).toBe(1);
   });

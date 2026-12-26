@@ -16,6 +16,8 @@ import {
 import { useGame } from '../state/GameContext';
 import type { CanonAttitude, CanonCharacterDef, CanonRelation } from '../types/game';
 import { Icon } from './Icon';
+import { CaptainPortrait, NpcPortraitImage } from './PixelIcon';
+import { canonNpcRole, captainSlugFor } from '../art/assets';
 import { Modal } from './Modal';
 
 export interface RelationshipsPanelProps {
@@ -241,14 +243,18 @@ export function RelationshipsPanel({ onClose, inline = false }: RelationshipsPan
           </div>
           <p className="mt-1 text-[11px] leading-relaxed text-steel">
             Temui karakter yang sedang berada di lokasimu. Satu percakapan memakai 1 AP dan hanya sekali per karakter per
-            bulan; pilihanmu mengubah relasi serta bisa membuka akses misi.
+            tahun; pilihanmu mengubah relasi serta bisa membuka akses misi.
           </p>
 
           <ul className="mt-2 space-y-2">
             {cards.map(({ def, entry, reason, rel, attitude }) => (
               <li key={def.id} className="panel-soft flex flex-wrap items-start gap-3 px-3 py-2.5 sm:flex-nowrap">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[3px] border-2 border-rose/40 bg-rose/10 text-rose">
-                  <Icon name="user" size={18} />
+                <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-[3px] border-2 border-rose/40 bg-rose/10 text-rose">
+                  {captainSlugFor(def.id) ? (
+                    <CaptainPortrait slug={captainSlugFor(def.id)} size={40} />
+                  ) : (
+                    <NpcPortraitImage role={canonNpcRole(def.id)} size={40} fallback={<Icon name="user" size={18} />} />
+                  )}
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
@@ -282,7 +288,7 @@ export function RelationshipsPanel({ onClose, inline = false }: RelationshipsPan
                   {entry === null && reason && <p className="mt-1 text-[10px] font-semibold text-rose/90">{reason}</p>}
                   {entry?.resumed && (
                     <p className="mt-1 text-[10px] font-semibold text-gold">
-                      Melanjutkan percakapan bulan ini (tanpa AP).
+                      Melanjutkan percakapan tahun ini (tanpa AP).
                     </p>
                   )}
                 </div>

@@ -53,7 +53,7 @@ export function VitalityPanel({ compact = false }: { compact?: boolean }) {
             <span className="tabular-nums">{Math.round(c.stats.maxHp)}</span>
           </span>
           <span>
-            Pemulihan alami <span className="font-semibold text-silver">5%</span> / bulan
+            Pemulihan alami <span className="font-semibold text-silver">20%</span> / tahun
           </span>
         </p>
       </div>
@@ -69,7 +69,7 @@ export function VitalityPanel({ compact = false }: { compact?: boolean }) {
       {fainted && (
         <p className="mt-2 rounded-[3px] border-2 border-blood/70 bg-blood/20 px-2.5 py-1.5 text-[11px] font-semibold leading-relaxed text-rose">
           <Icon name="skull" size={12} className="me-1 inline" />
-          Pingsan — sisa AP bulan ini hangus. Berobat atau tunggu awal bulan untuk bangkit kembali.
+          Pingsan — sisa AP tahun ini hangus. Berobat atau tunggu awal tahun untuk bangkit kembali.
         </p>
       )}
 

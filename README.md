@@ -1,9 +1,9 @@
 # Black Clover: Kitab Takdirku — Tahap 1
 
 Prototipe game web fan-made non-komersial berbahasa Indonesia: RPG kehidupan fantasi dengan pembuatan karakter,
-masa kecil usia 6–14, upacara grimoire, Chapter 1 (5 adegan), ujian masuk Magic Knights 5 bagian, duel 1v1 bergiliran,
-tawaran 9 pasukan, **Actions bulanan** (kalender Tahun 1 Bulan 1, 3 AP/bulan, 8 aktivitas, Akhiri Bulan), **shell teal/emas
-ala BitGrimoire** (rail profil kiri, bilah atas dengan jam dunia/AP, kolom kanan "Kisah Anda", bottom nav di layar kecil),
+masa bayi 0–5 lalu masa kecil 6–14, upacara grimoire, Chapter 1 (5 adegan), ujian masuk Magic Knights 5 bagian, duel 1v1 bergiliran,
+tawaran 9 pasukan, **Actions tahunan** (kalender Tahun 1, 12 AP/tahun, 8 aktivitas, **Akhiri Tahun** — satu giliran = satu tahun),
+**shell teal/emas ala BitGrimoire** (rail profil kiri, bilah atas dengan jam dunia/AP, kolom kanan "Kisah Anda", bottom nav di layar kecil),
 Jurnal Takdir, dan simpanan otomatis.
 
 **Tahap 6–6.5:** peta dunia 4 kerajaan (14 lokasi, panel **Kingdom** + **Local**), perjalanan antar-lokasi
@@ -21,6 +21,22 @@ pertarungan mematikan berperingatan jelas (misi **Hadapi Sarang Iblis** melawan 
 `deathRisk: legacy | safe`, bawaan `legacy`); kalah = gugur → epilog berisi ringkasan hidup (gelar, pencapaian,
 relasi penting, aset, catatan sejarah) dan warisan yang lebih kaya (gelar keluarga, pusaka, 10% Yul, catatan sejarah);
 Mode Aman membuat kekalahan hanya pingsan. Usia tua & pensiun tetap berakhir di epilog. Save v1–v12 dimigrasi otomatis.
+
+**Tahap 9 (kalender tahunan & masa bayi, save v14):** permainan dimulai dari **bayi (usia 0)** lewat 6 peristiwa
+`src/data/babyEvents.json` (usia 0–5, tanpa latihan tahunan) lalu masa kecil 6–14 seperti sebelumnya. Satu giliran =
+**satu tahun**: AP **12 per tahun**, tombol **Akhiri Tahun** menaikkan usia +1, mencatat seluruh peristiwa dunia
+bertanggal pada tahun yang selesai (berurutan), memproses peristiwa dunia bercabang tahunan, memulihkan 20% HP, dan
+menggulir satu peristiwa tahunan. Hubungan kanon: sekali temu per tahun (jadwal bulan dibaca sepanjang tahun).
+Save v1–v13 dimigrasi otomatis ke v14.
+
+**Tahap 10–11 (aset pixel-art, paket 1–8):** paket `public/pixel-assets/` (626 berkas, manifest
+`src/art/assets.ts`): 64×64 frame — 7 karakter, 5 monster beranimasi, 4 bos 128×128, 9 kapten original beranimasi,
+16 unsur efek, 95 ikon atribut, 13 ikon barang, 10 ikon UI, grimoire atribut/kelangkaan/kerajaan, 8 NPC, 6 latar
+pertarungan + cuaca, peta dunia, 9-slice UI, senjata/bangunan/benda — ditampilkan `image-rendering: pixelated`
+oleh `PixelSprite`/`PixelIcon` di layar pertarungan (sprite pemain & lawan termasuk bos, efek, latar sesuai lokasi,
+cuaca), Toko, Grimoire, relasi, profil, dsb. **11 kapten kanon** (Asta, Yuno, Yami, Nozel, Charlotte, Fuegoleon,
+William, Dorothy, Jack, Rill, Kaiser) dipotong dari lembar gambar kapten ke `public/pixel-assets/captains/` dan
+tampil di tawaran pasukan, panel Squad, serta relasi Asta/Yuno. Gambar gagal dimuat selalu jatuh ke tampilan lama.
 
 Konten pilihan karakter: **95 atribut grimoire** (35 dari daftar referensi + 60 atribut kanon anime/manga), **27 sifat
 (Nature)**, dan **34 garis keturunan** (29 keluarga + 5 garis generik). Semua bisa dilihat di **Ensiklopedia Takdir**
@@ -51,7 +67,7 @@ Perintah lain:
 | `npm run dev` | Server pengembangan dengan hot reload. |
 | `npm run build` | Cek tipe TypeScript (`tsc -b`) lalu build produksi ke `dist/`. |
 | `npm run preview` | Menyajikan hasil build `dist/` secara lokal. |
-| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (341 tes, 25 berkas). |
+| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (351 tes, 26 berkas). |
 | `npm run test:watch` | Tes Vitest mode watch. |
 | `node scripts/generate-content.mjs` | Membangkitkan ulang `src/data/attributes.json`, `elements.json`, `natures.json`, `lineages.json` dari tabel konten di skrip. |
 
@@ -83,11 +99,11 @@ Petunjuk kontekstual tersedia lewat tombol **“Langkah Berikutnya”** (ikon �
 ## Penyimpanan
 
 - LocalStorage key: `bcktk:autosave` (otomatis), `bcktk:slot:1`…`bcktk:slot:3` (manual), `bcktk:settings` (pengaturan), `bcktk:legacy` (warisan).
-- Format simpan ber-versi. Versi saat ini **v13** (`src/game/save.ts`): simpanan **v1–v12 tetap bisa diimpor** dan otomatis dimigrasi
-  ke v13; v8 mendapat `world` default (lokasi `hage`, kronik kosong, flags, pengaruh faksi, peristiwa dunia terpicu kosong),
+- Format simpan ber-versi. Versi saat ini **v14** (`src/game/save.ts`): simpanan **v1–v13 tetap bisa diimpor** dan otomatis dimigrasi
+  ke v14; v8 mendapat `world` default (lokasi `hage`, kronik kosong, flags, pengaruh faksi, peristiwa dunia terpicu kosong),
   v9 mendapat `canonRelations` kosong, v10 mendapat `world.visitedLocations`, v11 mendapat `actions.pendingWorldEventId: null`,
   v12 mendapat `epilogue: null` dan field warisan baru (`titles`, `heirlooms`, `inheritedYul`, `causeOfDeath`, `ageAtDeath`,
-  `chronicleHighlights`).
+  `chronicleHighlights`), v13 dinormalkan ke kalender tahunan (`month: 1`, `apMax` 12, sisa AP dijepit).
   Data rusak/versi tak dikenal ditolak dengan pesan, bukan crash (`src/game/save.ts`, diuji di `save.test.ts` dan `world.test.ts`).
 - Ekspor/impor JSON tersedia di dialog **Simpan & Muat Game**.
 - Pengaturan: efek suara Web Audio (mute), kurangi animasi (`data-reduce` di `<html>`), tampilkan tombol petunjuk,
@@ -108,7 +124,8 @@ D:\Black Clover Game\
 │  ├─ main.tsx, App.tsx, index.css
 │  ├─ types/game.ts
 │  ├─ data/*.json + index.ts
-│  ├─ art/   PixelPortrait.tsx, FantasyWorld.tsx (potret piksel & dunia low-poly orisinal)
+│  ├─ art/   PixelPortrait.tsx, PixelSprite.tsx, assets.ts (manifest pixel-art), FantasyWorld.tsx
+│  ├─ public/pixel-assets/  (dipakai lewat /pixel-assets/... — karakter, monster, efek, ikon, grimoire, npc, latar, ui, peta, captains)
 │  ├─ game/  (logika murni + tes)
 │  ├─ state/GameContext.tsx
 │  ├─ components/

@@ -38,7 +38,7 @@ export function shopLockReason(state: GameState, itemId: string): string | null 
   if (state.actions.clovers < cost) {
     return `Clover kurang ${cost - state.actions.clovers}. Butuh ${cost} Clover.`;
   }
-  if (item.effect === 'ap' && state.actions.ap >= state.actions.apMax) return 'AP bulan ini masih penuh.';
+  if (item.effect === 'ap' && state.actions.ap >= state.actions.apMax) return 'AP tahun ini masih penuh.';
   if (item.effect === 'heal' && state.character.stats.hp >= vitalityCap(state) && woundCount(state.actions) === 0) {
     return 'Kondisi sudah pulih sepenuhnya.';
   }

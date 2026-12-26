@@ -49,18 +49,25 @@ describe('RelationshipsPanel', () => {
       expect(screen.getAllByText(def.name).length).toBeGreaterThan(0);
       expect(screen.getByLabelText(`Temui ${def.name}`)).toBeTruthy();
     }
-    expect(screen.getByText(/3\/3 AP/)).toBeTruthy();
-    expect(screen.getByText(/Bulan 1, 5, 9 · Desa Hage/)).toBeTruthy();
+    expect(screen.getByText(/12\/12 AP/)).toBeTruthy();
+    expect(screen.getAllByText(/Setiap tahun · Desa Hage/).length).toBeGreaterThan(0);
   });
 
-  it('karakter di luar jadwal terkunci dengan alasan, yang tersedia bisa ditemui', () => {
+  it('semua karakter tersedia di Hage; di luar Hage tombol terkunci dengan alasan lokasi', () => {
     stateRef.current = dashboard();
     render(<RelationshipsPanel onClose={() => {}} inline />);
     const asta = screen.getByLabelText('Temui Asta') as HTMLButtonElement;
     expect(asta.disabled).toBe(false);
     const noelle = screen.getByLabelText('Temui Noelle Silva') as HTMLButtonElement;
-    expect(noelle.disabled).toBe(true);
-    expect(noelle.title).toContain('Bulan');
+    expect(noelle.disabled).toBe(false);
+    cleanup();
+
+    const base = dashboard();
+    stateRef.current = { ...base, world: { ...base.world, locationId: 'ibu-kota' } };
+    render(<RelationshipsPanel onClose={() => {}} inline />);
+    const noelleAway = screen.getByLabelText('Temui Noelle Silva') as HTMLButtonElement;
+    expect(noelleAway.disabled).toBe(true);
+    expect(noelleAway.title).toContain('berada di');
   });
 
   it('AP habis mengunci semua karakter', () => {

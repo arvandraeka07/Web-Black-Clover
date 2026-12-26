@@ -6,7 +6,7 @@ import {
   createActionState,
   doActivity,
   doMission,
-  endMonth,
+  endYear,
   missionLockReason,
   pickMonthlyEvent,
   redeemCode,
@@ -40,10 +40,10 @@ function atMarkas(state: GameState): GameState {
 }
 
 describe('End Month memicu event bulanan', () => {
-  it('endMonth awal memunculkan event dan deterministik untuk seed sama', () => {
+  it('endYear awal memunculkan event dan deterministik untuk seed sama', () => {
     const s = dashboard();
-    const a = endMonth(s);
-    const b = endMonth(s);
+    const a = endYear(s);
+    const b = endYear(s);
     expect(typeof a.actions.pendingEventId).toBe('string');
     expect(a.actions.pendingEventId).toBe(b.actions.pendingEventId);
     expect(a.rngState).toBe(b.rngState);
@@ -58,10 +58,10 @@ describe('End Month memicu event bulanan', () => {
     expect(young.every((e) => !e.minAge || e.minAge <= 15)).toBe(true);
   });
 
-  it('event tidak ditumpuk: endMonth berikutnya membiarkan event yang masih menunggu', () => {
+  it('event tidak ditumpuk: endYear berikutnya membiarkan event yang masih menunggu', () => {
     const s0 = dashboard();
-    const s1 = endMonth(s0);
-    const s2 = endMonth(s1);
+    const s1 = endYear(s0);
+    const s2 = endYear(s1);
     expect(s2.actions.pendingEventId).toBe(s1.actions.pendingEventId);
   });
 });
@@ -69,7 +69,7 @@ describe('End Month memicu event bulanan', () => {
 describe('Menyelesaikan event bulanan', () => {
   it('resolveMonthlyEvent menerapkan efek, kebahagiaan, Clover, dan jurnal', () => {
     const s0 = dashboard();
-    const s1 = endMonth(s0);
+    const s1 = endYear(s0);
     const ev = getMonthlyEvent(s1.actions.pendingEventId!)!;
     const choiceIdx = ev.pilihan.findIndex((p) => (p.kebahagiaan ?? 0) > 0);
     const idx = choiceIdx >= 0 ? choiceIdx : 0;
@@ -86,7 +86,7 @@ describe('Menyelesaikan event bulanan', () => {
   });
 
   it('indeks pilihan tidak valid ditolak', () => {
-    const s1 = endMonth(dashboard());
+    const s1 = endYear(dashboard());
     expect(resolveMonthlyEvent(s1, 99)).toBe(s1);
     expect(resolveMonthlyEvent(s1, -1)).toBe(s1);
   });
@@ -241,7 +241,9 @@ describe('Migrasi simpan v2 → v3', () => {
     if (res.ok) {
       expect(res.migratedFrom).toBe(2);
       expect(res.state.actions.year).toBe(2);
-      expect(res.state.actions.month).toBe(4);
+      // v14: kalender tahunan — bulan dinormalkan ke 1 dan AP memakai AP tahunan (12).
+      expect(res.state.actions.month).toBe(1);
+      expect(res.state.actions.apMax).toBe(12);
       expect(res.state.actions.ap).toBe(1);
       expect(res.state.actions.recent).toHaveLength(1);
       expect(res.state.actions.happiness).toBe(createActionState().happiness);
@@ -251,14 +253,14 @@ describe('Migrasi simpan v2 → v3', () => {
   });
 
   it('state v3 hasil serialize lolos parseSave', () => {
-    const s = endMonth(dashboard());
+    const s = endYear(dashboard());
     const res = parseSave(serializeState(s));
     expect(res.ok).toBe(true);
     if (res.ok) expect(res.state.actions.pendingEventId).toBe(s.actions.pendingEventId);
   });
 
   it('field aksi v3 yang rusak ditolak', () => {
-    const s = endMonth(dashboard());
+    const s = endYear(dashboard());
     const bad = { ...s, actions: { ...s.actions, happiness: 200 } };
     expect(parseSave(serializeState(bad)).ok).toBe(false);
     const bad2 = { ...s, actions: { ...s.actions, spins: -1 } };

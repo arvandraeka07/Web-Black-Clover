@@ -5,6 +5,7 @@ import naturesJson from './natures.json';
 import lineagesJson from './lineages.json';
 import squadsJson from './squads.json';
 import childhoodEventsJson from './childhoodEvents.json';
+import babyEventsJson from './babyEvents.json';
 import trainingJson from './training.json';
 import chapter1Json from './chapter1.json';
 import examJson from './exam.json';
@@ -55,6 +56,8 @@ export const NATURES = naturesJson as unknown as NatureDef[];
 export const LINEAGES = (lineagesJson as unknown as { lineages: LineageDef[] }).lineages;
 export const SQUADS = squadsJson as unknown as SquadDef[];
 export const CHILDHOOD_EVENTS = childhoodEventsJson as unknown as GameEvent[];
+/** Peristiwa masa bayi/balita (usia 0–5), satu per usia; [USULAN]. */
+export const BABY_EVENTS = babyEventsJson as unknown as GameEvent[];
 export const TRAINING_OPTIONS = trainingJson as unknown as TrainingDef[];
 export const CHAPTER1 = chapter1Json as unknown as ChapterDef;
 export const EXAM_DATA = examJson as unknown as ExamData;
@@ -178,8 +181,14 @@ export function getActivity(id: string): ActivityDef | undefined {
   return ACTIVITIES.find((a) => a.id === id);
 }
 
+/** Event masa bayi/balita untuk usia tertentu (0–5), atau undefined. */
+export function getBabyEvent(age: number): GameEvent | undefined {
+  return BABY_EVENTS.find((e) => e.syarat?.minAge === age && e.syarat?.maxAge === age);
+}
+
+/** Event masa kecil (usia 6–14) atau peristiwa bayi (usia 0–5) menurut id. */
 export function getChildhoodEvent(id: string): GameEvent | undefined {
-  return CHILDHOOD_EVENTS.find((e) => e.id === id);
+  return CHILDHOOD_EVENTS.find((e) => e.id === id) ?? BABY_EVENTS.find((e) => e.id === id);
 }
 
 export function getMonthlyEvent(id: string): MonthlyEventDef | undefined {

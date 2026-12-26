@@ -13,7 +13,8 @@ import {
 } from '../data';
 import { formatEffectSummary } from '../game/progression';
 import type { Rarity } from '../types/game';
-import { Icon, attributeGradientStyle, attributeIcon } from './Icon';
+import { Icon, attributeGradientStyle } from './Icon';
+import { AttributeIcon } from './PixelIcon';
 import { Modal } from './Modal';
 import { RarityChip } from './RarityChip';
 
@@ -174,7 +175,7 @@ export function CodexModal({ initialTab = 'grimoire', onClose }: CodexModalProps
                         className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 text-white"
                         style={attributeGradientStyle(a.color)}
                       >
-                        <Icon name={attributeIcon(a.id)} size={18} />
+                        <AttributeIcon id={a.id} size={22} />
                       </span>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-1.5">

@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { ATTRIBUTES, ATTRIBUTE_WEIGHT_TOTAL, getAttribute } from '../data';
 import { useGame } from '../state/GameContext';
 import { CodexModal } from '../components/CodexModal';
-import { Icon, attributeGradientStyle, attributeIcon } from '../components/Icon';
+import { Icon, attributeGradientStyle } from '../components/Icon';
+import { GrimoireArt, GrimoireKingdomArt } from '../components/PixelIcon';
 import { Logo } from '../components/Logo';
 import { RarityChip } from '../components/RarityChip';
 import { SceneBackground } from '../components/SceneBackground';
@@ -47,7 +48,13 @@ export function GrimoireScreen() {
                   <div className="absolute inset-y-0 left-0 w-5 bg-gradient-to-r from-black/70 to-transparent" />
                   <div className="absolute inset-3 rounded-xl border border-gold/35" />
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
-                    <Logo size={86} />
+                    <GrimoireKingdomArt
+                      kingdom="clover"
+                      rarity={g.whatIf ? 'mitos' : 'umum'}
+                      size={118}
+                      className="drop-shadow-[0_6px_10px_rgba(0,0,0,0.5)]"
+                      fallback={<Logo size={86} />}
+                    />
                     <span className="font-display text-lg text-gold">Grimoire</span>
                     <span className="text-[10px] uppercase tracking-[0.28em] text-steel">Takdir menanti</span>
                   </div>
@@ -83,7 +90,7 @@ export function GrimoireScreen() {
                   >
                     <div className="absolute inset-2 rounded-lg border border-white/25" />
                     <div className="relative flex flex-col items-center gap-2 text-white">
-                      <Icon name={attributeIcon(state.character.attribute)} size={46} />
+                      <GrimoireArt attribute={state.character.attribute} size={96} className="drop-shadow-[0_6px_10px_rgba(0,0,0,0.45)]" />
                       <span className="font-display text-2xl leading-none text-shadow-gold">{g.name}</span>
                       <span className="rounded-full border border-white/30 bg-black/25 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.2em]">
                         {attr.name}

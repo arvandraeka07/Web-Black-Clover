@@ -3,6 +3,7 @@ import {
   ENEMIES,
   EXAM_DATA,
   getAttribute,
+  getBabyEvent,
   getChildhoodEvent,
   getSquad,
   getTraining,
@@ -20,7 +21,7 @@ import type {
   SkillLookup,
   StatKey,
 } from '../types/game';
-import { createActionState, doActivity, doMission, endMonth, redeemCode, resolveMonthlyEvent } from './actions';
+import { createActionState, doActivity, doMission, endYear, redeemCode, resolveMonthlyEvent } from './actions';
 import { canInherit, emptyLegacy, retireLife } from './legacy';
 import { finishLethalEncounter } from './lethal';
 import { fateBlessedSpin, fateSpin, toggleFateLock } from './fate';
@@ -68,7 +69,7 @@ export type GameAction =
   | { type: 'SQUAD_CONTINUE' }
   | { type: 'ALLOCATE_STAT'; stat: StatKey }
   | { type: 'DO_ACTIVITY'; activityId: string; multiplier?: number }
-  | { type: 'END_MONTH' }
+  | { type: 'END_YEAR' }
   | { type: 'RESOLVE_EVENT'; choiceIndex: number }
   | { type: 'RESOLVE_WORLD_EVENT'; choiceIndex: number }
   | { type: 'DO_MISSION'; missionId: string }
@@ -84,7 +85,8 @@ export type GameAction =
   | { type: 'TRAVEL'; locationId: string };
 
 export const DUEL_ENEMY_ID = ENEMIES[0]?.id ?? 'kael';
-export const CHILDHOOD_START_AGE = 6;
+export const CHILDHOOD_START_AGE = 0;
+export const BABY_END_AGE = 5;
 export const CHILDHOOD_END_AGE = 14;
 export const TRAINING_PICKS_PER_YEAR = 2;
 
@@ -209,22 +211,21 @@ export function createNewGame(
   if (inputError) throw new Error(inputError);
   const normalizedSeed = (Math.floor(seed) >>> 0) || 1;
   const created = createCharacter(input, normalizedSeed, legacy?.lives ? legacy : undefined);
+  const babyEvent = getBabyEvent(CHILDHOOD_START_AGE);
   const turn = 1;
-  const picked = pickNextEvent(created.rngState, created.character, created.flags, {}, turn);
-  const ev = picked.event;
 
   const state: GameState = {
     version: SAVE_VERSION,
     phase: 'childhood',
     seed: normalizedSeed,
-    rngState: picked.rngState,
+    rngState: created.rngState,
     createdAt,
     turn,
-    character: created.character,
+    character: { ...created.character, age: CHILDHOOD_START_AGE },
     childhood: {
       age: CHILDHOOD_START_AGE,
       step: 'event',
-      eventId: ev.id,
+      eventId: babyEvent?.id ?? '',
       chosenIndex: null,
       trainingPicks: [],
       yearSummary: [],
@@ -248,7 +249,7 @@ export function createNewGame(
   return addJournal(state, {
     yang: 'Awal',
     judul: 'Takdir Dimulai',
-    teks: `${state.character.name} memulai perjalanan pada usia ${CHILDHOOD_START_AGE} tahun di Kerajaan Clover.`,
+    teks: `${state.character.name} lahir di Desa Hage, Kerajaan Clover, dan memulai perjalanan pada usia ${CHILDHOOD_START_AGE} tahun.`,
   });
 }
 
@@ -310,10 +311,18 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
     case 'CHILDHOOD_CONTINUE': {
       if (state.phase !== 'childhood' || state.childhood.step !== 'consequence') return state;
+      // Masa bayi/balita (usia 0–5): tanpa latihan tahunan, langsung ke akhir tahun.
+      if (state.childhood.age <= BABY_END_AGE) {
+        return {
+          ...state,
+          childhood: { ...state.childhood, step: 'year-end', trainingPicks: [] },
+        };
+      }
       return { ...state, childhood: { ...state.childhood, step: 'training', trainingPicks: [] } };
     }
     case 'CHILDHOOD_TRAIN': {
       if (state.phase !== 'childhood' || state.childhood.step !== 'training') return state;
+      if (state.childhood.age <= BABY_END_AGE) return state;
       const picks = state.childhood.trainingPicks;
       if (picks.length >= TRAINING_PICKS_PER_YEAR || picks.includes(action.trainingId)) return state;
       const training = getTraining(action.trainingId);
@@ -338,6 +347,23 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       if (c.age < CHILDHOOD_END_AGE) {
         const nextAge = c.age + 1;
         const character: Character = { ...state.character, age: nextAge };
+        // Usia 1–5: peristiwa bayi yang tetap untuk usia itu; usia 6–14: undian peristiwa masa kecil.
+        if (nextAge <= BABY_END_AGE) {
+          const baby = getBabyEvent(nextAge);
+          return {
+            ...state,
+            character,
+            turn: state.turn + 1,
+            childhood: {
+              age: nextAge,
+              step: 'event',
+              eventId: baby?.id ?? '',
+              chosenIndex: null,
+              trainingPicks: [],
+              yearSummary: [],
+            },
+          };
+        }
         const picked = pickNextEvent(state.rngState, character, state.flags, state.eventHistory, state.turn + 1);
         return {
           ...state,
@@ -626,8 +652,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
     case 'DO_ACTIVITY':
       return doActivity(state, action.activityId, action.multiplier);
-    case 'END_MONTH':
-      return endMonth(state);
+    case 'END_YEAR':
+      return endYear(state);
     case 'RESOLVE_EVENT':
       return resolveMonthlyEvent(state, action.choiceIndex);
     case 'RESOLVE_WORLD_EVENT':

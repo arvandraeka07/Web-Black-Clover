@@ -4,7 +4,8 @@ import { raceName } from '../game/race';
 import { MAX_WOUNDS, isFainted, vitalityCap, woundCount } from '../game/vitality';
 import type { GameState } from '../types/game';
 import { StatBar } from './Bars';
-import { Icon, attributeGradientStyle, attributeIcon } from './Icon';
+import { Icon, attributeGradientStyle } from './Icon';
+import { AttributeIcon } from './PixelIcon';
 import { PixelAvatar } from './PixelAvatar';
 import { RarityChip } from './RarityChip';
 
@@ -38,7 +39,7 @@ export function ProfileCard({ state, onOpenSave, onOpenJournal, onOpenSettings, 
           <div className="min-w-0">
             <h2 className="truncate font-display text-2xl leading-none text-gold">{c.name || 'Tanpa Nama'}</h2>
             <p className="mt-1 flex items-center gap-1 text-[11px] text-steel">
-              <Icon name={attributeIcon(c.attribute)} size={12} className="shrink-0" />
+              <AttributeIcon id={c.attribute} size={14} className="shrink-0" />
               {attr.name} · Lv {c.level}
             </p>
             <div className="mt-1 flex flex-wrap gap-1">

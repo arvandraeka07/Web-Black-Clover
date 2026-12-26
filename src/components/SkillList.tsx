@@ -1,7 +1,8 @@
 import { getAttribute } from '../data';
 import type { AttributeId } from '../types/game';
 import { StatBar } from './Bars';
-import { Icon, attributeIcon } from './Icon';
+import { Icon } from './Icon';
+import { AttributeIcon } from './PixelIcon';
 
 export interface SkillListProps {
   attribute: AttributeId;
@@ -32,7 +33,13 @@ export function SkillList({ attribute, level, mastery, compact = false }: SkillL
           >
             <div className="flex items-start gap-2.5">
               <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg border ${skill.ultimate ? 'border-gold/50 bg-gold/15 text-gold' : 'border-amethyst/50 bg-night/60 text-gold'}`}>
-                <Icon name={locked ? 'lock' : skill.ultimate ? 'bolt' : attributeIcon(attribute)} size={16} />
+                {locked ? (
+                  <Icon name="lock" size={16} />
+                ) : skill.ultimate ? (
+                  <Icon name="bolt" size={16} />
+                ) : (
+                  <AttributeIcon id={attribute} size={20} />
+                )}
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-1.5">

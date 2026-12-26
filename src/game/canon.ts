@@ -76,12 +76,11 @@ export function canonAksesLabel(id: string): string {
   return AKSES_LABELS[id] ?? id.replace(/-/g, ' ');
 }
 
+/** Label jadwal tahunan karakter kanon: kalender tahunan (Tahap 9) — bulan tidak lagi membatasi. */
 export function canonScheduleLabel(def: CanonCharacterDef): string {
   const lokasi = def.availability.lokasi;
   const where = lokasi && lokasi.length > 0 ? lokasi.map(canonLocationName).join(' / ') : 'Di mana saja';
-  const bulan = def.availability.bulan;
-  if (!bulan || bulan.length === 0) return `Setiap bulan · ${where}`;
-  return `Bulan ${bulan.join(', ')} · ${where}`;
+  return `Setiap tahun · ${where}`;
 }
 
 /** Tag sifat/asal/pasukan pemain yang dicocokkan dengan aturan suka/tidak suka karakter. */
@@ -114,23 +113,20 @@ export function canonGreeting(state: GameState, def: CanonCharacterDef): string 
   return def.sikap?.[key] ?? def.dialog[0]?.teks ?? '';
 }
 
-/** Alasan karakter belum bisa ditemui, atau null bila boleh (biaya 1 AP, sekali per bulan). */
+/** Alasan karakter belum bisa ditemui, atau null bila boleh (biaya 1 AP, sekali per tahun — kalender tahunan). */
 export function canonLockReason(state: GameState, characterId: string): string | null {
   if (state.phase !== 'dashboard') return 'Karakter kanon hanya bisa ditemui di fase kehidupan.';
   const def = getCanonCharacter(characterId);
   if (!def) return 'Karakter tidak dikenal.';
   const rel = canonRelationOf(state, characterId);
   if (!rel.alive) return `${def.name} sudah tidak bisa ditemui.`;
-  const bulan = def.availability.bulan;
-  if (bulan && bulan.length > 0 && !bulan.includes(state.actions.month)) {
-    return `${def.name} tidak ada di sini bulan ini (hanya Bulan ${bulan.join(', ')}).`;
-  }
+  // Jadwal bulan pada data kanon dibaca sebagai "sepanjang tahun": sekali temu per tahun.
   const lokasi = def.availability.lokasi;
   if (lokasi && lokasi.length > 0 && !lokasi.includes(state.world.locationId)) {
     return `${def.name} sedang berada di ${lokasi.map(canonLocationName).join(', ')}.`;
   }
-  if (rel.lastMonth === canonMonthIndex(state.actions)) return `Sudah menemui ${def.name} bulan ini.`;
-  if (state.actions.ap < CANON_AP_COST) return 'AP bulan ini habis. Akhiri bulan untuk mengisi ulang.';
+  if (rel.lastMonth === canonMonthIndex(state.actions)) return `Sudah menemui ${def.name} tahun ini.`;
+  if (state.actions.ap < CANON_AP_COST) return 'AP tahun ini habis. Akhiri tahun untuk mengisi ulang.';
   return null;
 }
 

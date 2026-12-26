@@ -30,10 +30,24 @@ function appendJournal(state: GameState, entry: { yang: string; judul: string; t
   return { ...state, journal: [...state.journal, full], journalCounter: state.journalCounter + 1 };
 }
 
-/** Apakah peristiwa jatuh tempo pada bulan ini (tanggal kalender atau flag pemicu). */
-export function worldBranchDue(def: WorldBranchEventDef, state: GameState): boolean {
+/** Mode penjadwalan peristiwa: `bulan` (kalender bulanan lama) atau `tahun` (kalender tahunan Tahap 9). */
+export type WorldBranchSchedule = 'bulan' | 'tahun';
+
+/**
+ * Apakah peristiwa jatuh tempo sekarang (kalender atau flag pemicu).
+ * Mode `bulan`: tanggal tahun+bulan harus cocok. Mode `tahun`: tahun peristiwa sudah tiba
+ * (termasuk yang terlewat) — bulan tidak lagi menentukan karena satu giliran = satu tahun.
+ */
+export function worldBranchDue(
+  def: WorldBranchEventDef,
+  state: GameState,
+  mode: WorldBranchSchedule = 'bulan',
+): boolean {
   const { year, month } = state.actions;
-  const byCalendar = typeof def.year === 'number' && typeof def.month === 'number' && def.year === year && def.month === month;
+  const byCalendar =
+    mode === 'tahun'
+      ? typeof def.year === 'number' && def.year <= year
+      : typeof def.year === 'number' && typeof def.month === 'number' && def.year === year && def.month === month;
   const byTrigger = typeof def.pemicuFlag === 'string' && Boolean(state.world.flags[def.pemicuFlag]);
   return byCalendar || byTrigger;
 }
@@ -64,13 +78,14 @@ export function worldBranchEventEligible(def: WorldBranchEventDef, state: GameSt
   return true;
 }
 
-/** Peristiwa bercabang yang jatuh tempo bulan ini dan belum pernah tercatat, atau null. */
+/** Peristiwa bercabang yang jatuh tempo dan belum pernah tercatat, atau null. */
 export function dueWorldBranchEvent(
   state: GameState,
   events: WorldBranchEventDef[] = WORLD_BRANCH_EVENTS,
+  mode: WorldBranchSchedule = 'bulan',
 ): WorldBranchEventDef | null {
   return (
-    events.find((def) => !state.world.firedWorldEvents.includes(def.id) && worldBranchDue(def, state)) ?? null
+    events.find((def) => !state.world.firedWorldEvents.includes(def.id) && worldBranchDue(def, state, mode)) ?? null
   );
 }
 
@@ -104,19 +119,20 @@ export function applyWorldBranchFallback(state: GameState, def: WorldBranchEvent
 }
 
 /**
- * Dipanggil `endMonth` setelah `advanceWorld`: peristiwa bercabang yang jatuh tempo
- * menjadi pilihan pemain (`pendingWorldEventId`) bila syaratnya terpenuhi, atau
- * menjalankan `fallback` secara otomatis bila syarat tidak terpenuhi.
+ * Dipanggil `endYear` setelah `advanceWorldYear` (mode `tahun`) atau `endMonth` lama (mode `bulan`):
+ * peristiwa bercabang yang jatuh tempo menjadi pilihan pemain (`pendingWorldEventId`) bila
+ * syaratnya terpenuhi, atau menjalankan `fallback` secara otomatis bila syarat tidak terpenuhi.
  */
 export function advanceWorldBranches(
   state: GameState,
   events: WorldBranchEventDef[] = WORLD_BRANCH_EVENTS,
+  mode: WorldBranchSchedule = 'bulan',
 ): GameState {
   if (state.actions.pendingWorldEventId) return state;
   let next = state;
   for (const def of events) {
     if (next.world.firedWorldEvents.includes(def.id)) continue;
-    if (!worldBranchDue(def, next)) continue;
+    if (!worldBranchDue(def, next, mode)) continue;
     if (worldBranchEventEligible(def, next)) {
       return { ...next, actions: { ...next.actions, pendingWorldEventId: def.id } };
     }

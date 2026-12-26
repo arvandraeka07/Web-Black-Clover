@@ -2,8 +2,38 @@ import { CHAPTER1, getSquad } from '../data';
 import { toRoman } from '../game/roman';
 import { useGame } from '../state/GameContext';
 import { Icon } from '../components/Icon';
+import { PixelSprite } from '../art/PixelSprite';
+import { CaptainPortrait } from '../components/PixelIcon';
+import { captainSlugFor, captainSprite } from '../art/assets';
 import { NpcPortrait } from '../components/NpcPortrait';
 import { SceneBackground } from '../components/SceneBackground';
+
+/** Potret kapten: lembar kapten kanon -> kapten original beranimasi -> potret NPC lama. */
+function CaptainAvatar({ name, squadId, size }: { name: string; squadId?: string; size: number }) {
+  const slug = captainSlugFor(name);
+  if (slug) {
+    return (
+      <span
+        className="grid shrink-0 place-items-center overflow-hidden rounded-xl border-2 border-gold/50 bg-gradient-to-b from-[#143a30] to-[#0a1a15]"
+        style={{ width: size + 16, height: size + 16 }}
+      >
+        <CaptainPortrait slug={slug} size={size} />
+      </span>
+    );
+  }
+  const sprite = squadId ? captainSprite(squadId, 'idle') : null;
+  if (sprite) {
+    return (
+      <span
+        className="grid shrink-0 place-items-center overflow-hidden rounded-xl border-2 border-gold/50 bg-gradient-to-b from-[#143a30] to-[#0a1a15]"
+        style={{ width: size + 16, height: size + 16 }}
+      >
+        <PixelSprite sprite={sprite} scale={1} loop playKey={`kapten-${squadId}`} label={`Kapten ${name}`} />
+      </span>
+    );
+  }
+  return <NpcPortrait name={name} size={size} accent="#f2c96b" className="shrink-0 rounded-xl" />;
+}
 
 /** Fase pasukan: adegan c1s5, ringkasan nilai ujian, tawaran pasukan, lalu bergabung. */
 export function SquadScreen() {
@@ -149,7 +179,7 @@ export function SquadScreen() {
                     }}
                   >
                     <span className="flex items-start gap-3">
-                      <NpcPortrait name={squad.captain} size={56} accent="#f2c96b" className="shrink-0 rounded-xl" />
+                      <CaptainAvatar name={squad.captain} squadId={squadId} size={56} />
                       <span className="min-w-0 flex-1">
                         <span className="flex flex-wrap items-center gap-2">
                           <span className="text-base font-bold text-silver group-hover:text-white">{squad.name}</span>
@@ -182,7 +212,7 @@ export function SquadScreen() {
           <p className="section-label">Kamu resmi bergabung</p>
           <h2 id="joined-title" className="mt-1 font-display text-3xl leading-tight text-gold text-shadow-gold sm:text-4xl">{chosenSquad.name}</h2>
           <div className="mt-3 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-            <NpcPortrait name={chosenSquad.captain} size={70} accent="#f2c96b" className="rounded-2xl" />
+            <CaptainAvatar name={chosenSquad.captain} squadId={chosenSquad.id} size={70} />
             <div className="max-w-md text-left">
               <p className="text-sm font-semibold text-silver">Kapten {chosenSquad.captain}</p>
               <p className="mt-0.5 text-xs leading-relaxed text-steel">{chosenSquad.description}</p>

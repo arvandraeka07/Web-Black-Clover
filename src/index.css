@@ -234,6 +234,19 @@
 .pixel-figure {
   image-rendering: pixelated;
 }
+/* Sprite sheet pixel-art (Tahap 10): frame berderet horizontal, diperbesar dengan skala bulat. */
+.pixel-sprite {
+  display: inline-block;
+  flex-shrink: 0;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+.pixel-icon-img {
+  display: inline-block;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+  object-fit: contain;
+}
 .bob {
   animation: bob 1.2s steps(2, end) infinite;
 }

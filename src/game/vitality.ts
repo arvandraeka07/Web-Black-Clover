@@ -143,3 +143,11 @@ export function monthlyRecovery(state: GameState): GameState {
   const gain = Math.round(state.character.stats.maxHp * MONTHLY_RECOVERY_RATIO);
   return restoreHp(state, gain);
 }
+
+/** Pemulihan alami tiap awal tahun (kalender tahunan, Tahap 9): 20% Max HP, tidak melewati plafon. */
+export const YEARLY_RECOVERY_RATIO = 0.2;
+
+export function yearlyRecovery(state: GameState): GameState {
+  const gain = Math.round(state.character.stats.maxHp * YEARLY_RECOVERY_RATIO);
+  return restoreHp(state, gain);
+}

@@ -28,11 +28,12 @@ import { earnedRankIndex, rankIndex, rankName } from './ranks';
 import { weightedIndex } from './rng';
 import { normalizeTimingMultiplier } from './timing';
 import { locationBonus } from './travel';
-import { drainVitality, monthlyRecovery } from './vitality';
-import { advanceWorld, contentRequirementMet, locationAllowed } from './world';
+import { drainVitality, yearlyRecovery } from './vitality';
+import { advanceWorldYear, contentRequirementMet, locationAllowed } from './world';
 import { advanceWorldBranches } from './worldEvents';
 
-export const AP_MAX = 3;
+/** AP per tahun (Tahap 9: kalender tahunan — satu giliran = satu tahun). */
+export const AP_MAX = 12;
 export const MONTHS_PER_YEAR = 12;
 export const RECENT_LIMIT = 6;
 export const HAPPINESS_START = 70;
@@ -89,8 +90,9 @@ export function createActionState(): ActionState {
   };
 }
 
+/** Label kalender tahunan: satu giliran = satu tahun (bulan tidak lagi ditampilkan). */
 export function calendarLabel(actions: ActionState): string {
-  return `Tahun ${actions.year} · Bulan ${actions.month}`;
+  return `Tahun ${actions.year}`;
 }
 
 /** Nama lokasi untuk pesan alasan, mis. "Menara Grimoire". */
@@ -113,7 +115,7 @@ export function activityLockReason(state: GameState, activityId: string): string
       ? 'Butuh pangkat yang lebih tinggi untuk aktivitas ini.'
       : 'Syarat khusus aktivitas ini belum terpenuhi.';
   }
-  if (state.actions.ap < 1) return 'AP bulan ini habis. Akhiri bulan untuk mengisi ulang.';
+  if (state.actions.ap < 1) return 'AP tahun ini habis. Akhiri tahun untuk mengisi ulang.';
   return null;
 }
 
@@ -233,41 +235,39 @@ export function pickMonthlyEvent(
 }
 
 /**
- * Akhiri bulan: AP penuh lagi, bulan +1; lewat bulan 12 → tahun +1 dan usia +1.
- * Di awal bulan baru, satu event kehidupan digulir secara deterministik (bila belum ada event tertunda).
+ * Akhiri tahun (Tahap 9 — kalender tahunan): satu giliran = satu tahun.
+ * AP penuh lagi, tahun +1, usia +1, bulan kembali ke 1. Semua peristiwa dunia bertanggal
+ * pada tahun yang baru selesai dicatat berurutan, peristiwa dunia bercabang yang jatuh tempo
+ * (tahun ini atau tahun sebelumnya yang terlewat) diproses, lalu satu peristiwa tahunan digulir.
+ * Usia tua menutup kehidupan. Pemulihan alami 20% Max HP per tahun.
  */
 export { OLD_AGE_LIMIT };
 
-export function endMonth(state: GameState): GameState {
+export function endYear(state: GameState): GameState {
   if (state.phase !== 'dashboard') return state;
-  const { year, month, apMax } = state.actions;
-  let next: GameState;
-  if (month < MONTHS_PER_YEAR) {
-    next = { ...state, actions: { ...state.actions, month: month + 1, ap: apMax, apPurchases: 0 } };
-  } else {
-    const nextYear = year + 1;
-    const age = state.character.age + 1;
-    next = {
-      ...state,
-      character: { ...state.character, age },
-      actions: { ...state.actions, year: nextYear, month: 1, ap: apMax, apPurchases: 0 },
-    };
-    next = appendJournal(next, {
-      yang: 'Tonggak',
-      judul: `Usia ${age} Tahun`,
-      teks: `${state.character.name} memasuki Tahun ${nextYear} dan genap berusia ${age} tahun.`,
-    });
-  }
-  // Timeline paralel: peristiwa dunia yang bertanggal bulan baru ini tercatat di Kronik Kerajaan.
-  next = advanceWorld(next);
-  // Tahap 7: peristiwa dunia bercabang (atau fallback-nya) yang jatuh tempo bulan ini.
-  next = advanceWorldBranches(next);
+  const completedYear = state.actions.year;
+  const nextYear = completedYear + 1;
+  const age = state.character.age + 1;
+  let next: GameState = {
+    ...state,
+    character: { ...state.character, age },
+    actions: { ...state.actions, year: nextYear, month: 1, ap: state.actions.apMax, apPurchases: 0 },
+  };
+  next = appendJournal(next, {
+    yang: 'Tonggak',
+    judul: `Usia ${age} Tahun`,
+    teks: `${state.character.name} memasuki Tahun ${nextYear} dan genap berusia ${age} tahun.`,
+  });
+  // Timeline paralel: seluruh peristiwa dunia bertanggal pada tahun yang baru selesai.
+  next = advanceWorldYear(next, completedYear);
+  // Tahap 7/9: peristiwa dunia bercabang (atau fallback-nya) yang jatuh tempo secara tahunan.
+  next = advanceWorldBranches(next, undefined, 'tahun');
   if (next.character.age >= OLD_AGE_LIMIT) {
     // Usia tua: kehidupan ditutup dan warisannya diteruskan.
     return retireLife(next, 'usia tua');
   }
-  // Vitalitas: tubuh pulih sedikit tiap awal bulan (tidak melewati plafon luka).
-  next = monthlyRecovery(next);
+  // Vitalitas: tubuh pulih 20% Max HP tiap awal tahun (tidak melewati plafon luka).
+  next = yearlyRecovery(next);
   if (!next.actions.pendingEventId) {
     const lastEventId = typeof next.flags.monthlyLastEventId === 'string' ? next.flags.monthlyLastEventId : null;
     const picked = pickMonthlyEvent(next.rngState, next.character.age, lastEventId, next);

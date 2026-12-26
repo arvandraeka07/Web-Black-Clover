@@ -102,7 +102,7 @@ export function LocalPanel({ onClose, inline = false, onNavigate }: LocalPanelPr
         </div>
         <div className="flex flex-wrap items-center gap-2 border-t border-parchdark/60 bg-night/60 px-3 py-2">
           <span className="chip">
-            <Icon name="clock" size={12} className="text-gold" /> Tahun {state.actions.year} · Bulan {state.actions.month}
+            <Icon name="clock" size={12} className="text-gold" /> Tahun {state.actions.year}
           </span>
           <span className="chip">
             <Icon name="bolt" size={12} className="text-gold" /> {state.actions.ap}/{state.actions.apMax} AP

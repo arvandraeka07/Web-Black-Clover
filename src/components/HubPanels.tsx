@@ -7,7 +7,9 @@ import type { GameState } from '../types/game';
 import { ActionsPanel } from './ActionsPanel';
 import { StatBar } from './Bars';
 import { CodexModal, type CodexTab } from './CodexModal';
-import { Icon, attributeIcon } from './Icon';
+import { Icon } from './Icon';
+import { AttributeIcon, CaptainPortrait } from './PixelIcon';
+import { captainSlugFor } from '../art/assets';
 import { Modal } from './Modal';
 import { PixelAvatar } from './PixelAvatar';
 import { RarityChip } from './RarityChip';
@@ -168,7 +170,7 @@ export function HubPanelModal({ panel, onClose, inline = false, onNavigate }: Hu
       <>
         <Modal inline={inline} title="Grimoire & Skills" subtitle={`${state.grimoire.name} · ${state.grimoire.leafCount} daun`} icon="bookOpen" onClose={onClose} size="lg">
           <div className="mb-3 flex flex-wrap items-center gap-1.5">
-            <span className="chip !border-gold/60 !bg-gold/10 !text-gold"><Icon name={attributeIcon(c.attribute)} size={12} /> {attr.name}</span>
+            <span className="chip !border-gold/60 !bg-gold/10 !text-gold"><AttributeIcon id={c.attribute} size={14} /> {attr.name}</span>
             <RarityChip rarity={attr.rarity} />
             {attr.canon && <span className="rounded-full border border-amethyst/60 bg-night/60 px-1.5 py-0 text-[9px] font-bold uppercase tracking-wider text-steel">Kanon</span>}
             <span className="chip">Tiga daun: 99% · Empat daun: 1% What If</span>
@@ -200,8 +202,17 @@ export function HubPanelModal({ panel, onClose, inline = false, onNavigate }: Hu
       <Modal inline={inline} title="Squad" subtitle="Pasukan Magic Knights" icon="flag" onClose={onClose} size="md">
         {squad ? (
           <div>
-            <h3 className="font-display text-3xl leading-none text-gold">{squad.name}</h3>
-            <p className="mt-1 text-sm font-semibold text-silver">Kapten {squad.captain}</p>
+            <div className="flex items-center gap-3">
+              {captainSlugFor(squad.captain) && (
+                <span className="grid h-[76px] w-[76px] shrink-0 place-items-center overflow-hidden rounded-xl border-2 border-gold/50 bg-gradient-to-b from-[#143a30] to-[#0a1a15]">
+                  <CaptainPortrait slug={captainSlugFor(squad.captain)} size={64} />
+                </span>
+              )}
+              <div className="min-w-0">
+                <h3 className="font-display text-3xl leading-none text-gold">{squad.name}</h3>
+                <p className="mt-1 text-sm font-semibold text-silver">Kapten {squad.captain}</p>
+              </div>
+            </div>
             <p className="mt-2 text-sm leading-relaxed text-silver/90">{squad.description}</p>
             <dl className="mt-3 space-y-1.5 text-xs">
               <div className="stat-tile"><dt className="text-steel">Gaya pasukan</dt><dd className="font-semibold text-silver">{squad.style}</dd></div>

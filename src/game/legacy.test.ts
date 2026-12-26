@@ -15,7 +15,7 @@ import {
   legacyRankBonus,
   retireLife,
 } from './legacy';
-import { endMonth } from './actions';
+import { endYear } from './actions';
 
 const INPUT: CharacterInput = {
   name: 'Arka',
@@ -122,29 +122,27 @@ describe('warisan lintas kehidupan', () => {
     expect(next.journal.length).toBe(state.journal.length + 1);
   });
 
-  it('endMonth menutup kehidupan secara otomatis pada usia tua', () => {
+  it('endYear menutup kehidupan secara otomatis pada usia tua', () => {
     const base = newState();
     const old: GameState = {
       ...base,
       phase: 'dashboard',
       character: { ...base.character, age: OLD_AGE_LIMIT },
-      actions: { ...base.actions, month: 12 },
     };
-    const next = endMonth(old);
+    const next = endYear(old);
     expect(next.phase).toBe('epilogue');
     expect(next.legacy.lives).toBe(1);
     expect(next.journal[next.journal.length - 1].teks).toContain('menutup usia');
   });
 
-  it('endMonth tetap berjalan normal sebelum usia tua', () => {
+  it('endYear tetap berjalan normal sebelum usia tua', () => {
     const base = newState();
     const state: GameState = {
       ...base,
       phase: 'dashboard',
       character: { ...base.character, age: OLD_AGE_LIMIT - 2 },
-      actions: { ...base.actions, month: 12 },
     };
-    const next = endMonth(state);
+    const next = endYear(state);
     expect(next.phase).toBe('dashboard');
     expect(next.character.age).toBe(OLD_AGE_LIMIT - 1);
   });

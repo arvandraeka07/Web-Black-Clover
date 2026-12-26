@@ -1,7 +1,7 @@
 import { TRAINING_OPTIONS, getChildhoodEvent, getTraining } from '../data';
 import { availableChoiceIndices, getChoice } from '../game/events';
 import { formatEffectSummary } from '../game/progression';
-import { CHILDHOOD_END_AGE, TRAINING_PICKS_PER_YEAR } from '../game/reducer';
+import { BABY_END_AGE, CHILDHOOD_END_AGE, TRAINING_PICKS_PER_YEAR } from '../game/reducer';
 import { toRoman } from '../game/roman';
 import { useGame } from '../state/GameContext';
 import { Icon, type IconName } from '../components/Icon';
@@ -25,7 +25,7 @@ const STEP_LABELS: { key: 'event' | 'consequence' | 'training' | 'year-end'; lab
   { key: 'year-end', label: 'Akhir Tahun' },
 ];
 
-/** Masa kecil usia 6–14: satu peristiwa dan dua latihan per tahun. */
+/** Masa bayi 0–5 (peristiwa bayi per tahun, tanpa latihan) lalu masa kecil 6–14 (peristiwa + dua latihan per tahun). */
 export function ChildhoodScreen() {
   const { state, dispatch, play } = useGame();
   if (!state || state.phase !== 'childhood') return null;
@@ -35,8 +35,10 @@ export function ChildhoodScreen() {
   const chosen = event ? getChoice(event, childhood.chosenIndex) : undefined;
   const result = event && chosen ? formatEffectSummary(chosen.efekStat) : [];
   const remaining = Math.max(0, TRAINING_PICKS_PER_YEAR - childhood.trainingPicks.length);
-
-  const stepIndex = STEP_LABELS.findIndex((s) => s.key === childhood.step);
+  // Tahap 9: masa bayi (usia 0–5) tanpa tahap latihan tahunan.
+  const isBaby = childhood.age <= BABY_END_AGE;
+  const steps = isBaby ? STEP_LABELS.filter((s) => s.key !== 'training') : STEP_LABELS;
+  const stepIndex = steps.findIndex((s) => s.key === childhood.step);
 
   return (
     <div className="relative">
@@ -51,11 +53,13 @@ export function ChildhoodScreen() {
             {toRoman(childhood.age)}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="section-label">Masa Kecil · Desa Hage</p>
-            <h1 className="font-display text-2xl leading-tight text-silver sm:text-3xl">Usia {childhood.age} Tahun</h1>
+            <p className="section-label">{isBaby ? 'Masa Bayi · Desa Hage' : 'Masa Kecil · Desa Hage'}</p>
+            <h1 className="font-display text-2xl leading-tight text-silver sm:text-3xl">
+              Usia {childhood.age} Tahun{childhood.age === 0 ? ' · Bayi' : ''}
+            </h1>
           </div>
           <ol className="flex w-full flex-wrap items-center gap-1.5 sm:w-auto" aria-label="Tahap tahun ini">
-            {STEP_LABELS.map((step, i) => (
+            {steps.map((step, i) => (
               <li
                 key={step.key}
                 aria-current={i === stepIndex ? 'step' : undefined}

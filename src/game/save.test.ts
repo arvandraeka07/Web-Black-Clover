@@ -71,7 +71,7 @@ describe('format simpan', () => {
     if (res.ok) {
       expect(res.migratedFrom).toBe(1);
       expect(res.state.version).toBe(SAVE_VERSION);
-      expect(res.state.actions).toMatchObject({ year: 1, month: 1, ap: 3, apMax: 3, recent: [], pendingEventId: null, clovers: 0 });
+      expect(res.state.actions).toMatchObject({ year: 1, month: 1, ap: 12, apMax: 12, recent: [], pendingEventId: null, clovers: 0 });
     }
   });
 
@@ -105,7 +105,7 @@ describe('format simpan', () => {
       expect(res.migratedFrom).toBe(1);
       expect(res.state.character.name).toBe('Aria');
       expect(res.state.character.age).toBe(15);
-      expect(res.state.actions.ap).toBe(3);
+      expect(res.state.actions.ap).toBe(12);
     }
   });
 
@@ -156,7 +156,7 @@ describe('format simpan', () => {
     if (res.ok) {
       expect(res.migratedFrom).toBe(8);
       expect(res.state.version).toBe(SAVE_VERSION);
-      expect(SAVE_VERSION).toBe(13);
+      expect(SAVE_VERSION).toBe(14);
       expect(res.state.world).toEqual({
         locationId: 'hage',
         visitedLocations: ['hage'],
@@ -552,7 +552,7 @@ describe('format simpan', () => {
       mutate((a) => { a.month = 13; }),
       mutate((a) => { a.ap = 'x'; }),
       mutate((a) => { a.recent = 'bukan array'; }),
-      mutate((a) => { a.ap = 9; }),
+      mutate((a) => { a.ap = 13; }),
       mutate((a) => { a.month = 0; }),
       (() => {
         const copy = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
@@ -683,7 +683,7 @@ describe('penyimpanan lokal & slot', () => {
     if (loaded.ok) expect(loaded.state).toEqual(state);
     const peek = peekAutosave(storage);
     expect(peek?.name).toBe('Arka');
-    expect(peek?.age).toBe(6);
+    expect(peek?.age).toBe(0);
     expect(peek?.phase).toBe('childhood');
     expect(peek?.savedAt).toBe('2026-01-03T00:00:00.000Z');
 

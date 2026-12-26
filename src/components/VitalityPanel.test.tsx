@@ -68,7 +68,7 @@ describe('VitalityPanel', () => {
   it('menampilkan peringatan pingsan saat HP 0', () => {
     stateRef.current = life({ hp: 0, wounds: 1, yul: 200 });
     render(<VitalityPanel />);
-    expect(screen.getByText(/Pingsan — sisa AP bulan ini hangus/)).toBeTruthy();
+    expect(screen.getByText(/Pingsan — sisa AP tahun ini hangus/)).toBeTruthy();
   });
 
   it('tombol Berobat terkunci dan menyebut alasan saat Yul kurang', () => {

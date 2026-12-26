@@ -78,19 +78,19 @@ describe('Data karakter kanon', () => {
     expect(mission?.syaratFlag).toBe('akses_latihan-asta');
   });
 
-  it('label jadwal dan lokasi terbaca', () => {
-    expect(canonScheduleLabel(getCanonCharacter('asta')!)).toBe('Bulan 1, 5, 9 · Desa Hage');
-    expect(canonScheduleLabel(getCanonCharacter('sister-lily')!)).toBe('Setiap bulan · Desa Hage');
+  it('label jadwal dan lokasi terbaca (kalender tahunan)', () => {
+    expect(canonScheduleLabel(getCanonCharacter('asta')!)).toBe('Setiap tahun · Desa Hage');
+    expect(canonScheduleLabel(getCanonCharacter('sister-lily')!)).toBe('Setiap tahun · Desa Hage');
   });
 });
 
 describe('Ketersediaan karakter kanon', () => {
-  it('Asta tersedia Bulan 1 di Hage; karakter lain mengikuti jadwal', () => {
+  it('semua karakter kanon tersedia di Hage sepanjang tahun; di luar Hage terkunci alasan lokasi', () => {
     const s = dashboard();
-    expect(canonLockReason(s, 'asta')).toBeNull();
-    expect(canonLockReason(s, 'sister-lily')).toBeNull();
-    expect(canonLockReason(s, 'noelle-silva')).toContain('Bulan');
-    expect(canonLockReason(s, 'magna-swing')).toContain('Bulan');
+    for (const def of CANON_CHARACTERS) expect(canonLockReason(s, def.id)).toBeNull();
+    const elsewhere: GameState = { ...s, world: { ...s.world, locationId: 'ibu-kota' } };
+    expect(canonLockReason(elsewhere, 'noelle-silva')).toContain('berada di');
+    expect(canonLockReason(elsewhere, 'magna-swing')).toContain('berada di');
   });
 
   it('menolak saat fase salah, karakter tak dikenal, lokasi beda, mati, atau AP habis', () => {
@@ -112,7 +112,7 @@ describe('Ketersediaan karakter kanon', () => {
     const s = dashboard();
     const met = resolveCanonChoice(s, 'asta', 'awal', 0);
     expect(met.actions.ap).toBe(s.actions.ap - CANON_AP_COST);
-    expect(canonLockReason(met, 'asta')).toContain('bulan ini');
+    expect(canonLockReason(met, 'asta')).toContain('tahun ini');
     expect(met.canonRelations.asta?.lastMonth).toBe(canonMonthIndex(s.actions));
     expect(resolveCanonChoice(met, 'asta', 'awal', 0)).toBe(met);
   });
@@ -157,9 +157,9 @@ describe('resolveCanonChoice: dialog bercabang', () => {
     expect(resolveCanonChoice(after, 'asta', 'latihan', 1)).toBe(after);
     // tanpa node akar lebih dulu, node lanjutan ditolak
     expect(resolveCanonChoice(s, 'asta', 'latihan', 0)).toBe(s);
-    // node lanjutan tidak bisa dipakai bulan berikutnya
-    const nextMonth: GameState = { ...after, actions: { ...after.actions, month: 2, ap: 3 } };
-    expect(resolveCanonChoice(nextMonth, 'asta', 'latihan', 0)).toBe(nextMonth);
+    // node lanjutan tidak bisa dipakai tahun berikutnya
+    const nextYear: GameState = { ...after, actions: { ...after.actions, year: after.actions.year + 1, ap: 12 } };
+    expect(resolveCanonChoice(nextYear, 'asta', 'latihan', 0)).toBe(nextYear);
     // node yang tidak pernah dicapai lewat next ditolak
     const noReach: GameState = {
       ...root,
@@ -200,7 +200,7 @@ describe('resolveCanonChoice: dialog bercabang', () => {
     const s = dashboard();
     const root = resolveCanonChoice(s, 'yuno', 'awal', 0);
     expect(root.canonRelations.yuno).toMatchObject({ affinity: -1, trust: 2 });
-    expect(canonLockReason(root, 'yuno')).toContain('bulan ini');
+    expect(canonLockReason(root, 'yuno')).toContain('tahun ini');
 
     const yuno = getCanonCharacter('yuno')!;
     const serius = yuno.dialog.find((n) => n.id === 'serius')!;
@@ -276,7 +276,7 @@ describe('Sikap, ringkasan efek, dan lanjutan dialog', () => {
     expect(lines.some((l) => l.startsWith('Dunia: hageLatihanBersama'))).toBe(true);
   });
 
-  it('dialog bisa dilanjutkan pada bulan yang sama tanpa AP', () => {
+  it('dialog bisa dilanjutkan pada tahun yang sama tanpa AP', () => {
     const s = dashboard();
     const root = resolveCanonChoice(s, 'asta', 'awal', 0);
     expect(canonDialogEntry(root, 'asta')).toEqual({ nodeId: 'latihan', resumed: true });
@@ -284,13 +284,13 @@ describe('Sikap, ringkasan efek, dan lanjutan dialog', () => {
     const done = resolveCanonChoice(root, 'asta', 'latihan', 1);
     expect(canonResumeNodeId(done, 'asta')).toBeNull();
     expect(canonDialogEntry(done, 'asta')).toBeNull();
-    // bulan berikutnya bisa ditemui lagi
-    const june: GameState = {
+    // tahun berikutnya bisa ditemui lagi
+    const nextYear: GameState = {
       ...done,
-      actions: { ...done.actions, month: 5, ap: 3 },
+      actions: { ...done.actions, year: done.actions.year + 1, ap: 12 },
     };
-    expect(canonLockReason(june, 'asta')).toBeNull();
-    expect(canonDialogEntry(june, 'asta')).toEqual({ nodeId: 'awal', resumed: false });
+    expect(canonLockReason(nextYear, 'asta')).toBeNull();
+    expect(canonDialogEntry(nextYear, 'asta')).toEqual({ nodeId: 'awal', resumed: false });
   });
 });
 

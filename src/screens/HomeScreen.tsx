@@ -102,7 +102,7 @@ export function HomeScreen({ onNewGame }: HomeScreenProps) {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] font-bold">Game Baru</span>
-                  <span className="block text-[11px] font-medium opacity-80">Buat karakter dan mulai dari usia 6 tahun</span>
+                  <span className="block text-[11px] font-medium opacity-80">Buat karakter dan mulai sejak bayi (usia 0)</span>
                 </span>
                 <Icon name="arrowRight" size={17} className="shrink-0 opacity-70" />
               </button>

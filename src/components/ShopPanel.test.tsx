@@ -99,9 +99,9 @@ describe('ShopPanel', () => {
   });
 
   it('AP penuh menonaktifkan pembelian AP Ekstra', () => {
-    stateRef.current = dashboard({ ap: 3, apMax: 3 });
+    stateRef.current = dashboard({ ap: 12, apMax: 12 });
     render(<ShopPanel onClose={() => {}} inline />);
-    const button = screen.getByTitle('AP bulan ini masih penuh.') as HTMLButtonElement;
+    const button = screen.getByTitle('AP tahun ini masih penuh.') as HTMLButtonElement;
     expect(button.disabled).toBe(true);
   });
 

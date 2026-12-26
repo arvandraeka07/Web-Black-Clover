@@ -9,7 +9,7 @@ export interface WorldFeedProps {
   onOpenJournal: () => void;
 }
 
-/** Kolom kanan "Kisah Anda" ala Kingdom Chronicles: aktivitas bulan ini dan catatan takdir terbaru. */
+/** Kolom kanan "Kisah Anda" ala Kingdom Chronicles: aktivitas tahun ini dan catatan takdir terbaru. */
 export function WorldFeed({ state, onOpenJournal }: WorldFeedProps) {
   const journal = [...state.journal].reverse().slice(0, 7);
   const recent = state.actions.recent.slice(0, 4);
@@ -19,15 +19,15 @@ export function WorldFeed({ state, onOpenJournal }: WorldFeedProps) {
         <Icon name="parchment" size={14} className="text-magenta" />
         <h2 className="font-display text-[14px] font-semibold leading-none text-silver">Kisah Anda</h2>
         <span className="ms-auto text-[10px] tabular-nums text-steel">
-          T{state.actions.year} · B{state.actions.month}
+          T{state.actions.year}
         </span>
       </div>
 
       <div className="mb-2.5">
-        <p className="mb-1 font-display text-[10px] uppercase tracking-[0.14em] text-magenta">Bulan Ini</p>
+        <p className="mb-1 font-display text-[10px] uppercase tracking-[0.14em] text-magenta">Tahun Ini</p>
         {recent.length === 0 ? (
           <p className="rounded-[3px] border border-dashed border-amethyst bg-night/60 px-2 py-1.5 text-[10px] leading-snug text-steel">
-            Belum ada aktivitas bulan ini. Buka Actions untuk mengisi hari-harimu.
+            Belum ada aktivitas tahun ini. Buka Actions untuk mengisi hari-harimu.
           </p>
         ) : (
           <ul className="space-y-1">

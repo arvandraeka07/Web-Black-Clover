@@ -75,7 +75,7 @@ export function TopBar({
 }: TopBarProps) {
   const { character } = state;
   const inLife = state.phase === 'dashboard';
-  const { year, month, ap, apMax } = state.actions;
+  const { year, ap, apMax } = state.actions;
   const name = character.name || 'Tanpa Nama';
   return (
     <header className="sticky top-0 z-30 border-b-2 border-magenta/70 bg-[#07100c]/95">
@@ -108,7 +108,7 @@ export function TopBar({
             >
               <Icon name="clock" size={12} className="shrink-0" />
               <span className="truncate tabular-nums">
-                Tahun {year} · Bulan {month}
+                Tahun {year}
               </span>
             </button>
           ) : (
@@ -136,7 +136,7 @@ export function TopBar({
               className={`pixel-pill px-2 py-1 text-[11px] md:hidden ${
                 ap > 0 ? 'border-magenta/80 bg-magenta/10 text-rose' : 'border-amethyst bg-abyss text-steel'
               }`}
-              title="Poin aksi bulan ini"
+              title="Poin aksi tahun ini"
             >
               <Icon name="bolt" size={12} />
               <span className="tabular-nums">

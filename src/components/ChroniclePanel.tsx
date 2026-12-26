@@ -67,7 +67,7 @@ export function ChroniclePanel({ onClose, inline = false }: ChroniclePanelProps)
 
       {entries.length === 0 ? (
         <p className="mt-3 rounded-[3px] border border-dashed border-amethyst/60 bg-night/50 px-3 py-2 text-sm leading-relaxed text-steel">
-          Belum ada catatan dunia untuk filter ini. Maju ke bulan berikutnya lewat Akhiri Bulan agar peristiwa bertanggal
+          Belum ada catatan dunia untuk filter ini. Maju ke tahun berikutnya lewat Akhiri Tahun agar peristiwa bertanggal
           mulai tercatat di Kronik Kerajaan.
         </p>
       ) : (

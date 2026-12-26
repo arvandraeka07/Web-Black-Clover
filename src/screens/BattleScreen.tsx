@@ -1,13 +1,32 @@
 import { useEffect, useState } from 'react';
-import { findSkillDef, getAttribute, getEnemy } from '../data';
+import { findSkillDef, getAttribute, getEnemy, getLocation } from '../data';
 import { critChancePercent } from '../game/combat';
 import { getEffectiveness } from '../game/elements';
 import { toRoman } from '../game/roman';
 import { useGame } from '../state/GameContext';
-import type { BattleAction, BattleLogEntry } from '../types/game';
+import type { BattleAction, BattleLogEntry, Side } from '../types/game';
 import { PixelPortrait } from '../art/PixelPortrait';
+import { PixelSprite } from '../art/PixelSprite';
+import {
+  backgroundAssetKey,
+  battleBackgroundKey,
+  bossSpriteSprite,
+  characterSpriteSprite,
+  effectElementFor,
+  effectSprite,
+  enemySpriteKey,
+  monsterSpriteSprite,
+  pixelAssetUrl,
+  playerSpriteKey,
+  weatherForBackground,
+  weatherSprite as weatherSpriteAsset,
+  type EffectType,
+  type MonsterAnim,
+  type SpriteAnim,
+} from '../art/assets';
 import { BattleField } from '../components/BattleField';
-import { Icon, attributeIcon } from '../components/Icon';
+import { Icon } from '../components/Icon';
+import { AttributeIcon, UiIcon } from '../components/PixelIcon';
 import { npcAppearance } from '../components/NpcPortrait';
 
 const EFF_TEXT: Record<string, string> = {
@@ -67,6 +86,7 @@ function MoveButton({
     gold: 'border-gold/70 bg-gold/10 hover:bg-gold/20 text-gold',
     blue: 'border-sky/70 bg-sky/10 hover:bg-sky/20 text-sky',
   };
+  const uiIcon = ({ swords: 'attack', sparkles: 'skill', shield: 'defend', bolt: 'ultimate' } as const)[icon];
   return (
     <button
       type="button"
@@ -75,7 +95,7 @@ function MoveButton({
       onClick={onClick}
     >
       <span className="grid h-7 w-7 shrink-0 place-items-center rounded-[2px] border border-current/40 bg-black/30">
-        <Icon name={icon} size={15} />
+        <UiIcon name={uiIcon} size={18} fallbackIcon={icon} />
       </span>
       <span className="min-w-0 leading-tight">
         <span className="block truncate font-display text-[13px] font-bold uppercase tracking-wide">{label}</span>
@@ -157,7 +177,7 @@ export function BattleScreen() {
       : battle.status === 'fled'
         ? 'Kamu memilih mundur dengan hormat. AP tetap terpakai, tetapi nyawamu utuh.'
         : safeMode
-          ? `Kamu dikalahkan ${enemy.name}, tetapi Mode Aman aktif: kamu hanya pingsan dan kehilangan sisa AP bulan ini.`
+          ? `Kamu dikalahkan ${enemy.name}, tetapi Mode Aman aktif: kamu hanya pingsan dan kehilangan sisa AP tahun ini.`
           : `Kamu dikalahkan ${enemy.name}. Nyawa ${player.name} berakhir di medan pertempuran — warisannya diteruskan ke generasi berikutnya.`
     : battle.status === 'won'
       ? 'Kael tidak mampu melanjutkan. Penonton bersorak, dan para kapten pasukan mencatat namamu.'
@@ -189,6 +209,62 @@ export function BattleScreen() {
   const playerAttr = getAttribute(player.attribute);
   const enemyLook = npcAppearance(enemy.name);
 
+  // Tahap 10: sprite pixel-art orisinal (fallback ke PixelPortrait lama bila gambar gagal dimuat).
+  const spriteAnim = (side: Side): SpriteAnim => {
+    if (battle.status === 'won') return side === 'player' ? 'idle' : 'ko';
+    if (battle.status === 'lost') return side === 'player' ? 'ko' : 'idle';
+    if (battle.status === 'fled') return side === 'player' ? 'run' : 'idle';
+    if (!lastEvent) return 'idle';
+    if (lastEvent.actor === side) {
+      if (lastEvent.kind === 'skill' || lastEvent.kind === 'ultimate') return 'cast';
+      if (lastEvent.kind === 'basic') return 'attack';
+      return 'idle';
+    }
+    if (lastEvent.target === side && (lastEvent.kind === 'basic' || lastEvent.kind === 'skill' || lastEvent.kind === 'ultimate')) {
+      return 'hurt';
+    }
+    return 'idle';
+  };
+  const playerAnim = spriteAnim('player');
+  const enemyAnim = spriteAnim('enemy');
+  const playerSprite = characterSpriteSprite(playerSpriteKey(state.character), playerAnim);
+  const enemySpriteRef = enemySpriteKey(battle.enemyDefId, enemy.name);
+  const enemyIsCharacter = enemySpriteRef.kind === 'character';
+  const monsterAnimFor = (a: SpriteAnim): MonsterAnim =>
+    a === 'hurt' || a === 'ko' ? 'hurt' : a === 'attack' || a === 'cast' ? 'attack' : 'idle';
+  const enemyCreatureAnim = monsterAnimFor(enemyAnim);
+  const enemySprite = enemyIsCharacter
+    ? characterSpriteSprite(enemySpriteRef.key, enemyAnim)
+    : enemySpriteRef.kind === 'boss'
+      ? bossSpriteSprite(enemySpriteRef.key, enemyCreatureAnim)
+      : monsterSpriteSprite(enemySpriteRef.key, enemyCreatureAnim);
+  const enemySpriteLoop = enemyIsCharacter ? enemyAnim === 'idle' : enemyCreatureAnim === 'idle';
+  const enemySpriteScale = enemySpriteRef.kind === 'boss' ? 1 : 2;
+  const locationDef = getLocation(state.world.locationId);
+  const battleBgName = battleBackgroundKey(battle.context, locationDef?.kingdom, state.world.locationId);
+  const battleBgKey = backgroundAssetKey(battleBgName);
+  const weatherKey = weatherForBackground(battleBgName);
+  const weatherFx = weatherKey ? weatherSpriteAsset(weatherKey) : null;
+  const playStamp = `${lastEvent?.id ?? 0}-${battle.status}-${battle.round}`;
+  const fx = (() => {
+    if (!lastEvent) return null;
+    const actorSide = lastEvent.actor;
+    if (!actorSide) return null;
+    const actorAttr = actorSide === 'player' ? player.attribute : enemy.attribute;
+    let type: EffectType | null = null;
+    let target: Side = actorSide === 'player' ? 'enemy' : 'player';
+    if (lastEvent.kind === 'basic') type = 'slash';
+    else if (lastEvent.kind === 'skill') type = 'projectile';
+    else if (lastEvent.kind === 'ultimate') type = 'impact';
+    else if (lastEvent.kind === 'defend') {
+      type = 'shield';
+      target = actorSide;
+    }
+    if (!type) return null;
+    const sprite = effectSprite(effectElementFor(actorAttr), type);
+    return sprite ? { sprite, target, id: `${lastEvent.id}-${type}` } : null;
+  })();
+
   return (
     <div className="space-y-3">
       {/* ===== Layar duel ala Pokémon ===== */}
@@ -196,6 +272,24 @@ export function BattleScreen() {
         <div className="relative h-[400px] sm:h-[460px]">
           <div className="absolute inset-0">
             <BattleField accent={enemyAccent} />
+            {battleBgKey && (
+              <img
+                src={pixelAssetUrl(battleBgKey)}
+                alt=""
+                aria-hidden="true"
+                draggable={false}
+                className="absolute inset-0 h-full w-full object-cover"
+                style={{ imageRendering: 'pixelated' }}
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                }}
+              />
+            )}
+            {battleBgKey && weatherFx && !settings.reduceAnimations && (
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center overflow-hidden">
+                <PixelSprite sprite={weatherFx} scale={2} loop playKey={`cuaca-${weatherKey}`} className="opacity-70" />
+              </div>
+            )}
           </div>
 
           {/* HUD atas: jenis duel, ronde, elemen, peluang kritis */}
@@ -212,7 +306,7 @@ export function BattleScreen() {
             <span
               className={`chip !bg-night/90 ${eff === 'strong' ? '!border-magenta/60 !text-rose' : eff === 'weak' ? '!border-blood/60 !text-rose' : ''}`}
             >
-              <Icon name={attributeIcon(player.attribute)} size={12} /> vs <Icon name={attributeIcon(enemy.attribute)} size={12} /> · {EFF_TEXT[eff]}
+              <AttributeIcon id={player.attribute} size={14} /> vs <AttributeIcon id={enemy.attribute} size={14} /> · {EFF_TEXT[eff]}
             </span>
             <span className="chip ms-auto hidden !bg-night/90 sm:inline-flex">
               <Icon name="target" size={12} /> Peluang kritis ±{critChancePercent(player.luck)}%
@@ -235,7 +329,7 @@ export function BattleScreen() {
               </div>
               <div className="mt-1.5 flex flex-wrap gap-1">
                 <span className="pixel-pill border-amethyst bg-night/80 text-steel">
-                  <Icon name={attributeIcon(enemy.attribute)} size={10} /> {enemyAttr.name}
+                  <AttributeIcon id={enemy.attribute} size={13} /> {enemyAttr.name}
                 </span>
                 {enemy.defending && (
                   <span className="pixel-pill border-sky/60 bg-sky/10 text-sky">
@@ -248,6 +342,23 @@ export function BattleScreen() {
             <div className={`relative mt-1 w-[112px] shrink-0 sm:w-[150px] ${shakeEnemy ? 'anim-shake' : ''}`}>
               {floatFor('enemy')}
               <PixelPortrait appearance={enemyLook} attribute={enemy.attribute} variant="portrait" label={`${enemy.name} di arena`} />
+              {enemySprite && (
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                  <PixelSprite
+                    sprite={enemySprite}
+                    scale={enemySpriteScale}
+                    flip
+                    loop={enemySpriteLoop}
+                    playKey={`${enemySprite.key}-${enemyAnim}-${playStamp}`}
+                    label={`Sprite ${enemy.name}`}
+                  />
+                </div>
+              )}
+              {fx && fx.target === 'enemy' && (
+                <div key={fx.id} className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+                  <PixelSprite sprite={fx.sprite} scale={2} loop={false} playKey={fx.id} />
+                </div>
+              )}
             </div>
           </div>
 
@@ -256,6 +367,22 @@ export function BattleScreen() {
             <div className={`relative w-[96px] shrink-0 sm:w-[128px] ${shakePlayer ? 'anim-shake' : ''}`}>
               {floatFor('player')}
               <PixelPortrait appearance={state.character.appearance} attribute={player.attribute} gender={state.character.gender} variant="full" label={`${player.name} di arena`} />
+              {playerSprite && (
+                <div className="pointer-events-none absolute inset-0 flex items-end justify-center pb-2">
+                  <PixelSprite
+                    sprite={playerSprite}
+                    scale={2}
+                    loop={playerAnim === 'idle'}
+                    playKey={`${playerSprite.key}-${playerAnim}-${playStamp}`}
+                    label={`Sprite ${player.name}`}
+                  />
+                </div>
+              )}
+              {fx && fx.target === 'player' && (
+                <div key={fx.id} className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
+                  <PixelSprite sprite={fx.sprite} scale={2} loop={false} playKey={fx.id} />
+                </div>
+              )}
             </div>
 
             <div className="w-[210px] rounded-[4px] border-2 border-magenta/70 bg-night/95 px-2.5 py-2 shadow-[0_3px_0_0_rgba(0,0,0,0.55)] sm:w-[266px]">
@@ -279,7 +406,7 @@ export function BattleScreen() {
               </div>
               <div className="mt-1 flex flex-wrap items-center gap-1">
                 <span className="pixel-pill border-amethyst bg-night/80 text-steel">
-                  <Icon name={attributeIcon(player.attribute)} size={10} /> {playerAttr.name}
+                  <AttributeIcon id={player.attribute} size={13} /> {playerAttr.name}
                 </span>
                 {player.defending && (
                   <span className="pixel-pill border-sky/60 bg-sky/10 text-sky">

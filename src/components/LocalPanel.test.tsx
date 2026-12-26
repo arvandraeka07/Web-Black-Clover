@@ -52,7 +52,7 @@ describe('LocalPanel', () => {
     expect(screen.getAllByText('Markas Black Bulls').length).toBeGreaterThan(0);
     expect(screen.getByText(/Kerajaan Clover · Common Realm/)).toBeTruthy();
     expect(screen.getByText(/Bangunan condong yang selalu berisik/)).toBeTruthy();
-    expect(screen.getByText(/3\/3 AP/)).toBeTruthy();
+    expect(screen.getByText(/12\/12 AP/)).toBeTruthy();
   });
 
   it('menampilkan misi lokal tempat ini dengan biaya AP', () => {

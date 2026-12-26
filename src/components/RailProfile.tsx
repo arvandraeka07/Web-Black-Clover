@@ -141,7 +141,7 @@ export interface RightRailProps {
   onOpenCodes: () => void;
 }
 
-/** Kolom kanan ala BitGrimoire: tombol Akhiri Bulan besar, pintasan, dan kartu karakter. */
+/** Kolom kanan ala BitGrimoire: tombol Akhiri Tahun besar, pintasan, dan kartu karakter. */
 export function RightRail({ state, onOpenActions, onOpenCharacter, onOpenSquad, onOpenCodes }: RightRailProps) {
   const { dispatch, play } = useGame();
   const [confirm, setConfirm] = useState(false);
@@ -156,7 +156,7 @@ export function RightRail({ state, onOpenActions, onOpenCharacter, onOpenSquad, 
       play('click');
       return;
     }
-    dispatch({ type: 'END_MONTH' });
+    dispatch({ type: 'END_YEAR' });
     play('victory');
     setConfirm(false);
   };
@@ -167,16 +167,16 @@ export function RightRail({ state, onOpenActions, onOpenCharacter, onOpenSquad, 
         type="button"
         onClick={onAdvance}
         disabled={!inLife}
-        title={inLife ? 'Majukan kalender ke bulan berikutnya (melewati Bulan 12 menaikkan usia)' : 'Tersedia di fase kehidupan'}
+        title={inLife ? 'Lompati satu tahun: usia +1, periode baru dimulai' : 'Tersedia di fase kehidupan'}
         className="w-full rounded-[3px] border-2 border-[#2a8f68] bg-magenta px-3 py-2.5 font-display text-[17px] font-bold uppercase tracking-wide text-ink transition-colors hover:bg-[#5fe3ad] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-40"
       >
         <Icon name="hourglass" size={15} className="me-2 inline" />
-        {confirm ? 'Klik Lagi — Akhiri Bulan' : 'Akhiri Bulan'}
+        {confirm ? 'Klik Lagi — Akhiri Tahun' : 'Akhiri Tahun'}
       </button>
       <p className="text-center text-[10px] leading-snug text-steel">
         {confirm
-          ? `Masih ada ${state.actions.ap} AP di Bulan ${state.actions.month}. Klik sekali lagi untuk yakin.`
-          : 'Rencanakan tindakan Anda dan maju saat Anda mau.'}
+          ? `Masih ada ${state.actions.ap} AP di Tahun ${state.actions.year}. Klik sekali lagi untuk yakin.`
+          : 'Rencanakan tindakan Anda di tahun ini dan maju saat Anda mau.'}
       </p>
       <div className="grid grid-cols-3 gap-1.5">
         <button

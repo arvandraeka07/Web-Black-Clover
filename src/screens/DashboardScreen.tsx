@@ -7,7 +7,8 @@ import { useGame } from '../state/GameContext';
 import type { StatKey } from '../types/game';
 import { StatBar } from '../components/Bars';
 import { CodexModal, type CodexTab } from '../components/CodexModal';
-import { Icon, attributeIcon, type IconName } from '../components/Icon';
+import { Icon, type IconName } from '../components/Icon';
+import { AttributeIcon } from '../components/PixelIcon';
 import { FantasyWorld } from '../art/FantasyWorld';
 import { PixelPortrait } from '../art/PixelPortrait';
 import { RarityChip } from '../components/RarityChip';
@@ -86,7 +87,7 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
             <p className="section-label">Dasbor Karakter · Kehidupan</p>
             <h1 className="font-display text-4xl leading-none text-gold text-shadow-gold sm:text-5xl">{c.name}</h1>
             <p className="mt-1.5 flex flex-wrap items-center gap-1.5">
-              <span className="chip"><Icon name={attributeIcon(c.attribute)} size={12} /> {attr.name}</span>
+              <span className="chip"><AttributeIcon id={c.attribute} size={14} /> {attr.name}</span>
               <RarityChip rarity={attr.rarity} />
               <span className="chip"><Icon name="star" size={12} className="text-gold" /> {c.rank}</span>
               <span className="chip"><Icon name="flag" size={12} className="text-gold" /> {squad?.name ?? 'Tanpa pasukan'}</span>
@@ -117,12 +118,12 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start">
         <div className="min-w-0 space-y-4">
-          {/* Aksi bulan ini */}
+          {/* Aksi tahun ini */}
           <section className="panel p-4" aria-labelledby="aksi-title">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <p className="section-label">Actions · Kalender Bulanan</p>
-                <h2 id="aksi-title" className="font-display text-2xl leading-tight text-gold">Aksi Bulan Ini</h2>
+                <p className="section-label">Actions · Kalender Tahunan</p>
+                <h2 id="aksi-title" className="font-display text-2xl leading-tight text-gold">Aksi Tahun Ini</h2>
                 <p className="mt-0.5 text-xs text-steel">
                   {calendarLabel(state.actions)} · Usia {c.age}
                 </p>
@@ -139,7 +140,7 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
               {state.actions.recent.length === 0 ? (
                 <p className="rounded-xl border border-dashed border-amethyst/50 bg-night/40 px-3 py-2 text-xs leading-relaxed text-steel sm:col-span-2">
-                  Belum ada aktivitas bulan ini. Ada {ACTIVITIES.length} aktivitas lintas Latihan, Pekerjaan, Istirahat, dan Belajar —
+                  Belum ada aktivitas tahun ini. Ada {ACTIVITIES.length} aktivitas lintas Latihan, Pekerjaan, Istirahat, dan Belajar —
                   hadiahnya tetap dan terlihat sebelum dipilih.
                 </p>
               ) : (
@@ -153,7 +154,7 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
                       <span className="min-w-0">
                         <span className="block truncate text-xs font-bold text-silver">{def?.name ?? entry.activityId}</span>
                         <span className="block text-[10px] text-steel">
-                          {def ? ACTIVITY_CATEGORY_LABELS[def.category] : 'Aktivitas'} · Bulan {entry.month} Tahun {entry.year}
+                          {def ? ACTIVITY_CATEGORY_LABELS[def.category] : 'Aktivitas'} · Tahun {entry.year}
                         </span>
                       </span>
                     </div>
@@ -219,7 +220,7 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="chip"><Icon name="clover" size={12} className="text-gold" /> {state.grimoire.leafCount} daun</span>
                 {state.grimoire.whatIf && <span className="chip !border-magenta/60 !bg-magenta/15 !text-rose">What If 1%</span>}
-                <span className="chip"><Icon name={attributeIcon(c.attribute)} size={12} /> {attr.name}</span>
+                <span className="chip"><AttributeIcon id={c.attribute} size={14} /> {attr.name}</span>
                 <RarityChip rarity={attr.rarity} />
                 <span className="chip">Kekuatan ×{attr.powerMultiplier.toFixed(2)}</span>
                 <button type="button" className="btn-soft !px-2.5 !py-1 !text-[11px]" onClick={() => setCodexTab('grimoire')}>

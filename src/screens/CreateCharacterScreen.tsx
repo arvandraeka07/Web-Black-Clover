@@ -16,7 +16,8 @@ import { buildInitialStats, validateCharacterInput } from '../game/progression';
 import { useGame } from '../state/GameContext';
 import type { Appearance, AttributeId, CharacterInput, Gender, NatureId, OriginId, Rarity } from '../types/game';
 import { CodexModal, type CodexTab } from '../components/CodexModal';
-import { Icon, attributeGradientStyle, attributeIcon } from '../components/Icon';
+import { Icon, attributeGradientStyle } from '../components/Icon';
+import { AttributeIcon } from '../components/PixelIcon';
 import { Logo } from '../components/Logo';
 import { PixelAvatar } from '../components/PixelAvatar';
 import { RarityChip } from '../components/RarityChip';
@@ -222,7 +223,7 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
               <h1 id="judul-buat" className="font-display text-3xl leading-none text-gold sm:text-4xl">Buat Karakter</h1>
-              <p className="mt-1.5 text-xs text-steel">Takdir dimulai di usia 6 tahun. Pilih nama, penampilan, dan jalan sihirmu.</p>
+              <p className="mt-1.5 text-xs text-steel">Takdir dimulai sejak bayi (usia 0). Pilih nama, penampilan, dan jalan sihirmu.</p>
             </div>
             <span className="chip !border-amethyst/50"><Icon name="sparkles" size={12} className="text-gold" /> Tahap 1</span>
           </div>
@@ -266,7 +267,7 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
                 {name.trim() || 'Tanpa Nama'}
               </h2>
               <div className="mt-2 flex flex-wrap justify-center gap-1.5">
-                <span className="chip !px-2 !py-0.5 !text-[10px]"><Icon name={attributeIcon(attribute)} size={11} /> {attr.name}</span>
+                <span className="chip !px-2 !py-0.5 !text-[10px]"><AttributeIcon id={attribute} size={14} /> {attr.name}</span>
                 <span className="chip !px-2 !py-0.5 !text-[10px]">{getOrigin(origin)?.name}</span>
                 <span className="chip !px-2 !py-0.5 !text-[10px]">{getNature(nature)?.name}</span>
               </div>
@@ -512,7 +513,7 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
                           className="grid h-9 w-9 shrink-0 place-items-center rounded-[6px] border border-white/10 text-white"
                           style={attributeGradientStyle(a.color)}
                         >
-                          <Icon name={attributeIcon(a.id)} size={17} />
+                          <AttributeIcon id={a.id} size={20} />
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="flex items-center gap-1.5">
@@ -541,7 +542,7 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
                     className="grid h-11 w-11 shrink-0 place-items-center rounded-[6px] border border-white/10 text-white"
                     style={attributeGradientStyle(attr.color)}
                   >
-                    <Icon name={attributeIcon(attr.id)} size={21} />
+                    <AttributeIcon id={attr.id} size={26} />
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">

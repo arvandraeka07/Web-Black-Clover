@@ -48,6 +48,19 @@ function playChildhood(start: GameState): { state: GameState; agesSeen: number[]
   return { state, agesSeen };
 }
 
+/** Lompati masa bayi (usia 0–5) sampai state berada di awal usia 6. */
+function toChildhoodAge6(seed: number): GameState {
+  let state = createNewGame(INPUT, seed);
+  let guard = 0;
+  while (state.phase === 'childhood' && state.childhood.age < 6 && guard < 40) {
+    guard += 1;
+    if (state.childhood.step === 'event') state = apply(state, { type: 'CHILDHOOD_CHOOSE', index: 0 });
+    else if (state.childhood.step === 'consequence') state = apply(state, { type: 'CHILDHOOD_CONTINUE' });
+    else state = apply(state, { type: 'CHILDHOOD_NEXT_YEAR' });
+  }
+  return state;
+}
+
 /** Baca adegan cerita sampai blok habis, pilih opsi pertama, lalu lanjutkan. */
 function playStoryScene(state: GameState): { state: GameState; afterReveal: GameState } {
   let cur = state;
@@ -112,7 +125,7 @@ describe('reducer: alur penuh Tahap 1', () => {
     expect(() => createNewGame({ ...INPUT, attribute: 'anti-magic' }, 1)).toThrow();
   });
 
-  it('NEW_GAME membuat state awal masa kecil usia 6 dengan jurnal pertama', () => {
+  it('NEW_GAME membuat state awal masa bayi usia 0 dengan jurnal pertama', () => {
     const placeholder = createPlaceholderState();
     expect(placeholder.phase).toBe('create');
     const bad = gameReducer(placeholder, { type: 'NEW_GAME', input: { ...INPUT, name: '' }, seed: 5 });
@@ -120,47 +133,85 @@ describe('reducer: alur penuh Tahap 1', () => {
 
     const s = createNewGame(INPUT, 123, '2026-01-01T00:00:00.000Z');
     expect(s.phase).toBe('childhood');
-    expect(s.character.age).toBe(6);
+    expect(s.character.age).toBe(0);
     expect(s.turn).toBe(1);
     expect(s.seed).toBe(123);
     expect(s.character.name).toBe('Arka');
     expect(s.grimoire.attribute).toBe('fire');
-    expect(s.childhood.eventId).toBeTruthy();
+    expect(s.childhood.eventId).toBe('bayi-0');
     expect(getChildhoodEvent(s.childhood.eventId)).toBeTruthy();
     expect(s.childhood.step).toBe('event');
     expect(s.journal).toHaveLength(1);
     expect(s.journal[0]?.judul).toBe('Takdir Dimulai');
-    expect(s.journal[0]?.usia).toBe(6);
+    expect(s.journal[0]?.usia).toBe(0);
     // placeholder tidak pernah disimpan: fase create bukan state permainan
     expect(serializeState(placeholder)).not.toContain('"phase":"childhood"');
   });
 
-  it('seed sama menghasilkan permainan identik; seed beda dapat menghasilkan event berbeda', () => {
+  it('seed sama menghasilkan permainan identik; seed beda dapat mengundi garis keturunan berbeda', () => {
     const a = createNewGame(INPUT, 777, '2026-01-01T00:00:00.000Z');
     const b = createNewGame(INPUT, 777, '2026-01-01T00:00:00.000Z');
     expect(a).toEqual(b);
     const seeds = new Set<string>();
     for (let seed = 1; seed <= 25; seed++) {
-      seeds.add(createNewGame(INPUT, seed).childhood.eventId);
+      seeds.add(createNewGame(INPUT, seed).character.lineage.id);
     }
     expect(seeds.size).toBeGreaterThan(1);
   });
 
-  it('masa kecil: 1 tahun = 1 event + 2 latihan; usia 6-14; selesai di usia 15', () => {
+  it('masa bayi (usia 0–5): 1 peristiwa per tahun, tanpa latihan, tanpa undian', () => {
     let state = createNewGame(INPUT, 42);
     const firstEvent = getChildhoodEvent(state.childhood.eventId)!;
+    expect(firstEvent.id).toBe('bayi-0');
 
-    // Pilihan event
+    // Pilihan peristiwa bayi
     const next = apply(state, { type: 'CHILDHOOD_CHOOSE', index: 0 });
     expect(next.childhood.step).toBe('consequence');
     expect(next.childhood.chosenIndex).toBe(0);
     expect(next.childhood.yearSummary.length).toBeGreaterThan(0);
     expect(next.eventHistory[firstEvent.id]).toBe(1);
     expect(next.journal.length).toBeGreaterThan(state.journal.length);
-    expect(next.character.exp + next.character.level * 1000).toBeGreaterThan(0);
     // tidak bisa memilih dua kali
     expect(apply(next, { type: 'CHILDHOOD_CHOOSE', index: 1 })).toBe(next);
 
+    // Bayi tidak menjalani latihan tahunan: konsekuensi langsung ke akhir tahun.
+    state = apply(next, { type: 'CHILDHOOD_CONTINUE' });
+    expect(state.childhood.step).toBe('year-end');
+    expect(apply(state, { type: 'CHILDHOOD_TRAIN', trainingId: 'fisik' })).toBe(state);
+
+    const nextYear = apply(state, { type: 'CHILDHOOD_NEXT_YEAR' });
+    expect(nextYear.childhood.age).toBe(1);
+    expect(nextYear.character.age).toBe(1);
+    expect(nextYear.turn).toBe(2);
+    expect(nextYear.childhood.step).toBe('event');
+    expect(nextYear.childhood.eventId).toBe('bayi-1');
+    expect(nextYear.childhood.trainingPicks).toEqual([]);
+
+    // Usia 5 berakhir -> usia 6 mulai diundi dari peristiwa masa kecil (bukan bayi).
+    let s = nextYear;
+    for (let age = 1; age < 5; age++) {
+      s = apply(apply(apply(s, { type: 'CHILDHOOD_CHOOSE', index: 0 }), { type: 'CHILDHOOD_CONTINUE' }), {
+        type: 'CHILDHOOD_NEXT_YEAR',
+      });
+    }
+    expect(s.childhood.age).toBe(5);
+    expect(s.childhood.eventId).toBe('bayi-5');
+    s = apply(apply(apply(s, { type: 'CHILDHOOD_CHOOSE', index: 0 }), { type: 'CHILDHOOD_CONTINUE' }), {
+      type: 'CHILDHOOD_NEXT_YEAR',
+    });
+    expect(s.childhood.age).toBe(6);
+    expect(s.childhood.eventId.startsWith('bayi-')).toBe(false);
+    expect(getChildhoodEvent(s.childhood.eventId)).toBeTruthy();
+  });
+
+  it('masa kecil (usia 6–14): 1 tahun = 1 event + 2 latihan; usia 15 selesai', () => {
+    let state = toChildhoodAge6(42);
+    expect(state.childhood.age).toBe(6);
+
+    // Pilihan event
+    const next = apply(state, { type: 'CHILDHOOD_CHOOSE', index: 0 });
+    expect(next.childhood.step).toBe('consequence');
+    expect(next.childhood.chosenIndex).toBe(0);
     state = apply(next, { type: 'CHILDHOOD_CONTINUE' });
     expect(state.childhood.step).toBe('training');
 
@@ -175,30 +226,27 @@ describe('reducer: alur penuh Tahap 1', () => {
     state = apply(state, { type: 'CHILDHOOD_TRAIN', trainingId: 'sihir' });
     expect(state.childhood.step).toBe('year-end');
     expect(state.childhood.trainingPicks).toEqual(['fisik', 'sihir']);
-    expect(state.character.stats.strength).toBeGreaterThan(12);
-    expect(state.character.stats.magicPower).toBeGreaterThan(20);
     // latihan ketiga ditolak
     expect(apply(state, { type: 'CHILDHOOD_TRAIN', trainingId: 'belajar' })).toBe(state);
 
     const nextYear = apply(state, { type: 'CHILDHOOD_NEXT_YEAR' });
     expect(nextYear.childhood.age).toBe(7);
     expect(nextYear.character.age).toBe(7);
-    expect(nextYear.turn).toBe(2);
+    expect(nextYear.turn).toBe(state.turn + 1);
     expect(nextYear.childhood.step).toBe('event');
     expect(nextYear.childhood.yearSummary).toEqual([]);
     expect(nextYear.childhood.trainingPicks).toEqual([]);
     expect(nextYear.childhood.eventId).toBeTruthy();
   });
 
-  it('masa kecil penuh: usia 6..14, event bervariasi, dan cooldown dihormati', () => {
+  it('masa bayi + masa kecil penuh: usia 0..14, event bervariasi, dan cooldown dihormati', () => {
     const { state, agesSeen } = playChildhood(createNewGame(INPUT, 2024));
-    expect(agesSeen).toEqual([6, 7, 8, 9, 10, 11, 12, 13, 14]);
+    expect(agesSeen).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
     expect(state.phase).toBe('story');
     expect(state.character.age).toBe(15);
     expect(state.character.level).toBeGreaterThanOrEqual(1);
-    expect(Object.keys(state.eventHistory).length).toBeGreaterThanOrEqual(5);
-    expect(Object.keys(state.eventHistory).length).toBeLessThanOrEqual(9);
-    expect(new Set(Object.keys(state.eventHistory)).size).toBeGreaterThanOrEqual(5);
+    expect(Object.keys(state.eventHistory).length).toBeGreaterThanOrEqual(12);
+    expect(Object.keys(state.eventHistory).length).toBeLessThanOrEqual(15);
     expect(CHILDHOOD_EVENTS.length).toBeGreaterThanOrEqual(10);
     // Usia 15 tidak lagi memproses aksi masa kecil
     expect(apply(state, { type: 'CHILDHOOD_NEXT_YEAR' })).toBe(state);

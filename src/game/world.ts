@@ -97,34 +97,22 @@ export function clampStanding(value: number): number {
   return Math.max(FACTION_STANDING_MIN, Math.min(FACTION_STANDING_MAX, value));
 }
 
-/**
- * Evaluasi peristiwa dunia untuk tahun/bulan kalender saat ini.
- * Peristiwa yang sudah pernah terjadi tidak diulang; peristiwa yang syaratnya
- * belum terpenuhi dilewati tanpa efek.
- */
-export function advanceWorld(state: GameState, timeline: WorldEventDef[] = WORLD_TIMELINE): GameState {
-  const { year, month } = state.actions;
-  const world = state.world;
-  const due = timeline.filter(
-    (def) =>
-      def.year === year &&
-      def.month === month &&
-      !world.firedWorldEvents.includes(def.id) &&
-      worldEventEligible(def, state),
-  );
+/** Terapkan daftar peristiwa dunia yang jatuh tempo (urut) ke state, tanpa menduplikasi kronik. */
+function applyWorldEvents(state: GameState, due: WorldEventDef[], year: number): GameState {
   if (due.length === 0) return state;
-
+  const world = state.world;
   let chronicle = [...world.chronicle];
   let flags = { ...world.flags };
   let factionStandings = { ...world.factionStandings };
   const firedWorldEvents = [...world.firedWorldEvents];
 
   for (const def of due) {
+    if (firedWorldEvents.includes(def.id)) continue;
     const jenis: ChronicleKind = def.canon ? 'kanon' : 'terjadi';
     const entry: ChronicleEntry = {
       id: `world-${def.id}`,
       tahun: year,
-      bulan: month,
+      bulan: def.month,
       judul: def.judul,
       teks: def.ringkasan,
       jenis,
@@ -143,6 +131,50 @@ export function advanceWorld(state: GameState, timeline: WorldEventDef[] = WORLD
     ...state,
     world: { ...world, chronicle, flags, factionStandings, firedWorldEvents },
   };
+}
+
+/**
+ * Evaluasi peristiwa dunia untuk tahun/bulan kalender saat ini.
+ * Peristiwa yang sudah pernah terjadi tidak diulang; peristiwa yang syaratnya
+ * belum terpenuhi dilewati tanpa efek.
+ */
+export function advanceWorld(state: GameState, timeline: WorldEventDef[] = WORLD_TIMELINE): GameState {
+  const { year, month } = state.actions;
+  const world = state.world;
+  const due = timeline.filter(
+    (def) =>
+      def.year === year &&
+      def.month === month &&
+      !world.firedWorldEvents.includes(def.id) &&
+      worldEventEligible(def, state),
+  );
+  const sorted = [...due].sort((a, b) => a.month - b.month);
+  return applyWorldEvents(state, sorted, year);
+}
+
+/**
+ * Kalender tahunan (Tahap 9): seluruh peristiwa dunia bertanggal pada `year` yang
+ * belum terjadi dicatat berurutan menurut bulannya (waktu dalam satu tahun berjalan
+ * bersama sebagai satu giliran). Efek flag/pengaruh faksi ikut terakumulasi.
+ */
+export function advanceWorldYear(
+  state: GameState,
+  year: number,
+  timeline: WorldEventDef[] = WORLD_TIMELINE,
+): GameState {
+  let current = state;
+  const due = timeline
+    .filter(
+      (def) =>
+        def.year === year &&
+        !current.world.firedWorldEvents.includes(def.id) &&
+        worldEventEligible(def, current),
+    )
+    .sort((a, b) => a.month - b.month);
+  for (const def of due) {
+    current = applyWorldEvents(current, [def], year);
+  }
+  return current;
 }
 
 export type ChronicleFilter = 'semua' | ChronicleKind;

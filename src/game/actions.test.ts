@@ -9,7 +9,7 @@ import {
   createActionState,
   doActivity,
   doMission,
-  endMonth,
+  endYear,
   missionLockReason,
 } from './actions';
 import { rankName } from './ranks';
@@ -32,13 +32,13 @@ function dashboard(seed = 7): GameState {
   };
 }
 
-describe('Actions bulanan', () => {
-  it('state awal: Tahun 1 Bulan 1, AP penuh 3', () => {
+describe('Actions tahunan (Tahap 9)', () => {
+  it('state awal: Tahun 1, AP penuh 12 per tahun', () => {
     expect(createActionState()).toEqual({
       year: 1,
       month: 1,
-      ap: 3,
-      apMax: 3,
+      ap: 12,
+      apMax: 12,
       recent: [],
       happiness: HAPPINESS_START,
       pendingEventId: null,
@@ -57,8 +57,8 @@ describe('Actions bulanan', () => {
       apPurchases: 0,
       wounds: 0,
     });
-    expect(AP_MAX).toBe(3);
-    expect(calendarLabel(createActionState())).toBe('Tahun 1 · Bulan 1');
+    expect(AP_MAX).toBe(12);
+    expect(calendarLabel(createActionState())).toBe('Tahun 1');
   });
 
   it('doActivity mengurangi AP, menerapkan efek, mencatat jurnal & recent', () => {
@@ -68,7 +68,7 @@ describe('Actions bulanan', () => {
     const expBefore = s.character.exp;
     const journalBefore = s.journal.length;
     const next = doActivity(s, 'bantu-warga');
-    expect(next.actions.ap).toBe(2);
+    expect(next.actions.ap).toBe(11);
     expect(next.character.stats.yul).toBe(yulBefore + 5);
     expect(next.character.stats.reputation).toBe(repBefore + 2);
     expect(next.character.exp >= expBefore + 6 || next.character.level > s.character.level).toBe(true);
@@ -81,14 +81,13 @@ describe('Actions bulanan', () => {
   it('AP habis menolak aktivitas tanpa mengubah state', () => {
     const base = dashboard();
     // baca-buku hanya bisa di Menara Grimoire/Akademi (syarat lokasi tahap 8.3).
-    let s: GameState = { ...base, world: { ...base.world, locationId: 'akademi' } };
-    s = doActivity(s, 'baca-buku');
-    s = doActivity(s, 'baca-buku');
-    s = doActivity(s, 'baca-buku');
-    expect(s.actions.ap).toBe(0);
-    const blocked = doActivity(s, 'baca-buku');
-    expect(blocked).toBe(s);
-    expect(activityLockReason(s, 'baca-buku')).toContain('AP');
+    const atAkademi: GameState = { ...base, world: { ...base.world, locationId: 'akademi' } };
+    const s: GameState = { ...atAkademi, actions: { ...atAkademi.actions, ap: 1 } };
+    const spent = doActivity(s, 'baca-buku');
+    expect(spent.actions.ap).toBe(0);
+    const blocked = doActivity(spent, 'baca-buku');
+    expect(blocked).toBe(spent);
+    expect(activityLockReason(spent, 'baca-buku')).toContain('AP');
   });
 
   it('ditolak bila fase bukan dashboard atau id tidak dikenal', () => {
@@ -116,47 +115,40 @@ describe('Actions bulanan', () => {
     expect(next.character.stats.mana).toBe(next.character.stats.maxMana);
   });
 
-  it('endMonth dari Bulan 5 maju ke Bulan 6, usia tetap, AP penuh, dan memunculkan event bulanan', () => {
+  it('endYear: satu giliran = satu tahun — Tahun +1, usia +1, AP penuh, jurnal tonggak, event tahunan', () => {
     const s0 = dashboard();
-    const s = { ...s0, actions: { ...s0.actions, month: 5, ap: 0 } };
-    const next = endMonth(s);
-    expect(next.actions).toMatchObject({ year: s.actions.year, month: 6, ap: 3, apMax: s.actions.apMax });
-    expect(next.character.age).toBe(s.character.age);
+    const s = { ...s0, actions: { ...s0.actions, year: 1, ap: 2 } };
+    const next = endYear(s);
+    expect(next.actions).toMatchObject({ year: 2, month: 1, ap: s.actions.apMax, apMax: s.actions.apMax });
+    expect(next.character.age).toBe(s.character.age + 1);
+    expect(next.journal[next.journal.length - 1].judul).toContain('Usia');
     expect(typeof next.actions.pendingEventId).toBe('string');
   });
 
-  it('endMonth mencatat peristiwa dunia bertanggal pada bulan baru', () => {
-    const s = dashboard();
-    const next = endMonth(s);
-    expect(next.actions.month).toBe(2);
-    expect(next.world.chronicle).toHaveLength(1);
-    expect(next.world.chronicle[0]).toMatchObject({
-      tahun: 1,
-      bulan: 2,
-      jenis: 'kanon',
-      judul: 'Misi Pertama Asta dan Yuno',
-    });
+  it('endYear mencatat seluruh peristiwa dunia bertanggal pada tahun yang selesai, berurutan', () => {
+    const next = endYear(dashboard());
+    const year1 = next.world.chronicle.filter((e) => e.tahun === 1 && e.jenis !== 'alternatif');
+    expect(year1).toHaveLength(8);
+    expect(year1[0]).toMatchObject({ tahun: 1, bulan: 2, jenis: 'kanon', judul: 'Misi Pertama Asta dan Yuno' });
+    expect(year1.map((e) => e.bulan)).toEqual([2, 3, 4, 6, 8, 9, 10, 12]);
     expect(next.world.firedWorldEvents).toContain('misi-pertama-asta-yuno');
+    expect(next.world.flags.festivalPanenHage).toBe(true);
+    expect(next.world.factionStandings.clover).toBe(1);
+    // Peristiwa bercabang festival (pemicu flag) langsung menunggu pilihan setelah tahun 1 berakhir.
+    expect(next.actions.pendingWorldEventId).toBe('festival-panen-hage-pilihan');
   });
 
-  it('endMonth dari Bulan 12 naik ke Tahun 2 Bulan 1, usia +1, jurnal tonggak', () => {
-    const s0 = dashboard();
-    const s = { ...s0, actions: { ...s0.actions, year: 1, month: 12, ap: 1 } };
-    const next = endMonth(s);
-    expect(next.actions.year).toBe(2);
-    expect(next.actions.month).toBe(1);
-    expect(next.actions.ap).toBe(3);
-    expect(next.character.age).toBe(s.character.age + 1);
-    expect(next.journal[next.journal.length - 1].judul).toContain('Usia');
-  });
-
-  it('12 kali Akhiri Bulan dari awal menghasilkan Tahun 2 Bulan 1 dan usia +1', () => {
-    let s = dashboard();
-    const age0 = s.character.age;
-    for (let i = 0; i < 12; i++) s = endMonth(s);
-    expect(s.actions.year).toBe(2);
-    expect(s.actions.month).toBe(1);
-    expect(s.character.age).toBe(age0 + 1);
+  it('tahun ke-2 memicu peristiwa dunia tahun ke-2 saja, tanpa mengulang tahun sebelumnya', () => {
+    const y2 = endYear(endYear(dashboard()));
+    expect(y2.actions.year).toBe(3);
+    const year2 = y2.world.chronicle.filter((e) => e.tahun === 2);
+    expect(year2.map((e) => e.judul)).toEqual([
+      'Kebangkitan Kaum Elf',
+      'Gelombang Pengungsi di Perbatasan',
+      'Latihan di Kerajaan Heart',
+      'Operasi Penyelamatan Spade',
+    ]);
+    expect(y2.world.firedWorldEvents.filter((id) => id === 'misi-pertama-asta-yuno')).toHaveLength(1);
   });
 
   it('misi memberi Clover tetap plus bonus pertama sekali per kehidupan', () => {
@@ -215,20 +207,20 @@ describe('Actions bulanan', () => {
     expect(doMission(noAp, 'patroli-perbatasan')).toBe(noAp);
   });
 
-  it('endMonth mereset apPurchases', () => {
+  it('endYear mereset apPurchases', () => {
     const base = dashboard();
     const s: GameState = { ...base, actions: { ...base.actions, apPurchases: 3 } };
-    expect(endMonth(s).actions.apPurchases).toBe(0);
+    expect(endYear(s).actions.apPurchases).toBe(0);
   });
 
-  it('reducer DO_ACTIVITY & END_MONTH memanggil logika murni', () => {
+  it('reducer DO_ACTIVITY & END_YEAR memanggil logika murni', () => {
     const base = dashboard();
     const s: GameState = { ...base, world: { ...base.world, locationId: 'akademi' } };
     const a = gameReducer(s, { type: 'DO_ACTIVITY', activityId: 'latih-mantra' });
-    expect(a.actions.ap).toBe(2);
+    expect(a.actions.ap).toBe(11);
     expect(a.character.stats.magicPower).toBe(s.character.stats.magicPower + 1);
-    const b = gameReducer(a, { type: 'END_MONTH' });
-    expect(b.actions.month).toBe(2);
-    expect(b.actions.ap).toBe(3);
+    const b = gameReducer(a, { type: 'END_YEAR' });
+    expect(b.actions.year).toBe(2);
+    expect(b.actions.ap).toBe(12);
   });
 });
