@@ -86,5 +86,18 @@
     "clovers": 20,
     "firstClearBonus": 50,
     "effects": { "yul": 160, "reputation": 26, "exp": 180, "magicPower": 2, "strength": 2 }
+  },
+  {
+    "id": "latihan-bersama-asta",
+    "name": "Latihan Bersama Asta",
+    "description": "Undangan Asta: berlatih fisik dan mengolah mana di lapangan Desa Hage bersama Black Bulls.",
+    "icon": "bolt",
+    "apCost": 1,
+    "minRank": 0,
+    "clovers": 2,
+    "firstClearBonus": 4,
+    "effects": { "yul": 12, "reputation": 2, "exp": 24, "strength": 1 },
+    "syaratFlag": "akses_latihan-asta",
+    "syaratPesan": "Butuh undangan latihan dari Asta (temui Asta lalu pilih latihan fisik bersama)."
   }
 ]

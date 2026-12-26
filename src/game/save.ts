@@ -1,12 +1,13 @@
 import { ATTRIBUTES, FATE_CARDS, NATURES, ORIGINS } from '../data';
 import type { GameState, Phase, SaveEnvelope } from '../types/game';
 import { createActionState } from './actions';
+import { CANON_AFFINITY_MAX, CANON_AFFINITY_MIN, emptyCanonRelations } from './canon';
 import { emptyLegacy } from './legacy';
 import { STAT_KEYS } from './progression';
 import { emptyWorldState } from './world';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 9;
+export const SAVE_VERSION = 10;
 
 const VALID_PHASES: Phase[] = [
   'create',
@@ -169,6 +170,37 @@ function validateWorld(w: unknown): string | null {
   return null;
 }
 
+function isValidStringList(v: unknown): v is string[] {
+  return Array.isArray(v) && v.every((item) => typeof item === 'string');
+}
+
+// v10: relasi pemain dengan karakter kanon Black Clover.
+function validateCanonRelations(c: unknown): string | null {
+  if (!isRecord(c)) return 'Data relasi karakter kanon tidak valid.';
+  for (const value of Object.values(c)) {
+    if (!isRecord(value)) return 'Relasi karakter kanon rusak.';
+    for (const key of ['affinity', 'trust'] as const) {
+      const n = value[key];
+      if (!isNum(n) || n < CANON_AFFINITY_MIN || n > CANON_AFFINITY_MAX) {
+        return `Nilai ${key} relasi kanon tidak valid.`;
+      }
+    }
+    if (typeof value.met !== 'boolean' || typeof value.alive !== 'boolean') {
+      return 'Status relasi karakter kanon tidak valid.';
+    }
+    if (value.lastMonth !== undefined && (!isNum(value.lastMonth) || !Number.isInteger(value.lastMonth) || value.lastMonth < 1)) {
+      return 'Bulan terakhir relasi kanon tidak valid.';
+    }
+    if (value.answered !== undefined && !isValidStringList(value.answered)) {
+      return 'Riwayat pilihan relasi kanon tidak valid.';
+    }
+    if (value.reached !== undefined && !isValidStringList(value.reached)) {
+      return 'Node dialog relasi kanon tidak valid.';
+    }
+  }
+  return null;
+}
+
 /** Validasi bentuk GameState. Mengembalikan pesan error atau null bila valid. */
 export function validateGameState(input: unknown): string | null {
   if (!isRecord(input)) return 'State game tidak valid.';
@@ -209,6 +241,10 @@ export function validateGameState(input: unknown): string | null {
   const worldErr = validateWorld(s.world);
   if (worldErr) return worldErr;
 
+  // v10: relasi karakter kanon.
+  const canonErr = validateCanonRelations(s.canonRelations);
+  if (canonErr) return canonErr;
+
   const phase = s.phase;
   if (phase === 'exam') {
     if (!isRecord(s.exam)) return 'Data ujian tidak ditemukan.';
@@ -236,6 +272,7 @@ type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string }
  * - v6 → v7: penghitung pembelian AP Ekstra per bulan (harga bertingkat).
  * - v7 → v8: jumlah luka (vitalitas); simpan lama dianggap tanpa luka.
  * - v8 → v9: state dunia (lokasi awal, kronik kosong, flags, pengaruh faksi, peristiwa yang sudah terjadi).
+ * - v9 → v10: relasi karakter kanon (kosong untuk simpan lama).
  */
 function migrateState(state: unknown, fromVersion: number): MigrateResult {
   if (fromVersion === SAVE_VERSION) return { ok: true, state };
@@ -256,6 +293,8 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
   const wounds = isNum(actions.wounds) ? Math.max(0, Math.min(3, Math.round(actions.wounds))) : 0;
   // v9: dunia & kronik (simpan lama mendapat dunia default; dunia yang ada dibiarkan untuk divalidasi).
   const world = state.world === undefined ? emptyWorldState() : state.world;
+  // v10: relasi karakter kanon (simpan lama mendapat relasi kosong).
+  const canonRelations = state.canonRelations === undefined ? emptyCanonRelations() : state.canonRelations;
   return {
     ok: true,
     state: {
@@ -264,6 +303,7 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
       actions: { ...actions, clearedMissions, apPurchases, wounds },
       legacy,
       world,
+      canonRelations,
     },
   };
 }

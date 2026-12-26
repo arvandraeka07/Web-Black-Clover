@@ -2,10 +2,10 @@
 // Putaran Diberkati, atau stat permanen sekali-beli. Semua fungsi murni.
 
 import { SHOP_ITEMS, getShopItem } from '../data';
-import type { EffectMap, GameState, JournalEntry, ShopItemDef } from '../types/game';
+import type { ActionState, Character, EffectMap, GameState, JournalEntry, ShopItemDef } from '../types/game';
 import { applyEffects } from './events';
 import { applyStatEffects, formatEffectSummary } from './progression';
-import { vitalityCap, woundCount } from './vitality';
+import { WOUND_CAP_RATIOS, vitalityCap, woundCount } from './vitality';
 
 export { SHOP_ITEMS };
 
@@ -56,46 +56,61 @@ export function shopItemEffectLabel(item: ShopItemDef): string {
   }
 }
 
+/** Terapkan efek satu barang Toko Clover tanpa biaya Clover. Dipakai pembelian dan hadiah relasi. */
+export function applyShopItemEffect(
+  character: Character,
+  actions: ActionState,
+  item: ShopItemDef,
+): { character: Character; actions: ActionState } {
+  let nextCharacter = character;
+  const nextActions: ActionState = { ...actions };
+  switch (item.effect) {
+    case 'ap':
+      nextActions.ap = Math.min(nextActions.apMax, nextActions.ap + item.amount);
+      nextActions.apPurchases = (nextActions.apPurchases ?? 0) + 1;
+      break;
+    case 'spins':
+      nextActions.spins += item.amount;
+      break;
+    case 'blessedSpins':
+      nextActions.blessedSpins += item.amount;
+      break;
+    case 'stat':
+      if (item.stat) {
+        nextCharacter = {
+          ...nextCharacter,
+          stats: applyStatEffects(nextCharacter.stats, { [item.stat]: item.amount }),
+        };
+      }
+      break;
+    case 'exp': {
+      const applied = applyEffects(nextCharacter, { exp: item.amount });
+      nextCharacter = applied.levelResult.character;
+      break;
+    }
+    case 'heal': {
+      nextActions.wounds = Math.max(0, woundCount(actions) - item.amount);
+      const ratio = WOUND_CAP_RATIOS[woundCount(nextActions)] ?? 1;
+      const cap = Math.max(1, Math.round(nextCharacter.stats.maxHp * ratio));
+      nextCharacter = { ...nextCharacter, stats: { ...nextCharacter.stats, hp: cap } };
+      break;
+    }
+  }
+  return { character: nextCharacter, actions: nextActions };
+}
+
 /** Beli satu barang dari Toko Clover. Mengurangi Clover dan menerapkan efeknya. */
 export function buyItem(state: GameState, itemId: string): GameState {
   if (shopLockReason(state, itemId)) return state;
   const item = getShopItem(itemId)!;
   const cost = shopItemCost(state, item);
-  let character = state.character;
+  const applied = applyShopItemEffect(state.character, state.actions, item);
+  const character = applied.character;
   const actions = {
-    ...state.actions,
+    ...applied.actions,
     clovers: state.actions.clovers - cost,
     gear: item.once ? [...state.actions.gear, item.id] : state.actions.gear,
   };
-
-  switch (item.effect) {
-    case 'ap':
-      actions.ap = Math.min(actions.apMax, actions.ap + item.amount);
-      actions.apPurchases = (state.actions.apPurchases ?? 0) + 1;
-      break;
-    case 'spins':
-      actions.spins += item.amount;
-      break;
-    case 'blessedSpins':
-      actions.blessedSpins += item.amount;
-      break;
-    case 'stat':
-      if (item.stat) {
-        character = { ...character, stats: applyStatEffects(character.stats, { [item.stat]: item.amount }) };
-      }
-      break;
-    case 'exp': {
-      const applied = applyEffects(character, { exp: item.amount });
-      character = applied.levelResult.character;
-      break;
-    }
-    case 'heal': {
-      actions.wounds = Math.max(0, woundCount(state.actions) - item.amount);
-      const cap = vitalityCap({ ...state, actions });
-      character = { ...character, stats: { ...character.stats, hp: cap } };
-      break;
-    }
-  }
 
   const id = `j${state.journalCounter + 1}`;
   const entry: JournalEntry = {

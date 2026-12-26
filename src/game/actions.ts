@@ -250,6 +250,9 @@ export function missionLockReason(state: GameState, missionId: string): string |
   const def = getMission(missionId);
   if (!def) return 'Misi tidak dikenal.';
   if (!state.character.squad) return 'Bergabung dulu dengan pasukan Magic Knights.';
+  if (def.syaratFlag && !state.flags[def.syaratFlag]) {
+    return def.syaratPesan ?? 'Syarat khusus misi belum terpenuhi.';
+  }
   if (rankIndex(state.character.rank) < def.minRank) return `Butuh pangkat ${rankName(def.minRank)}.`;
   if (state.actions.ap < def.apCost) return `Butuh ${def.apCost} AP (sisa ${state.actions.ap}).`;
   return null;

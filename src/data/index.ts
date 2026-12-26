@@ -16,10 +16,12 @@ import codesJson from './codes.json';
 import fateCardsJson from './fateCards.json';
 import shopJson from './shop.json';
 import worldTimelineJson from './worldTimeline.json';
+import canonCharactersJson from './canonCharacters.json';
 import type {
   ActivityDef,
   AttributeDef,
   AttributeId,
+  CanonCharacterDef,
   ChapterDef,
   CodeDef,
   ElementChart,
@@ -58,6 +60,7 @@ export const CODES = codesJson as unknown as CodeDef[];
 export const FATE_CARDS = fateCardsJson as unknown as FateCategoryDef[];
 export const SHOP_ITEMS = shopJson as unknown as ShopItemDef[];
 export const WORLD_TIMELINE = worldTimelineJson as unknown as WorldEventDef[];
+export const CANON_CHARACTERS = canonCharactersJson as unknown as CanonCharacterDef[];
 
 /** Seluruh atribut grimoire yang dapat dipilih pemain (95 atribut: 35 referensi + 60 kanon; Anti-Sihir tidak termasuk). */
 export const SELECTABLE_ATTRIBUTES: AttributeId[] = ATTRIBUTES.map((a) => a.id);
@@ -171,6 +174,10 @@ export function getCode(input: string): CodeDef | undefined {
 
 export function getShopItem(id: string): ShopItemDef | undefined {
   return SHOP_ITEMS.find((i) => i.id === id);
+}
+
+export function getCanonCharacter(id: string): CanonCharacterDef | undefined {
+  return CANON_CHARACTERS.find((c) => c.id === id);
 }
 
 /** Cari definisi jurus (termasuk ultimate) berdasarkan id pada atribut tertentu. */

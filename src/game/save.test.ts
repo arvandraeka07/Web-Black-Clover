@@ -142,11 +142,12 @@ describe('format simpan', () => {
     }
   });
 
-  it('simpan v8 tanpa world dimigrasi ke v9 dengan dunia default', () => {
+  it('simpan v8 tanpa world dimigrasi ke versi terbaru dengan dunia dan relasi kanon default', () => {
     const base = newState();
     const v8 = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
     v8.version = 8;
     delete v8.world;
+    delete v8.canonRelations;
     const actions = v8.actions as Record<string, unknown>;
     actions.wounds = 2;
     actions.gear = ['ramuan-obat'];
@@ -155,7 +156,7 @@ describe('format simpan', () => {
     if (res.ok) {
       expect(res.migratedFrom).toBe(8);
       expect(res.state.version).toBe(SAVE_VERSION);
-      expect(SAVE_VERSION).toBe(9);
+      expect(SAVE_VERSION).toBe(10);
       expect(res.state.world).toEqual({
         locationId: 'hage',
         chronicle: [],
@@ -163,8 +164,94 @@ describe('format simpan', () => {
         factionStandings: {},
         firedWorldEvents: [],
       });
+      expect(res.state.canonRelations).toEqual({});
       expect(res.state.actions.wounds).toBe(2);
       expect(res.state.actions.gear).toEqual(['ramuan-obat']);
+    }
+  });
+
+  it('simpan v9 tanpa canonRelations dimigrasi ke v10 dengan relasi kosong', () => {
+    const base = newState();
+    const v9 = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
+    v9.version = 9;
+    delete v9.canonRelations;
+    const res = parseSave({ version: 9, savedAt: '2026-01-10T00:00:00.000Z', state: v9 });
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.migratedFrom).toBe(9);
+      expect(res.state.version).toBe(10);
+      expect(res.state.canonRelations).toEqual({});
+    }
+  });
+
+  it('simpan v9 dengan canonRelations valid dimuat apa adanya', () => {
+    const base = newState();
+    const canonRelations = {
+      asta: {
+        affinity: 12,
+        trust: 5,
+        met: true,
+        alive: true,
+        lastMonth: 2,
+        answered: ['awal'],
+        reached: ['awal', 'latihan'],
+      },
+    };
+    const res = parseSave({ version: 9, savedAt: 'x', state: { ...base, canonRelations } });
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.migratedFrom).toBe(9);
+      expect(res.state.canonRelations).toEqual(canonRelations);
+    }
+  });
+
+  it('data relasi kanon rusak ditolak saat validasi', () => {
+    const base = newState();
+    const mutate = (fn: (r: Record<string, unknown>) => void): unknown => {
+      const copy = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
+      copy.canonRelations = {
+        asta: { affinity: 12, trust: 5, met: true, alive: true, lastMonth: 2 },
+      };
+      fn((copy.canonRelations as Record<string, Record<string, unknown>>).asta!);
+      return { version: SAVE_VERSION, savedAt: 'x', state: copy };
+    };
+    const valid = {
+      ...base,
+      canonRelations: { asta: { affinity: 12, trust: 5, met: true, alive: true, lastMonth: 2 } },
+    };
+    expect(parseSave({ version: SAVE_VERSION, savedAt: 'x', state: valid }).ok).toBe(true);
+
+    const nonObjectRel: unknown = (() => {
+      const copy = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
+      copy.canonRelations = { asta: 'suka' };
+      return { version: SAVE_VERSION, savedAt: 'x', state: copy };
+    })();
+
+    const bad: unknown[] = [
+      (() => {
+        const copy = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
+        delete copy.canonRelations;
+        return { version: SAVE_VERSION, savedAt: 'x', state: copy };
+      })(),
+      { version: SAVE_VERSION, savedAt: 'x', state: { ...base, canonRelations: [] } },
+      { version: SAVE_VERSION, savedAt: 'x', state: { ...base, canonRelations: 'asta' } },
+      nonObjectRel,
+      mutate((r) => { r.affinity = 101; }),
+      mutate((r) => { r.affinity = -101; }),
+      mutate((r) => { r.affinity = 'tinggi'; }),
+      mutate((r) => { r.trust = 150; }),
+      mutate((r) => { r.trust = -150; }),
+      mutate((r) => { r.met = 'ya'; }),
+      mutate((r) => { r.alive = 1; }),
+      mutate((r) => { r.lastMonth = 0; }),
+      mutate((r) => { r.lastMonth = 1.5; }),
+      mutate((r) => { r.lastMonth = 'satu'; }),
+      mutate((r) => { r.answered = 'awal'; }),
+      mutate((r) => { r.answered = ['awal', 2]; }),
+      mutate((r) => { r.reached = {}; }),
+    ];
+    for (const c of bad) {
+      expect(parseSave(c).ok).toBe(false);
     }
   });
 

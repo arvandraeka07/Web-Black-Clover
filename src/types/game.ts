@@ -666,6 +666,10 @@ export interface MissionDef {
   clovers?: number;
   /** Bonus Clover sekali saja saat misi ini pertama kali diselesaikan per kehidupan. */
   firstClearBonus?: number;
+  /** Flag pemain yang wajib aktif sebelum misi ini tersedia (mis. undangan relasi). */
+  syaratFlag?: string;
+  /** Pesan syarat saat flag belum aktif. */
+  syaratPesan?: string;
 }
 
 /** Hadiah kode (mirip fitur Codes di BitGrimoire). */
@@ -806,6 +810,110 @@ export interface WorldEventDef {
   efek?: WorldEventEffect;
 }
 
+// ---------------------------------------------------------------------------
+// Karakter kanon & relasi (v10)
+// ---------------------------------------------------------------------------
+
+export type CanonCharacterSource = '[BC]' | '[REF]' | '[USULAN]';
+
+export interface CanonAvailability {
+  /** Bulan (1..12) saat karakter bisa ditemui; kosong = kapan saja. */
+  bulan?: number[];
+  /** Id lokasi dunia; kosong = di mana saja. */
+  lokasi?: string[];
+}
+
+export interface CanonRelationshipRules {
+  suka: string[];
+  tidakSuka: string[];
+}
+
+export interface CanonDialogRequirement {
+  minAffinity?: number;
+  minTrust?: number;
+  /** Flag pemain yang wajib aktif. */
+  flag?: string;
+  /** Teks syarat yang ditampilkan saat pilihan terkunci. */
+  label?: string;
+}
+
+/** Efek eksplisit sebuah pilihan dialog kanon. */
+export interface CanonChoiceEffects {
+  affinity?: number;
+  trust?: number;
+  reputation?: number;
+  /** Flag pemain yang diaktifkan (state.flags). */
+  flags?: string[];
+  /** Akses yang dibuka; disimpan sebagai flag `akses_<id>`. */
+  akses?: string[];
+  /** Id barang Toko Clover yang diberikan (diterapkan tanpa biaya Clover). */
+  item?: string;
+  /** Flag dunia yang diubah; bila ada, interaksi dicatat di Kronik sebagai alternatif. */
+  worldFlags?: Record<string, number | boolean>;
+  kronik?: { judul: string; teks: string };
+}
+
+export interface CanonDialogChoice {
+  teks: string;
+  balasan: string;
+  efek: CanonChoiceEffects;
+  /** Id node lanjutan setelah balasan ini; tanpa `next` percakapan selesai. */
+  next?: string;
+  syarat?: CanonDialogRequirement;
+}
+
+export interface CanonDialogNode {
+  id: string;
+  teks: string;
+  pilihan: CanonDialogChoice[];
+}
+
+export interface CanonAttitudeLines {
+  suka: string;
+  netral: string;
+  tidakSuka: string;
+}
+
+export interface CanonEventTrigger {
+  id: string;
+  deskripsi: string;
+  minAffinity?: number;
+  minTrust?: number;
+}
+
+export interface CanonCharacterDef {
+  id: string;
+  name: string;
+  squad: string;
+  profil: string;
+  personalityTags: string[];
+  goals: string[];
+  availability: CanonAvailability;
+  relationshipRules: CanonRelationshipRules;
+  dialog: CanonDialogNode[];
+  eventTriggers: CanonEventTrigger[];
+  /** Kalimat pembuka sesuai sikap karakter terhadap pemain. */
+  sikap?: CanonAttitudeLines;
+  sumber: CanonCharacterSource;
+  provisional?: true;
+}
+
+/** Relasi pemain dengan satu karakter kanon. */
+export interface CanonRelation {
+  affinity: number;
+  trust: number;
+  met: boolean;
+  alive: boolean;
+  /** Indeks bulan absolut interaksi terakhir: (tahun - 1) * 12 + bulan. */
+  lastMonth?: number;
+  /** Id node dialog yang sudah dijawab pada kunjungan bulan ini. */
+  answered?: string[];
+  /** Node dialog yang sudah dicapai pada kunjungan bulan ini. */
+  reached?: string[];
+}
+
+export type CanonAttitude = 'suka' | 'netral' | 'tidak-suka';
+
 export type Phase =
   | 'create'
   | 'childhood'
@@ -855,6 +963,8 @@ export interface GameState {
   legacy: LegacyState;
   /** Timeline dunia paralel dan Kronik Kerajaan (v9). */
   world: WorldState;
+  /** Relasi pemain dengan karakter kanon Black Clover (v10). */
+  canonRelations: Record<string, CanonRelation>;
 }
 
 export interface SaveEnvelope {

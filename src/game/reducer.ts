@@ -35,6 +35,7 @@ import {
 import { computeExamTotal, computeSquadOffers, makeDuelResult, resolveExamTest } from './exam';
 import { drainVitality, healAtClinic } from './vitality';
 import { emptyWorldState } from './world';
+import { emptyCanonRelations, resolveCanonChoice } from './canon';
 import {
   applyStatEffects,
   allocateAttrPoint,
@@ -73,7 +74,8 @@ export type GameAction =
   | { type: 'BUY_ITEM'; itemId: string }
   | { type: 'HEAL_CLINIC' }
   | { type: 'RETIRE_LIFE'; reason?: 'pensiun' | 'usia tua' }
-  | { type: 'INHERIT_LIFE' };
+  | { type: 'INHERIT_LIFE' }
+  | { type: 'CANON_RESPOND'; characterId: string; nodeId: string; choiceIndex: number };
 
 export const DUEL_ENEMY_ID = ENEMIES[0]?.id ?? 'kael';
 export const CHILDHOOD_START_AGE = 6;
@@ -148,6 +150,7 @@ export function createPlaceholderState(): GameState {
     actions: createActionState(),
     legacy: emptyLegacy(),
     world: emptyWorldState(),
+    canonRelations: emptyCanonRelations(),
   };
 }
 
@@ -232,6 +235,7 @@ export function createNewGame(
     actions: createActionState(),
     legacy,
     world: emptyWorldState(),
+    canonRelations: emptyCanonRelations(),
   };
   return addJournal(state, {
     yang: 'Awal',
@@ -628,6 +632,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return buyItem(state, action.itemId);
     case 'HEAL_CLINIC':
       return healAtClinic(state);
+    case 'CANON_RESPOND':
+      return resolveCanonChoice(state, action.characterId, action.nodeId, action.choiceIndex);
     default:
       return state;
   }
