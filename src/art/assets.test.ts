@@ -186,6 +186,9 @@ describe('aset pixel-art: manifest & pemetaan', () => {
     expect(captainSlugFor('Asta')).toBe('asta');
     expect(captainSlugFor('Gueldre Poizot')).toBeNull();
     expect(captainPortraitKey('yami')).toBe('captains/yami.png');
+    for (const slug of CAPTAIN_SLUGS) {
+      expect(hasPixelAsset(captainPortraitKey(slug)), slug).toBe(true);
+    }
   });
 
   it('kapten original beranimasi, bos, cuaca, senjata, bangunan & benda (paket 7–8)', () => {
@@ -248,7 +251,13 @@ describe('aset pixel-art: manifest & pemetaan', () => {
   });
 
   it('paket 9: latar lokasi, judul, grimoire jenis, perlengkapan 54 item, & warga lengkap', () => {
-    expect(Object.keys(PIXEL_MANIFEST)).toHaveLength(644);
+    expect(Object.keys(PIXEL_MANIFEST)).toHaveLength(655);
+    // 11 potret kapten kanon (captains/{slug}.png) ikut manifest → tampil di Galeri Aset.
+    for (const slug of CAPTAIN_SLUGS) {
+      const meta = PIXEL_MANIFEST[captainPortraitKey(slug)];
+      expect(meta, slug).toBeTruthy();
+      expect(meta!.h).toBe(144);
+    }
     const groups = assetGroups();
     const labels = groups.map((g) => g.label);
     expect(labels).toContain('Latar Lokasi');

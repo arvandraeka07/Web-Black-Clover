@@ -173,8 +173,9 @@
 
 ## Tahap 13 — Aset paket (9) jadi mekanik: status tempur, 3 bos, 54 perlengkapan, grimoire jenis, warga, latar lokasi (save v15)
 
-- **Aset paket `(9)`**: 655 PNG (±1,14 MB) diekstrak ke `public/pixel-assets/` → total **644 kunci manifest**
-  (`src/art/pixelAssetsManifest.json` = `docs/pixel-assets/manifest.json`): 14 latar `backgrounds/lokasi/{id}.png`,
+- **Aset paket `(9)`**: 655 PNG (±1,14 MB) diekstrak ke `public/pixel-assets/` → total **655 kunci manifest**
+  (`src/art/pixelAssetsManifest.json` = `docs/pixel-assets/manifest.json`, 1:1 dengan 655 PNG di disk setelah 11 potret
+  kapten kanon `captains/{slug}.png` ikut dimasukkan): 14 latar `backgrounds/lokasi/{id}.png`,
   18 ikon `perlengkapan/{zirah,sepatu,jimat}/{rarity}.png`, `ui/judul.png`; 36 `senjata/{jenis}/{rarity}.png`,
   `npc/{8 peran}/{potret,idle}.png`, `icons/status/*.png`, `grimoires/lainnya/*.png` sudah ada sebelumnya.
 - **5 status tempur nyata** (`src/game/combat.ts`): `beku`/`lumpuh` melewatkan giliran, `terikat` melarang kabur & −20%

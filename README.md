@@ -42,7 +42,7 @@ Seluruh 611 aset paket juga bisa dilihat di **Ensiklopedia → Galeri Aset**; be
 membebani `dist`. Layar & modal dimuat *lazy* (code-splitting); `dist` ± 2 MB, `public/pixel-assets` ± 1,1 MB.
 
 **Tahap 13 (status tempur, bos, perlengkapan, grimoire khusus, warga, latar lokasi — save v15):** paket aset `(9)` (14 latar
-lokasi, 18 ikon zirah/sepatu/jimat, `ui/judul.png`; total **644 kunci manifest**, 655 PNG) dijadikan mekanik: **5 status
+lokasi, 18 ikon zirah/sepatu/jimat, `ui/judul.png`; total **655 kunci manifest** = 655 PNG) dijadikan mekanik: **5 status
 tempur** (beku/lumpuh melewatkan giliran, terikat melarang kabur & −20% Defense, racun/terbakar/pendarahan DoT,
 serang-naik +15% Magic Power, tahan-naik +25% Defense) dengan chip ikon di layar pertarungan; **3 bos baru**
 (Golem Lumut, Raja Lendir, Serigala Bara) + 3 misi mematikan; **54 perlengkapan** (36 senjata + 18 zirah/sepatu/jimat)

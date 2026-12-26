@@ -31,6 +31,7 @@ Ukuran frame karakter, monster, dan efek 64x64. Selalu ambil ukuran dan jumlah f
 
 ## Kapten
 - `captains/kapten-01` sampai `kapten-09`: kapten original. Pasang satu per pasukan lewat tabel pemetaan di kode.
+- `captains/{asta,yuno,yami,nozel,charlotte,fuegoleon,william,dorothy,jack,rill,kaiser}.png`: 11 potret kapten kanon (ikut manifest → Galeri Aset).
 
 ## Bos, bangunan, benda
 - `bos/` 128x128, `bangunan/`, `benda/`. Pakai hanya di tempat yang sudah ada di game.
