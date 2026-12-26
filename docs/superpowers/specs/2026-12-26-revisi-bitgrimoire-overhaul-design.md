@@ -7,7 +7,9 @@ Tahap 9–10 (kalender tahunan, mulai bayi, save v14; aset pixel-art) selesai,
 Tahap 11–12 (paket aset lanjutan + Galeri Aset, optimasi bobot) selesai,
 Tahap 13 (status tempur, 3 bos, 54 perlengkapan, 5 jenis grimoire, 8 peran warga, 14 latar lokasi, save v15) selesai,
 Tahap 14 (semua aset cadangan dipakai: potret karakter, ikon UI, efek heal, 5 monster liar sebagai musuh & misi,
-banner kerajaan, latar hutan-malam, ensiklopedia grimoire lengkap; save tetap v15) selesai.
+banner kerajaan, latar hutan-malam, ensiklopedia grimoire lengkap; save tetap v15) selesai;
+Tahap 14b (perbaikan bug: nomor misi, lokasi TopBar, copy misi mematikan, misi lokal per daftar lokasi, arena duel
+360 px anti-tumpuk, perluasan ikon pixel UI; tes 385/29 berkas; save tetap v15) selesai.
 Sumber: `BitGrimoire_Web_v0.3_Design_and_OpenCode_Prompt.md` (isi: Pembaruan Rancangan v0.4) + keputusan pengguna di sesi ini.
 
 ## 1. Maksud dan alasan

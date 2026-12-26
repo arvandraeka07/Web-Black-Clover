@@ -77,7 +77,7 @@ export function finishLethalEncounter(
     return appendJournal(next, {
       yang: 'Misi',
       judul: `${missionName} — Pingsan`,
-      teks: `${state.character.name} dikalahkan ${battle.enemy.name} dalam ${missionName}. Mode Aman aktif: ia tidak mati, hanya pingsan dan kehilangan sisa AP bulan ini.`,
+      teks: `${state.character.name} dikalahkan ${battle.enemy.name} dalam ${missionName}. Mode Aman aktif: ia tidak mati, hanya pingsan dan kehilangan sisa AP tahun ini.`,
     });
   }
   return dieInBattle(base, missionName, battle.enemy.name);

@@ -246,3 +246,34 @@
 - `npm run build` exit 0
 - Preview `http://127.0.0.1:4188/` 200; aset `backgrounds/hutan-malam.png` 200 `image/png`.
 - Belum ada perubahan skema save (tetap v15); manifest tetap 655 kunci (tidak ada PNG baru).
+
+## Tahap 14b - Perbaikan bug & penyesuaian ikon/arena (save tetap v15)
+
+- **Nomor misi benar**: `missionNumber(id)` di `src/game/actions.ts` mengembalikan urutan misi di `MISSIONS`
+  (1..17), dipakai `ActionsPanel` menggantikan `minRank + 1` yang menampilkan nomor ganda/salah.
+- **Lokasi TopBar saat misi mematikan**: `currentLocation()` memakai nama lokasi dunia bila
+  `battle.context === 'lethal-encounter'`; duel ujian tetap "Arena Ujian".
+- **Copy misi mematikan netral**: `LocalPanel` tidak lagi menyebut "melawan iblis" untuk semua misi mematikan.
+- **Misi mematikan baru tampil di Local**: `localMissions(def)` menggabungkan `misiLokal` dengan misi yang
+  `lokasi`-nya memuat id lokasi tersebut (tanpa duplikat); 5 misi monster (Tahap 14) kini muncul di panel
+  "Misi di Tempat Ini" lokasi terkait, mis. Reruntuhan Sihir Kuno menampilkan Golem Batu & Arwah Kabut.
+- **Ikon tidak valid**: `arwah-kabut-reruntuhan` memakai ikon `cloud` (sebelumnya `mist` tidak terdaftar).
+- **Teks jurnal kalender tahunan**: `vitality.ts`/`lethal.ts` memakai "tahun ini", bukan "bulan ini".
+- **Arena duel responsif (anti-tumpuk 360 px)**: HUD, baris lawan, dan baris pemain keluar dari posisi `absolute`
+  menjadi alur flex kolom dengan spacer `flex-1`; kotak HP memakai `min-w-0 flex-1` (lawan `sm:max-w-[248px]`,
+  pemain `sm:max-w-[266px]`), sprite mengecil di mobile (`w-[92px]`/`w-[82px]`).
+- **Ikon pixel di UI**: HUD duel (quest/attack/defend/time), ikon jenis log (attack/skill/ultimate/defend),
+  kunci jurus, pip Mana TopBar, ikon statistik `StatsPanel` & `RailProfile` (hp/mana/skill/attack/defend),
+  jam & tombol aksi `LocalPanel`, serta ikon atribut `RailProfile` memakai aset pixel dengan fallback glyph.
+- **Tes regresi**: `actions.test.ts` (`missionNumber`), `travel.test.ts` (misi per lokasi + dedupe),
+  `LocalPanel.test.tsx` (misi mematikan baru + copy netral; mock `settings`), `TopBar.test.ts` (lokasi saat battle).
+
+### Verifikasi Tahap 14b
+
+- `npx tsc -b` exit 0
+- `npx vitest run --poolOptions.forks.maxForks=1 --poolOptions.forks.minForks=1` -> **385/385 hijau (29 berkas)**
+- `npm run build` exit 0
+- Preview `http://127.0.0.1:4188/` 200; Playwright 360 px: chip HUD berakhir y=126, kotak lawan mulai y=134,
+  kotak pemain y=366 (tidak tumpang tindih); `documentElement.scrollWidth` 350 < 360; 0 error konsol; 0 `<img>` rusak.
+- `ActionsPanel`: 17 misi bernomor unik 1..17; `LocalPanel` Reruntuhan Sihir Kuno menampilkan misi mematikan baru.
+- Save tetap v15; manifest tetap 655 kunci.

@@ -1,5 +1,21 @@
 import type { Stats } from '../types/game';
 import { Icon, type IconName } from './Icon';
+import { UiIcon } from './PixelIcon';
+
+/** Ikon statistik yang punya padanan pixel di `icons/ui/`; sisanya tetap ikon glyph. */
+const STAT_UI: Partial<Record<IconName, { name: 'hp' | 'mana' | 'skill' | 'attack' | 'defend'; fallback: IconName }>> = {
+  heart: { name: 'hp', fallback: 'heart' },
+  sparkles: { name: 'mana', fallback: 'sparkles' },
+  bolt: { name: 'skill', fallback: 'bolt' },
+  swords: { name: 'attack', fallback: 'swords' },
+  shield: { name: 'defend', fallback: 'shield' },
+};
+
+function StatGlyph({ icon, size }: { icon: IconName; size: number }) {
+  const ui = STAT_UI[icon];
+  if (ui) return <UiIcon name={ui.name} size={size} fallbackIcon={ui.fallback} />;
+  return <Icon name={icon} size={size} />;
+}
 
 interface StatItem {
   key: keyof Stats | 'hpMax' | 'manaMax';
@@ -35,7 +51,7 @@ export function StatsPanel({ stats, compact = false, className }: StatsPanelProp
       {items.map((item) => (
         <div key={item.label} className={`panel-soft flex items-center ${compact ? 'gap-1.5 px-2 py-1.5' : 'gap-2.5 px-3 py-2'}`}>
           <span className={`grid shrink-0 place-items-center rounded-lg border border-amethyst/50 bg-night/60 text-gold ${compact ? 'h-6 w-6' : 'h-8 w-8'}`}>
-            <Icon name={item.icon} size={compact ? 12 : 15} />
+            <StatGlyph icon={item.icon} size={compact ? 12 : 15} />
           </span>
           <div className="min-w-0">
             <dt className={`truncate font-bold uppercase tracking-wide text-steel ${compact ? 'text-[9px]' : 'text-[10px] tracking-wider'}`}>{item.label}</dt>

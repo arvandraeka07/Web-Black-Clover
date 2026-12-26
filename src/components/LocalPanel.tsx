@@ -17,7 +17,7 @@ import { describeWargaEffects, wargaForLocation, wargaLockReason, wargaMetThisYe
 import { useGame } from '../state/GameContext';
 import type { PanelKey } from './Sidebar';
 import { Icon, type IconName } from './Icon';
-import { NpcPortraitImage, PixelImage } from './PixelIcon';
+import { NpcPortraitImage, PixelImage, UiIcon } from './PixelIcon';
 import { PixelSprite } from '../art/PixelSprite';
 import { Modal } from './Modal';
 
@@ -127,7 +127,7 @@ export function LocalPanel({ onClose, inline = false, onNavigate }: LocalPanelPr
         </div>
         <div className="flex flex-wrap items-center gap-2 border-t border-parchdark/60 bg-night/60 px-3 py-2">
           <span className="chip">
-            <Icon name="clock" size={12} className="text-gold" /> Tahun {state.actions.year}
+            <UiIcon name="time" size={12} fallbackIcon="clock" className="text-gold" /> Tahun {state.actions.year}
           </span>
           <span className="chip">
             <Icon name="bolt" size={12} className="text-gold" /> {state.actions.ap}/{state.actions.apMax} AP
@@ -221,7 +221,11 @@ export function LocalPanel({ onClose, inline = false, onNavigate }: LocalPanelPr
               return (
                 <li key={mission.id} className="panel-soft flex flex-wrap items-start gap-2.5 px-3 py-2.5 sm:flex-nowrap">
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[6px] border border-amethyst/50 bg-night/60 text-gold">
-                    <Icon name={mission.icon as IconName} size={15} />
+                    {mission.icon === 'swords' ? (
+                      <UiIcon name="attack" size={15} fallbackIcon="swords" />
+                    ) : (
+                      <Icon name={mission.icon as IconName} size={15} />
+                    )}
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
@@ -241,7 +245,7 @@ export function LocalPanel({ onClose, inline = false, onNavigate }: LocalPanelPr
                     <p className="mt-0.5 text-[11px] leading-relaxed text-steel">{mission.description}</p>
                     {mission.lethal && (
                       <p className="mt-1 rounded-[3px] border border-blood/60 bg-blood/10 px-2 py-1 text-[10px] font-semibold leading-relaxed text-rose">
-                        Peringatan: pertarungan mematikan melawan iblis.{' '}
+                        Peringatan: pertarungan mematikan.{' '}
                         {settings.deathRisk === 'safe'
                           ? 'Mode Aman aktif — kalah hanya membuat pingsan.'
                           : 'Kalah berarti gugur (matikan di Pengaturan → Mode Aman untuk menonaktifkan permadeath).'}
@@ -271,7 +275,12 @@ export function LocalPanel({ onClose, inline = false, onNavigate }: LocalPanelPr
                       play('levelup');
                     }}
                   >
-                    <Icon name={mission.lethal ? 'skull' : 'swords'} size={13} /> {mission.lethal ? 'Masuk Pertarungan' : 'Jalankan'}
+                    {mission.lethal ? (
+                      <Icon name="skull" size={13} />
+                    ) : (
+                      <UiIcon name="attack" size={13} fallbackIcon="swords" />
+                    )}{' '}
+                    {mission.lethal ? 'Masuk Pertarungan' : 'Jalankan'}
                   </button>
                 </li>
               );

@@ -11,6 +11,7 @@ import {
   doMission,
   endYear,
   missionLockReason,
+  missionNumber,
 } from './actions';
 import { rankName } from './ranks';
 import { createNewGame, gameReducer } from './reducer';
@@ -207,6 +208,17 @@ describe('Actions tahunan (Tahap 9)', () => {
     const noAp: GameState = { ...withSquad, actions: { ...withSquad.actions, ap: 0 } };
     expect(missionLockReason(noAp, 'patroli-perbatasan')).toContain('AP');
     expect(doMission(noAp, 'patroli-perbatasan')).toBe(noAp);
+  });
+
+  it('nomor misi mengikuti urutan daftar, bukan peringkat minimum', () => {
+    expect(missionNumber(MISSIONS[0]!.id)).toBe(1);
+    expect(missionNumber(MISSIONS[MISSIONS.length - 1]!.id)).toBe(MISSIONS.length);
+    expect(missionNumber('misi-tidak-ada')).toBe(0);
+    const nomor = MISSIONS.map((m) => missionNumber(m.id));
+    expect(new Set(nomor).size).toBe(MISSIONS.length);
+    const seperingkat = MISSIONS.filter((m) => m.minRank === MISSIONS[0]!.minRank);
+    expect(seperingkat.length).toBeGreaterThan(1);
+    expect(new Set(seperingkat.map((m) => missionNumber(m.id))).size).toBe(seperingkat.length);
   });
 
   it('endYear mereset apPurchases', () => {

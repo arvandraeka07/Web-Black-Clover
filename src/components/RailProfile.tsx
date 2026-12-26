@@ -5,6 +5,22 @@ import { expToNext } from '../game/progression';
 import { useGame } from '../state/GameContext';
 import type { GameState, Stats } from '../types/game';
 import { Icon, type IconName } from './Icon';
+import { AttributeIcon, UiIcon } from './PixelIcon';
+
+/** Ikon statistik kartu karakter yang punya padanan pixel di `icons/ui/`. */
+const RAIL_UI: Partial<Record<IconName, { name: 'hp' | 'mana' | 'skill' | 'attack' | 'defend'; fallback: IconName }>> = {
+  heart: { name: 'hp', fallback: 'heart' },
+  sparkles: { name: 'mana', fallback: 'sparkles' },
+  bolt: { name: 'skill', fallback: 'bolt' },
+  swords: { name: 'attack', fallback: 'swords' },
+  shield: { name: 'defend', fallback: 'shield' },
+};
+
+function RailGlyph({ icon, size, className }: { icon: IconName; size: number; className?: string }) {
+  const ui = RAIL_UI[icon];
+  if (ui) return <UiIcon name={ui.name} size={size} fallbackIcon={ui.fallback} className={className} />;
+  return <Icon name={icon} size={size} className={className} />;
+}
 
 function ageStage(age: number): string {
   if (age < 6) return 'Balita';
@@ -32,7 +48,7 @@ function Meter({ label, icon, value, max, color }: { label: string; icon: IconNa
     <div>
       <div className="flex items-center justify-between text-[10px]">
         <span className="flex items-center gap-1 font-semibold text-silver">
-          <Icon name={icon} size={10} className={color} />
+          <RailGlyph icon={icon} size={10} className={color} />
           {label}
         </span>
         <span className="font-semibold tabular-nums" style={{ color }}>
@@ -90,7 +106,7 @@ export function PlayerCard({ state, onOpenCharacter }: PlayerCardProps) {
         <span className="font-display text-[30px] font-bold leading-none text-silver">{c.age}</span>
         <span className="pb-1 text-[10px] text-steel">tahun · {ageStage(c.age)}</span>
         <span className="ms-auto inline-flex items-center gap-1 rounded-[3px] border border-amethyst bg-night/70 px-1.5 py-1 text-[10px] font-semibold text-gold">
-          <Icon name={c.attribute === 'fire' ? 'flame' : 'sparkles'} size={11} />
+          <AttributeIcon id={c.attribute} size={11} />
           <span className="truncate">{attr.name}</span>
         </span>
       </div>
@@ -109,7 +125,7 @@ export function PlayerCard({ state, onOpenCharacter }: PlayerCardProps) {
             title={s.label}
             aria-label={`${s.label} ${c.stats[s.key]}`}
           >
-            <Icon name={s.icon} size={12} className={`shrink-0 ${s.color}`} />
+            <RailGlyph icon={s.icon} size={12} className={`shrink-0 ${s.color}`} />
             <span className="text-silver">{c.stats[s.key]}</span>
           </div>
         ))}

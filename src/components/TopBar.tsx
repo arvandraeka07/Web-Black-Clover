@@ -32,7 +32,7 @@ export function currentLocation(state: GameState): string {
     case 'exam':
       return 'Akademi Magic Knights';
     case 'battle':
-      return 'Arena Ujian';
+      return state.battle?.context === 'lethal-encounter' ? currentLocationDef(state).name : 'Arena Ujian';
     case 'squad':
       return 'Balkon Pasukan';
     case 'childhood':
@@ -52,7 +52,11 @@ function Pip({ icon, value, max, color }: { icon: 'bolt' | 'sparkles'; value: nu
   const pct = max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0;
   return (
     <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-silver">
-      <Icon name={icon} size={12} className="shrink-0 text-magenta" />
+      {icon === 'sparkles' ? (
+        <UiIcon name="mana" size={12} fallbackIcon="sparkles" className="shrink-0 text-magenta" />
+      ) : (
+        <Icon name={icon} size={12} className="shrink-0 text-magenta" />
+      )}
       <span className="h-[6px] w-14 overflow-hidden rounded-[1px] border border-amethyst bg-black/70 sm:w-20">
         <span className="block h-full" style={{ width: `${pct}%`, backgroundColor: color }} />
       </span>
@@ -114,7 +118,7 @@ export function TopBar({
             </button>
           ) : (
             <span className="pixel-pill min-w-0 border-gold/80 bg-gold/10 px-2 py-1 text-[11px] text-gold">
-              <Icon name="clock" size={12} className="shrink-0" />
+              <UiIcon name="time" size={12} fallbackIcon="clock" className="shrink-0" />
               <span className="truncate">
                 {name} · Usia {character.age}
               </span>

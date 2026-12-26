@@ -197,6 +197,18 @@ describe('isi lokasi', () => {
     expect(localActivities(undefined)).toEqual([]);
   });
 
+  it('misi mematikan baru tampil di lokasi yang tercantum pada daftar lokasinya', () => {
+    const reruntuhan = localMissions(getLocation('reruntuhan-kuno')!).map((m) => m.id);
+    expect(reruntuhan).toContain('golem-batu-reruntuhan');
+    expect(reruntuhan).toContain('arwah-kabut-reruntuhan');
+    expect(localMissions(getLocation('pelabuhan-raque')!).map((m) => m.id)).toContain('bandit-jalanan-pelabuhan');
+    expect(localMissions(getLocation('hutan-penyihir')!).map((m) => m.id)).toContain('serigala-abu-hutan');
+    for (const loc of WORLD_LOCATIONS) {
+      const ids = localMissions(loc).map((m) => m.id);
+      expect(new Set(ids).size, loc.id).toBe(ids.length);
+    }
+  });
+
   it('label bahaya tersedia untuk setiap tingkat', () => {
     expect(DANGER_LABELS.aman).toBe('Aman');
     expect(DANGER_LABELS.tinggi).toBe('Bahaya tinggi');

@@ -28,7 +28,7 @@ import {
   type SpriteAnim,
 } from '../art/assets';
 import { BattleField } from '../components/BattleField';
-import { Icon } from '../components/Icon';
+import { Icon, type IconName } from '../components/Icon';
 import { AttributeIcon, PixelImage, UiIcon } from '../components/PixelIcon';
 import { npcAppearance } from '../components/NpcPortrait';
 
@@ -38,7 +38,15 @@ const EFF_TEXT: Record<string, string> = {
   neutral: 'Netral ×1,0',
 };
 
-const KIND_ICON: Record<BattleLogEntry['kind'], 'swords' | 'sparkles' | 'bolt' | 'shield' | 'flag' | 'info' | 'star'> = {
+/** Jenis log yang punya padanan ikon pixel `icons/ui/`; sisanya tetap ikon glyph. */
+const KIND_UI: Partial<Record<BattleLogEntry['kind'], 'attack' | 'skill' | 'ultimate' | 'defend'>> = {
+  basic: 'attack',
+  skill: 'skill',
+  ultimate: 'ultimate',
+  defend: 'defend',
+};
+
+const KIND_ICON: Record<BattleLogEntry['kind'], IconName> = {
   basic: 'swords',
   skill: 'sparkles',
   ultimate: 'bolt',
@@ -333,7 +341,7 @@ export function BattleScreen() {
     <div className="space-y-3">
       {/* ===== Layar duel ala Pokémon ===== */}
       <section className="relative overflow-hidden rounded-[4px] border-2 border-magenta/70 bg-[#0b1a16]" aria-label={lethal ? 'Arena misi mematikan' : 'Arena duel ujian'}>
-        <div className="relative h-[400px] sm:h-[460px]">
+        <div className="relative flex min-h-[420px] flex-col sm:min-h-[460px]">
           <div className="absolute inset-0">
             <BattleField accent={enemyAccent} />
             {battleBgKey && (
@@ -356,17 +364,19 @@ export function BattleScreen() {
             )}
           </div>
 
-          {/* HUD atas: jenis duel, ronde, elemen, peluang kritis */}
-          <div className="absolute inset-x-0 top-0 z-10 flex flex-wrap items-center gap-1.5 p-2.5">
+          {/* HUD atas: ikut alur agar chip yang terbungkus tidak menutupi kartu lawan */}
+          <div className="relative z-10 flex flex-wrap items-center gap-1 p-2 sm:gap-1.5 sm:p-2.5">
             <span className={`chip !bg-night/90 ${lethal ? '!border-blood/70 !text-rose' : '!border-gold/60 !text-gold'}`}>
-              <Icon name={lethal ? 'skull' : 'swords'} size={12} /> {lethal ? 'Misi Mematikan' : 'Duel Ujian'}
+              <UiIcon name="quest" size={12} fallbackIcon={lethal ? 'skull' : 'swords'} /> {lethal ? 'Misi Mematikan' : 'Duel Ujian'}
             </span>
             {lethal && (
               <span className={`chip !bg-night/90 ${safeMode ? '!border-sky/60 !text-sky' : '!border-blood/70 !text-rose'}`}>
-                <Icon name={safeMode ? 'shield' : 'alert'} size={12} /> {safeMode ? 'Mode Aman' : 'Risiko Kematian'}
+                <UiIcon name={safeMode ? 'defend' : 'attack'} size={12} fallbackIcon={safeMode ? 'shield' : 'alert'} /> {safeMode ? 'Mode Aman' : 'Risiko Kematian'}
               </span>
             )}
-            <span className="chip !bg-night/90">Ronde {toRoman(battle.round)}</span>
+            <span className="chip !bg-night/90">
+              <UiIcon name="time" size={12} fallbackIcon="clock" /> Ronde {toRoman(battle.round)}
+            </span>
             <span
               className={`chip !bg-night/90 ${eff === 'strong' ? '!border-magenta/60 !text-rose' : eff === 'weak' ? '!border-blood/60 !text-rose' : ''}`}
             >
@@ -378,8 +388,8 @@ export function BattleScreen() {
           </div>
 
           {/* ===== Lawan: kotak HP kiri-atas, sprite kanan-atas ===== */}
-          <div className="absolute inset-x-0 top-[46px] flex items-start justify-between gap-2 px-3 sm:px-5">
-            <div className="w-[188px] rounded-[4px] border-2 border-gold/70 bg-night/95 px-2.5 py-2 shadow-[0_3px_0_0_rgba(0,0,0,0.55)] sm:w-[248px]">
+          <div className="relative z-10 flex items-start justify-between gap-2 px-2 sm:px-5">
+            <div className="min-w-0 flex-1 rounded-[4px] border-2 border-gold/70 bg-night/95 px-2.5 py-2 shadow-[0_3px_0_0_rgba(0,0,0,0.55)] sm:max-w-[248px]">
               <div className="flex items-baseline justify-between gap-2">
                 {enemyIsCharacter && (
                   <PixelImage
@@ -415,7 +425,7 @@ export function BattleScreen() {
               <StatusRow combatant={enemy} />
             </div>
 
-            <div className={`relative mt-1 w-[112px] shrink-0 sm:w-[150px] ${shakeEnemy ? 'anim-shake' : ''}`}>
+            <div className={`relative mt-0.5 w-[92px] shrink-0 sm:mt-1 sm:w-[150px] ${shakeEnemy ? 'anim-shake' : ''}`}>
               {floatFor('enemy')}
               <PixelPortrait appearance={enemyLook} attribute={enemy.attribute} variant="portrait" label={`${enemy.name} di arena`} />
               {enemySprite && (
@@ -438,9 +448,12 @@ export function BattleScreen() {
             </div>
           </div>
 
+          {/* Ruang kosong yang meregang agar lawan di atas dan pemain di bawah */}
+          <div className="min-h-3 flex-1" aria-hidden="true" />
+
           {/* ===== Pemain: sprite kiri-bawah, kotak HP kanan-bawah ===== */}
-          <div className="absolute inset-x-0 bottom-2.5 flex items-end justify-between gap-2 px-3 sm:px-5">
-            <div className={`relative w-[96px] shrink-0 sm:w-[128px] ${shakePlayer ? 'anim-shake' : ''}`}>
+          <div className="relative z-10 flex items-end justify-between gap-2 px-2 pb-2.5 sm:px-5 sm:pb-3">
+            <div className={`relative w-[82px] shrink-0 sm:w-[128px] ${shakePlayer ? 'anim-shake' : ''}`}>
               {floatFor('player')}
               <PixelPortrait appearance={state.character.appearance} attribute={player.attribute} gender={state.character.gender} variant="full" label={`${player.name} di arena`} />
               {playerSprite && (
@@ -461,7 +474,7 @@ export function BattleScreen() {
               )}
             </div>
 
-            <div className="w-[210px] rounded-[4px] border-2 border-magenta/70 bg-night/95 px-2.5 py-2 shadow-[0_3px_0_0_rgba(0,0,0,0.55)] sm:w-[266px]">
+            <div className="min-w-0 flex-1 rounded-[4px] border-2 border-magenta/70 bg-night/95 px-2.5 py-2 shadow-[0_3px_0_0_rgba(0,0,0,0.55)] sm:max-w-[266px]">
               <div className="flex items-baseline justify-between gap-2">
                 <span className="truncate font-display text-[15px] font-bold text-silver">{player.name}</span>
                 <span className="shrink-0 text-[10px] font-bold text-gold">Lv {player.level}</span>
@@ -567,7 +580,7 @@ export function BattleScreen() {
                       >
                         <span className="flex items-center justify-between gap-1">
                           <span className="truncate font-display text-[13px] font-bold uppercase tracking-wide text-silver">{skill.name}</span>
-                          {!enough && <Icon name="lock" size={12} className="shrink-0 text-rose" />}
+                          {!enough && <UiIcon name="lock" size={12} fallbackIcon="lock" className="shrink-0 text-rose" />}
                         </span>
                         <span className="mt-0.5 flex flex-wrap gap-1">
                           <span className="pixel-pill border-gold/60 bg-gold/10 text-gold">×{skill.power.toFixed(2)}</span>
@@ -647,7 +660,12 @@ export function BattleScreen() {
                 }`}
               >
                 <span className="me-1.5 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-steel">
-                  <Icon name={KIND_ICON[entry.kind]} size={11} /> R{entry.round}
+                  {KIND_UI[entry.kind] ? (
+                    <UiIcon name={KIND_UI[entry.kind]!} size={12} fallbackIcon={KIND_ICON[entry.kind]} />
+                  ) : (
+                    <Icon name={KIND_ICON[entry.kind]} size={11} />
+                  )}{' '}
+                  R{entry.round}
                 </span>
                 {entry.text}
                 {entry.damage !== undefined && (

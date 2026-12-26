@@ -91,7 +91,7 @@ export function settleFaint(state: GameState, sebab: string): GameState {
   return appendJournal(next, {
     yang: 'Vitalitas',
     judul: 'Pingsan',
-    teks: `${state.character.name} pingsan setelah ${sebab}. Sisa AP bulan ini hangus, tubuh pulih sampai ${pulih} HP, dan luka bertambah menjadi ${wounds}/${MAX_WOUNDS}.`,
+    teks: `${state.character.name} pingsan setelah ${sebab}. Sisa AP tahun ini hangus, tubuh pulih sampai ${pulih} HP, dan luka bertambah menjadi ${wounds}/${MAX_WOUNDS}.`,
   });
 }
 

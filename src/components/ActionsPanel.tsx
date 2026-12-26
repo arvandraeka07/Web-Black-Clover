@@ -7,6 +7,7 @@ import {
   calendarLabel,
   isLethalMission,
   missionLockReason,
+  missionNumber,
 } from '../game/actions';
 import { sifatRarityBonus, isNoManaSifat } from '../game/fate';
 import { formatEffectSummary } from '../game/progression';
@@ -135,7 +136,7 @@ function MissionCard({
         <span className="min-w-0 flex-1">
           <span className="block text-[13px] font-bold leading-tight text-silver">{def.name}</span>
           <span className="mt-0.5 block text-[9px] font-bold uppercase tracking-[0.12em] text-gold">
-            Syarat: {rankName(def.minRank)} · Misi #{def.minRank + 1}
+            Syarat: {rankName(def.minRank)} · Misi #{missionNumber(def.id)}
           </span>
         </span>
         <span className={`pixel-pill shrink-0 ${locked ? 'border-amethyst bg-night text-steel' : 'border-gold/70 bg-gold/10 text-gold'}`}>
@@ -179,7 +180,7 @@ function MissionCard({
   );
 }
 
-/** Panel Actions: kalender bulanan, 3 AP, 8 aktivitas deterministik, misi pasukan, dan tombol Akhiri Bulan. */
+/** Panel Actions: kalender tahunan, 12 AP, 8 aktivitas deterministik, misi pasukan, dan tombol Akhiri Tahun. */
 export function ActionsPanel() {
   const { state, dispatch, play, settings } = useGame();
   const [filter, setFilter] = useState<Filter>('semua');

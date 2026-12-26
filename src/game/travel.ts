@@ -1,7 +1,7 @@
 // Peta dunia & perjalanan (Tahap 6): lokasi berjerat gerbang progres, biaya
 // perjalanan Yul (dan AP bila menyeberang kerajaan). Semua fungsi murni.
 
-import { WORLD_KINGDOMS, WORLD_LOCATIONS, getActivity, getKingdom, getLocation, getMission } from '../data';
+import { WORLD_KINGDOMS, WORLD_LOCATIONS, MISSIONS, getActivity, getKingdom, getLocation, getMission } from '../data';
 import { rankIndex, rankName } from './ranks';
 import type {
   ActivityDef,
@@ -164,10 +164,24 @@ export function travel(state: GameState, locationId: string): GameState {
   return next;
 }
 
-/** Misi yang hanya bisa diambil di lokasi ini (dari `misiLokal` pada data lokasi). */
+/**
+ * Misi yang bisa diambil di lokasi ini: misi khusus (`misiLokal`) lebih dulu,
+ * lalu misi pasukan lain yang daftar `lokasi`-nya memuat tempat ini.
+ */
 export function localMissions(def: WorldLocationDef | undefined): MissionDef[] {
-  if (!def?.misiLokal) return [];
-  return def.misiLokal.map((id) => getMission(id)).filter((m): m is MissionDef => Boolean(m));
+  if (!def) return [];
+  const out: MissionDef[] = [];
+  const seen = new Set<string>();
+  const add = (m: MissionDef | undefined) => {
+    if (!m || seen.has(m.id)) return;
+    seen.add(m.id);
+    out.push(m);
+  };
+  for (const id of def.misiLokal ?? []) add(getMission(id));
+  for (const m of MISSIONS) {
+    if (m.lokasi?.includes(def.id)) add(m);
+  }
+  return out;
 }
 
 /** Aktivitas yang hanya ada di lokasi ini. */

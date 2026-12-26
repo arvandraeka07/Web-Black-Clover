@@ -6,6 +6,7 @@ import {
   getLocation,
   getMission,
   getMonthlyEvent,
+  MISSIONS,
 } from '../data';
 import type {
   ActionState,
@@ -335,6 +336,12 @@ export function resolveMonthlyEvent(state: GameState, choiceIndex: number): Game
 // ---------------------------------------------------------------------------
 // Misi pasukan & pangkat (naik sampai Wizard King)
 // ---------------------------------------------------------------------------
+
+/** Nomor urut misi pada daftar Misi Pasukan (1..MISSIONS.length), bukan peringkat. */
+export function missionNumber(missionId: string): number {
+  const index = MISSIONS.findIndex((m) => m.id === missionId);
+  return index >= 0 ? index + 1 : 0;
+}
 
 /** Alasan misi belum bisa diambil, atau null bila boleh. */
 export function missionLockReason(state: GameState, missionId: string): string | null {

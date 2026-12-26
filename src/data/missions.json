@@ -323,7 +323,7 @@
     "id": "arwah-kabut-reruntuhan",
     "name": "Tenangkan Arwah Kabut",
     "description": "Misi mematikan: telusuri kabut tebal di reruntuhan dan tenangkan arwah penjaganya. Kalah bisa menamatkan kehidupanmu — kecuali Mode Aman di Pengaturan.",
-    "icon": "mist",
+    "icon": "cloud",
     "apCost": 2,
     "minRank": 2,
     "lokasi": [

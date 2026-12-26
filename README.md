@@ -61,6 +61,14 @@ Ensiklopedia) serta latar encounter mematikan di Hutan Penyihir (`hutan-malam.pn
 varian (sampul, terbuka, animasi buka, animasi melayang), 4 kerajaan × (6 tingkat + terbuka + buka + melayang), dan 6
 tingkat umum (tertutup/terbuka) — tampil di Ensiklopedia → Atribut Grimoire; layar Grimoire memakai varian khusus.
 
+**Tahap 14b (perbaikan bug & ikon/arena):** nomor misi di Actions kini urut 1..17 (bukan peringkat minimum);
+TopBar menampilkan lokasi dunia saat misi mematikan; copy peringatan misi mematikan dibuat netral; `localMissions`
+kini juga memuat misi yang daftar `lokasi`-nya mencakup tempat itu sehingga 5 misi monster baru muncul di panel
+Local; teks jurnal memakai "tahun ini". Arena duel dirombak agar HUD dan kotak HP tidak saling menimpa di layar
+360 px. Ikon pixel `icons/ui` dipakai lebih luas: HUD duel, log pertarungan, kunci jurus, pip Mana TopBar, statistik
+`StatsPanel`/`RailProfile`, serta jam & aksi `LocalPanel` (selalu dengan fallback glyph). Tes naik menjadi
+**385 tes, 29 berkas**.
+
 Konten pilihan karakter: **95 atribut grimoire** (35 dari daftar referensi + 60 atribut kanon anime/manga), **27 sifat
 (Nature)**, dan **34 garis keturunan** (29 keluarga + 5 garis generik). Semua bisa dilihat di **Ensiklopedia Takdir**
 (peluang, kelangkaan, efek) dari layar pembuatan karakter, layar Grimoire, atau dasbor.
@@ -90,7 +98,7 @@ Perintah lain:
 | `npm run dev` | Server pengembangan dengan hot reload. |
 | `npm run build` | Cek tipe TypeScript (`tsc -b`) lalu build produksi ke `dist/`. |
 | `npm run preview` | Menyajikan hasil build `dist/` secara lokal. |
-| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (380 tes, 28 berkas). |
+| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (385 tes, 29 berkas). |
 | `npm run test:watch` | Tes Vitest mode watch. |
 | `node scripts/generate-content.mjs` | Membangkitkan ulang `src/data/attributes.json`, `elements.json`, `natures.json`, `lineages.json` dari tabel konten di skrip. |
 

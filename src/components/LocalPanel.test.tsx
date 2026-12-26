@@ -9,7 +9,7 @@ const play = vi.fn();
 const stateRef: { current: GameState } = { current: undefined as unknown as GameState };
 
 vi.mock('../state/GameContext', () => ({
-  useGame: () => ({ state: stateRef.current, dispatch, play }),
+  useGame: () => ({ state: stateRef.current, dispatch, play, settings: { deathRisk: 'permadeath' } }),
 }));
 
 import { LocalPanel } from './LocalPanel';
@@ -68,6 +68,16 @@ describe('LocalPanel', () => {
     const btn = screen.getByTitle(/Perjalanan ke Desa Hage/);
     fireEvent.click(btn);
     expect(dispatch).toHaveBeenCalledWith({ type: 'TRAVEL', locationId: 'hage' });
+  });
+
+  it('misi mematikan baru muncul di lokasi terkait dengan copy netral', () => {
+    const base = dashboard();
+    stateRef.current = { ...base, world: { ...base.world, locationId: 'reruntuhan-kuno' } };
+    render(<LocalPanel onClose={() => {}} inline />);
+    expect(screen.getAllByText('Tenangkan Arwah Kabut').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Bangunkan Golem Batu').length).toBeGreaterThan(0);
+    expect(screen.queryByText(/melawan iblis/)).toBeNull();
+    expect(screen.getAllByText(/pertarungan mematikan/).length).toBeGreaterThan(0);
   });
 
   it('tombol Buka Peta Dunia memanggil onNavigate dengan kingdom', () => {
