@@ -311,7 +311,31 @@ describe('Tahap 13 — status tempur', () => {
     expect(statusForAttribute('lightning')).toBe('lumpuh');
     expect(statusForAttribute('poison')).toBe('racun');
     expect(statusForAttribute('vine')).toBe('terikat');
+    expect(statusForAttribute('blood')).toBe('pendarahan');
+    expect(statusForAttribute('slash')).toBe('pendarahan');
+    expect(statusForAttribute('sword')).toBe('pendarahan');
+    expect(statusForAttribute('steel')).toBe('pendarahan');
     expect(statusForAttribute('wind')).toBeNull();
+  });
+
+  it('pendarahan: DoT 4% Max HP per giliran dan durasi turun', () => {
+    const bleeding = addStatus(unit({ hp: 200, maxHp: 200 }), 'pendarahan', 2);
+    const tick = tickTurnStatuses(bleeding);
+    const dmg = Math.round(200 * STATUS_DOT_RATIO.pendarahan!);
+    expect(dmg).toBe(8);
+    expect(tick.dot).toEqual([{ id: 'pendarahan', damage: dmg }]);
+    expect(tick.combatant.hp).toBe(200 - dmg);
+    expect(tick.combatant.statuses).toEqual([{ id: 'pendarahan', turns: 1 }]);
+    expect(tick.stunned).toBeNull();
+  });
+
+  it('skill atribut Tebasan (slash) memberi Pendarahan ke musuh', () => {
+    const ch = testCharacter({ attribute: 'slash', level: 1 });
+    const player = makePlayerCombatant(ch, 'biasa');
+    const foe = unit({ id: 'enemy', name: 'Boneka', side: 'enemy', attribute: 'earth', speed: 1, hp: 500, maxHp: 500, magicPower: 1, defense: 1 });
+    const battle: BattleState = { ...makeBattle(), player, enemy: foe };
+    const res = performPlayerAction(battle, { type: 'skill', skillId: 'slash-1' }, 123);
+    expect(res.battle.log.some((l) => l.text.includes('terkena Pendarahan'))).toBe(true);
   });
 
   it('tickTurnStatuses: DoT memotong HP sesuai rasio, beku/lumpuh melewatkan giliran, durasi turun', () => {

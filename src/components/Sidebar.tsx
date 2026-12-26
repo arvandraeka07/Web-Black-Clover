@@ -98,7 +98,7 @@ export function Sidebar({ active, onSelect, className, onNavigate, brand = true 
             <Logo size={30} className="shrink-0 border border-magenta/70" />
             <div className="min-w-0 leading-none">
               <p className="truncate font-display text-[19px] font-bold tracking-wide text-silver">KITAB TAKDIRKU</p>
-              <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-magenta">Clover Kingdom · v0.1</p>
+              <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-magenta">Clover Kingdom · Kalender Tahunan</p>
             </div>
           </div>
           <div className="mt-2 flex gap-1" aria-hidden="true">
@@ -128,7 +128,7 @@ export function Sidebar({ active, onSelect, className, onNavigate, brand = true 
                         onNavigate?.();
                       }}
                       disabled={locked}
-                      title={locked ? `${item.label} tersedia pada tahap berikutnya` : item.label}
+                      title={locked ? `${item.label} belum tersedia` : item.label}
                     >
                       <Icon
                         name={item.icon}

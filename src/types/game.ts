@@ -5,7 +5,7 @@
 // ---------------------------------------------------------------------------
 
 /**
- * Atribut grimoire yang dapat diperoleh pemain Tahap 1, dikelompokkan menurut kelangkaan.
+ * Atribut grimoire yang dapat diperoleh pemain, dikelompokkan menurut kelangkaan.
  * Daftar ini mengikuti referensi koleksi grimoire di gambar (sifat, grimoire, garis keturunan).
  */
 export type AttributeId =
@@ -274,7 +274,7 @@ export interface LineageDef {
   weight: number;
   /** Tingkat kelangkaan garis keturunan. */
   rarity: Rarity;
-  /** Bila true, garis keturunan tersembunyi di Tahap 1 (baru terungkap di arc Elf). */
+  /** Bila true, garis keturunan tersembunyi (baru terungkap di arc Elf). */
   hidden?: boolean;
   effects: EffectMap;
 }

@@ -130,7 +130,7 @@ export function getHint(state: GameState): HintInfo {
     case 'dashboard':
       return {
         title: 'Dasbor Karakter',
-        text: 'Tahap 1 selesai! Kamu bisa membagikan poin atribut, membaca Jurnal Takdir, menyimpan ke 3 slot manual, atau mengekspor simpanan. Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" di dasbor — warisannya dibawa ke kehidupan berikutnya. Chapter 2–11 akan hadir di tahap berikutnya.',
+        text: 'Kamu bisa membagikan poin atribut, membaca Jurnal Takdir, menyimpan ke 3 slot manual, atau mengekspor simpanan. Buka Actions untuk merencanakan tahun ini, jalankan misi pasukan, atau tekan "Akhiri Tahun". Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" di dasbor — warisannya dibawa ke kehidupan berikutnya.',
       };
     case 'epilogue':
       return {

@@ -145,9 +145,15 @@ describe('aset pixel-art: manifest & pemetaan', () => {
     }
     expect(attributeIconKey('tidak-ada')).toBeNull();
     expect(itemIconKey('tidak-ada')).toBeNull();
-    for (const name of ['hp', 'mana', 'attack', 'defend', 'skill', 'ultimate', 'flee', 'quest', 'time', 'lock']) {
+    for (const name of [
+      'hp', 'mana', 'attack', 'defend', 'skill', 'ultimate', 'flee', 'quest', 'time', 'lock',
+      'alert', 'bolt', 'book-open', 'check', 'coin', 'compass', 'crown', 'flag', 'footprints', 'gift',
+      'heart', 'home', 'hourglass', 'info', 'menu', 'parchment', 'save', 'settings', 'smile', 'sparkles',
+      'star', 'target', 'user',
+    ]) {
       expect(uiIconKey(name)).toBe(`icons/ui/${name}.png`);
     }
+    expect(uiIconKey('tidak-ada')).toBeNull();
   });
 
   it('grimoire kelangkaan & kerajaan memakai slug huruf kecil', () => {
@@ -258,7 +264,7 @@ describe('aset pixel-art: manifest & pemetaan', () => {
   });
 
   it('paket 9: latar lokasi, judul, grimoire jenis, perlengkapan 54 item, & warga lengkap', () => {
-    expect(Object.keys(PIXEL_MANIFEST)).toHaveLength(655);
+    expect(Object.keys(PIXEL_MANIFEST)).toHaveLength(678);
     // 11 potret kapten kanon (captains/{slug}.png) ikut manifest → tampil di Galeri Aset.
     for (const slug of CAPTAIN_SLUGS) {
       const meta = PIXEL_MANIFEST[captainPortraitKey(slug)];

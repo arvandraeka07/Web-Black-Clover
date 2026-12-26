@@ -204,8 +204,7 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
               </div>
             ) : (
               <p className="mt-3 rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-xs text-steel">
-                Tidak ada poin atribut tersisa. Naikkan level lewat latihan/pertarungan di tahap berikutnya untuk
-                mendapatkan poin baru.
+                Tidak ada poin atribut tersisa. Naikkan level lewat latihan atau pertarungan untuk mendapatkan poin baru.
               </p>
             )}
           </section>
@@ -270,10 +269,10 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
           {/* Roadmap chapter */}
           <section className="panel p-4" aria-labelledby="roadmap-title">
             <p className="section-label">Peta Cerita</p>
-            <h2 id="roadmap-title" className="font-display text-2xl leading-tight text-gold">Chapter Berikutnya</h2>
+            <h2 id="roadmap-title" className="font-display text-2xl leading-tight text-gold">Peta Cerita</h2>
             <p className="mt-1 text-xs leading-relaxed text-steel">
-              Chapter 2–11 belum dapat dimainkan di Tahap 1. Kartu di bawah hanya gambaran isi yang disiapkan untuk tahap
-              pengembangan berikutnya.
+              Chapter 2–11 belum tersedia. Kartu di bawah adalah gambaran arc yang direncanakan untuk pembaruan
+              berikutnya.
             </p>
             <ol className="mt-3 sm:grid sm:grid-cols-2 sm:gap-2">
               <li className="rounded-xl border border-gold/50 bg-gold/10 px-3 py-2.5 sm:col-span-2">
@@ -284,7 +283,7 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
                       <span className="text-sm font-bold text-gold">Awal Takdir</span>
                       <span className="chip !border-[#7ff0bd]/50 !bg-[#7ff0bd]/10 !px-2 !py-0 !text-[10px] !text-[#c5f0dc]"><Icon name="check" size={10} /> Selesai</span>
                     </div>
-                    <p className="mt-0.5 text-[11px] leading-relaxed text-steel">Upacara grimoire dan ujian masuk Magic Knights — tamat di Tahap 1.</p>
+                    <p className="mt-0.5 text-[11px] leading-relaxed text-steel">Upacara grimoire dan ujian masuk Magic Knights — selesai.</p>
                   </div>
                 </div>
               </li>
@@ -295,7 +294,7 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span className="text-sm font-bold text-steel">{ch.title}</span>
-                        <span className="chip !px-2 !py-0 !text-[10px]"><Icon name="lock" size={10} /> Tahap berikutnya</span>
+                        <span className="chip !px-2 !py-0 !text-[10px]"><Icon name="lock" size={10} /> Belum tersedia</span>
                       </div>
                       <p className="mt-0.5 text-[11px] leading-relaxed text-steel/80">{ch.core}</p>
                     </div>
@@ -338,7 +337,7 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
             </dl>
             {lineageHidden && (
               <p className="mt-2 text-[11px] leading-relaxed text-steel">
-                Garis keturunanmu tersembunyi dan baru akan terungkap pada tahap cerita berikutnya.
+                Garis keturunanmu tersembunyi dan akan terungkap pada arc cerita lanjut.
               </p>
             )}
           </section>
@@ -358,8 +357,8 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
           <LegacyCard />
           <p className="rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-[11px] leading-relaxed text-steel">
             <Icon name="info" size={12} className="me-1 inline text-gold" />
-            Tahap 1 berakhir di sini. Chapter 2–11, Sandbox, Market, dan fitur bertanda kunci di sidebar akan hadir di
-            tahap pengembangan berikutnya.
+            Masih ada ruang untuk berkembang: Chapter 2–11, Sandbox, Career, Market, dan fitur bertanda kunci di sidebar
+            belum tersedia.
           </p>
         </aside>
       </div>

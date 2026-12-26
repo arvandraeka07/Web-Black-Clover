@@ -273,7 +273,7 @@ export function itemIconKey(itemId: string): string | null {
   return hasPixelAsset(key) ? key : null;
 }
 
-/** Ikon UI 24×24 (hp, mana, attack, defend, skill, ultimate, flee, quest, time, lock). */
+/** Ikon UI 24×24: 10 ikon tempur (hp..lock) + 23 ikon semantik (info, coin, star, dst.). */
 export function uiIconKey(name: string): string | null {
   const key = `icons/ui/${name}.png`;
   return hasPixelAsset(key) ? key : null;

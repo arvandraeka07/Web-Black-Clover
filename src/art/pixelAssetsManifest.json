@@ -994,6 +994,98 @@
     "w": 24,
     "h": 24
   },
+  "icons/ui/alert.png": {
+    "w": 24,
+    "h": 24
+  },
+  "icons/ui/bolt.png": {
+    "w": 24,
+    "h": 24
+  },
+  "icons/ui/book-open.png": {
+    "w": 24,
+    "h": 24
+  },
+  "icons/ui/check.png": {
+    "w": 24,
+    "h": 24
+  },
+  "icons/ui/coin.png": {
+    "w": 24,
+    "h": 24
+  },
+  "icons/ui/compass.png": {
+    "w": 24,
+    "h": 24
+  },
+  "icons/ui/crown.png": {
+    "w": 24,
+    "h": 24
+  },
+  "icons/ui/flag.png": {
+    "w": 24,
+    "h": 24
+  },
+  "icons/ui/footprints.png": {
+    "w": 24,
+    "h": 24
+  },
+  "icons/ui/gift.png": {
+    "w": 24,
+    "h": 24
+  },
+  "icons/ui/heart.png": {
+    "w": 24,
+    "h": 24
+  },
+  "icons/ui/home.png": {
+    "w": 24,
+    "h": 24
+  },
+  "icons/ui/hourglass.png": {
+    "w": 24,
+    "h": 24
+  },
+  "icons/ui/info.png": {
+    "w": 24,
+    "h": 24
+  },
+  "icons/ui/menu.png": {
+    "w": 24,
+    "h": 24
+  },
+  "icons/ui/parchment.png": {
+    "w": 24,
+    "h": 24
+  },
+  "icons/ui/save.png": {
+    "w": 24,
+    "h": 24
+  },
+  "icons/ui/settings.png": {
+    "w": 24,
+    "h": 24
+  },
+  "icons/ui/smile.png": {
+    "w": 24,
+    "h": 24
+  },
+  "icons/ui/sparkles.png": {
+    "w": 24,
+    "h": 24
+  },
+  "icons/ui/star.png": {
+    "w": 24,
+    "h": 24
+  },
+  "icons/ui/target.png": {
+    "w": 24,
+    "h": 24
+  },
+  "icons/ui/user.png": {
+    "w": 24,
+    "h": 24
+  },
   "grimoires/kingdoms/clover/umum.png": {
     "w": 48,
     "h": 48

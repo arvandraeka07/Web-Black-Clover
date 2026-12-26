@@ -99,7 +99,7 @@ export function ChroniclePanel({ onClose, inline = false }: ChroniclePanelProps)
           <strong className="font-semibold text-silver">Kanon</strong> adalah peristiwa Black Clover yang berjalan di era
           Asta dan Yuno. <strong className="font-semibold text-silver">Terjadi</strong> adalah kejadian dunia tambahan di
           simpanan ini, sedangkan <strong className="font-semibold text-silver">Alternatif</strong> lahir dari pilihan
-          pemain pada tahap berikutnya.
+          pemain di garis waktu lain.
         </span>
       </p>
     </Modal>

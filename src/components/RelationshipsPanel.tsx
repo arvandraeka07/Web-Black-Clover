@@ -351,7 +351,7 @@ export function RelationshipsPanel({ onClose, inline = false }: RelationshipsPan
           <p className="mt-3 text-[11px] leading-relaxed text-steel">
             <Icon name="info" size={12} className="me-1 inline text-gold" />
             Karakter kanon punya jadwal, tujuan, dan batasan sendiri. Sikap mereka dipengaruhi sifat, asal, dan pasukanmu —
-            belum tentu suka. Chemistry, Romance, dan Squad Members menyusul pada tahap berikutnya.
+            belum tentu suka. Chemistry, Romance, dan Squad Members belum tersedia di versi ini.
           </p>
         </div>
       )}

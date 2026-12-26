@@ -161,8 +161,8 @@ export function SquadScreen() {
             <p className="section-label">Tawaran Pasukan</p>
             <h2 id="offers-title" className="font-display text-2xl leading-tight text-gold sm:text-3xl">Pilih Pasukanmu</h2>
             <p className="mt-1 text-xs leading-relaxed text-steel">
-              {state.offers.length} pasukan mengangkat tangan untukmu. Pilihan ini menentukan markas dan identitasmu di
-              tahap berikutnya.
+              {state.offers.length} pasukan mengangkat tangan untukmu. Pilihan ini menentukan pasukan, bonus pasukan, dan
+              identitasmu selama berkarier.
             </p>
             <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
               {state.offers.map((squadId, index) => {

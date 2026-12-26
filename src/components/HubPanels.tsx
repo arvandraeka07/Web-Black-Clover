@@ -253,8 +253,8 @@ export function HubPanelModal({ panel, onClose, inline = false, onNavigate }: Hu
               <div className="stat-tile"><dt className="text-steel">Aturan tawaran</dt><dd className="text-silver/90">{squad.offerRule}</dd></div>
             </dl>
             <p className="mt-3 text-[11px] leading-relaxed text-steel">
-              Efek gameplay penuh pasukan (misi, markas, rekan satu pasukan) aktif pada tahap berikutnya. Tahap 1 mencatat
-              keanggotaan, pangkat, dan +2 reputasi.
+              Saat ini keanggotaan, pangkat, dan +2 reputasi tercatat. Misi khusus pasukan, markas, dan rekan satu pasukan
+              belum tersedia.
             </p>
           </div>
         ) : (
@@ -289,7 +289,7 @@ export function HubPanelModal({ panel, onClose, inline = false, onNavigate }: Hu
           </div>
           {lineageHidden ? (
             <p className="mt-2 text-sm leading-relaxed text-steel">
-              Rahasia. Garis keturunan ini tersembunyi dan belum akan terungkap di Tahap 1. Petunjuk: ia hanya muncul pada
+              Rahasia. Garis keturunan ini tersembunyi dan akan terungkap pada arc cerita lanjut. Petunjuk: ia hanya muncul pada
               kurang dari 1% penyihir.
             </p>
           ) : (
@@ -319,8 +319,8 @@ export function HubPanelModal({ panel, onClose, inline = false, onNavigate }: Hu
         </div>
         <p className="mt-3 flex items-start gap-2 rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-[11px] leading-relaxed text-steel">
           <Icon name="lock" size={13} className="mt-0.5 shrink-0" />
-          Pohon keluarga, pasangan, anak, pusaka keluarga, dan sejarah generasi adalah fitur sistem kehidupan lanjutan di
-          tahap berikutnya.
+          Pohon keluarga, pasangan, anak, pusaka keluarga, dan sejarah generasi adalah fitur sistem kehidupan lanjutan
+          yang belum tersedia.
         </p>
       </Modal>
       {codexTab && <CodexModal initialTab={codexTab} onClose={() => setCodexTab(null)} />}
@@ -360,9 +360,9 @@ export function HubPanelModal({ panel, onClose, inline = false, onNavigate }: Hu
   const goals = goalList(state);
   const doneCount = goals.filter((g) => g.done).length;
   return (
-    <Modal inline={inline} title="Goals" subtitle="Sasaran Tahap 1" icon="target" onClose={onClose} size="md">
+    <Modal inline={inline} title="Goals" subtitle="Sasaran Hidup" icon="target" onClose={onClose} size="md">
       <p className="mb-3 text-xs text-steel">
-        {doneCount - goals.filter((g) => g.locked).length} dari {goals.filter((g) => !g.locked).length} sasaran Tahap 1 tercapai.
+        {doneCount - goals.filter((g) => g.locked).length} dari {goals.filter((g) => !g.locked).length} sasaran tercapai.
       </p>
       <ul className="space-y-1.5">
         {goals.map((goal) => (
@@ -376,7 +376,7 @@ export function HubPanelModal({ panel, onClose, inline = false, onNavigate }: Hu
               <Icon name={goal.locked ? 'lock' : goal.done ? 'check' : 'clock'} size={13} />
             </span>
             <span className="min-w-0 flex-1">{goal.label}</span>
-            {goal.locked && <span className="chip !px-2 !py-0 !text-[10px]">Tahap berikutnya</span>}
+            {goal.locked && <span className="chip !px-2 !py-0 !text-[10px]">Belum tersedia</span>}
             {goal.done && <span className="text-[11px] font-bold text-[#c5f0dc]">Selesai</span>}
           </li>
         ))}

@@ -37,7 +37,7 @@ oleh `PixelSprite`/`PixelIcon` di layar pertarungan (sprite pemain & lawan terma
 cuaca), Toko, Grimoire, relasi, profil, dsb. **11 kapten kanon** (Asta, Yuno, Yami, Nozel, Charlotte, Fuegoleon,
 William, Dorothy, Jack, Rill, Kaiser) dipotong dari lembar gambar kapten ke `public/pixel-assets/captains/` dan
 tampil di tawaran pasukan, panel Squad, serta relasi Asta/Yuno. Gambar gagal dimuat selalu jatuh ke tampilan lama.
-Seluruh 655 aset paket juga bisa dilihat di **Ensiklopedia → Galeri Aset**; berkas pengembangan paket (`galeri.html`,
+Seluruh 678 aset paket juga bisa dilihat di **Ensiklopedia → Galeri Aset**; berkas pengembangan paket (`galeri.html`,
 `DAFTAR_ASET.md`, `README_OPENCODE.md`, `preview.png`, `manifest.json` publik) disimpan di `docs/pixel-assets/` agar tidak
 membebani `dist`. Layar & modal dimuat *lazy* (code-splitting); `dist` ± 2 MB, `public/pixel-assets` ± 1,1 MB.
 
@@ -69,6 +69,15 @@ Local; teks jurnal memakai "tahun ini". Arena duel dirombak agar HUD dan kotak H
 `StatsPanel`/`RailProfile`, serta jam & aksi `LocalPanel` (selalu dengan fallback glyph). Tes naik menjadi
 **385 tes, 29 berkas**.
 
+**Tahap 14c (ikon pixel baru, status Pendarahan, audit copy):** 23 ikon UI pixel-art orisinal 24×24 ditambahkan ke
+`public/pixel-assets/icons/ui/` (info, sparkles, bolt, coin, star, crown, flag, target, user, heart, book-open,
+parchment, hourglass, compass, menu, settings, save, gift, smile, footprints, home, check, alert; total manifest
+**678** kunci) dan otomatis dipakai `Icon` untuk ukuran ≥ 12 px, dengan fallback vektor pixelarticons bila gambar
+gagal dimuat atau ikon terlalu kecil. Status **Pendarahan** kini benar-benar dapat diberikan: atribut `blood`,
+`slash`, `sword`, `steel`, `bone`, `nail`, dan `spike` memicu DoT 4% Max HP per giliran (sebelumnya status ini tidak
+pernah dipakai). Copy lama yang menyebut "Tahap 1 / tahap berikutnya" diperbarui agar sesuai kondisi game saat ini.
+Tes naik menjadi **391 tes, 30 berkas**.
+
 Konten pilihan karakter: **95 atribut grimoire** (35 dari daftar referensi + 60 atribut kanon anime/manga), **27 sifat
 (Nature)**, dan **34 garis keturunan** (29 keluarga + 5 garis generik). Semua bisa dilihat di **Ensiklopedia Takdir**
 (peluang, kelangkaan, efek) dari layar pembuatan karakter, layar Grimoire, atau dasbor.
@@ -98,7 +107,7 @@ Perintah lain:
 | `npm run dev` | Server pengembangan dengan hot reload. |
 | `npm run build` | Cek tipe TypeScript (`tsc -b`) lalu build produksi ke `dist/`. |
 | `npm run preview` | Menyajikan hasil build `dist/` secara lokal. |
-| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (385 tes, 29 berkas). |
+| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (391 tes, 30 berkas). |
 | `npm run test:watch` | Tes Vitest mode watch. |
 | `node scripts/generate-content.mjs` | Membangkitkan ulang `src/data/attributes.json`, `elements.json`, `natures.json`, `lineages.json` dari tabel konten di skrip. |
 

@@ -54,7 +54,7 @@ export const ALLOCATABLE_STATS: StatKey[] = [
   'luck',
 ];
 
-/** Rumus resmi Tahap 1: EXP ke level berikutnya = 50 x level^1,5. */
+/** Rumus EXP: ke level berikutnya = 50 x level^1,5. */
 export function expToNext(level: number): number {
   return Math.round(50 * Math.pow(Math.max(1, level), 1.5));
 }

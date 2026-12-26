@@ -1,4 +1,5 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
+import { pixelAssetUrl, uiIconKey } from '../art/assets';
 import { PIXEL_ICONS } from './pixelIcons';
 
 export type IconName =
@@ -419,7 +420,57 @@ export interface IconProps {
   style?: CSSProperties;
 }
 
+/**
+ * Ikon yang memakai aset PNG pixel-art 24x24 (warna tetap). Ikon di bawah 12 px,
+ * atau bila gambar gagal dimuat, jatuh ke ikon vektor pixelarticons lama.
+ */
+const PIXEL_PNG_ICONS: Partial<Record<IconName, string>> = {
+  info: 'info',
+  sparkles: 'sparkles',
+  bolt: 'bolt',
+  coin: 'coin',
+  star: 'star',
+  crown: 'crown',
+  flag: 'flag',
+  target: 'target',
+  user: 'user',
+  heart: 'heart',
+  bookOpen: 'book-open',
+  parchment: 'parchment',
+  hourglass: 'hourglass',
+  compass: 'compass',
+  menu: 'menu',
+  settings: 'settings',
+  save: 'save',
+  gift: 'gift',
+  smile: 'smile',
+  footprints: 'footprints',
+  home: 'home',
+  check: 'check',
+  alert: 'alert',
+  clock: 'time',
+  lock: 'lock',
+};
+
 export function Icon({ name, size = 18, className, strokeWidth = 2, filled = false, style }: IconProps) {
+  const [pngFailed, setPngFailed] = useState(false);
+  const pngName = size >= 12 ? PIXEL_PNG_ICONS[name] : undefined;
+  const pngKey = pngName ? uiIconKey(pngName) : null;
+  if (pngKey && !pngFailed) {
+    return (
+      <img
+        src={pixelAssetUrl(pngKey)}
+        width={size}
+        height={size}
+        alt=""
+        aria-hidden="true"
+        draggable={false}
+        className={`pixel-icon-img ${className ?? ''}`}
+        style={{ width: size, height: size, ...style }}
+        onError={() => setPngFailed(true)}
+      />
+    );
+  }
   const Pixel = PIXEL_ICONS[name];
   if (Pixel) {
     return <Pixel width={size} height={size} className={className} style={style} aria-hidden="true" focusable="false" />;

@@ -225,7 +225,7 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
               <h1 id="judul-buat" className="font-display text-3xl leading-none text-gold sm:text-4xl">Buat Karakter</h1>
               <p className="mt-1.5 text-xs text-steel">Takdir dimulai sejak bayi (usia 0). Pilih nama, penampilan, dan jalan sihirmu.</p>
             </div>
-            <span className="chip !border-amethyst/50"><Icon name="sparkles" size={12} className="text-gold" /> Tahap 1</span>
+            <span className="chip !border-amethyst/50"><Icon name="sparkles" size={12} className="text-gold" /> Bayi · Tahun 0</span>
           </div>
 
           <div className="mt-4 flex items-stretch gap-2">

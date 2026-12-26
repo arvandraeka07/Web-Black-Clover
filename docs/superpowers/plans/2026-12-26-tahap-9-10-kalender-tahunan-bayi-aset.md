@@ -277,3 +277,31 @@
   kotak pemain y=366 (tidak tumpang tindih); `documentElement.scrollWidth` 350 < 360; 0 error konsol; 0 `<img>` rusak.
 - `ActionsPanel`: 17 misi bernomor unik 1..17; `LocalPanel` Reruntuhan Sihir Kuno menampilkan misi mematikan baru.
 - Save tetap v15; manifest tetap 655 kunci.
+
+## Tahap 14c - Ikon pixel baru, status Pendarahan, audit copy (save tetap v15)
+
+- **23 ikon UI pixel baru 24×24** di `public/pixel-assets/icons/ui/`: `info, sparkles, bolt, coin, star, crown, flag,
+  target, user, heart, book-open, parchment, hourglass, compass, menu, settings, save, gift, smile, footprints, home,
+  check, alert` (gaya outline gelap `#181222` + palet emas/hijau/biru/merah yang sama dengan 10 ikon UI lama).
+  Manifest `src/art/pixelAssetsManifest.json` & `docs/pixel-assets/manifest.json` = **678 kunci**, `DAFTAR_ASET.md`
+  diperbarui. `Icon.tsx` memetakan 25 nama (23 ikon baru + `clock` → `time`, `lock` → `lock`) ke PNG untuk ukuran
+  ≥ 12 px; ukuran < 12 px dan kegagalan muat gambar jatuh ke ikon vektor pixelarticons lama.
+- **Status Pendarahan aktif**: `STATUS_BY_ATTRIBUTE` di `src/game/combat.ts` memetakan `blood, slash, sword, steel,
+  bone, nail, spike` → `pendarahan` (DoT 4% Max HP per giliran, 2 giliran); `blood` sebelumnya `racun` dan atribut
+  tebasan/pedang tidak memberi status. Tes baru di `src/game/tahap13.test.ts` (pemetaan + DoT + skill `slash-1`).
+- **Audit copy basi**: semua teks "Tahap 1 / tahap berikutnya / v0.1 / prototipe" di UI diganti sesuai kondisi
+  sekarang — `hints.ts`, `DashboardScreen`, `HomeScreen` (Sandbox & Kredit), `HubPanels` (Goals "Sasaran Hidup",
+  catatan pasukan & lineage), `RelationshipsPanel`, `SquadScreen`, `CreateCharacterScreen` ("Bayi · Tahun 0"),
+  `Sidebar` ("Kalender Tahunan"), `ChroniclePanel`, `data/index.ts` (atribut iblis/True Magic), `package.json`.
+- **Tes**: `src/components/Icon.test.tsx` (4 tes: PNG ≥ 12 px, pemetaan nama, vektor < 12 px/chevron, fallback saat
+  `error`), `assets.test.ts` (33 kunci `icons/ui`, panjang manifest 678).
+
+### Verifikasi Tahap 14c
+
+- `npx tsc -b` exit 0
+- `npx vitest run --poolOptions.forks.maxForks=1 --poolOptions.forks.minForks=1` -> **391/391 hijau (30 berkas)**
+- `npm run build` exit 0
+- Preview `http://127.0.0.1:4188/` 200; Playwright 360 px (beranda, dasbor, Actions): `scrollWidth` 350 < 360,
+  0 error konsol, 0 `<img>` rusak, 73 ikon PNG UI termuat di dasbor, tidak ada teks "Tahap 1" tersisa.
+- Kontak sheet 33 ikon `icons/ui` diperiksa visual (23 baru + 10 lama) — semua terbaca di 24 & 72 px.
+- Save tetap v15; manifest 678 kunci (655 + 23 PNG baru).

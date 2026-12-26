@@ -151,12 +151,12 @@ export function HomeScreen({ onNewGame }: HomeScreenProps) {
               <div
                 className="flex w-full items-center gap-3 rounded-[10px] border border-dashed border-amethyst/50 bg-night/40 px-3.5 py-3 opacity-70"
                 aria-disabled="true"
-                title="Sandbox tersedia pada tahap pengembangan berikutnya"
+                title="Sandbox belum tersedia"
               >
                 <Icon name="lock" size={16} className="shrink-0 text-steel" />
                 <span className="min-w-0 flex-1 text-left leading-tight">
                   <span className="block text-sm font-bold text-steel">Sandbox</span>
-                  <span className="block text-[10px] font-medium text-steel/80">Tahap berikutnya — belum tersedia di Tahap 1</span>
+                  <span className="block text-[10px] font-medium text-steel/80">Belum tersedia — moda bebas untuk eksperimen</span>
                 </span>
               </div>
             </div>
@@ -221,7 +221,7 @@ export function HomeScreen({ onNewGame }: HomeScreenProps) {
         <Modal title="Kredit" subtitle="Tentang game fan-made ini" icon="star" onClose={() => setModal(null)} size="md">
           <div className="space-y-3 text-sm leading-relaxed text-silver">
             <p>
-              <strong className="text-gold">Black Clover: Kitab Takdirku</strong> adalah prototipe Tahap 1 game web
+              <strong className="text-gold">Black Clover: Kitab Takdirku</strong> adalah game web
               fan-made non-komersial. Dibuat sebagai proyek penggemar, tanpa iklan, tanpa pembayaran, dan tanpa mata uang
               nyata (semua ekonomi memakai Yul dalam game).
             </p>
