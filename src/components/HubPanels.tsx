@@ -16,22 +16,12 @@ import { StatsPanel } from './StatsPanel';
 import { CodesPanel } from './CodesPanel';
 import { FatePanel } from './FatePanel';
 import { ChroniclePanel } from './ChroniclePanel';
+import { RelationshipsPanel } from './RelationshipsPanel';
 import { ShopPanel } from './ShopPanel';
 import { RadarStats } from './RadarStats';
 import { currentLocation } from './TopBar';
 import type { PanelKey } from './Sidebar';
 import { rankIndex } from '../game/ranks';
-
-const REL_LABELS: Record<string, string> = {
-  keluarga: 'Keluarga',
-  warga: 'Warga Desa',
-  asta: 'Asta',
-  yuno: 'Yuno',
-  kael: 'Kael',
-  yami: 'Yami Sukehiro',
-  kapten: 'Para Kapten',
-  teman: 'Teman',
-};
 
 const LOCATIONS = [
   { name: 'Desa Hage', note: 'Kampung halaman — masa kecil usia 6–14.' },
@@ -236,35 +226,7 @@ export function HubPanelModal({ panel, onClose, inline = false }: HubPanelModalP
   }
 
   if (panel === 'relationships') {
-    const entries = Object.entries(state.relationships);
-    return (
-      <Modal inline={inline} title="Relationships" subtitle="Keluarga, teman, rival, dan rekan pasukan" icon="heart" onClose={onClose} size="md">
-        {entries.length === 0 ? (
-          <p className="text-sm text-steel">Belum ada hubungan yang tercatat.</p>
-        ) : (
-          <ul className="space-y-2">
-            {entries.map(([key, value]) => (
-              <li key={key} className="panel-soft flex items-center gap-3 px-3 py-2">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-rose/40 bg-rose/10 text-rose">
-                  <Icon name="heart" size={16} />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-silver">{REL_LABELS[key] ?? key.charAt(0).toUpperCase() + key.slice(1)}</p>
-                  <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-night/80">
-                    <div className="h-full rounded-full bg-gradient-to-r from-rose to-magenta" style={{ width: `${Math.max(0, Math.min(100, ((value + 10) / 40) * 100))}%` }} />
-                  </div>
-                </div>
-                <span className="shrink-0 text-sm font-bold tabular-nums text-gold">{value > 0 ? `+${value}` : value}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-        <p className="mt-3 text-[11px] leading-relaxed text-steel">
-          Nilai hubungan berubah lewat pilihan peristiwa dan cerita. Halaman Relationships penuh (Chemistry, Romance, Squad
-          Members, riwayat interaksi) tersedia pada tahap berikutnya.
-        </p>
-      </Modal>
-    );
+    return <RelationshipsPanel onClose={onClose} inline={inline} />;
   }
 
   if (panel === 'lineage') {
