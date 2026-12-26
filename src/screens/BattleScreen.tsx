@@ -18,6 +18,8 @@ import {
   monsterSpriteSprite,
   pixelAssetUrl,
   playerSpriteKey,
+  statusIconKey,
+  uiBarKey,
   weatherForBackground,
   weatherSprite as weatherSpriteAsset,
   type EffectType,
@@ -26,7 +28,7 @@ import {
 } from '../art/assets';
 import { BattleField } from '../components/BattleField';
 import { Icon } from '../components/Icon';
-import { AttributeIcon, UiIcon } from '../components/PixelIcon';
+import { AttributeIcon, PixelImage, UiIcon } from '../components/PixelIcon';
 import { npcAppearance } from '../components/NpcPortrait';
 
 const EFF_TEXT: Record<string, string> = {
@@ -45,22 +47,62 @@ const KIND_ICON: Record<BattleLogEntry['kind'], 'swords' | 'sparkles' | 'bolt' |
   end: 'star',
 };
 
-/** Bar HP gaya Pokémon: hijau → kuning → merah saat menipis. */
+/** Bar HP pixel-art: bingkai & isi dari ui/bar (hp.png), warna gradien tetap sebagai fallback. */
 function HpBar({ value, max }: { value: number; max: number }) {
   const ratio = max > 0 ? Math.max(0, Math.min(1, value / max)) : 0;
   const color = ratio > 0.5 ? '#7ff0bd' : ratio > 0.22 ? '#f2c96b' : '#ef476f';
+  const fill = uiBarKey('hp');
   return (
-    <span className="block h-[10px] flex-1 overflow-hidden rounded-[2px] border-2 border-ink bg-black/80 p-[1px]">
-      <span className="block h-full rounded-[1px] transition-[width] duration-300" style={{ width: `${ratio * 100}%`, backgroundColor: color }} />
+    <span
+      className="relative block h-[14px] flex-1 overflow-hidden bg-black/80"
+      style={{
+        borderStyle: 'solid',
+        borderWidth: 3,
+        borderImage: `url(${pixelAssetUrl(uiBarKey('bingkai') ?? 'ui/bar/bingkai.png')}) 3 fill / 3px stretch`,
+        imageRendering: 'pixelated',
+      }}
+    >
+      <span className="absolute inset-0 block overflow-hidden">
+        <span
+          className="block h-full transition-[width] duration-300"
+          style={{
+            width: `${ratio * 100}%`,
+            backgroundColor: color,
+            backgroundImage: fill ? `url(${pixelAssetUrl(fill)})` : undefined,
+            backgroundSize: '100% 100%',
+            imageRendering: 'pixelated',
+          }}
+        />
+      </span>
     </span>
   );
 }
 
 function ThinBar({ value, max, color }: { value: number; max: number; color: string }) {
   const ratio = max > 0 ? Math.max(0, Math.min(1, value / max)) : 0;
+  const fill = uiBarKey('mana');
   return (
-    <span className="block h-[6px] flex-1 overflow-hidden rounded-[1px] border border-ink bg-black/80">
-      <span className="block h-full" style={{ width: `${ratio * 100}%`, backgroundColor: color }} />
+    <span
+      className="relative block h-[12px] flex-1 overflow-hidden bg-black/80"
+      style={{
+        borderStyle: 'solid',
+        borderWidth: 2,
+        borderImage: `url(${pixelAssetUrl(uiBarKey('bingkai') ?? 'ui/bar/bingkai.png')}) 3 fill / 2px stretch`,
+        imageRendering: 'pixelated',
+      }}
+    >
+      <span className="absolute inset-0 block overflow-hidden">
+        <span
+          className="block h-full"
+          style={{
+            width: `${ratio * 100}%`,
+            backgroundColor: color,
+            backgroundImage: fill ? `url(${pixelAssetUrl(fill)})` : undefined,
+            backgroundSize: '100% 100%',
+            imageRendering: 'pixelated',
+          }}
+        />
+      </span>
     </span>
   );
 }
@@ -333,7 +375,7 @@ export function BattleScreen() {
                 </span>
                 {enemy.defending && (
                   <span className="pixel-pill border-sky/60 bg-sky/10 text-sky">
-                    <Icon name="shield" size={10} /> Bertahan
+                    <PixelImage assetKey={statusIconKey('tahan-naik')} size={14} fallback={<Icon name="shield" size={10} />} /> Bertahan
                   </span>
                 )}
               </div>
@@ -410,7 +452,12 @@ export function BattleScreen() {
                 </span>
                 {player.defending && (
                   <span className="pixel-pill border-sky/60 bg-sky/10 text-sky">
-                    <Icon name="shield" size={10} /> Bertahan
+                    <PixelImage assetKey={statusIconKey('tahan-naik')} size={14} fallback={<Icon name="shield" size={10} />} /> Bertahan
+                  </span>
+                )}
+                {canUltimate && (
+                  <span className="pixel-pill border-gold/60 bg-gold/10 text-gold">
+                    <PixelImage assetKey={statusIconKey('serang-naik')} size={14} fallback={<Icon name="bolt" size={10} />} /> Ultimate siap
                   </span>
                 )}
                 {player.ultimateUsed && <span className="pixel-pill border-amethyst bg-night/80 text-steel">Ultimate terpakai</span>}

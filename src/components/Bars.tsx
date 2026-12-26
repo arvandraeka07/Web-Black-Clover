@@ -1,6 +1,15 @@
+import { pixelAssetUrl, uiBarKey } from '../art/assets';
 import { Icon, type IconName } from './Icon';
 
 export type BarTone = 'hp' | 'mana' | 'exp' | 'mastery' | 'enemyHp';
+
+const TONE_ASSET: Record<BarTone, 'hp' | 'mana' | 'xp'> = {
+  hp: 'hp',
+  enemyHp: 'hp',
+  mana: 'mana',
+  exp: 'xp',
+  mastery: 'xp',
+};
 
 const TONE_CLASS: Record<BarTone, string> = {
   hp: 'from-[#59e39b] via-[#2fbf7a] to-[#177a52]',
@@ -38,18 +47,32 @@ export function StatBar({ label, value, max, tone = 'hp', icon, size = 'md', cla
           {valueText ?? `${Math.round(safeValue)} / ${Math.round(max)}`}
         </span>
       </div>
+      {/* Bingkai & isi bar pixel-art (ui/bar): lebar isi mengikuti persentase; gradien tetap jadi fallback. */}
       <div
-        className={`${size === 'sm' ? 'h-1.5' : 'h-2.5'} w-full overflow-hidden rounded-full border border-white/5 bg-night/80`}
+        className={`${size === 'sm' ? 'h-[14px]' : 'h-[18px]'} relative w-full overflow-hidden rounded-[3px] bg-night/80`}
+        style={{
+          borderStyle: 'solid',
+          borderWidth: 3,
+          borderImage: `url(${pixelAssetUrl(uiBarKey('bingkai') ?? 'ui/bar/bingkai.png')}) 3 fill / 3px stretch`,
+          imageRendering: 'pixelated',
+        }}
         role="progressbar"
         aria-label={label ?? 'Meter'}
         aria-valuemin={0}
         aria-valuemax={Math.round(safeMax)}
         aria-valuenow={Math.round(safeValue)}
       >
-        <div
-          className={`h-full rounded-full bg-gradient-to-r ${TONE_CLASS[tone]} transition-[width] duration-500 ease-out`}
-          style={{ width: `${pct}%` }}
-        />
+        <span className="absolute inset-0 block overflow-hidden">
+          <span
+            className={`block h-full bg-gradient-to-r ${TONE_CLASS[tone]} transition-[width] duration-500 ease-out`}
+            style={{
+              width: `${pct}%`,
+              backgroundImage: `url(${pixelAssetUrl(uiBarKey(TONE_ASSET[tone]) ?? 'ui/bar/hp.png')}), linear-gradient(90deg, #2fbf7a, #177a52)`,
+              backgroundSize: '100% 100%',
+              imageRendering: 'pixelated',
+            }}
+          />
+        </span>
       </div>
     </div>
   );

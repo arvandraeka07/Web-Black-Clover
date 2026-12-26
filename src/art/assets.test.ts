@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { ATTRIBUTES, SHOP_ITEMS } from '../data';
+import { ATTRIBUTES, SHOP_ITEMS, WORLD_LOCATIONS } from '../data';
 import {
   CAPTAIN_SLUGS,
   EFFECT_ELEMENTS,
   NPC_ROLES,
   PIXEL_MANIFEST,
   SQUAD_CAPTAIN_SPRITE,
+  STATUS_ICON_NAMES,
+  assetGroups,
   attributeIconKey,
   backgroundAssetKey,
   battleBackgroundKey,
@@ -24,18 +26,22 @@ import {
   enemySpriteKey,
   grimoireAttributeKey,
   grimoireKingdomKey,
+  grimoireKingdomSprite,
   grimoireRarityKey,
   hasPixelAsset,
   itemIconKey,
+  locationScene,
   monsterSpriteSprite,
   npcIdleSprite,
   npcPortraitKey,
   pixelAssetUrl,
   playerSpriteKey,
+  statusIconKey,
   uiBarKey,
   uiButtonKey,
   uiIconKey,
   uiPanelKey,
+  weaponForItem,
   weaponKey,
   weatherForBackground,
   weatherSprite,
@@ -202,5 +208,37 @@ describe('aset pixel-art: manifest & pemetaan', () => {
     expect(buildingKey('markas')).toBe('bangunan/markas.png');
     expect(bendaKey('peti-emas-buka')).toBe('benda/peti-emas-buka.png');
     expect(bendaKey('tidak-ada')).toBeNull();
+  });
+
+  it('semua aset manifest tercakup Galeri Aset & helper suasana/status/grimoire lengkap', () => {
+    const groups = assetGroups();
+    const covered = new Set(groups.flatMap((g) => g.keys));
+    for (const key of Object.keys(PIXEL_MANIFEST)) expect(covered.has(key)).toBe(true);
+    const labels = groups.map((g) => g.label);
+    for (const label of ['Kapten', 'Bos', 'Senjata', 'Bangunan', 'Benda', 'Cuaca', 'Ikon Status', 'Grimoire Lainnya', 'UI 9-slice', 'Peta']) {
+      expect(labels).toContain(label);
+    }
+    for (const name of STATUS_ICON_NAMES) {
+      expect(statusIconKey(name)).toBe(`icons/status/${name}.png`);
+    }
+    expect(weaponForItem('pedang')).toEqual({ type: 'sword', rarity: 'umum' });
+    expect(weaponForItem('pedang-perak')).toEqual({ type: 'sword', rarity: 'epik' });
+    expect(weaponForItem('ramuan')).toBeNull();
+    // Setiap lokasi punya suasana: bangunan & benda yang dipetakan semuanya ada di manifest.
+    const buildings = new Set<string>();
+    const objects = new Set<string>();
+    for (const loc of WORLD_LOCATIONS) {
+      const scene = locationScene(loc.id);
+      buildings.add(scene.building);
+      expect(buildingKey(scene.building)).not.toBeNull();
+      for (const obj of scene.objects) {
+        objects.add(obj);
+        expect(bendaKey(obj)).not.toBeNull();
+      }
+    }
+    expect(buildings.size).toBe(4);
+    expect(objects.size).toBe(17);
+    expect(grimoireKingdomSprite('clover', 'buka')?.meta.frames).toBe(4);
+    expect(grimoireKingdomSprite('clover', 'melayang')?.meta.frames).toBe(4);
   });
 });

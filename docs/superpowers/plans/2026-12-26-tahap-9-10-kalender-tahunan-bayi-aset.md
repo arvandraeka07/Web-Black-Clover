@@ -123,6 +123,29 @@
    - `src/art/assets.test.ts` diperluas menjadi 11 tes: manifest ≥ 400 aset, bos 128 px, kapten original beranimasi
      & potret, cuaca per latar, senjata 6×6, bangunan/benda, potret kapten lembar kanon.
    - Total tes: 351 tes, 26 berkas.
+5. **Pemakaian seluruh aset & perbaikan teks (lanjutan)**
+   - **Perbaikan bar teks peristiwa**: `.parchment` (latar gelap) sebelumnya memakai `text-ink` sehingga teks narasi
+     hampir tak terbaca; kini teks terang `#e8f2ec` di ChildhoodScreen, StoryScreen, ExamScreen, dan `.parchment`
+     punya warna teks bawaan terang.
+   - **9-slice UI**: `.panel` → `ui/panel.png`, `.panel-gold` → `ui/panel-emas.png`, `.panel-bahaya` → `ui/panel-bahaya.png`;
+     `.btn-primary`/`.btn-gold`/`.btn-danger` memakai `ui/tombol/{utama,emas,bahaya}-{normal,hover,tekan,mati}.png`;
+     `StatBar` + bar HP/mana BattleScreen memakai `ui/bar/bingkai.png` + `hp.png`/`mana.png`/`xp.png`.
+   - **Konteks permainan**: `LocalPanel` menampilkan strip suasana bangunan (markas/penginapan/rumah/toko) + benda
+     (17 benda: pohon, semak, batu, api-unggun, tong, papan-misi, 4 koin, 8 peti buka/tutup); `ShopPanel` memakai
+     `senjata/sword/{umum,epik}.png` untuk Pedang/Pedang Perak; `KingdomPanel` memakai `maps/dunia.png` sebagai latar
+     peta + lambang grimoire 4 kerajaan; `GrimoireScreen` memakai animasi `clover-melayang` (berulang saat tertutup),
+     `clover-buka` (sekali saat dibuka), dan `terbuka.png`; panel Squad menampilkan kapten original beranimasi
+     (`captains/kapten-01..09/idle.png` + `potret.png`); Relasi menampilkan NPC idle beranimasi; ikon status
+     (`tidur`, `pendarahan`, `pulih`, `tahan-naik`, `serang-naik`) dipakai di VitalityPanel & BattleScreen.
+   - **Ensiklopedia → tab Galeri Aset** (`src/components/GaleriAset.tsx`): menampilkan seluruh 611 berkas manifest
+     per kelompok (21 kelompok: Karakter, Kapten, Monster, Bos, NPC, Efek, Grimoire Kerajaan/Lainnya/Kelangkaan/Atribut,
+     Ikon Atribut/Barang/UI/Status, Latar, Peta, UI 9-slice, Senjata, Bangunan, Benda, Cuaca) dengan sprite beranimasi —
+     memastikan semua aset (termasuk 5 ikon status yang belum punya mekanik, bos lain, 6 jenis senjata, grimoire lainnya)
+     dapat dilihat di dalam game.
+   - Uji: `assets.test.ts` +1 tes (semua kunci manifest tercakup Galeri, 4 bangunan & 17 benda terpakai di suasana
+     lokasi, helper status/senjata/grimoire) → total **352 tes, 26 berkas**. Catatan: di mesin ini `npx vitest run`
+     penuh bisa OOM saat worker paralel; `npx vitest run --poolOptions.forks.maxForks=2 --poolOptions.forks.minForks=1`
+     lulus 352/352.
 
 ## Verifikasi
 

@@ -254,7 +254,7 @@ export function StoryScreen() {
         <section className="panel anim-rise p-4" aria-labelledby="result-title">
           <p id="result-title" className="section-label mb-2">Konsekuensi</p>
           <p className="rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-xs italic text-steel">“{chosen.teks}”</p>
-          <p className="parchment mt-3 px-4 py-3 text-[15px] leading-relaxed text-ink">{chosen.hasil}</p>
+          <p className="parchment mt-3 px-4 py-3 text-[15px] leading-relaxed text-[#e8f2ec]">{chosen.hasil}</p>
           {formatEffectSummary(chosen.efekStat).length > 0 && (
             <div className="mt-3 flex flex-wrap gap-1.5">
               {formatEffectSummary(chosen.efekStat).map((line) => (

@@ -1,7 +1,9 @@
 import { CLINIC_COST, MAX_WOUNDS, clinicLockReason, isFainted, vitalityCap, woundCount } from '../game/vitality';
 import { useGame } from '../state/GameContext';
+import { statusIconKey } from '../art/assets';
 import { StatBar } from './Bars';
 import { Icon } from './Icon';
+import { PixelImage } from './PixelIcon';
 
 /** Tingkat keparahan luka untuk warna badge. */
 const WOUND_TINT = [
@@ -56,6 +58,22 @@ export function VitalityPanel({ compact = false }: { compact?: boolean }) {
             Pemulihan alami <span className="font-semibold text-silver">20%</span> / tahun
           </span>
         </p>
+        {/* Ikon status pixel-art untuk kondisi nyata: pingsan, luka, atau pulih (icons/status). */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          {fainted ? (
+            <span className="pixel-pill border-blood/70 bg-blood/20 text-rose">
+              <PixelImage assetKey={statusIconKey('tidur')} size={14} fallback={<Icon name="skull" size={11} />} /> Pingsan
+            </span>
+          ) : wounds > 0 ? (
+            <span className="pixel-pill border-gold/60 bg-gold/10 text-gold">
+              <PixelImage assetKey={statusIconKey('pendarahan')} size={14} fallback={<Icon name="alert" size={11} />} /> Luka {wounds}
+            </span>
+          ) : (
+            <span className="pixel-pill border-[#7ff0bd]/60 bg-[#7ff0bd]/10 text-[#c5f0dc]">
+              <PixelImage assetKey={statusIconKey('pulih')} size={14} fallback={<Icon name="heart" size={11} />} /> Pulih
+            </span>
+          )}
+        </div>
       </div>
 
       {wounds > 0 && (

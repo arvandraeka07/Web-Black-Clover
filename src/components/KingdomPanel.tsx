@@ -13,6 +13,8 @@ import {
 } from '../game/travel';
 import { useGame } from '../state/GameContext';
 import type { WorldKingdomDef, WorldLocationDef } from '../types/game';
+import { pixelAssetUrl, worldMapKey } from '../art/assets';
+import { GrimoireKingdomArt } from './PixelIcon';
 import { Icon, type IconName } from './Icon';
 import { Modal } from './Modal';
 
@@ -251,6 +253,29 @@ export function KingdomPanel({ onClose, inline = false }: KingdomPanelProps) {
         </span>
       </div>
 
+      {/* Lambang grimoire tiap kerajaan (grimoires/kingdoms/<kerajaan>/<kelangkaan>.png) */}
+      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+        {(
+          [
+            ['clover', 'umum'],
+            ['diamond', 'epik'],
+            ['heart', 'legendaris'],
+            ['spade', 'mitos'],
+          ] as const
+        ).map(([kingdomId, rarity]) => {
+          const kd = getKingdom(kingdomId);
+          return (
+            <span
+              key={kingdomId}
+              className="inline-flex items-center gap-1.5 rounded-[6px] border border-amethyst/50 bg-night/60 px-2 py-1 text-[10px] font-semibold text-silver"
+            >
+              <GrimoireKingdomArt kingdom={kingdomId} rarity={rarity} size={26} />
+              {kd?.name ?? kingdomId}
+            </span>
+          );
+        })}
+      </div>
+
       {/* Peta */}
       <div className="relative mt-2 overflow-hidden rounded-[10px] border-2 border-amethyst bg-[#0a1c22]">
         <div className="pointer-events-none absolute left-2 top-2 z-10 flex flex-col gap-1">
@@ -321,6 +346,21 @@ export function KingdomPanel({ onClose, inline = false }: KingdomPanelProps) {
                 <path d="M14 55 L31 76" />
               </g>
             </svg>
+
+            {/* Peta dunia pixel-art (maps/dunia.png) di atas peta SVG; bila gagal dimuat, SVG tetap tampil. */}
+            {worldMapKey() && (
+              <img
+                src={pixelAssetUrl(worldMapKey()!)}
+                alt=""
+                aria-hidden="true"
+                draggable={false}
+                className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80"
+                style={{ imageRendering: 'pixelated' }}
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                }}
+              />
+            )}
 
             {visible.map((def) => (
               <Pin

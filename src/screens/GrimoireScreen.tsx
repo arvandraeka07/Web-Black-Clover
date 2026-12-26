@@ -4,6 +4,8 @@ import { useGame } from '../state/GameContext';
 import { CodexModal } from '../components/CodexModal';
 import { Icon, attributeGradientStyle } from '../components/Icon';
 import { GrimoireArt, GrimoireKingdomArt } from '../components/PixelIcon';
+import { PixelSprite } from '../art/PixelSprite';
+import { grimoireKingdomSprite } from '../art/assets';
 import { Logo } from '../components/Logo';
 import { RarityChip } from '../components/RarityChip';
 import { SceneBackground } from '../components/SceneBackground';
@@ -21,6 +23,9 @@ export function GrimoireScreen() {
   const attr = getAttribute(state.character.attribute);
   const opened = Boolean(state.flags.grimoireOpened);
   const g = state.grimoire;
+  const raritySlug = g.whatIf ? 'mitos' : 'umum';
+  const melayangSprite = grimoireKingdomSprite('clover', 'melayang');
+  const bukaSprite = grimoireKingdomSprite('clover', 'buka');
 
   return (
     <div className="relative overflow-hidden rounded-2xl">
@@ -48,13 +53,17 @@ export function GrimoireScreen() {
                   <div className="absolute inset-y-0 left-0 w-5 bg-gradient-to-r from-black/70 to-transparent" />
                   <div className="absolute inset-3 rounded-xl border border-gold/35" />
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
-                    <GrimoireKingdomArt
-                      kingdom="clover"
-                      rarity={g.whatIf ? 'mitos' : 'umum'}
-                      size={118}
-                      className="drop-shadow-[0_6px_10px_rgba(0,0,0,0.5)]"
-                      fallback={<Logo size={86} />}
-                    />
+                    {melayangSprite ? (
+                      <PixelSprite sprite={melayangSprite} scale={3} loop playKey="melayang" label="Grimoire melayang" />
+                    ) : (
+                      <GrimoireKingdomArt
+                        kingdom="clover"
+                        rarity={raritySlug}
+                        size={118}
+                        className="drop-shadow-[0_6px_10px_rgba(0,0,0,0.5)]"
+                        fallback={<Logo size={86} />}
+                      />
+                    )}
                     <span className="font-display text-lg text-gold">Grimoire</span>
                     <span className="text-[10px] uppercase tracking-[0.28em] text-steel">Takdir menanti</span>
                   </div>
@@ -88,9 +97,19 @@ export function GrimoireScreen() {
                     className="relative grid h-64 w-52 place-items-center overflow-hidden rounded-xl border-2 border-gold/70 p-4 shadow-goldglow"
                     style={attributeGradientStyle(attr.color)}
                   >
+                    <GrimoireKingdomArt
+                      kingdom="clover"
+                      rarity={raritySlug}
+                      variant="open"
+                      size={170}
+                      className="pointer-events-none absolute inset-0 m-auto opacity-80"
+                    />
                     <div className="absolute inset-2 rounded-lg border border-white/25" />
                     <div className="relative flex flex-col items-center gap-2 text-white">
-                      <GrimoireArt attribute={state.character.attribute} size={96} className="drop-shadow-[0_6px_10px_rgba(0,0,0,0.45)]" />
+                      {bukaSprite && (
+                        <PixelSprite sprite={bukaSprite} scale={1} loop={false} playKey="buka" label="Grimoire terbuka" />
+                      )}
+                      <GrimoireArt attribute={state.character.attribute} size={80} className="drop-shadow-[0_6px_10px_rgba(0,0,0,0.45)]" />
                       <span className="font-display text-2xl leading-none text-shadow-gold">{g.name}</span>
                       <span className="rounded-full border border-white/30 bg-black/25 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.2em]">
                         {attr.name}

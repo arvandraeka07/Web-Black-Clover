@@ -306,6 +306,14 @@ export function grimoireKingdomKey(
   return hasPixelAsset(key) ? key : null;
 }
 
+/** Sprite animasi grimoire kerajaan: `buka` (4 frame, sekali) atau `melayang` (4 frame, berulang). */
+export function grimoireKingdomSprite(
+  kingdom: GrimoireKingdom,
+  variant: 'buka' | 'melayang',
+): SpriteAsset | null {
+  return resolveSprite([`grimoires/kingdoms/${kingdom}/${kingdom}-${variant}.png`]);
+}
+
 export type NpcRole = 'anak' | 'bangsawan' | 'guru' | 'pedagang' | 'pengelana' | 'penjaga' | 'tabib' | 'tetua';
 export const NPC_ROLES: NpcRole[] = ['anak', 'bangsawan', 'guru', 'pedagang', 'pengelana', 'penjaga', 'tabib', 'tetua'];
 
@@ -455,4 +463,99 @@ export function buildingKey(name: 'markas' | 'penginapan' | 'rumah' | 'toko'): s
 export function bendaKey(name: string): string | null {
   const key = `benda/${name}.png`;
   return hasPixelAsset(key) ? key : null;
+}
+
+export type StatusIconName =
+  | 'beku'
+  | 'lumpuh'
+  | 'pendarahan'
+  | 'pulih'
+  | 'racun'
+  | 'serang-naik'
+  | 'tahan-naik'
+  | 'terbakar'
+  | 'terikat'
+  | 'tidur';
+export const STATUS_ICON_NAMES: StatusIconName[] = [
+  'beku', 'lumpuh', 'pendarahan', 'pulih', 'racun', 'serang-naik', 'tahan-naik', 'terbakar', 'terikat', 'tidur',
+];
+
+/** Ikon status 24×24 (hanya untuk kondisi yang benar-benar ada di logika game: bertahan, pingsan, luka, dsb.). */
+export function statusIconKey(name: StatusIconName): string | null {
+  const key = `icons/status/${name}.png`;
+  return hasPixelAsset(key) ? key : null;
+}
+
+/** Senjata untuk barang Toko Clover (pedang & pedang perak) — null bila bukan senjata. */
+export function weaponForItem(itemId: string): { type: WeaponType; rarity: string } | null {
+  switch (itemId) {
+    case 'pedang':
+      return { type: 'sword', rarity: 'umum' };
+    case 'pedang-perak':
+      return { type: 'sword', rarity: 'epik' };
+    default:
+      return null;
+  }
+}
+
+export interface LocationScene {
+  building: 'markas' | 'penginapan' | 'rumah' | 'toko';
+  objects: string[];
+}
+
+/** Bangunan & benda dekoratif untuk strip suasana di panel Local per lokasi (memakai semua aset bangunan/benda). */
+const LOCATION_SCENES: Record<string, LocationScene> = {
+  hage: { building: 'rumah', objects: ['pohon', 'semak', 'api-unggun', 'batu'] },
+  akademi: { building: 'rumah', objects: ['pohon', 'batu', 'semak'] },
+  'menara-grimoire': { building: 'penginapan', objects: ['papan-misi', 'peti-kuno-tutup', 'peti-kuno-buka', 'batu'] },
+  'markas-black-bulls': { building: 'markas', objects: ['papan-misi', 'tong', 'peti-kayu-tutup', 'peti-kayu-buka'] },
+  'markas-golden-dawn': { building: 'markas', objects: ['papan-misi', 'tong', 'peti-kayu-tutup', 'semak'] },
+  'ibu-kota': { building: 'toko', objects: ['koin-emas', 'koin-perunggu', 'peti-emas-tutup', 'peti-emas-buka'] },
+  'pelabuhan-raque': { building: 'toko', objects: ['koin-perak', 'tong', 'peti-perak-tutup', 'peti-perak-buka'] },
+};
+
+const DEFAULT_SCENE: LocationScene = { building: 'penginapan', objects: ['pohon', 'semak', 'batu', 'tong'] };
+
+export function locationScene(locationId: string): LocationScene {
+  return LOCATION_SCENES[locationId] ?? DEFAULT_SCENE;
+}
+
+export interface AssetGroup {
+  id: string;
+  label: string;
+  keys: string[];
+}
+
+const ASSET_GROUPS: [prefix: string, label: string][] = [
+  ['characters/', 'Karakter'],
+  ['captains/', 'Kapten'],
+  ['monsters/', 'Monster'],
+  ['bos/', 'Bos'],
+  ['npc/', 'NPC'],
+  ['effects/', 'Efek'],
+  ['grimoires/kingdoms/', 'Grimoire Kerajaan'],
+  ['grimoires/lainnya/', 'Grimoire Lainnya'],
+  ['grimoires/rarity/', 'Grimoire Kelangkaan'],
+  ['grimoires/attributes/', 'Grimoire Atribut'],
+  ['icons/attributes/', 'Ikon Atribut'],
+  ['icons/items/', 'Ikon Barang'],
+  ['icons/ui/', 'Ikon UI'],
+  ['icons/status/', 'Ikon Status'],
+  ['backgrounds/', 'Latar'],
+  ['maps/', 'Peta'],
+  ['ui/', 'UI 9-slice'],
+  ['senjata/', 'Senjata'],
+  ['bangunan/', 'Bangunan'],
+  ['benda/', 'Benda'],
+  ['cuaca/', 'Cuaca'],
+];
+
+/** Semua kelompok aset pada manifest (untuk Galeri Aset di Ensiklopedia). */
+export function assetGroups(): AssetGroup[] {
+  const keys = Object.keys(PIXEL_MANIFEST);
+  return ASSET_GROUPS.map(([prefix, label]) => ({
+    id: prefix.replace(/\/$/, '').replace(/\//g, '-'),
+    label,
+    keys: keys.filter((k) => k.startsWith(prefix)).sort(),
+  })).filter((g) => g.keys.length > 0);
 }

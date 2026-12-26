@@ -12,9 +12,11 @@ import {
 } from '../game/travel';
 import { formatEffectSummary } from '../game/progression';
 import { rankName } from '../game/ranks';
+import { bendaKey, buildingKey, locationScene } from '../art/assets';
 import { useGame } from '../state/GameContext';
 import type { PanelKey } from './Sidebar';
 import { Icon, type IconName } from './Icon';
+import { PixelImage } from './PixelIcon';
 import { Modal } from './Modal';
 
 export interface LocalPanelProps {
@@ -45,6 +47,7 @@ export function LocalPanel({ onClose, inline = false, onNavigate }: LocalPanelPr
   const activities = localActivities(def);
   const bonus = locationBonusLabels(def);
   const heroImg = def.bahaya === 'tinggi' ? 'skull' : def.bahaya === 'sedang' ? 'alert' : 'home';
+  const scene = locationScene(def.id);
 
   const travelTo = (id: string) => {
     if (travelLockReason(state, id)) return;
@@ -99,6 +102,13 @@ export function LocalPanel({ onClose, inline = false, onNavigate }: LocalPanelPr
           <span className="hidden shrink-0 text-gold/40 sm:block">
             <Icon name={heroImg} size={34} />
           </span>
+        </div>
+        {/* Suasana tempat: bangunan & benda pixel-art (public/pixel-assets/bangunan & benda) */}
+        <div className="flex flex-wrap items-end gap-2 border-t border-parchdark/60 bg-[#0b1c18] px-3 py-2" aria-hidden="true">
+          <PixelImage assetKey={buildingKey(scene.building)} size={56} alt="" style={{ objectFit: 'contain' }} />
+          {scene.objects.map((obj) => (
+            <PixelImage key={obj} assetKey={bendaKey(obj)} size={34} alt="" style={{ objectFit: 'contain' }} />
+          ))}
         </div>
         <div className="flex flex-wrap items-center gap-2 border-t border-parchdark/60 bg-night/60 px-3 py-2">
           <span className="chip">

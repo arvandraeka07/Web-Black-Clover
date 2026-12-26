@@ -94,7 +94,7 @@ export function ExamScreen() {
                   </div>
                 </div>
 
-                <p className="parchment mt-4 px-4 py-3 text-[15px] leading-relaxed text-ink">{pending.text}</p>
+                <p className="parchment mt-4 px-4 py-3 text-[15px] leading-relaxed text-[#e8f2ec]">{pending.text}</p>
 
                 <div className="mt-4 flex justify-end">
                   <button

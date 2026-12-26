@@ -8,8 +8,9 @@ import { ActionsPanel } from './ActionsPanel';
 import { StatBar } from './Bars';
 import { CodexModal, type CodexTab } from './CodexModal';
 import { Icon } from './Icon';
-import { AttributeIcon, CaptainPortrait } from './PixelIcon';
-import { captainSlugFor } from '../art/assets';
+import { AttributeIcon, CaptainPortrait, PixelImage } from './PixelIcon';
+import { PixelSprite } from '../art/PixelSprite';
+import { captainPotretKey, captainSlugFor, captainSprite } from '../art/assets';
 import { Modal } from './Modal';
 import { PixelAvatar } from './PixelAvatar';
 import { RarityChip } from './RarityChip';
@@ -202,11 +203,24 @@ export function HubPanelModal({ panel, onClose, inline = false, onNavigate }: Hu
       <Modal inline={inline} title="Squad" subtitle="Pasukan Magic Knights" icon="flag" onClose={onClose} size="md">
         {squad ? (
           <div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               {captainSlugFor(squad.captain) && (
                 <span className="grid h-[76px] w-[76px] shrink-0 place-items-center overflow-hidden rounded-xl border-2 border-gold/50 bg-gradient-to-b from-[#143a30] to-[#0a1a15]">
                   <CaptainPortrait slug={captainSlugFor(squad.captain)} size={64} />
                 </span>
+              )}
+              {/* Kapten original beranimasi + potret (captains/kapten-01..09) */}
+              {captainPotretKey(squad.id) && (
+                <PixelImage assetKey={captainPotretKey(squad.id)} size={44} style={{ objectFit: 'contain' }} />
+              )}
+              {captainSprite(squad.id, 'idle') && (
+                <PixelSprite
+                  sprite={captainSprite(squad.id, 'idle')}
+                  scale={1}
+                  loop
+                  playKey={`squad-${squad.id}`}
+                  label={`Kapten ${squad.captain}`}
+                />
               )}
               <div className="min-w-0">
                 <h3 className="font-display text-3xl leading-none text-gold">{squad.name}</h3>

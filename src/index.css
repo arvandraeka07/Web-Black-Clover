@@ -135,6 +135,74 @@
   .parchment {
     @apply rounded-[10px] border-2 border-parchdark text-silver;
     background-color: #14201ef8;
+    /* Teks narasi di atas kertas gelap harus terang agar terbaca penuh. */
+    color: #e8f2ec;
+  }
+  .parchment p,
+  .parchment span {
+    color: inherit;
+  }
+
+  /* 9-slice pixel-art (Tahap 11): panel & tombol memakai potongan UI dari public/pixel-assets/ui. */
+  .panel {
+    border-width: 8px;
+    border-style: solid;
+    border-image: url('/pixel-assets/ui/panel.png') 8 fill / 8px stretch;
+    background-color: #0c1a17;
+  }
+  .panel-gold {
+    border-width: 8px;
+    border-style: solid;
+    border-image: url('/pixel-assets/ui/panel-emas.png') 8 fill / 8px stretch;
+    background-color: #0c1a17;
+  }
+  .panel-bahaya {
+    border-width: 8px;
+    border-style: solid;
+    border-image: url('/pixel-assets/ui/panel-bahaya.png') 8 fill / 8px stretch;
+    background-color: #1a0e0e;
+  }
+  .btn-primary {
+    border-width: 6px;
+    border-style: solid;
+    border-image: url('/pixel-assets/ui/tombol/utama-normal.png') 6 fill / 6px stretch;
+  }
+  .btn-primary:hover:not(:disabled) {
+    border-image-source: url('/pixel-assets/ui/tombol/utama-hover.png');
+  }
+  .btn-primary:active:not(:disabled) {
+    border-image-source: url('/pixel-assets/ui/tombol/utama-tekan.png');
+  }
+  .btn-primary:disabled {
+    border-image-source: url('/pixel-assets/ui/tombol/utama-mati.png');
+  }
+  .btn-gold {
+    border-width: 6px;
+    border-style: solid;
+    border-image: url('/pixel-assets/ui/tombol/emas-normal.png') 6 fill / 6px stretch;
+  }
+  .btn-gold:hover:not(:disabled) {
+    border-image-source: url('/pixel-assets/ui/tombol/emas-hover.png');
+  }
+  .btn-gold:active:not(:disabled) {
+    border-image-source: url('/pixel-assets/ui/tombol/emas-tekan.png');
+  }
+  .btn-gold:disabled {
+    border-image-source: url('/pixel-assets/ui/tombol/emas-mati.png');
+  }
+  .btn-danger {
+    border-width: 6px;
+    border-style: solid;
+    border-image: url('/pixel-assets/ui/tombol/bahaya-normal.png') 6 fill / 6px stretch;
+  }
+  .btn-danger:hover:not(:disabled) {
+    border-image-source: url('/pixel-assets/ui/tombol/bahaya-hover.png');
+  }
+  .btn-danger:active:not(:disabled) {
+    border-image-source: url('/pixel-assets/ui/tombol/bahaya-tekan.png');
+  }
+  .btn-danger:disabled {
+    border-image-source: url('/pixel-assets/ui/tombol/bahaya-mati.png');
   }
 
   .field-input {

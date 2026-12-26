@@ -4,7 +4,8 @@ import { shopItemCost, shopItemEffectLabel, shopLockReason } from '../game/shop'
 import { useGame } from '../state/GameContext';
 import type { ShopItemDef } from '../types/game';
 import { Icon, type IconName } from './Icon';
-import { ItemIcon } from './PixelIcon';
+import { ItemIcon, PixelImage } from './PixelIcon';
+import { weaponForItem, weaponKey } from '../art/assets';
 import { Modal } from './Modal';
 
 export interface ShopPanelProps {
@@ -65,7 +66,16 @@ export function ShopPanel({ onClose, inline = false }: ShopPanelProps) {
           return (
             <li key={item.id} className="panel-soft flex flex-wrap items-start gap-3 px-3 py-2.5 sm:flex-nowrap sm:items-center">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[3px] border-2 border-gold/50 bg-gold/10 text-gold">
-                <ItemIcon id={item.id} size={26} fallbackIcon={(item.icon as IconName) ?? 'coin'} />
+                {weaponForItem(item.id) ? (
+                  <PixelImage
+                    assetKey={weaponKey(weaponForItem(item.id)!.type, weaponForItem(item.id)!.rarity)}
+                    size={30}
+                    style={{ objectFit: 'contain' }}
+                    fallback={<ItemIcon id={item.id} size={26} fallbackIcon={(item.icon as IconName) ?? 'coin'} />}
+                  />
+                ) : (
+                  <ItemIcon id={item.id} size={26} fallbackIcon={(item.icon as IconName) ?? 'coin'} />
+                )}
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-1.5">

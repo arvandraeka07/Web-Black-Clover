@@ -15,20 +15,22 @@ import { formatEffectSummary } from '../game/progression';
 import type { Rarity } from '../types/game';
 import { Icon, attributeGradientStyle } from './Icon';
 import { AttributeIcon } from './PixelIcon';
+import { GaleriAset } from './GaleriAset';
 import { Modal } from './Modal';
 import { RarityChip } from './RarityChip';
 
-export type CodexTab = 'grimoire' | 'nature' | 'lineage';
+export type CodexTab = 'grimoire' | 'nature' | 'lineage' | 'aset';
 
 export interface CodexModalProps {
   initialTab?: CodexTab;
   onClose: () => void;
 }
 
-const TABS: { id: CodexTab; label: string; icon: 'bookOpen' | 'sparkles' | 'clover' }[] = [
+const TABS: { id: CodexTab; label: string; icon: 'bookOpen' | 'sparkles' | 'clover' | 'palette' }[] = [
   { id: 'grimoire', label: 'Atribut Grimoire', icon: 'bookOpen' },
   { id: 'nature', label: 'Sifat', icon: 'sparkles' },
   { id: 'lineage', label: 'Garis Keturunan', icon: 'clover' },
+  { id: 'aset', label: 'Galeri Aset', icon: 'palette' },
 ];
 
 const RANK: Record<Rarity, number> = { umum: 0, 'tidak-biasa': 1, langka: 2, epik: 3, legendaris: 4, mitos: 5 };
@@ -155,6 +157,9 @@ export function CodexModal({ initialTab = 'grimoire', onClose }: CodexModalProps
       </div>
 
       <div role="tabpanel">
+        {/* ---------------- GALERI ASET ---------------- */}
+        {tab === 'aset' && <GaleriAset />}
+
         {/* ---------------- GRIMOIRE ---------------- */}
         {tab === 'grimoire' && (
           <>

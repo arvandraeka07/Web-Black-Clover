@@ -17,7 +17,8 @@ import { useGame } from '../state/GameContext';
 import type { CanonAttitude, CanonCharacterDef, CanonRelation } from '../types/game';
 import { Icon } from './Icon';
 import { CaptainPortrait, NpcPortraitImage } from './PixelIcon';
-import { canonNpcRole, captainSlugFor } from '../art/assets';
+import { PixelSprite } from '../art/PixelSprite';
+import { canonNpcRole, captainSlugFor, npcIdleSprite } from '../art/assets';
 import { Modal } from './Modal';
 
 export interface RelationshipsPanelProps {
@@ -276,8 +277,18 @@ export function RelationshipsPanel({ onClose, inline = false }: RelationshipsPan
                       {def.sumber}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-[11px] leading-snug text-steel">
+                  <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] leading-snug text-steel">
                     {def.squad} · {canonScheduleLabel(def)}
+                    {!captainSlugFor(def.id) && npcIdleSprite(canonNpcRole(def.id)) && (
+                      <PixelSprite
+                        sprite={npcIdleSprite(canonNpcRole(def.id))}
+                        scale={1}
+                        loop
+                        playKey={`npc-${def.id}`}
+                        label={`NPC ${def.name}`}
+                        className="hidden sm:inline-block"
+                      />
+                    )}
                   </p>
                   {rel.met && (
                     <div className="mt-1.5 grid gap-1 sm:grid-cols-2">

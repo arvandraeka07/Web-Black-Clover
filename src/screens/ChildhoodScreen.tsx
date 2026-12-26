@@ -90,7 +90,7 @@ export function ChildhoodScreen() {
                   </div>
                 </div>
                 <div className="px-4 py-4">
-                  <p className="parchment px-4 py-3 text-[15px] leading-relaxed text-ink">{event.teks}</p>
+                  <p className="parchment px-4 py-3 text-[15px] leading-relaxed text-[#e8f2ec]">{event.teks}</p>
                   <p className="mb-2 mt-4 text-xs font-bold uppercase tracking-wider text-steel">Apa yang kamu lakukan?</p>
                   <div className="space-y-2">
                     {event.pilihan.map((choice, index) => {
@@ -150,7 +150,7 @@ export function ChildhoodScreen() {
                     <p className="mt-3 rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-xs italic text-steel">
                       “{chosen.teks}”
                     </p>
-                    <p className="parchment mt-3 px-4 py-3 text-[15px] leading-relaxed text-ink">{chosen.hasil}</p>
+                    <p className="parchment mt-3 px-4 py-3 text-[15px] leading-relaxed text-[#e8f2ec]">{chosen.hasil}</p>
                     {result.length > 0 && (
                       <div className="mt-3 flex flex-wrap gap-1.5">
                         {result.map((line) => (

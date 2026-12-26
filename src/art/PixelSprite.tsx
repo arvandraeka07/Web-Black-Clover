@@ -42,13 +42,13 @@ export function PixelSprite({
   }, [key, playKey]);
 
   useEffect(() => {
-    if (!sprite || frameCount <= 1) return;
+    if (!key || frameCount <= 1) return;
     const interval = Math.max(40, Math.round(1000 / fps));
     const timer = window.setInterval(() => {
       setFrame((f) => (loop ? (f + 1) % frameCount : Math.min(frameCount - 1, f + 1)));
     }, interval);
     return () => window.clearInterval(timer);
-  }, [sprite, frameCount, fps, loop, key, playKey]);
+  }, [key, frameCount, fps, loop, playKey]);
 
   if (!sprite) return null;
   const { meta } = sprite;
