@@ -78,7 +78,9 @@ describe('Actions bulanan', () => {
   });
 
   it('AP habis menolak aktivitas tanpa mengubah state', () => {
-    let s = dashboard();
+    const base = dashboard();
+    // baca-buku hanya bisa di Menara Grimoire/Akademi (syarat lokasi tahap 8.3).
+    let s: GameState = { ...base, world: { ...base.world, locationId: 'akademi' } };
     s = doActivity(s, 'baca-buku');
     s = doActivity(s, 'baca-buku');
     s = doActivity(s, 'baca-buku');
@@ -95,7 +97,8 @@ describe('Actions bulanan', () => {
     const s = dashboard();
     expect(doActivity(s, 'tidak-ada')).toBe(s);
     expect(activityLockReason(s, 'tidak-ada')).toContain('tidak dikenal');
-    expect(activityLockReason(s, 'baca-buku')).toBeNull();
+    expect(activityLockReason(s, 'baca-buku')).toContain('Menara Grimoire');
+    expect(activityLockReason({ ...s, world: { ...s.world, locationId: 'akademi' } }, 'baca-buku')).toBeNull();
   });
 
   it('tidur cukup menaikkan HP tetapi tidak melebihi maxHp', () => {
@@ -162,6 +165,8 @@ describe('Actions bulanan', () => {
       ...base,
       character: { ...base.character, squad: 'golden-dawn' },
       actions: { ...base.actions, clovers: 0, ap: 3, apMax: 4 },
+      // Misi ini hanya bisa diambil di markas pasukan (syarat lokasi tahap 8.3).
+      world: { ...base.world, locationId: 'markas-golden-dawn' },
     };
     // Cukup AP untuk dua misi berturut-turut (def.apCost = 2).
     const first = doMission({ ...s, actions: { ...s.actions, ap: 4 } }, def.id);
@@ -188,6 +193,7 @@ describe('Actions bulanan', () => {
       ...base,
       character: { ...base.character, squad: 'golden-dawn', rank: rankName(Math.max(0, bare.minRank)) },
       actions: { ...base.actions, clovers: 0, ap: 3 },
+      world: { ...base.world, locationId: bare.lokasi?.[0] ?? base.world.locationId },
     };
     const next = doMission(s, bare.id);
     expect(next.actions.clovers).toBe(bare.clovers ?? 0);
@@ -197,7 +203,11 @@ describe('Actions bulanan', () => {
   it('misi butuh pasukan dan AP yang cukup', () => {
     const base = dashboard();
     expect(missionLockReason(base, 'patroli-perbatasan')).toContain('pasukan');
-    const withSquad: GameState = { ...base, character: { ...base.character, squad: 'golden-dawn' } };
+    const withSquad: GameState = {
+      ...base,
+      character: { ...base.character, squad: 'golden-dawn' },
+      world: { ...base.world, locationId: 'markas-golden-dawn' },
+    };
     expect(missionLockReason(withSquad, 'patroli-perbatasan')).toBeNull();
     const noAp: GameState = { ...withSquad, actions: { ...withSquad.actions, ap: 0 } };
     expect(missionLockReason(noAp, 'patroli-perbatasan')).toContain('AP');
@@ -211,7 +221,8 @@ describe('Actions bulanan', () => {
   });
 
   it('reducer DO_ACTIVITY & END_MONTH memanggil logika murni', () => {
-    const s = dashboard();
+    const base = dashboard();
+    const s: GameState = { ...base, world: { ...base.world, locationId: 'akademi' } };
     const a = gameReducer(s, { type: 'DO_ACTIVITY', activityId: 'latih-mantra' });
     expect(a.actions.ap).toBe(2);
     expect(a.character.stats.magicPower).toBe(s.character.stats.magicPower + 1);

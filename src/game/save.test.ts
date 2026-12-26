@@ -156,9 +156,10 @@ describe('format simpan', () => {
     if (res.ok) {
       expect(res.migratedFrom).toBe(8);
       expect(res.state.version).toBe(SAVE_VERSION);
-      expect(SAVE_VERSION).toBe(10);
+      expect(SAVE_VERSION).toBe(11);
       expect(res.state.world).toEqual({
         locationId: 'hage',
+        visitedLocations: ['hage'],
         chronicle: [],
         flags: {},
         factionStandings: {},
@@ -170,7 +171,7 @@ describe('format simpan', () => {
     }
   });
 
-  it('simpan v9 tanpa canonRelations dimigrasi ke v10 dengan relasi kosong', () => {
+  it('simpan v9 tanpa canonRelations dimigrasi ke versi terbaru dengan relasi kosong', () => {
     const base = newState();
     const v9 = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
     v9.version = 9;
@@ -179,8 +180,9 @@ describe('format simpan', () => {
     expect(res.ok).toBe(true);
     if (res.ok) {
       expect(res.migratedFrom).toBe(9);
-      expect(res.state.version).toBe(10);
+      expect(res.state.version).toBe(SAVE_VERSION);
       expect(res.state.canonRelations).toEqual({});
+      expect(res.state.world.visitedLocations).toEqual([res.state.world.locationId]);
     }
   });
 
@@ -259,6 +261,7 @@ describe('format simpan', () => {
     const base = newState();
     const world = {
       locationId: 'hage',
+      visitedLocations: ['hage'],
       chronicle: [
         {
           id: 'world-festival-panen-hage',

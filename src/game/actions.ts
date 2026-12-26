@@ -1,5 +1,23 @@
-import { MONTHLY_EVENTS, getActivity, getCode, getMission, getMonthlyEvent } from '../data';
-import type { ActionState, ActivityCategory, CodeDef, EffectMap, GameState, JournalEntry, MissionDef, MonthlyEventDef } from '../types/game';
+import {
+  MONTHLY_EVENTS,
+  getActivity,
+  getCode,
+  getLineage,
+  getLocation,
+  getMission,
+  getMonthlyEvent,
+} from '../data';
+import type {
+  ActionState,
+  ActivityCategory,
+  CodeDef,
+  EffectMap,
+  EventRequirement,
+  GameState,
+  JournalEntry,
+  MissionDef,
+  MonthlyEventDef,
+} from '../types/game';
 import { applyEffects } from './events';
 import { createFateLocks, isNoManaSifat, sifatRarityBonus } from './fate';
 import { OLD_AGE_LIMIT, retireLife } from './legacy';
@@ -8,8 +26,9 @@ import { formatEffectSummary } from './progression';
 import { earnedRankIndex, rankIndex, rankName } from './ranks';
 import { weightedIndex } from './rng';
 import { normalizeTimingMultiplier } from './timing';
+import { locationBonus } from './travel';
 import { drainVitality, monthlyRecovery } from './vitality';
-import { advanceWorld } from './world';
+import { advanceWorld, contentRequirementMet, locationAllowed } from './world';
 
 export const AP_MAX = 3;
 export const MONTHS_PER_YEAR = 12;
@@ -71,10 +90,26 @@ export function calendarLabel(actions: ActionState): string {
   return `Tahun ${actions.year} · Bulan ${actions.month}`;
 }
 
-/** Alasan aktivitas tidak bisa dilakukan, atau null bila boleh. */
+/** Nama lokasi untuk pesan alasan, mis. "Menara Grimoire". */
+function placeNames(ids: string[] | undefined): string {
+  if (!ids || ids.length === 0) return 'lokasi khusus';
+  return ids.map((id) => getLocation(id)?.name ?? id).join(' atau ');
+}
+
+/**
+ * Alasan aktivitas tidak bisa dilakukan, atau null bila boleh.
+ * Syarat lokasi & syarat karakter (keluarga/pangkat/pasukan) ikut diperiksa (tahap 8.3).
+ */
 export function activityLockReason(state: GameState, activityId: string): string | null {
   if (state.phase !== 'dashboard') return 'Aksi hanya tersedia di fase kehidupan.';
-  if (!getActivity(activityId)) return 'Aktivitas tidak dikenal.';
+  const def = getActivity(activityId);
+  if (!def) return 'Aktivitas tidak dikenal.';
+  if (!locationAllowed(def.lokasi, state)) return `Hanya bisa dilakukan di ${placeNames(def.lokasi)}.`;
+  if (!contentRequirementMet(def.syarat, state)) {
+    return def.syarat?.minPangkat !== undefined
+      ? 'Butuh pangkat yang lebih tinggi untuk aktivitas ini.'
+      : 'Syarat khusus aktivitas ini belum terpenuhi.';
+  }
   if (state.actions.ap < 1) return 'AP bulan ini habis. Akhiri bulan untuk mengisi ulang.';
   return null;
 }
@@ -106,16 +141,22 @@ export function doActivity(state: GameState, activityId: string, multiplier = 1)
   const def = getActivity(activityId);
   if (!def || activityLockReason(state, activityId)) return state;
 
+  const bonus = locationBonus(state);
   const factor = normalizeTimingMultiplier(multiplier) * (1 + sifatRarityBonus(state) + raceActivityBonus(state));
   const noMana = isNoManaSifat(state);
-  const yulFactor = raceYulMultiplier(state);
-  const expFactor = raceTrainingExpMultiplier(state);
+  const yulFactor = raceYulMultiplier(state) * bonus.yul;
+  const manaFactor = bonus.mana;
+  const expFactor = raceTrainingExpMultiplier(state) * bonus.exp;
   const effects: EffectMap = {};
   for (const [key, value] of Object.entries(def.effects) as [keyof EffectMap, number | undefined][]) {
     if (typeof value !== 'number' || value === 0) continue;
     if (noMana && (key === 'mana' || key === 'maxMana') && value > 0) continue;
     if (key === 'yul' && value > 0) {
       effects[key] = Math.round(value * factor * yulFactor);
+      continue;
+    }
+    if ((key === 'mana' || key === 'maxMana') && value > 0) {
+      effects[key] = Math.round(value * factor * manaFactor);
       continue;
     }
     effects[key] = value > 0 ? Math.round(value * factor) : value;
@@ -149,14 +190,41 @@ export function doActivity(state: GameState, activityId: string, multiplier = 1)
   return next;
 }
 
-/** Pilih event bulanan secara berbobot dari pool yang sesuai usia, hindari event yang sama dengan bulan lalu. */
-export function pickMonthlyEvent(rngState: number, age: number, lastEventId: string | null): { event: MonthlyEventDef; rngState: number } {
-  const eligible = MONTHLY_EVENTS.filter((e) => typeof e.minAge !== 'number' || age >= e.minAge);
-  const pool = eligible.length > 1 ? eligible.filter((e) => e.id !== lastEventId) : eligible;
+/** Apakah event bulanan boleh muncul untuk state ini (usia + syarat keluarga/lokasi/pangkat). */
+export function monthlyEventEligible(def: MonthlyEventDef, state: GameState): boolean {
+  if (typeof def.minAge === 'number' && state.character.age < def.minAge) return false;
+  if (!contentRequirementMet(def.syarat, state)) return false;
+  return true;
+}
+
+/** Bobot event (tahap 8.3): event yang lokasinya persis tempat sekarang lebih sering muncul. */
+export function monthlyEventWeight(def: MonthlyEventDef, state: GameState | undefined): number {
+  const base = def.bobot;
+  if (!state) return base;
+  const here = def.syarat?.lokasi?.includes(state.world.locationId);
+  return here ? base * 1.5 : base;
+}
+
+/**
+ * Pilih event bulanan secara berbobot dari pool yang sesuai usia & syarat, hindari event
+ * yang sama dengan bulan lalu. Tanpa `state`, hanya syarat usia yang diperiksa (dipakai
+ * pengujian bobot lama); `endMonth` selalu mengirim state lengkap.
+ */
+export function pickMonthlyEvent(
+  rngState: number,
+  age: number,
+  lastEventId: string | null,
+  state?: GameState,
+): { event: MonthlyEventDef; rngState: number } {
+  const eligible = MONTHLY_EVENTS.filter((e) =>
+    state ? monthlyEventEligible(e, state) : typeof e.minAge !== 'number' || age >= e.minAge,
+  );
+  const withFallback = eligible.length > 0 ? eligible : [...MONTHLY_EVENTS];
+  const pool = withFallback.length > 1 ? withFallback.filter((e) => e.id !== lastEventId) : withFallback;
   const list = pool.length > 0 ? pool : [...MONTHLY_EVENTS];
   const step = weightedIndex(
     rngState,
-    list.map((e) => e.bobot),
+    list.map((e) => monthlyEventWeight(e, state)),
   );
   return { event: list[step.value] ?? list[0]!, rngState: step.state };
 }
@@ -197,7 +265,7 @@ export function endMonth(state: GameState): GameState {
   next = monthlyRecovery(next);
   if (!next.actions.pendingEventId) {
     const lastEventId = typeof next.flags.monthlyLastEventId === 'string' ? next.flags.monthlyLastEventId : null;
-    const picked = pickMonthlyEvent(next.rngState, next.character.age, lastEventId);
+    const picked = pickMonthlyEvent(next.rngState, next.character.age, lastEventId, next);
     next = {
       ...next,
       rngState: picked.rngState,
@@ -214,6 +282,21 @@ export function eventChoiceLockReason(state: GameState): string | null {
   if (!state.actions.pendingEventId) return 'Tidak ada peristiwa yang menunggu.';
   if (!getMonthlyEvent(state.actions.pendingEventId)) return 'Peristiwa tidak dikenal.';
   return null;
+}
+
+/** Ringkasan syarat konten untuk ditampilkan pada kartu (tahap 8.3). */
+export function requirementLabels(def: { lokasi?: string[]; syarat?: EventRequirement }): string[] {
+  const out: string[] = [];
+  if (def.lokasi && def.lokasi.length > 0) out.push(`Di ${placeNames(def.lokasi)}`);
+  const req = def.syarat;
+  if (!req) return out;
+  if (req.keluarga && req.keluarga.length > 0) {
+    out.push(`Keluarga: ${req.keluarga.map((id) => getLineage(id)?.name ?? id).join('/')}`);
+  }
+  if (typeof req.minPangkat === 'number') out.push(`Pangkat ${rankName(req.minPangkat)}+`);
+  if (typeof req.maxPangkat === 'number') out.push(`Maks. ${rankName(req.maxPangkat)}`);
+  if (req.perluPasukan) out.push('Anggota Magic Knights');
+  return out;
 }
 
 /** Jawab event bulanan: terapkan efek pilihan, kebahagiaan, Clover/Putaran, dan catat di jurnal. */
@@ -252,6 +335,12 @@ export function missionLockReason(state: GameState, missionId: string): string |
   if (!state.character.squad) return 'Bergabung dulu dengan pasukan Magic Knights.';
   if (def.syaratFlag && !state.flags[def.syaratFlag]) {
     return def.syaratPesan ?? 'Syarat khusus misi belum terpenuhi.';
+  }
+  if (!locationAllowed(def.lokasi, state)) return `Misi hanya bisa diambil di ${placeNames(def.lokasi)}.`;
+  if (!contentRequirementMet(def.syarat, state)) {
+    return def.syarat?.minPangkat !== undefined
+      ? `Butuh pangkat ${rankName(def.syarat.minPangkat)}.`
+      : 'Syarat khusus misi belum terpenuhi.';
   }
   if (rankIndex(state.character.rank) < def.minRank) return `Butuh pangkat ${rankName(def.minRank)}.`;
   if (state.actions.ap < def.apCost) return `Butuh ${def.apCost} AP (sisa ${state.actions.ap}).`;

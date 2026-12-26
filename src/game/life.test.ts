@@ -34,6 +34,11 @@ function dashboard(seed = 7): GameState {
   };
 }
 
+/** Pindahkan pemain ke markas pasukan: beberapa misi/aktivitas mensyaratkan lokasi ini (tahap 8.3). */
+function atMarkas(state: GameState): GameState {
+  return { ...state, world: { ...state.world, locationId: 'markas-black-bulls' } };
+}
+
 describe('End Month memicu event bulanan', () => {
   it('endMonth awal memunculkan event dan deterministik untuk seed sama', () => {
     const s = dashboard();
@@ -116,29 +121,35 @@ describe('Misi pasukan & pangkat menuju Wizard King', () => {
   });
 
   it('tanpa pasukan atau AP kurang, misi ditolak', () => {
-    const noSquad: GameState = { ...dashboard(), character: { ...dashboard().character, squad: null } };
+    const atBase = atMarkas(dashboard());
+    const noSquad: GameState = { ...atBase, character: { ...atBase.character, squad: null } };
     expect(missionLockReason(noSquad, 'patroli-perbatasan')).toContain('pasukan');
     expect(doMission(noSquad, 'patroli-perbatasan')).toBe(noSquad);
-    const noAp: GameState = { ...dashboard(), actions: { ...dashboard().actions, ap: 1 } };
+    const noAp: GameState = { ...atBase, actions: { ...atBase.actions, ap: 1 } };
     expect(missionLockReason(noAp, 'patroli-perbatasan')).toContain('AP');
     expect(doMission(noAp, 'patroli-perbatasan')).toBe(noAp);
   });
 
   it('misi junior terkunci di pangkat rendah; yang boleh mengurangi AP & menambah misi', () => {
-    const s = dashboard();
+    // jaga-desa hanya bisa diambil di Hage/Ibu Kota, jadi cek pangkatnya dari sana.
+    const s: GameState = { ...dashboard(), world: { ...dashboard().world, locationId: 'ibu-kota' } };
     expect(missionLockReason(s, 'jaga-desa')).toContain('pangkat');
+    // Misi bersyarat lokasi: dari Ibu Kota ditolak, dari markas pasukan boleh.
     const def = MISSIONS[0]!;
-    const next = doMission(s, def.id);
-    expect(next.actions.ap).toBe(s.actions.ap - def.apCost);
+    expect(doMission(s, def.id)).toBe(s);
+    const runnable = atMarkas(s);
+    const next = doMission(runnable, def.id);
+    expect(next.actions.ap).toBe(runnable.actions.ap - def.apCost);
     expect(next.actions.missionsDone).toBe(1);
     expect(next.character.stats.reputation).toBeGreaterThan(s.character.stats.reputation);
     expect(next.journal.some((j) => j.judul === def.name)).toBe(true);
   });
 
   it('tiga misi + reputasi cukup menaikkan pangkat ke Junior Kelas 4 dan tercatat di jurnal', () => {
+    const base = atMarkas(dashboard());
     let s: GameState = {
-      ...dashboard(),
-      character: { ...dashboard().character, stats: { ...dashboard().character.stats, reputation: 20 } },
+      ...base,
+      character: { ...base.character, stats: { ...base.character.stats, reputation: 20 } },
     };
     for (let i = 0; i < 3; i++) {
       s = { ...s, actions: { ...s.actions, ap: 3 } };
@@ -164,9 +175,15 @@ describe('Misi pasukan & pangkat menuju Wizard King', () => {
   });
 
   it('reducer DO_MISSION memanggil logika murni', () => {
-    const s = dashboard();
+    const s = atMarkas(dashboard());
     const next = gameReducer(s, { type: 'DO_MISSION', missionId: MISSIONS[0]!.id });
     expect(next.actions.missionsDone).toBe(1);
+  });
+
+  it('misi terkunci bila pemain jauh dari markas (syarat lokasi tahap 8.3)', () => {
+    const s = dashboard();
+    expect(missionLockReason(s, 'patroli-perbatasan')).toContain('Markas');
+    expect(doMission(s, 'patroli-perbatasan')).toBe(s);
   });
 });
 

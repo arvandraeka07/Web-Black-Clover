@@ -56,7 +56,7 @@ const SECTIONS: { title: string; items: NavEntry[] }[] = [
       { key: 'relationships', label: 'Relationships', icon: 'heart', stage: 1 },
       { key: 'local', label: 'Local', icon: 'footprints', stage: 1 },
       { key: 'lineage', label: 'Lineage', icon: 'clover', stage: 1 },
-      { key: 'kingdom', label: 'Kingdom', icon: 'compass', stage: 2 },
+      { key: 'kingdom', label: 'Kingdom', icon: 'compass', stage: 1 },
       { key: 'market', label: 'Market', icon: 'coin', stage: 2 },
     ],
   },

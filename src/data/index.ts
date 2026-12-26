@@ -16,6 +16,7 @@ import codesJson from './codes.json';
 import fateCardsJson from './fateCards.json';
 import shopJson from './shop.json';
 import worldTimelineJson from './worldTimeline.json';
+import worldLocationsJson from './worldLocations.json';
 import canonCharactersJson from './canonCharacters.json';
 import type {
   ActivityDef,
@@ -40,6 +41,9 @@ import type {
   SquadId,
   TrainingDef,
   WorldEventDef,
+  WorldKingdomDef,
+  WorldLocationDef,
+  WorldMapData,
 } from '../types/game';
 
 export const ATTRIBUTES = attributesJson as unknown as AttributeDef[];
@@ -61,6 +65,19 @@ export const FATE_CARDS = fateCardsJson as unknown as FateCategoryDef[];
 export const SHOP_ITEMS = shopJson as unknown as ShopItemDef[];
 export const WORLD_TIMELINE = worldTimelineJson as unknown as WorldEventDef[];
 export const CANON_CHARACTERS = canonCharactersJson as unknown as CanonCharacterDef[];
+
+const worldMapData = worldLocationsJson as unknown as WorldMapData;
+/** Peta dunia: 4 kerajaan + seluruh lokasi beserta gerbang dan biaya perjalanan (v11). */
+export const WORLD_KINGDOMS: WorldKingdomDef[] = worldMapData.kingdoms;
+export const WORLD_LOCATIONS: WorldLocationDef[] = worldMapData.locations;
+
+export function getKingdom(id: string): WorldKingdomDef | undefined {
+  return WORLD_KINGDOMS.find((k) => k.id === id);
+}
+
+export function getLocation(id: string): WorldLocationDef | undefined {
+  return WORLD_LOCATIONS.find((l) => l.id === id);
+}
 
 /** Seluruh atribut grimoire yang dapat dipilih pemain (95 atribut: 35 referensi + 60 kanon; Anti-Sihir tidak termasuk). */
 export const SELECTABLE_ATTRIBUTES: AttributeId[] = ATTRIBUTES.map((a) => a.id);

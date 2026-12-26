@@ -7,7 +7,7 @@ import { STAT_KEYS } from './progression';
 import { emptyWorldState } from './world';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 10;
+export const SAVE_VERSION = 11;
 
 const VALID_PHASES: Phase[] = [
   'create',
@@ -142,6 +142,8 @@ const VALID_CHRONICLE_KINDS = ['kanon', 'terjadi', 'alternatif'];
 function validateWorld(w: unknown): string | null {
   if (!isRecord(w)) return 'Data dunia tidak valid.';
   if (typeof w.locationId !== 'string' || w.locationId.trim().length === 0) return 'Lokasi dunia tidak valid.';
+  // v11: riwayat lokasi yang pernah dikunjungi.
+  if (!isValidStringList(w.visitedLocations)) return 'Riwayat lokasi dunia tidak valid.';
   if (!Array.isArray(w.chronicle)) return 'Kronik dunia tidak valid.';
   for (const entry of w.chronicle) {
     if (!isRecord(entry) || typeof entry.id !== 'string' || typeof entry.judul !== 'string' || typeof entry.teks !== 'string') {
@@ -273,6 +275,7 @@ type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string }
  * - v7 → v8: jumlah luka (vitalitas); simpan lama dianggap tanpa luka.
  * - v8 → v9: state dunia (lokasi awal, kronik kosong, flags, pengaruh faksi, peristiwa yang sudah terjadi).
  * - v9 → v10: relasi karakter kanon (kosong untuk simpan lama).
+ * - v10 → v11: riwayat lokasi yang dikunjungi (`world.visitedLocations`).
  */
 function migrateState(state: unknown, fromVersion: number): MigrateResult {
   if (fromVersion === SAVE_VERSION) return { ok: true, state };
@@ -292,7 +295,13 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
   // v8: luka vitalitas (simpan lama dianggap tanpa luka).
   const wounds = isNum(actions.wounds) ? Math.max(0, Math.min(3, Math.round(actions.wounds))) : 0;
   // v9: dunia & kronik (simpan lama mendapat dunia default; dunia yang ada dibiarkan untuk divalidasi).
-  const world = state.world === undefined ? emptyWorldState() : state.world;
+  // v11: riwayat lokasi kunjungan — simpan v9/v10 mendapat lokasi sekarang saja.
+  const rawWorld = state.world === undefined ? emptyWorldState() : (state.world as Record<string, unknown>);
+  const visitedRaw = (rawWorld as { visitedLocations?: unknown }).visitedLocations;
+  const visitedLocations = Array.isArray(visitedRaw)
+    ? visitedRaw.filter((id): id is string => typeof id === 'string')
+    : [typeof rawWorld.locationId === 'string' && rawWorld.locationId ? rawWorld.locationId : 'hage'];
+  const world = { ...rawWorld, visitedLocations };
   // v10: relasi karakter kanon (simpan lama mendapat relasi kosong).
   const canonRelations = state.canonRelations === undefined ? emptyCanonRelations() : state.canonRelations;
   return {

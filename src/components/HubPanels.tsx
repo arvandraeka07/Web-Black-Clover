@@ -17,19 +17,12 @@ import { CodesPanel } from './CodesPanel';
 import { FatePanel } from './FatePanel';
 import { ChroniclePanel } from './ChroniclePanel';
 import { RelationshipsPanel } from './RelationshipsPanel';
+import { KingdomPanel } from './KingdomPanel';
+import { LocalPanel } from './LocalPanel';
 import { ShopPanel } from './ShopPanel';
 import { RadarStats } from './RadarStats';
-import { currentLocation } from './TopBar';
 import type { PanelKey } from './Sidebar';
 import { rankIndex } from '../game/ranks';
-
-const LOCATIONS = [
-  { name: 'Desa Hage', note: 'Kampung halaman — masa kecil usia 6–14.' },
-  { name: 'Menara Grimoire', note: 'Tempat upacara pemberian grimoire di usia 15.' },
-  { name: 'Akademi Magic Knights', note: 'Lokasi pendaftaran dan empat ujian praktik.' },
-  { name: 'Arena Ujian', note: 'Panggung duel 1v1 melawan Kael.' },
-  { name: 'Balkon Pasukan', note: 'Para kapten mengumumkan tawaran pasukan.' },
-];
 
 function goalList(state: GameState): { label: string; done: boolean; locked?: boolean }[] {
   const c = state.character;
@@ -56,14 +49,16 @@ function goalList(state: GameState): { label: string; done: boolean; locked?: bo
 }
 
 export interface HubPanelModalProps {
-  panel: Exclude<PanelKey, 'equipment' | 'career' | 'kingdom' | 'market' | 'journal' | 'settings'>;
+  panel: Exclude<PanelKey, 'equipment' | 'career' | 'market' | 'journal' | 'settings'>;
   onClose: () => void;
   /** Render sebagai panel di dalam halaman, bukan dialog mengambang. */
   inline?: boolean;
+  /** Buka panel lain dari dalam panel ini (mis. Local → Peta Dunia). */
+  onNavigate?: (panel: PanelKey) => void;
 }
 
 /** Panel informasi dari navigasi samping: Character, Status, Grimoire, Squad, Relationships, Lineage, Local, Goals, Actions. */
-export function HubPanelModal({ panel, onClose, inline = false }: HubPanelModalProps) {
+export function HubPanelModal({ panel, onClose, inline = false, onNavigate }: HubPanelModalProps) {
   const { state } = useGame();
   const [codexTab, setCodexTab] = useState<CodexTab | null>(null);
   if (!state) return null;
@@ -290,32 +285,11 @@ export function HubPanelModal({ panel, onClose, inline = false }: HubPanelModalP
   }
 
   if (panel === 'local') {
-    return (
-      <Modal inline={inline} title="Local" subtitle="Lokasi saat ini dan tempat yang dikenal" icon="footprints" onClose={onClose} size="md">
-        <div className="panel-gold px-4 py-3">
-          <p className="section-label">Posisi Saat Ini</p>
-          <h3 className="mt-1 font-display text-2xl text-gold">{currentLocation(state)}</h3>
-          <p className="mt-1 text-xs text-steel">Kerajaan Clover · Tahun {toRoman(c.age)}</p>
-        </div>
-        <ul className="mt-3 space-y-2">
-          {LOCATIONS.map((loc) => (
-            <li key={loc.name} className="panel-soft flex items-start gap-2.5 px-3 py-2">
-              <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-amethyst/50 bg-night/60 text-gold">
-                <Icon name="compass" size={14} />
-              </span>
-              <div>
-                <p className="text-sm font-semibold text-silver">{loc.name}</p>
-                <p className="text-[11px] leading-relaxed text-steel">{loc.note}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-3 text-[11px] leading-relaxed text-steel">
-          Peta dunia penuh (Clover, Diamond, Spade, Heart Kingdom), eksplorasi lokasi, dan NPC per lokasi tersedia pada
-          tahap berikutnya.
-        </p>
-      </Modal>
-    );
+    return <LocalPanel onClose={onClose} inline={inline} onNavigate={onNavigate} />;
+  }
+
+  if (panel === 'kingdom') {
+    return <KingdomPanel onClose={onClose} inline={inline} />;
   }
 
   if (panel === 'chronicle') {

@@ -54,6 +54,7 @@ describe('mesin dunia', () => {
   it('emptyWorldState memberi nilai awal yang stabil', () => {
     expect(emptyWorldState()).toEqual({
       locationId: INITIAL_LOCATION_ID,
+      visitedLocations: [INITIAL_LOCATION_ID],
       chronicle: [],
       flags: {},
       factionStandings: {},

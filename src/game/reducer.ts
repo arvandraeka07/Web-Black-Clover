@@ -36,6 +36,7 @@ import { computeExamTotal, computeSquadOffers, makeDuelResult, resolveExamTest }
 import { drainVitality, healAtClinic } from './vitality';
 import { emptyWorldState } from './world';
 import { emptyCanonRelations, resolveCanonChoice } from './canon';
+import { travel } from './travel';
 import {
   applyStatEffects,
   allocateAttrPoint,
@@ -75,7 +76,8 @@ export type GameAction =
   | { type: 'HEAL_CLINIC' }
   | { type: 'RETIRE_LIFE'; reason?: 'pensiun' | 'usia tua' }
   | { type: 'INHERIT_LIFE' }
-  | { type: 'CANON_RESPOND'; characterId: string; nodeId: string; choiceIndex: number };
+  | { type: 'CANON_RESPOND'; characterId: string; nodeId: string; choiceIndex: number }
+  | { type: 'TRAVEL'; locationId: string };
 
 export const DUEL_ENEMY_ID = ENEMIES[0]?.id ?? 'kael';
 export const CHILDHOOD_START_AGE = 6;
@@ -634,6 +636,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return healAtClinic(state);
     case 'CANON_RESPOND':
       return resolveCanonChoice(state, action.characterId, action.nodeId, action.choiceIndex);
+    case 'TRAVEL':
+      return travel(state, action.locationId);
     default:
       return state;
   }

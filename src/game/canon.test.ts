@@ -172,12 +172,17 @@ describe('resolveCanonChoice: dialog bercabang', () => {
 
   it('membuka misi Latihan Bersama Asta lewat flag akses', () => {
     const s = dashboard();
-    const locked = missionLockReason(s, 'latihan-bersama-asta');
+    // Bertemu Asta di Desa Hage, lalu misinya hanya ada di Markas Black Bulls (tahap 8.3).
+    const atBase = (state: GameState): GameState => ({
+      ...state,
+      world: { ...state.world, locationId: 'markas-black-bulls' },
+    });
+    const locked = missionLockReason(atBase(s), 'latihan-bersama-asta');
     expect(locked).toBeTruthy();
-    expect(doMission(s, 'latihan-bersama-asta')).toBe(s);
+    expect(doMission(atBase(s), 'latihan-bersama-asta')).toEqual(atBase(s));
 
     const root = resolveCanonChoice(s, 'asta', 'awal', 0);
-    const after = resolveCanonChoice(root, 'asta', 'latihan', 0);
+    const after = atBase(resolveCanonChoice(root, 'asta', 'latihan', 0));
     expect(missionLockReason(after, 'latihan-bersama-asta')).toBeNull();
     const done = doMission(after, 'latihan-bersama-asta');
     expect(done.actions.missionsDone).toBe(after.actions.missionsDone + 1);

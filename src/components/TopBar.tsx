@@ -1,5 +1,6 @@
-import { CHAPTER1, getSquad } from '../data';
+import { CHAPTER1 } from '../data';
 import { toRoman } from '../game/roman';
+import { currentLocationDef, kingdomOf } from '../game/travel';
 import type { GameState } from '../types/game';
 import { Icon } from './Icon';
 import { Logo } from './Logo';
@@ -15,13 +16,14 @@ export interface TopBarProps {
   showHint?: boolean;
 }
 
-/** Lokasi dunia saat ini berdasarkan fase permainan. */
+/**
+ * Lokasi dunia saat ini berdasarkan fase permainan. Fase kehidupan membaca
+ * `world.locationId` (Tahap 6) sehingga label topbar ikut perjalanan pemain.
+ */
 export function currentLocation(state: GameState): string {
   switch (state.phase) {
     case 'create':
       return 'Kerajaan Clover';
-    case 'childhood':
-      return 'Desa Hage';
     case 'grimoire':
       return 'Menara Grimoire';
     case 'story':
@@ -32,11 +34,17 @@ export function currentLocation(state: GameState): string {
       return 'Arena Ujian';
     case 'squad':
       return 'Balkon Pasukan';
+    case 'childhood':
     case 'dashboard':
-      return state.character.squad ? `Markas ${getSquad(state.character.squad)?.name ?? 'Pasukan'}` : 'Kerajaan Clover';
+      return currentLocationDef(state).name;
     case 'epilogue':
       return 'Kronik Warisan';
   }
+}
+
+/** Nama kerajaan tempat pemain berada, untuk label topbar. */
+export function currentKingdomName(state: GameState): string {
+  return kingdomOf(currentLocationDef(state).id)?.name ?? 'Kerajaan Clover';
 }
 
 function Pip({ icon, value, max, color }: { icon: 'bolt' | 'sparkles'; value: number; max: number; color: string }) {
@@ -80,7 +88,7 @@ export function TopBar({
         <div className="hidden min-w-0 leading-tight sm:block">
           <p className="truncate font-display text-[15px] font-semibold leading-none text-silver">{name}</p>
           <p className="mt-0.5 truncate text-[10px] text-steel">
-            Kerajaan Clover · <span className="text-magenta">{currentLocation(state)}</span>
+            {currentKingdomName(state)} · <span className="text-magenta">{currentLocation(state)}</span>
           </p>
         </div>
 

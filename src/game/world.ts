@@ -1,14 +1,16 @@
 // Dunia & timeline paralel (Tahap 4): peristiwa dunia berjangkar kalender yang
 // dicatat di Kronik Kerajaan, terpisah dari jurnal pribadi. Semua fungsi murni.
 
-import { WORLD_TIMELINE } from '../data';
+import { WORLD_TIMELINE, getLocation } from '../data';
 import type {
   ChronicleEntry,
   ChronicleKind,
+  EventRequirement,
   GameState,
   WorldEventDef,
   WorldState,
 } from '../types/game';
+import { rankIndex } from './ranks';
 
 /** Lokasi awal dunia (Desa Hage); dipetakan ke peta penuh pada Tahap 6. */
 export const INITIAL_LOCATION_ID = 'hage';
@@ -20,11 +22,56 @@ export const FACTION_STANDING_MAX = 100;
 export function emptyWorldState(): WorldState {
   return {
     locationId: INITIAL_LOCATION_ID,
+    visitedLocations: [INITIAL_LOCATION_ID],
     chronicle: [],
     flags: {},
     factionStandings: {},
     firedWorldEvents: [],
   };
+}
+
+/**
+ * Kerajaan tempat pemain berada sekarang (id kerajaan atau null).
+ * Dipakai syarat lokasi gaya "asal": tinggal di kerajaan ini sudah cukup.
+ */
+export function currentKingdomId(state: GameState): string | null {
+  return getLocation(state.world.locationId)?.kingdom ?? null;
+}
+
+/**
+ * Apakah syarat konten (tahap 8.3) terpenuhi. Satu pengecek untuk event,
+ * misi, dan aktivitas supaya aturannya tidak bercabang.
+ *
+ * - `lokasi`: pemain harus benar-benar berada di salah satu titik itu (peta punya
+ *   arti; untuk jangkauan kerajaan, daftarkan semua lokasi kerajaan itu).
+ * - `keluarga`: id garis keturunan karakter (`none` = Darah Biasa).
+ * - `minPangkat`/`maxPangkat`/`perluPasukan`: tangga pangkat Magic Knights.
+ */
+export function contentRequirementMet(req: EventRequirement | undefined, state: GameState): boolean {
+  if (!req) return true;
+  const c = state.character;
+  if (req.keluarga && !req.keluarga.includes(c.lineage.id)) return false;
+  if (req.lokasi && req.lokasi.length > 0 && !req.lokasi.includes(state.world.locationId)) return false;
+  if (typeof req.minPangkat === 'number' && rankIndex(c.rank) < req.minPangkat) return false;
+  if (typeof req.maxPangkat === 'number' && rankIndex(c.rank) > req.maxPangkat) return false;
+  if (req.perluPasukan && !c.squad) return false;
+  if (typeof req.minAge === 'number' && c.age < req.minAge) return false;
+  if (typeof req.maxAge === 'number' && c.age > req.maxAge) return false;
+  if (typeof req.minLevel === 'number' && c.level < req.minLevel) return false;
+  if (req.flag && !state.flags[req.flag]) return false;
+  if (req.notFlag && state.flags[req.notFlag]) return false;
+  if (req.minStat) {
+    for (const [key, value] of Object.entries(req.minStat) as [keyof typeof c.stats, number | undefined][]) {
+      if (typeof value === 'number' && c.stats[key] < value) return false;
+    }
+  }
+  return true;
+}
+
+/** Apakah pemain berada di salah satu lokasi yang diizinkan (kosong = di mana saja). */
+export function locationAllowed(lokasi: string[] | undefined, state: GameState): boolean {
+  if (!lokasi || lokasi.length === 0) return true;
+  return lokasi.includes(state.world.locationId);
 }
 
 /** Apakah syarat sebuah peristiwa dunia terpenuhi pada state saat ini. */

@@ -310,9 +310,19 @@ export type EventKind = 'canon' | 'personal' | 'random' | 'critical';
 export interface EventRequirement {
   origin?: OriginId[];
   nature?: NatureId[];
+  /** Id garis keturunan (`lineages.json`) yang boleh ikut. */
+  keluarga?: string[];
+  /** Id lokasi dunia; pemain harus sedang berada di salah satunya. */
+  lokasi?: string[];
+  /** Indeks pangkat minimum pada RANKS (tahap 8.3). */
+  minPangkat?: number;
+  /** Indeks pangkat maksimum pada RANKS. */
+  maxPangkat?: number;
   minAge?: number;
   maxAge?: number;
   minLevel?: number;
+  /** Wajib sudah bergabung dengan pasukan Magic Knights. */
+  perluPasukan?: boolean;
   flag?: string;
   notFlag?: string;
   minStat?: Partial<Stats>;
@@ -621,6 +631,10 @@ export interface ActivityDef {
   effects: EffectMap;
   /** HP yang terkuras oleh aktivitas ini (0/kosong = tidak menguras). */
   hpCost?: number;
+  /** Lokasi tempat aktivitas ini bisa dilakukan; kosong = di mana saja (tahap 8.3). */
+  lokasi?: string[];
+  /** Syarat tambahan: keluarga, pangkat, pasukan, stat (tahap 8.3). */
+  syarat?: EventRequirement;
 }
 
 export interface ActivityLogEntry {
@@ -649,6 +663,8 @@ export interface MonthlyEventDef {
   teks: string;
   bobot: number;
   minAge?: number;
+  /** Syarat tambahan: keluarga, lokasi, pangkat, pasukan (tahap 8.3). */
+  syarat?: EventRequirement;
   pilihan: MonthlyEventChoice[];
 }
 
@@ -670,6 +686,10 @@ export interface MissionDef {
   syaratFlag?: string;
   /** Pesan syarat saat flag belum aktif. */
   syaratPesan?: string;
+  /** Lokasi tempat misi ini bisa diambil; kosong = di mana saja (tahap 8.3). */
+  lokasi?: string[];
+  /** Syarat tambahan: keluarga, pangkat, pasukan, stat (tahap 8.3). */
+  syarat?: EventRequirement;
 }
 
 /** Hadiah kode (mirip fitur Codes di BitGrimoire). */
@@ -776,8 +796,10 @@ export interface ChronicleEntry {
 
 /** Keadaan dunia yang berjalan paralel dengan kehidupan pemain (v9). */
 export interface WorldState {
-  /** Lokasi pemain saat ini (id lokasi dunia; Tahap 6 memakai peta penuh). */
+  /** Lokasi pemain saat ini (id pada `worldLocations.json`). */
   locationId: string;
+  /** Lokasi yang pernah dikunjungi pada kehidupan ini (v11). */
+  visitedLocations: string[];
   chronicle: ChronicleEntry[];
   flags: Record<string, number | boolean>;
   factionStandings: Record<string, number>;
@@ -785,6 +807,86 @@ export interface WorldState {
 }
 
 export type WorldEventSource = '[BC]' | '[USULAN]' | '[REF]';
+
+// ---------------------------------------------------------------------------
+// Peta dunia & perjalanan (v11)
+// ---------------------------------------------------------------------------
+
+export type WorldKingdomId = 'clover' | 'diamond' | 'heart' | 'spade';
+
+export interface WorldKingdomDef {
+  id: WorldKingdomId;
+  name: string;
+  semboyan: string;
+  /** Kelas warna Tailwind untuk kartu kerajaan. */
+  warna: string;
+  ringkasan: string;
+}
+
+/** Syarat membuka sebuah lokasi. Semua syarat yang ada harus terpenuhi. */
+export interface WorldGate {
+  usiaMin?: number;
+  /** Indeks pangkat minimum pada RANKS. */
+  pangkatMin?: number;
+  reputasiMin?: number;
+  misiMin?: number;
+  /** Flag yang wajib aktif (mis. akses dari relasi karakter kanon). */
+  izinFlag?: string;
+  /** Wajib sudah bergabung dengan pasukan Magic Knights. */
+  perluPasukan?: boolean;
+}
+
+export type LocationDanger = 'aman' | 'rendah' | 'sedang' | 'tinggi';
+
+/** Koordinat pin pada peta dunia, dalam persen (0–100) ruang peta. */
+export interface MapPoint {
+  x: number;
+  y: number;
+}
+
+/**
+ * Bonus tetap yang berlaku selama pemain berada di lokasi ini (v11).
+ * Nilai 1.15 berarti hadiah sejenis di lokasi ini menjadi 115%.
+ */
+export interface LocationBonus {
+  /** Pengali perolehan EXP dari aktivitas. */
+  exp?: number;
+  /** Pengali perolehan Yul dari aktivitas. */
+  yul?: number;
+  /** Pengali perolehan Mana dari aktivitas. */
+  mana?: number;
+}
+
+export interface WorldLocationDef {
+  id: string;
+  name: string;
+  kingdom: WorldKingdomId;
+  /** Wilayah di dalam kerajaan (mis. Forsaken Realm). */
+  realm?: string;
+  deskripsi: string;
+  ikon: string;
+  bahaya: LocationDanger;
+  /** Posisi pin pada peta dunia. */
+  peta: MapPoint;
+  bonus?: LocationBonus;
+  /**
+   * Biaya perjalanan menuju lokasi ini. Yul selalu dibayar; `ap` hanya dipakai
+   * untuk perjalanan antar-kerajaan (di dalam kerajaan yang sama perjalanan
+   * tidak memakai AP).
+   */
+  biaya: { ap?: number; yul: number };
+  gerbang?: WorldGate;
+  /** Aktivitas yang hanya bisa dilakukan di sini (id pada activities.json). */
+  aktivitasLokal?: string[];
+  /** Misi yang hanya bisa diambil di sini (id pada missions.json). */
+  misiLokal?: string[];
+  sumber: WorldEventSource;
+}
+
+export interface WorldMapData {
+  kingdoms: WorldKingdomDef[];
+  locations: WorldLocationDef[];
+}
 
 export interface WorldEventCondition {
   minAge?: number;

@@ -1,7 +1,8 @@
 # Revisi Kitab Takdirku ke arah BitGrimoire (Clover Overhaul) — Desain
 
 Tanggal: 26 Desember 2026
-Status: disetujui pengguna (26 Des 2026); Tahap 4–5 selesai, Tahap 6–8 menyusul.
+Status: disetujui pengguna (26 Des 2026); Tahap 4-6 selesai, Tahap 6.5 (syarat konten §8 nomor 3) selesai,
+Tahap 7-8 menyusul.
 Sumber: `BitGrimoire_Web_v0.3_Design_and_OpenCode_Prompt.md` (isi: Pembaruan Rancangan v0.4) + keputusan pengguna di sesi ini.
 
 ## 1. Maksud dan alasan
@@ -150,6 +151,22 @@ Susunan yang dipertahankan (sudah sesuai dokumen v0.4):
 - Panel baru (`Kronik Kerajaan`, `Relationships` diperluas, peta `Kingdom`, ringkasan epilog) memakai gaya panel yang ada: `panel`, `chip`, `pixel-tab`, `SectionLabel`, ikon `Icon`.
 - Tab terkunci yang tersisa setelah tiap tahap tetap ikon gembok, tanpa tombol mati.
 - Tab yang akan dibuka: `Kingdom` (Tahap 6). `Equipment`, `Career`, `Market` tetap terkunci sampai tahap ekonomi berikutnya (di luar cakupan revisi ini, kecuali disetujui).
+
+### 7.7a Syarat konten: keluarga, lokasi, dan pangkat (Tahap 6.5, §8 nomor 3)
+
+- **Satu pengecek bersama**: `contentRequirementMet(req, state)` + `locationAllowed(lokasi, state)` di `src/game/world.ts`.
+  Dipakai event bulanan, misi pasukan, dan aktivitas — jadi aturannya tidak bercabang.
+- **Field baru (opsional, tanpa menaikkan save)**: `EventRequirement.keluarga[]`, `.lokasi[]`, `.minPangkat`, `.maxPangkat`,
+  `.perluPasukan`; `MonthlyEventDef.syarat`, `MissionDef.lokasi`/`.syarat`, `ActivityDef.lokasi`/`.syarat`.
+- **Lokasi bersifat eksak**: pemain harus benar-benar berada di titik itu (`world.locationId`), supaya peta punya arti.
+  Konsekuensi: misi/aktivitas markas hanya bisa dijalankan setelah bepergian.
+- **Alasan selalu tampil**: kartu terkunci menampilkan sebab ("Hanya bisa dilakukan di Menara Grimoire atau Akademi.",
+  "Misi hanya bisa diambil di …", "Butuh pangkat …"). Tidak ada konten yang disembunyikan.
+- **Event bulanan**: yang syaratnya terpenuhi tetap diundi; event dengan `syarat.lokasi` yang persis tempat sekarang
+  berbobot 1,5×. Pool kosong jatuh ke seluruh katalog agar bulan tidak pernah tanpa peristiwa.
+- **Cakupan data**: 29/40 event bulanan, 9/9 misi, 6/8 aktivitas bersyarat; sisanya sengaja umum (jaring pengaman).
+- **Selesai bila**: syarat keluarga/lokasi/pangkat benar-benar memblokir dengan alasan jelas, event di luar syarat tidak
+  diundi, `tsc`/`vitest`/`build` hijau, mobile 360 px aman.
 
 ### 7.8 Konten yang mengikuti (di luar lima tahap pilar)
 

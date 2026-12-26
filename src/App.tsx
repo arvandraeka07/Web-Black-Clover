@@ -28,8 +28,37 @@ import { DashboardScreen } from './screens/DashboardScreen';
 import { EpilogueScreen } from './screens/EpilogueScreen';
 
 type GameModal = null | 'journal' | 'settings' | 'save' | 'hint';
-type HubKey = 'actions' | 'character' | 'status' | 'grimoire' | 'squad' | 'relationships' | 'lineage' | 'local' | 'chronicle' | 'goals' | 'codes' | 'fate' | 'shop';
-const HUB_KEYS: HubKey[] = ['actions', 'character', 'status', 'grimoire', 'squad', 'relationships', 'lineage', 'local', 'chronicle', 'goals', 'codes', 'fate', 'shop'];
+type HubKey =
+  | 'actions'
+  | 'character'
+  | 'status'
+  | 'grimoire'
+  | 'squad'
+  | 'relationships'
+  | 'lineage'
+  | 'local'
+  | 'kingdom'
+  | 'chronicle'
+  | 'goals'
+  | 'codes'
+  | 'fate'
+  | 'shop';
+const HUB_KEYS: HubKey[] = [
+  'actions',
+  'character',
+  'status',
+  'grimoire',
+  'squad',
+  'relationships',
+  'lineage',
+  'local',
+  'kingdom',
+  'chronicle',
+  'goals',
+  'codes',
+  'fate',
+  'shop',
+];
 function isHubKey(key: NavKey): key is HubKey {
   return (HUB_KEYS as string[]).includes(key);
 }
@@ -142,7 +171,12 @@ export default function App() {
         {/* Area tengah */}
         <main className="min-w-0 flex-1 pb-mobilenav lg:pb-10">
           {panel ? (
-            <HubPanelModal panel={panel} inline onClose={() => setPanel(null)} />
+            <HubPanelModal
+              panel={panel}
+              inline
+              onClose={() => setPanel(null)}
+              onNavigate={(key) => setPanel(isHubKey(key) ? key : null)}
+            />
           ) : (
             <div className="anim-fade">{screen}</div>
           )}

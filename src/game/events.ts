@@ -25,6 +25,7 @@ export function isRequirementMet(
   if (!req) return true;
   if (req.origin && !req.origin.includes(character.origin)) return false;
   if (req.nature && !req.nature.includes(character.nature)) return false;
+  if (req.keluarga && !req.keluarga.includes(character.lineage.id)) return false;
   if (typeof req.minAge === 'number' && character.age < req.minAge) return false;
   if (typeof req.maxAge === 'number' && character.age > req.maxAge) return false;
   if (typeof req.minLevel === 'number' && character.level < req.minLevel) return false;

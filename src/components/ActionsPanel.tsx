@@ -92,6 +92,7 @@ function ActivityCard({ def, locked, onPick }: { def: ActivityDef; locked: strin
           </span>
         ))}
       </span>
+      {locked && <span className="block text-[10px] font-semibold text-rose/90">{locked}</span>}
     </button>
   );
 }

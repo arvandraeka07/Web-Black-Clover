@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { PIXEL_ICONS } from './pixelIcons';
 
 export type IconName =
@@ -415,12 +415,14 @@ export interface IconProps {
   className?: string;
   strokeWidth?: number;
   filled?: boolean;
+  /** Gaya sebaris, mis. `color` dinamis dari data lokasi. */
+  style?: CSSProperties;
 }
 
-export function Icon({ name, size = 18, className, strokeWidth = 2, filled = false }: IconProps) {
+export function Icon({ name, size = 18, className, strokeWidth = 2, filled = false, style }: IconProps) {
   const Pixel = PIXEL_ICONS[name];
   if (Pixel) {
-    return <Pixel width={size} height={size} className={className} aria-hidden="true" focusable="false" />;
+    return <Pixel width={size} height={size} className={className} style={style} aria-hidden="true" focusable="false" />;
   }
   return (
     <svg
@@ -435,6 +437,7 @@ export function Icon({ name, size = 18, className, strokeWidth = 2, filled = fal
       aria-hidden="true"
       focusable="false"
       className={className}
+      style={style}
     >
       {PATHS[name]}
     </svg>

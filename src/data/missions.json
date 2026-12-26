@@ -6,6 +6,7 @@
     "icon": "flag",
     "apCost": 2,
     "minRank": 0,
+    "lokasi": ["markas-black-bulls", "markas-golden-dawn"],
     "clovers": 2,
     "firstClearBonus": 5,
     "effects": { "yul": 22, "reputation": 4, "exp": 26 }
@@ -17,6 +18,7 @@
     "icon": "swords",
     "apCost": 2,
     "minRank": 0,
+    "lokasi": ["hage", "hutan-penyihir", "reruntuhan-kuno"],
     "clovers": 3,
     "firstClearBonus": 8,
     "effects": { "yul": 28, "reputation": 5, "exp": 34, "strength": 1 }
@@ -28,6 +30,7 @@
     "icon": "parchment",
     "apCost": 1,
     "minRank": 1,
+    "lokasi": ["markas-black-bulls", "markas-golden-dawn", "ibu-kota"],
     "clovers": 2,
     "firstClearBonus": 5,
     "effects": { "yul": 18, "reputation": 3, "exp": 18, "speed": 1 }
@@ -39,6 +42,7 @@
     "icon": "shield",
     "apCost": 2,
     "minRank": 2,
+    "lokasi": ["hage", "ibu-kota"],
     "clovers": 4,
     "firstClearBonus": 10,
     "effects": { "yul": 36, "reputation": 7, "exp": 44, "defense": 1 }
@@ -50,6 +54,7 @@
     "icon": "compass",
     "apCost": 2,
     "minRank": 3,
+    "lokasi": ["reruntuhan-kuno", "dungeon-bawah-tanah"],
     "clovers": 6,
     "firstClearBonus": 15,
     "effects": { "yul": 44, "reputation": 8, "exp": 52, "intelligence": 1 }
@@ -61,6 +66,7 @@
     "icon": "clover",
     "apCost": 3,
     "minRank": 5,
+    "lokasi": ["ibu-kota", "pelabuhan-raque"],
     "clovers": 10,
     "firstClearBonus": 25,
     "effects": { "yul": 70, "reputation": 12, "exp": 80, "magicPower": 1, "maxMana": 2 }
@@ -72,6 +78,7 @@
     "icon": "flame",
     "apCost": 3,
     "minRank": 6,
+    "lokasi": ["hutan-penyihir", "benteng-diamond", "kuil-bawah-laut"],
     "clovers": 14,
     "firstClearBonus": 35,
     "effects": { "yul": 110, "reputation": 18, "exp": 120, "magicPower": 2, "hp": -10 }
@@ -83,6 +90,7 @@
     "icon": "star",
     "apCost": 3,
     "minRank": 7,
+    "lokasi": ["ibu-kota", "istana-spade"],
     "clovers": 20,
     "firstClearBonus": 50,
     "effects": { "yul": 160, "reputation": 26, "exp": 180, "magicPower": 2, "strength": 2 }
@@ -94,6 +102,7 @@
     "icon": "bolt",
     "apCost": 1,
     "minRank": 0,
+    "lokasi": ["markas-black-bulls"],
     "clovers": 2,
     "firstClearBonus": 4,
     "effects": { "yul": 12, "reputation": 2, "exp": 24, "strength": 1 },

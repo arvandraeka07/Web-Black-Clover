@@ -6,6 +6,11 @@ tawaran 9 pasukan, **Actions bulanan** (kalender Tahun 1 Bulan 1, 3 AP/bulan, 8 
 ala BitGrimoire** (rail profil kiri, bilah atas dengan jam dunia/AP, kolom kanan "Kisah Anda", bottom nav di layar kecil),
 Jurnal Takdir, dan simpanan otomatis.
 
+**Tahap 6–6.5:** peta dunia 4 kerajaan (14 lokasi, panel **Kingdom** + **Local**), perjalanan antar-lokasi
+(biaya AP/Yul, gerbang syarat), serta syarat konten berbasis keluarga, lokasi, dan pangkat untuk event bulanan
+(29/40), seluruh misi pasukan (9/9), dan aktivitas (6/8) — kartu terkunci selalu menampilkan alasannya.
+Save tetap v11.
+
 Konten pilihan karakter: **95 atribut grimoire** (35 dari daftar referensi + 60 atribut kanon anime/manga), **27 sifat
 (Nature)**, dan **34 garis keturunan** (29 keluarga + 5 garis generik). Semua bisa dilihat di **Ensiklopedia Takdir**
 (peluang, kelangkaan, efek) dari layar pembuatan karakter, layar Grimoire, atau dasbor.
@@ -35,7 +40,7 @@ Perintah lain:
 | `npm run dev` | Server pengembangan dengan hot reload. |
 | `npm run build` | Cek tipe TypeScript (`tsc -b`) lalu build produksi ke `dist/`. |
 | `npm run preview` | Menyajikan hasil build `dist/` secara lokal. |
-| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (114 tes, 6 berkas). |
+| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (320 tes, 23 berkas). |
 | `npm run test:watch` | Tes Vitest mode watch. |
 | `node scripts/generate-content.mjs` | Membangkitkan ulang `src/data/attributes.json`, `elements.json`, `natures.json`, `lineages.json` dari tabel konten di skrip. |
 

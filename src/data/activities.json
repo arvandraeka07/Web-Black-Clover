@@ -2,6 +2,7 @@
   {
     "id": "latihan-fisik",
     "category": "latihan",
+    "lokasi": ["hage", "akademi", "markas-black-bulls", "markas-golden-dawn"],
     "name": "Latihan Fisik",
     "description": "Push-up, lari keliling desa, dan angkat beban kayu. Dasar semua penyihir yang tahan banting.",
     "icon": "sword",
@@ -11,6 +12,7 @@
   {
     "id": "latihan-sihir",
     "category": "latihan",
+    "lokasi": ["hage", "akademi", "menara-grimoire"],
     "name": "Latihan Sihir",
     "description": "Melepaskan mantra dasar berulang kali sampai aliran mana terasa ringan.",
     "icon": "flame",
@@ -20,6 +22,7 @@
   {
     "id": "bantu-warga",
     "category": "pekerjaan",
+    "lokasi": ["hage"],
     "name": "Bantu Warga",
     "description": "Mengangkat air, memperbaiki pagar, dan mengantar pesan keliling desa.",
     "icon": "flag",
@@ -29,6 +32,7 @@
   {
     "id": "jaga-kedai",
     "category": "pekerjaan",
+    "lokasi": ["hage"],
     "name": "Jaga Kedai",
     "description": "Menjaga kedai makan milik warga sampai matahari terbenam.",
     "icon": "food",
@@ -54,6 +58,7 @@
   {
     "id": "baca-buku",
     "category": "belajar",
+    "lokasi": ["menara-grimoire", "akademi"],
     "name": "Baca Buku",
     "description": "Buku teori sihir dasar dari perpustakaan akademi.",
     "icon": "bookOpen",
@@ -62,6 +67,7 @@
   {
     "id": "latih-mantra",
     "category": "belajar",
+    "lokasi": ["menara-grimoire", "akademi", "markas-black-bulls"],
     "name": "Latih Mantra",
     "description": "Membedah satu jurus pelan-pelan, dari bentuk mana sampai eksekusinya.",
     "icon": "sparkles",

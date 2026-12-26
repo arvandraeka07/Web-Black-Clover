@@ -170,10 +170,12 @@ describe('ras sebagai slot Takdir', () => {
   it('trait Elf menaikkan EXP misi', () => {
     const plain = dashboard(11);
     const withElf = withRace(plain, 'Elf');
-    // pastikan misi dasar tidak berubah, hanya EXP yang berbeda
+    // pastikan misi dasar tidak berubah, hanya EXP yang berbeda.
+    // Misi ini hanya bisa diambil di markas pasukan (syarat lokasi tahap 8.3).
     const missionId = 'patroli-perbatasan';
-    const a = doMission(plain, missionId);
-    const b = doMission(withElf, missionId);
+    const atBase = (s: GameState): GameState => ({ ...s, world: { ...s.world, locationId: 'markas-black-bulls' } });
+    const a = doMission(atBase(plain), missionId);
+    const b = doMission(atBase(withElf), missionId);
     expect(b.character.exp).toBeGreaterThan(a.character.exp);
   });
 
