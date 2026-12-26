@@ -394,6 +394,45 @@ export function backgroundAssetKey(name: BattleBackgroundKey): string | null {
   return hasPixelAsset(key) ? key : null;
 }
 
+/** Latar khusus tiap lokasi (backgrounds/lokasi/{id}.png, 320×180) — id sama dengan worldLocations.json. */
+export function locationBackgroundKey(locationId: string): string | null {
+  const key = `backgrounds/lokasi/${locationId}.png`;
+  return hasPixelAsset(key) ? key : null;
+}
+
+/**
+ * Latar pertarungan: duel ujian → arena-ujian; encounter di lokasi → latar lokasi itu
+ * (backgrounds/lokasi/{id}.png); fallback latar kerajaan.
+ */
+export function battleBackgroundAsset(context: string, kingdom?: string, locationId?: string): string | null {
+  if (context === 'exam-duel') return backgroundAssetKey('arena-ujian');
+  if (locationId) {
+    const loc = locationBackgroundKey(locationId);
+    if (loc) return loc;
+  }
+  return backgroundAssetKey(battleBackgroundKey(context, kingdom, locationId));
+}
+
+/** Jenis grimoire khusus (grimoires/lainnya/{kegelapan|kosong|kuno|roh|suci}.png); null untuk grimoire biasa. */
+export function grimoireJenisKey(jenis: string): string | null {
+  if (!jenis || jenis === 'biasa') return null;
+  const key = `grimoires/lainnya/${jenis}.png`;
+  return hasPixelAsset(key) ? key : null;
+}
+
+/** Ikon perlengkapan 48×48: senjata → senjata/{kind}/{rarity}; zirah/sepatu/jimat → perlengkapan/{kind}/{rarity}. */
+export function equipmentAssetKey(slot: 'weapon' | 'zirah' | 'sepatu' | 'jimat', kind: string, raritySlug: string): string | null {
+  const slug = raritySlug.trim().toLowerCase().replace(/\s+/g, '-');
+  const key = slot === 'weapon' ? `senjata/${kind}/${slug}.png` : `perlengkapan/${kind}/${slug}.png`;
+  return hasPixelAsset(key) ? key : null;
+}
+
+/** Judul/logo pixel-art untuk beranda (ui/judul.png). */
+export function titleArtKey(): string | null {
+  const key = 'ui/judul.png';
+  return hasPixelAsset(key) ? key : null;
+}
+
 /** Peta dunia 4 kerajaan. */
 export function worldMapKey(): string | null {
   const key = 'maps/dunia.png';
@@ -542,7 +581,9 @@ const ASSET_GROUPS: [prefix: string, label: string][] = [
   ['icons/ui/', 'Ikon UI'],
   ['icons/status/', 'Ikon Status'],
   ['backgrounds/', 'Latar'],
+  ['backgrounds/lokasi/', 'Latar Lokasi'],
   ['maps/', 'Peta'],
+  ['perlengkapan/', 'Perlengkapan'],
   ['ui/', 'UI 9-slice'],
   ['senjata/', 'Senjata'],
   ['bangunan/', 'Bangunan'],
@@ -556,6 +597,8 @@ export function assetGroups(): AssetGroup[] {
   return ASSET_GROUPS.map(([prefix, label]) => ({
     id: prefix.replace(/\/$/, '').replace(/\//g, '-'),
     label,
-    keys: keys.filter((k) => k.startsWith(prefix)).sort(),
+    keys: keys
+      .filter((k) => k.startsWith(prefix) && (prefix !== 'backgrounds/' || !k.startsWith('backgrounds/lokasi/')))
+      .sort(),
   })).filter((g) => g.keys.length > 0);
 }

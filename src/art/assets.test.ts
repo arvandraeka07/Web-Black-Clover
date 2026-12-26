@@ -10,6 +10,7 @@ import {
   assetGroups,
   attributeIconKey,
   backgroundAssetKey,
+  battleBackgroundAsset,
   battleBackgroundKey,
   bendaKey,
   bossSpriteSprite,
@@ -24,12 +25,15 @@ import {
   effectElementFor,
   effectSprite,
   enemySpriteKey,
+  equipmentAssetKey,
   grimoireAttributeKey,
+  grimoireJenisKey,
   grimoireKingdomKey,
   grimoireKingdomSprite,
   grimoireRarityKey,
   hasPixelAsset,
   itemIconKey,
+  locationBackgroundKey,
   locationScene,
   monsterSpriteSprite,
   npcIdleSprite,
@@ -37,6 +41,7 @@ import {
   pixelAssetUrl,
   playerSpriteKey,
   statusIconKey,
+  titleArtKey,
   uiBarKey,
   uiButtonKey,
   uiIconKey,
@@ -240,5 +245,48 @@ describe('aset pixel-art: manifest & pemetaan', () => {
     expect(objects.size).toBe(17);
     expect(grimoireKingdomSprite('clover', 'buka')?.meta.frames).toBe(4);
     expect(grimoireKingdomSprite('clover', 'melayang')?.meta.frames).toBe(4);
+  });
+
+  it('paket 9: latar lokasi, judul, grimoire jenis, perlengkapan 54 item, & warga lengkap', () => {
+    expect(Object.keys(PIXEL_MANIFEST)).toHaveLength(644);
+    const groups = assetGroups();
+    const labels = groups.map((g) => g.label);
+    expect(labels).toContain('Latar Lokasi');
+    expect(labels).toContain('Perlengkapan');
+    // 14 latar lokasi (backgrounds/lokasi/{id}.png) untuk lokasi dunia.
+    for (const loc of WORLD_LOCATIONS) {
+      expect(locationBackgroundKey(loc.id)).toBe(`backgrounds/lokasi/${loc.id}.png`);
+    }
+    expect(locationBackgroundKey('tidak-ada')).toBeNull();
+    expect(battleBackgroundAsset('lethal-encounter', 'clover', 'hutan-penyihir')).toBe(
+      'backgrounds/lokasi/hutan-penyihir.png',
+    );
+    expect(battleBackgroundAsset('exam-duel', 'clover', 'hage')).toBe('backgrounds/arena-ujian.png');
+    expect(battleBackgroundAsset('lethal-encounter', 'clover', 'tidak-ada')).toBe('backgrounds/clover.png');
+    expect(titleArtKey()).toBe('ui/judul.png');
+    // Grimoire jenis khusus: 5 jenis punya gambar, biasa = null (tampilan lama).
+    expect(grimoireJenisKey('biasa')).toBeNull();
+    for (const jenis of ['kegelapan', 'kosong', 'kuno', 'roh', 'suci']) {
+      expect(grimoireJenisKey(jenis)).toBe(`grimoires/lainnya/${jenis}.png`);
+    }
+    expect(grimoireJenisKey('tidak-ada')).toBeNull();
+    // Perlengkapan: 36 senjata (6 jenis × 6 kelangkaan) + 18 zirah/sepatu/jimat.
+    for (const kind of ['sword', 'dagger', 'hammer', 'spear', 'staff', 'wand']) {
+      for (const r of ['umum', 'tidak-biasa', 'langka', 'epik', 'legendaris', 'mitos']) {
+        expect(equipmentAssetKey('weapon', kind, r)).toBe(`senjata/${kind}/${r}.png`);
+      }
+    }
+    for (const kind of ['zirah', 'sepatu', 'jimat']) {
+      for (const r of ['umum', 'tidak-biasa', 'langka', 'epik', 'legendaris', 'mitos']) {
+        expect(equipmentAssetKey(kind === 'zirah' ? 'zirah' : kind === 'sepatu' ? 'sepatu' : 'jimat', kind, r)).toBe(
+          `perlengkapan/${kind}/${r}.png`,
+        );
+      }
+    }
+    expect(equipmentAssetKey('weapon', 'sword', 'tidak-dikenal')).toBeNull();
+    // 8 peran warga = NPC_ROLES, masing-masing punya potret + idle.
+    expect([...NPC_ROLES].sort()).toEqual(
+      ['anak', 'bangsawan', 'guru', 'pedagang', 'pengelana', 'penjaga', 'tabib', 'tetua'].sort(),
+    );
   });
 });

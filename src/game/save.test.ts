@@ -156,7 +156,10 @@ describe('format simpan', () => {
     if (res.ok) {
       expect(res.migratedFrom).toBe(8);
       expect(res.state.version).toBe(SAVE_VERSION);
-      expect(SAVE_VERSION).toBe(14);
+      expect(SAVE_VERSION).toBe(15);
+      expect(res.state.actions.ownedEquipment).toEqual([]);
+      expect(res.state.actions.equipment).toEqual({ weapon: null, zirah: null, sepatu: null, jimat: null });
+      expect(res.state.grimoire.jenis).toBe('biasa');
       expect(res.state.world).toEqual({
         locationId: 'hage',
         visitedLocations: ['hage'],

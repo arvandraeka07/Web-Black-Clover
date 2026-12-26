@@ -3445,5 +3445,137 @@
   "frameHeight": 96,
   "frames": 8,
   "fps": 12
+ },
+ "backgrounds/lokasi/hage.png": {
+  "w": 320,
+  "h": 180
+ },
+ "backgrounds/lokasi/menara-grimoire.png": {
+  "w": 320,
+  "h": 180
+ },
+ "backgrounds/lokasi/akademi.png": {
+  "w": 320,
+  "h": 180
+ },
+ "backgrounds/lokasi/markas-black-bulls.png": {
+  "w": 320,
+  "h": 180
+ },
+ "backgrounds/lokasi/markas-golden-dawn.png": {
+  "w": 320,
+  "h": 180
+ },
+ "backgrounds/lokasi/ibu-kota.png": {
+  "w": 320,
+  "h": 180
+ },
+ "backgrounds/lokasi/reruntuhan-kuno.png": {
+  "w": 320,
+  "h": 180
+ },
+ "backgrounds/lokasi/pelabuhan-raque.png": {
+  "w": 320,
+  "h": 180
+ },
+ "backgrounds/lokasi/hutan-penyihir.png": {
+  "w": 320,
+  "h": 180
+ },
+ "backgrounds/lokasi/benteng-diamond.png": {
+  "w": 320,
+  "h": 180
+ },
+ "backgrounds/lokasi/dungeon-bawah-tanah.png": {
+  "w": 320,
+  "h": 180
+ },
+ "backgrounds/lokasi/istana-heart.png": {
+  "w": 320,
+  "h": 180
+ },
+ "backgrounds/lokasi/kuil-bawah-laut.png": {
+  "w": 320,
+  "h": 180
+ },
+ "backgrounds/lokasi/istana-spade.png": {
+  "w": 320,
+  "h": 180
+ },
+ "ui/judul.png": {
+  "w": 224,
+  "h": 96
+ },
+ "perlengkapan/zirah/umum.png": {
+  "w": 32,
+  "h": 32
+ },
+ "perlengkapan/zirah/tidak-biasa.png": {
+  "w": 32,
+  "h": 32
+ },
+ "perlengkapan/zirah/langka.png": {
+  "w": 32,
+  "h": 32
+ },
+ "perlengkapan/zirah/epik.png": {
+  "w": 32,
+  "h": 32
+ },
+ "perlengkapan/zirah/legendaris.png": {
+  "w": 32,
+  "h": 32
+ },
+ "perlengkapan/zirah/mitos.png": {
+  "w": 32,
+  "h": 32
+ },
+ "perlengkapan/sepatu/umum.png": {
+  "w": 32,
+  "h": 32
+ },
+ "perlengkapan/sepatu/tidak-biasa.png": {
+  "w": 32,
+  "h": 32
+ },
+ "perlengkapan/sepatu/langka.png": {
+  "w": 32,
+  "h": 32
+ },
+ "perlengkapan/sepatu/epik.png": {
+  "w": 32,
+  "h": 32
+ },
+ "perlengkapan/sepatu/legendaris.png": {
+  "w": 32,
+  "h": 32
+ },
+ "perlengkapan/sepatu/mitos.png": {
+  "w": 32,
+  "h": 32
+ },
+ "perlengkapan/jimat/umum.png": {
+  "w": 32,
+  "h": 32
+ },
+ "perlengkapan/jimat/tidak-biasa.png": {
+  "w": 32,
+  "h": 32
+ },
+ "perlengkapan/jimat/langka.png": {
+  "w": 32,
+  "h": 32
+ },
+ "perlengkapan/jimat/epik.png": {
+  "w": 32,
+  "h": 32
+ },
+ "perlengkapan/jimat/legendaris.png": {
+  "w": 32,
+  "h": 32
+ },
+ "perlengkapan/jimat/mitos.png": {
+  "w": 32,
+  "h": 32
  }
 }

@@ -144,5 +144,80 @@
       "luck": 1
     },
     "hint": "Iblis dungeon menyerang tanpa ampun. Bila kalah dalam pertarungan mematikan ini, nyawamu bisa melayang (kecuali Mode Aman di Pengaturan)."
+  },
+  {
+    "id": "golem-lumut",
+    "name": "Golem Lumut",
+    "title": "Penjaga Reruntuhan",
+    "attributes": ["earth", "plant", "rock", "mud", "sandstone", "steel"],
+    "base": {
+      "hp": 180,
+      "mana": 46,
+      "magicPower": 22,
+      "strength": 24,
+      "defense": 20,
+      "speed": 6,
+      "luck": 4
+    },
+    "perLevel": {
+      "hp": 16,
+      "mana": 4,
+      "magicPower": 2,
+      "strength": 2,
+      "defense": 2,
+      "speed": 1,
+      "luck": 0
+    },
+    "hint": "Golem batu berlumut yang lambat tetapi tebal pertahanannya. Kalah dalam misi mematikan ini bisa menamatkan kehidupanmu (kecuali Mode Aman)."
+  },
+  {
+    "id": "raja-lendir",
+    "name": "Raja Lendir",
+    "title": "Penguasa Kolam Pelabuhan",
+    "attributes": ["water", "mucus", "gel", "bubble", "poison", "ice"],
+    "base": {
+      "hp": 155,
+      "mana": 72,
+      "magicPower": 27,
+      "strength": 14,
+      "defense": 10,
+      "speed": 12,
+      "luck": 10
+    },
+    "perLevel": {
+      "hp": 14,
+      "mana": 6,
+      "magicPower": 3,
+      "strength": 1,
+      "defense": 1,
+      "speed": 1,
+      "luck": 1
+    },
+    "hint": "Raja Lendir menyerap air dan meracuni lawan. Kalah dalam misi mematikan ini bisa menamatkan kehidupanmu (kecuali Mode Aman)."
+  },
+  {
+    "id": "serigala-bara",
+    "name": "Serigala Bara",
+    "title": "Predator Perbatasan",
+    "attributes": ["fire", "ash", "wind", "dark", "blood", "smoke"],
+    "base": {
+      "hp": 145,
+      "mana": 50,
+      "magicPower": 25,
+      "strength": 22,
+      "defense": 8,
+      "speed": 16,
+      "luck": 8
+    },
+    "perLevel": {
+      "hp": 13,
+      "mana": 4,
+      "magicPower": 3,
+      "strength": 2,
+      "defense": 1,
+      "speed": 1,
+      "luck": 1
+    },
+    "hint": "Serigala berbulu bara yang cepat dan garang. Kalah dalam misi mematikan ini bisa menamatkan kehidupanmu (kecuali Mode Aman)."
   }
 ]

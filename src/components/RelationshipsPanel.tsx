@@ -18,7 +18,7 @@ import type { CanonAttitude, CanonCharacterDef, CanonRelation } from '../types/g
 import { Icon } from './Icon';
 import { CaptainPortrait, NpcPortraitImage } from './PixelIcon';
 import { PixelSprite } from '../art/PixelSprite';
-import { canonNpcRole, captainSlugFor, npcIdleSprite } from '../art/assets';
+import { canonNpcRole, captainSlugFor, npcIdleSprite, type NpcRole } from '../art/assets';
 import { Modal } from './Modal';
 
 export interface RelationshipsPanelProps {
@@ -254,7 +254,7 @@ export function RelationshipsPanel({ onClose, inline = false }: RelationshipsPan
                   {captainSlugFor(def.id) ? (
                     <CaptainPortrait slug={captainSlugFor(def.id)} size={40} />
                   ) : (
-                    <NpcPortraitImage role={canonNpcRole(def.id)} size={40} fallback={<Icon name="user" size={18} />} />
+                    <NpcPortraitImage role={(def.role as NpcRole | undefined) ?? canonNpcRole(def.id)} size={40} fallback={<Icon name="user" size={18} />} />
                   )}
                 </span>
                 <div className="min-w-0 flex-1">
@@ -279,9 +279,9 @@ export function RelationshipsPanel({ onClose, inline = false }: RelationshipsPan
                   </div>
                   <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[11px] leading-snug text-steel">
                     {def.squad} · {canonScheduleLabel(def)}
-                    {!captainSlugFor(def.id) && npcIdleSprite(canonNpcRole(def.id)) && (
+                    {!captainSlugFor(def.id) && npcIdleSprite((def.role as NpcRole | undefined) ?? canonNpcRole(def.id)) && (
                       <PixelSprite
-                        sprite={npcIdleSprite(canonNpcRole(def.id))}
+                        sprite={npcIdleSprite((def.role as NpcRole | undefined) ?? canonNpcRole(def.id))}
                         scale={1}
                         loop
                         playKey={`npc-${def.id}`}

@@ -10,7 +10,8 @@ import { CodexModal, type CodexTab } from './CodexModal';
 import { Icon } from './Icon';
 import { AttributeIcon, CaptainPortrait, PixelImage } from './PixelIcon';
 import { PixelSprite } from '../art/PixelSprite';
-import { captainPotretKey, captainSlugFor, captainSprite } from '../art/assets';
+import { captainPotretKey, captainSlugFor, captainSprite, grimoireJenisKey } from '../art/assets';
+import { grimoireJenisInfo } from '../game/grimoire';
 import { Modal } from './Modal';
 import { PixelAvatar } from './PixelAvatar';
 import { RarityChip } from './RarityChip';
@@ -23,6 +24,7 @@ import { RelationshipsPanel } from './RelationshipsPanel';
 import { KingdomPanel } from './KingdomPanel';
 import { LocalPanel } from './LocalPanel';
 import { ShopPanel } from './ShopPanel';
+import { EquipmentPanel } from './EquipmentPanel';
 import { RadarStats } from './RadarStats';
 import type { PanelKey } from './Sidebar';
 import { rankIndex } from '../game/ranks';
@@ -52,7 +54,7 @@ function goalList(state: GameState): { label: string; done: boolean; locked?: bo
 }
 
 export interface HubPanelModalProps {
-  panel: Exclude<PanelKey, 'equipment' | 'career' | 'market' | 'journal' | 'settings'>;
+  panel: Exclude<PanelKey, 'career' | 'market' | 'journal' | 'settings'>;
   onClose: () => void;
   /** Render sebagai panel di dalam halaman, bukan dialog mengambang. */
   inline?: boolean;
@@ -179,6 +181,16 @@ export function HubPanelModal({ panel, onClose, inline = false, onNavigate }: Hu
             <span className="chip">Diterima pada usia {state.grimoire.grantedAtAge}</span>
             <span className="chip !border-gold/40 !text-gold">Peluang atribut {pct}%</span>
             <span className="chip">Kekuatan ×{attr.powerMultiplier.toFixed(2)}</span>
+            {state.grimoire.jenis && state.grimoire.jenis !== 'biasa' && (
+              <span className="chip !border-magenta/60 !bg-magenta/15 !text-rose">
+                {grimoireJenisKey(state.grimoire.jenis) ? (
+                  <PixelImage assetKey={grimoireJenisKey(state.grimoire.jenis)} size={16} alt="" />
+                ) : (
+                  <Icon name="sparkles" size={12} />
+                )}
+                {grimoireJenisInfo(state.grimoire.jenis).label}
+              </span>
+            )}
             <button type="button" className="btn-soft !px-2.5 !py-1 !text-[11px]" onClick={() => setCodexTab('grimoire')}>
               <Icon name="bookOpen" size={13} /> Ensiklopedia Grimoire ({ATTRIBUTES.length})
             </button>
@@ -186,6 +198,13 @@ export function HubPanelModal({ panel, onClose, inline = false, onNavigate }: Hu
           <p className="mb-1 text-xs leading-relaxed text-steel">{attr.style}</p>
           <p className="mb-1 text-[11px] leading-relaxed text-[#c5f0dc]"><span className="font-semibold">Kuat: </span>{attr.strengths}</p>
           <p className="mb-3 text-[11px] leading-relaxed text-rose"><span className="font-semibold">Lemah: </span>{attr.weaknesses}</p>
+          {state.grimoire.jenis && state.grimoire.jenis !== 'biasa' && (
+            <p className="mb-3 rounded-xl border border-magenta/40 bg-night/50 px-3 py-2 text-[11px] leading-relaxed text-silver/90">
+              <strong className="text-gold">{grimoireJenisInfo(state.grimoire.jenis).label}:</strong>{' '}
+              {grimoireJenisInfo(state.grimoire.jenis).deskripsi}{' '}
+              <span className="font-semibold text-rose">{grimoireJenisInfo(state.grimoire.jenis).efek}</span>
+            </p>
+          )}
           <SkillList attribute={c.attribute} level={c.level} mastery={c.skillMastery} />
           <p className="mt-3 rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-[11px] leading-relaxed text-steel">
             <Icon name="info" size={12} className="me-1 inline text-gold" />
@@ -327,6 +346,10 @@ export function HubPanelModal({ panel, onClose, inline = false, onNavigate }: Hu
 
   if (panel === 'shop') {
     return <ShopPanel inline={inline} onClose={onClose} />;
+  }
+
+  if (panel === 'equipment') {
+    return <EquipmentPanel inline={inline} onClose={onClose} />;
   }
 
   if (panel === 'codes') {

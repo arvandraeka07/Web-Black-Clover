@@ -460,6 +460,8 @@ export interface CharacterInput {
   attribute: AttributeId;
 }
 
+export type GrimoireJenis = 'biasa' | 'kegelapan' | 'kosong' | 'kuno' | 'roh' | 'suci';
+
 export interface Grimoire {
   id: string;
   leafCount: 3 | 4;
@@ -467,6 +469,8 @@ export interface Grimoire {
   name: string;
   whatIf: boolean;
   grantedAtAge: number;
+  /** Tahap 13 (v15): jenis grimoire khusus yang diundi saat grimoire dibuka. */
+  jenis?: GrimoireJenis;
 }
 
 export interface Character {
@@ -536,6 +540,23 @@ export interface ExamState {
 
 export type Side = 'player' | 'enemy';
 
+/** Tahap 13: status tempur (ikon icons/status/*.png). */
+export type BattleStatusId =
+  | 'beku'
+  | 'lumpuh'
+  | 'racun'
+  | 'terbakar'
+  | 'terikat'
+  | 'pendarahan'
+  | 'serang-naik'
+  | 'tahan-naik';
+
+export interface BattleStatus {
+  id: BattleStatusId;
+  /** Sisa giliran (milik combatant yang terkena). */
+  turns: number;
+}
+
 export interface Combatant {
   id: string;
   name: string;
@@ -555,6 +576,8 @@ export interface Combatant {
   ultimateId: string | null;
   ultimateUsed: boolean;
   defending: boolean;
+  /** Status aktif (opsional untuk save lama). */
+  statuses?: BattleStatus[];
 }
 
 export type BattleAction =
@@ -787,6 +810,34 @@ export interface ActionState {
   apPurchases: number;
   /** Luka yang ditanggung (0..3): menurunkan plafon HP sampai diobati. */
   wounds: number;
+  /** Tahap 13 (v15): perlengkapan yang dimiliki (id equipment) & yang sedang dipakai per slot. */
+  ownedEquipment: string[];
+  equipment: EquipmentState;
+}
+
+export type EquipmentSlot = 'weapon' | 'zirah' | 'sepatu' | 'jimat';
+
+/** Perlengkapan yang sedang dipakai (id item atau null). */
+export interface EquipmentState {
+  weapon: string | null;
+  zirah: string | null;
+  sepatu: string | null;
+  jimat: string | null;
+}
+
+/** Definisi satu perlengkapan (senjata/zirah/sepatu/jimat) dengan kelangkaan. */
+export interface EquipmentDef {
+  id: string;
+  name: string;
+  slot: EquipmentSlot;
+  /** Jenis aset: sword/dagger/hammer/spear/staff/wand atau zirah/sepatu/jimat. */
+  kind: string;
+  rarity: Rarity;
+  rarityLabel: string;
+  cost: number;
+  effects: EffectMap;
+  assetKey: string;
+  deskripsi: string;
 }
 
 /** Jenis catatan dalam Kronik Kerajaan. */
@@ -1078,6 +1129,8 @@ export interface CanonCharacterDef {
   id: string;
   name: string;
   squad: string;
+  /** Tahap 13: peran NPC untuk potret & sprite idle warga (npc/{role}/). */
+  role?: string;
   profil: string;
   personalityTags: string[];
   goals: string[];

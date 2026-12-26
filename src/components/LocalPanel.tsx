@@ -12,11 +12,13 @@ import {
 } from '../game/travel';
 import { formatEffectSummary } from '../game/progression';
 import { rankName } from '../game/ranks';
-import { bendaKey, buildingKey, locationScene } from '../art/assets';
+import { bendaKey, buildingKey, locationBackgroundKey, locationScene, npcIdleSprite } from '../art/assets';
+import { describeWargaEffects, wargaForLocation, wargaLockReason, wargaMetThisYear } from '../game/warga';
 import { useGame } from '../state/GameContext';
 import type { PanelKey } from './Sidebar';
 import { Icon, type IconName } from './Icon';
-import { PixelImage } from './PixelIcon';
+import { NpcPortraitImage, PixelImage } from './PixelIcon';
+import { PixelSprite } from '../art/PixelSprite';
 import { Modal } from './Modal';
 
 export interface LocalPanelProps {
@@ -48,6 +50,8 @@ export function LocalPanel({ onClose, inline = false, onNavigate }: LocalPanelPr
   const bonus = locationBonusLabels(def);
   const heroImg = def.bahaya === 'tinggi' ? 'skull' : def.bahaya === 'sedang' ? 'alert' : 'home';
   const scene = locationScene(def.id);
+  const lokasiBg = locationBackgroundKey(def.id);
+  const warga = wargaForLocation(def.id);
 
   const travelTo = (id: string) => {
     if (travelLockReason(state, id)) return;
@@ -103,6 +107,17 @@ export function LocalPanel({ onClose, inline = false, onNavigate }: LocalPanelPr
             <Icon name={heroImg} size={34} />
           </span>
         </div>
+        {/* Latar lokasi pixel-art (backgrounds/lokasi/{id}.png); tidak tampil bila berkas tidak ada */}
+        {lokasiBg && (
+          <div className="border-t border-parchdark/60 bg-[#0b1c18] p-1.5">
+            <PixelImage
+              assetKey={lokasiBg}
+              size={120}
+              alt={`Latar ${def.name}`}
+              style={{ width: '100%', height: 120, objectFit: 'cover', borderRadius: 3 }}
+            />
+          </div>
+        )}
         {/* Suasana tempat: bangunan & benda pixel-art (public/pixel-assets/bangunan & benda) */}
         <div className="flex flex-wrap items-end gap-2 border-t border-parchdark/60 bg-[#0b1c18] px-3 py-2" aria-hidden="true">
           <PixelImage assetKey={buildingKey(scene.building)} size={56} alt="" style={{ objectFit: 'contain' }} />
@@ -134,6 +149,62 @@ export function LocalPanel({ onClose, inline = false, onNavigate }: LocalPanelPr
           )}
         </div>
       </div>
+
+      {/* Warga sekitar (NPC per peran: potret & idle pixel-art) */}
+      {warga.length > 0 && (
+        <div className="mt-3">
+          <p className="section-label mb-1.5">Warga di Tempat Ini</p>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {warga.map((w) => {
+              const lock = wargaLockReason(state, w.role);
+              const met = wargaMetThisYear(state, w.role);
+              const idle = npcIdleSprite(w.role);
+              return (
+                <li key={w.role} className="panel-soft flex items-start gap-2.5 px-3 py-2.5">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-[4px] border border-amethyst/50 bg-night/60">
+                    <NpcPortraitImage role={w.role} size={40} fallback={<Icon name="user" size={18} />} />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1">
+                      <p className="text-[13px] font-bold leading-tight text-silver">{w.name}</p>
+                      <span className="rounded-full border border-amethyst/60 bg-night/60 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-steel">
+                        {w.title}
+                      </span>
+                      {met && (
+                        <span className="rounded-full border border-gold/50 bg-gold/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-gold">
+                          Sudah ditemui
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 text-[11px] leading-relaxed text-steel">{w.deskripsi}</p>
+                    <div className="mt-1 flex flex-wrap items-center gap-1">
+                      {describeWargaEffects(w).map((line) => (
+                        <span key={line} className="rounded-full border border-magenta/45 bg-night/70 px-1.5 py-0.5 text-[10px] font-semibold text-rose">
+                          {line}
+                        </span>
+                      ))}
+                      {idle && <PixelSprite sprite={idle} scale={1} loop playKey={`warga-${w.role}`} label={`NPC ${w.name}`} />}
+                    </div>
+                    {lock && <p className="mt-1 text-[10px] font-semibold text-rose/90">{lock}</p>}
+                    <button
+                      type="button"
+                      className="btn-soft mt-1.5 !px-2.5 !py-1 !text-[11px]"
+                      disabled={lock !== null}
+                      title={lock ?? `Temui ${w.name} (1 AP)`}
+                      onClick={() => {
+                        dispatch({ type: 'MEET_WARGA', role: w.role });
+                        play('confirm');
+                      }}
+                    >
+                      <Icon name="user" size={12} /> Temui · 1 AP
+                    </button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
 
       {/* Misi lokal */}
       <div className="mt-3">

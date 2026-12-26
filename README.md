@@ -41,6 +41,15 @@ Seluruh 611 aset paket juga bisa dilihat di **Ensiklopedia → Galeri Aset**; be
 `DAFTAR_ASET.md`, `README_OPENCODE.md`, `preview.png`, `manifest.json` publik) disimpan di `docs/pixel-assets/` agar tidak
 membebani `dist`. Layar & modal dimuat *lazy* (code-splitting); `dist` ± 2 MB, `public/pixel-assets` ± 1,1 MB.
 
+**Tahap 13 (status tempur, bos, perlengkapan, grimoire khusus, warga, latar lokasi — save v15):** paket aset `(9)` (14 latar
+lokasi, 18 ikon zirah/sepatu/jimat, `ui/judul.png`; total **644 kunci manifest**, 655 PNG) dijadikan mekanik: **5 status
+tempur** (beku/lumpuh melewatkan giliran, terikat melarang kabur & −20% Defense, racun/terbakar/pendarahan DoT,
+serang-naik +15% Magic Power, tahan-naik +25% Defense) dengan chip ikon di layar pertarungan; **3 bos baru**
+(Golem Lumut, Raja Lendir, Serigala Bara) + 3 misi mematikan; **54 perlengkapan** (36 senjata + 18 zirah/sepatu/jimat)
+yang bisa dibeli/dipakai/lepas/dijual di panel **Equipment**; **5 jenis grimoire khusus** (kegelapan/kosong/kuno/roh/suci)
+diundi saat upacara; **8 peran warga** yang bisa ditemui 1× per tahun (1 AP) di panel Local; latar tiap lokasi untuk
+Local & pertarungan, serta gambar judul di beranda. Save v1–v14 dimigrasi otomatis ke **v15**.
+
 Konten pilihan karakter: **95 atribut grimoire** (35 dari daftar referensi + 60 atribut kanon anime/manga), **27 sifat
 (Nature)**, dan **34 garis keturunan** (29 keluarga + 5 garis generik). Semua bisa dilihat di **Ensiklopedia Takdir**
 (peluang, kelangkaan, efek) dari layar pembuatan karakter, layar Grimoire, atau dasbor.
@@ -70,7 +79,7 @@ Perintah lain:
 | `npm run dev` | Server pengembangan dengan hot reload. |
 | `npm run build` | Cek tipe TypeScript (`tsc -b`) lalu build produksi ke `dist/`. |
 | `npm run preview` | Menyajikan hasil build `dist/` secara lokal. |
-| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (352 tes, 26 berkas). |
+| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (376 tes, 27 berkas). |
 | `npm run test:watch` | Tes Vitest mode watch. |
 | `node scripts/generate-content.mjs` | Membangkitkan ulang `src/data/attributes.json`, `elements.json`, `natures.json`, `lineages.json` dari tabel konten di skrip. |
 
@@ -102,11 +111,12 @@ Petunjuk kontekstual tersedia lewat tombol **“Langkah Berikutnya”** (ikon �
 ## Penyimpanan
 
 - LocalStorage key: `bcktk:autosave` (otomatis), `bcktk:slot:1`…`bcktk:slot:3` (manual), `bcktk:settings` (pengaturan), `bcktk:legacy` (warisan).
-- Format simpan ber-versi. Versi saat ini **v14** (`src/game/save.ts`): simpanan **v1–v13 tetap bisa diimpor** dan otomatis dimigrasi
-  ke v14; v8 mendapat `world` default (lokasi `hage`, kronik kosong, flags, pengaruh faksi, peristiwa dunia terpicu kosong),
+- Format simpan ber-versi. Versi saat ini **v15** (`src/game/save.ts`): simpanan **v1–v14 tetap bisa diimpor** dan otomatis dimigrasi
+  ke v15; v8 mendapat `world` default (lokasi `hage`, kronik kosong, flags, pengaruh faksi, peristiwa dunia terpicu kosong),
   v9 mendapat `canonRelations` kosong, v10 mendapat `world.visitedLocations`, v11 mendapat `actions.pendingWorldEventId: null`,
   v12 mendapat `epilogue: null` dan field warisan baru (`titles`, `heirlooms`, `inheritedYul`, `causeOfDeath`, `ageAtDeath`,
-  `chronicleHighlights`), v13 dinormalkan ke kalender tahunan (`month: 1`, `apMax` 12, sisa AP dijepit).
+  `chronicleHighlights`), v13 dinormalkan ke kalender tahunan (`month: 1`, `apMax` 12, sisa AP dijepit), v14 mendapat
+  `actions.ownedEquipment: []`, `actions.equipment` (4 slot `null`), dan `grimoire.jenis: 'biasa'`.
   Data rusak/versi tak dikenal ditolak dengan pesan, bukan crash (`src/game/save.ts`, diuji di `save.test.ts` dan `world.test.ts`).
 - Ekspor/impor JSON tersedia di dialog **Simpan & Muat Game**.
 - Pengaturan: efek suara Web Audio (mute), kurangi animasi (`data-reduce` di `<html>`), tampilkan tombol petunjuk,
@@ -193,8 +203,8 @@ dan belum diuji ada di **[DOKUMENTASI-TAHAP-1.md](./DOKUMENTASI-TAHAP-1.md)**.
 
 ## Batasan
 
-- Fitur yang belum ada: perluasan Chapter 2–11, sistem item/peralatan aktif, pasar, party/roh iblis, dan Sandbox.
-  Menu yang belum tersedia — Equipment, Career, Kingdom, Market — tetap terkunci dengan ikon gembok dan tidak bisa diklik. Grimoire
+- Fitur yang belum ada: perluasan Chapter 2–11, pasar, party/roh iblis, dan Sandbox.
+  Menu yang belum tersedia — Career, Market — tetap terkunci dengan ikon gembok dan tidak bisa diklik (Equipment sudah aktif di Tahap 13). Grimoire
   bentuk iblis/“True Magic” dan Anti-Sihir hanya tampil sebagai catatan ensiklopedia (tidak dapat dimainkan).
 - Tidak ada backend, akun, iklan, atau transaksi uang nyata. Semua ekonomi memakai Yul dalam game.
 - Font judul Pixelify Sans dan font isi Inter dimuat dari Google Fonts; tanpa internet game tetap berjalan memakai font cadangan.

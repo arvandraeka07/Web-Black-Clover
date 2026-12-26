@@ -14,8 +14,10 @@ import type {
   CharacterInput,
   DeathRisk,
   EffectMap,
+  EquipmentSlot,
   ExamState,
   GameState,
+  Grimoire,
   JournalEntry,
   LegacyState,
   SkillLookup,
@@ -24,6 +26,9 @@ import type {
 import { createActionState, doActivity, doMission, endYear, redeemCode, resolveMonthlyEvent } from './actions';
 import { canInherit, emptyLegacy, retireLife } from './legacy';
 import { finishLethalEncounter } from './lethal';
+import { grimoireJenisInfo, rollGrimoireJenis } from './grimoire';
+import { buyEquipment, equipItem, sellEquipment, unequipSlot } from './equipment';
+import { meetWarga } from './warga';
 import { fateBlessedSpin, fateSpin, toggleFateLock } from './fate';
 import { buyItem } from './shop';
 import { allSkillIds, createCharacter } from './character';
@@ -82,7 +87,12 @@ export type GameAction =
   | { type: 'RETIRE_LIFE'; reason?: 'pensiun' | 'usia tua' }
   | { type: 'INHERIT_LIFE' }
   | { type: 'CANON_RESPOND'; characterId: string; nodeId: string; choiceIndex: number }
-  | { type: 'TRAVEL'; locationId: string };
+  | { type: 'TRAVEL'; locationId: string }
+  | { type: 'BUY_EQUIPMENT'; itemId: string }
+  | { type: 'EQUIP_ITEM'; itemId: string }
+  | { type: 'UNEQUIP_SLOT'; slot: EquipmentSlot }
+  | { type: 'SELL_EQUIPMENT'; itemId: string }
+  | { type: 'MEET_WARGA'; role: string };
 
 export const DUEL_ENEMY_ID = ENEMIES[0]?.id ?? 'kael';
 export const CHILDHOOD_START_AGE = 0;
@@ -146,6 +156,7 @@ export function createPlaceholderState(): GameState {
       name: '',
       whatIf: false,
       grantedAtAge: 15,
+      jenis: 'biasa',
     },
     exam: null,
     battle: null,
@@ -405,20 +416,26 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       for (const id of allSkillIds(state.character.attribute)) {
         if (mastery[id] === undefined) mastery[id] = 0;
       }
+      // Tahap 13: jenis grimoire khusus diundi secara deterministik saat grimoire dibuka.
+      const rolled = rollGrimoireJenis(state.rngState);
+      const g: Grimoire = { ...state.grimoire, jenis: rolled.jenis };
+      const info = grimoireJenisInfo(rolled.jenis);
       const next: GameState = {
         ...state,
         flags: { ...state.flags, grimoireOpened: true },
         character: { ...state.character, skillMastery: mastery },
+        grimoire: g,
+        rngState: rolled.rngState,
       };
-      const g = state.grimoire;
       const leafText =
         g.leafCount === 4
           ? 'Grimoire EMPAT daun (What If 1%) — keajaiban langka!'
           : 'Grimoire tiga daun (99% penyihir).';
+      const jenisText = rolled.jenis !== 'biasa' ? ` Grimoire ini adalah ${info.label}: ${info.efek}` : '';
       return addJournal(next, {
         yang: 'Pencapaian',
         judul: 'Upacara Grimoire',
-        teks: `${state.character.name} menerima ${g.name} (atribut ${attr.name}). ${leafText}`,
+        teks: `${state.character.name} menerima ${g.name} (atribut ${attr.name}). ${leafText}${jenisText}`,
       });
     }
     case 'GRIMOIRE_CONTINUE': {
@@ -479,7 +496,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
             exam: { step: 0, pending: null, results: [], duel: null, total: null },
           };
         case 'battle': {
-          const started = startBattle(state.character, DUEL_ENEMY_ID, state.rngState);
+          const started = startBattle(state.character, DUEL_ENEMY_ID, state.rngState, 'exam-duel', undefined, state.grimoire.jenis);
           return {
             ...state,
             phase: 'battle',
@@ -676,6 +693,16 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return resolveCanonChoice(state, action.characterId, action.nodeId, action.choiceIndex);
     case 'TRAVEL':
       return travel(state, action.locationId);
+    case 'BUY_EQUIPMENT':
+      return buyEquipment(state, action.itemId);
+    case 'EQUIP_ITEM':
+      return equipItem(state, action.itemId);
+    case 'UNEQUIP_SLOT':
+      return unequipSlot(state, action.slot);
+    case 'SELL_EQUIPMENT':
+      return sellEquipment(state, action.itemId);
+    case 'MEET_WARGA':
+      return meetWarga(state, action.role);
     default:
       return state;
   }

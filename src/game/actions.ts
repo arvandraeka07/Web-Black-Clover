@@ -20,7 +20,9 @@ import type {
 } from '../types/game';
 import { applyEffects } from './events';
 import { startBattle } from './combat';
+import { emptyEquipment } from './equipment';
 import { createFateLocks, isNoManaSifat, sifatRarityBonus } from './fate';
+import { grimoireExpMult } from './grimoire';
 import { OLD_AGE_LIMIT, retireLife } from './legacy';
 import { raceActivityBonus, raceMissionExpMultiplier, raceTrainingExpMultiplier, raceYulMultiplier } from './race';
 import { formatEffectSummary } from './progression';
@@ -87,6 +89,8 @@ export function createActionState(): ActionState {
     clearedMissions: [],
     apPurchases: 0,
     wounds: 0,
+    ownedEquipment: [],
+    equipment: emptyEquipment(),
   };
 }
 
@@ -151,7 +155,7 @@ export function doActivity(state: GameState, activityId: string, multiplier = 1)
   const noMana = isNoManaSifat(state);
   const yulFactor = raceYulMultiplier(state) * bonus.yul;
   const manaFactor = bonus.mana;
-  const expFactor = raceTrainingExpMultiplier(state) * bonus.exp;
+  const expFactor = raceTrainingExpMultiplier(state) * grimoireExpMult(state.grimoire.jenis) * bonus.exp;
   const effects: EffectMap = {};
   for (const [key, value] of Object.entries(def.effects) as [keyof EffectMap, number | undefined][]) {
     if (typeof value !== 'number' || value === 0) continue;
@@ -360,7 +364,7 @@ export function isLethalMission(missionId: string): boolean {
 
 /** Terapkan hadiah, jurnal, vitalitas, dan promosi satu misi yang sudah dimenangkan (tanpa memotong AP). */
 export function applyMissionCompletion(state: GameState, def: MissionDef): GameState {
-  const applied = applyEffects(state.character, def.effects, raceMissionExpMultiplier(state));
+  const applied = applyEffects(state.character, def.effects, raceMissionExpMultiplier(state) * grimoireExpMult(state.grimoire.jenis));
   // Clover: hadiah tetap per misi + bonus sekali saat pertama kali diselesaikan per kehidupan.
   const firstClear = Boolean(def.firstClearBonus) && !state.actions.clearedMissions.includes(def.id);
   const clovers = (def.clovers ?? 0) + (firstClear ? (def.firstClearBonus ?? 0) : 0);
@@ -407,7 +411,7 @@ export function doMission(state: GameState, missionId: string): GameState {
   const def: MissionDef | undefined = getMission(missionId);
   if (!def || missionLockReason(state, missionId)) return state;
   if (def.lethal && def.enemyId) {
-    const started = startBattle(state.character, def.enemyId, state.rngState, 'lethal-encounter', def.id);
+    const started = startBattle(state.character, def.enemyId, state.rngState, 'lethal-encounter', def.id, state.grimoire.jenis);
     let next: GameState = {
       ...state,
       phase: 'battle',

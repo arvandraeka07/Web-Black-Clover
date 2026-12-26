@@ -86,6 +86,48 @@
     "effects": { "yul": 110, "reputation": 18, "exp": 120, "magicPower": 2, "hp": -10 }
   },
   {
+    "id": "golem-lumut-purba",
+    "name": "Golem Lumut Purba",
+    "description": "Misi mematikan: bangunkan dan kalahkan golem batu berlumut penjaga reruntuhan. Kalah bisa menamatkan kehidupanmu — kecuali Mode Aman di Pengaturan.",
+    "icon": "mountain",
+    "apCost": 2,
+    "minRank": 3,
+    "lokasi": ["reruntuhan-kuno", "dungeon-bawah-tanah"],
+    "clovers": 7,
+    "firstClearBonus": 15,
+    "lethal": true,
+    "enemyId": "golem-lumut",
+    "effects": { "yul": 46, "reputation": 9, "exp": 58, "defense": 1 }
+  },
+  {
+    "id": "raja-lendir-pelabuhan",
+    "name": "Raja Lendir Pelabuhan",
+    "description": "Misi mematikan: hadapi raja lendir raksasa yang menguasai kolam pelabuhan dan meracuni air. Kalah bisa menamatkan kehidupanmu — kecuali Mode Aman di Pengaturan.",
+    "icon": "droplet",
+    "apCost": 2,
+    "minRank": 4,
+    "lokasi": ["pelabuhan-raque", "kuil-bawah-laut"],
+    "clovers": 9,
+    "firstClearBonus": 20,
+    "lethal": true,
+    "enemyId": "raja-lendir",
+    "effects": { "yul": 60, "reputation": 11, "exp": 70, "maxMana": 2 }
+  },
+  {
+    "id": "serigala-bara-perbatasan",
+    "name": "Serigala Bara Perbatasan",
+    "description": "Misi mematikan: buru serigala berbulu bara yang memangsa kafilah di jalur perbatasan. Kalah bisa menamatkan kehidupanmu — kecuali Mode Aman di Pengaturan.",
+    "icon": "flame",
+    "apCost": 3,
+    "minRank": 5,
+    "lokasi": ["benteng-diamond", "hutan-penyihir"],
+    "clovers": 11,
+    "firstClearBonus": 25,
+    "lethal": true,
+    "enemyId": "serigala-bara",
+    "effects": { "yul": 80, "reputation": 13, "exp": 90, "strength": 1, "magicPower": 1 }
+  },
+  {
     "id": "ujian-wizard-king",
     "name": "Ujian Calon Wizard King",
     "description": "Tugas khusus dari istana bagi kandidat Wizard King: memimpin operasi terbesar Clover Kingdom.",

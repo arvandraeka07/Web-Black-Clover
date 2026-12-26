@@ -3,14 +3,18 @@ import type {
   BattleAction,
   BattleLogEntry,
   BattleState,
+  BattleStatus,
+  BattleStatusId,
   Character,
   Combatant,
   EnemyDef,
+  GrimoireJenis,
   Side,
   SkillLookup,
 } from '../types/game';
 import { pickEnemyAttribute } from './character';
 import { getEffectiveness, getElementMultiplier, type Effectiveness } from './elements';
+import { applyGrimoireCombatBonus } from './grimoire';
 import { nextFloat, nextInt, pickOne } from './rng';
 
 /** Pengali power untuk Serangan Dasar (tanpa biaya mana). */
@@ -34,11 +38,129 @@ export interface DamageResult {
   rngState: number;
 }
 
+/** Tahap 13: pengali damange/pertahanan dari status tempur. */
+export const ATTACK_UP_MULT = 1.15;
+export const DEFENSE_UP_MULT = 1.25;
+export const BOUND_DEFENSE_MULT = 0.8;
+
+/** Label status tempur (ikon: icons/status/{id}.png). */
+export const STATUS_LABELS: Record<BattleStatusId, string> = {
+  beku: 'Beku',
+  lumpuh: 'Lumpuh',
+  racun: 'Racun',
+  terbakar: 'Terbakar',
+  terikat: 'Terikat',
+  pendarahan: 'Pendarahan',
+  'serang-naik': 'Serangan Naik',
+  'tahan-naik': 'Tahan Naik',
+};
+
+/** Lama giliran bawaan tiap status. */
+export const STATUS_DURATION: Record<BattleStatusId, number> = {
+  beku: 1,
+  lumpuh: 1,
+  racun: 3,
+  terbakar: 2,
+  terikat: 2,
+  pendarahan: 2,
+  'serang-naik': 2,
+  'tahan-naik': 2,
+};
+
+/** Porsi Max HP yang terkuras per giliran untuk status damage-over-time. */
+export const STATUS_DOT_RATIO: Partial<Record<BattleStatusId, number>> = {
+  racun: 0.05,
+  terbakar: 0.07,
+  pendarahan: 0.04,
+};
+
+/** Status yang membuat combatant kehilangan giliran. */
+export const STUN_STATUSES: BattleStatusId[] = ['beku', 'lumpuh'];
+
+/** Peta atribut -> status yang bisa diberikan skill/ultimate. */
+const STATUS_BY_ATTRIBUTE: Record<string, BattleStatusId> = {
+  fire: 'terbakar',
+  flame: 'terbakar',
+  ash: 'terbakar',
+  ice: 'beku',
+  snow: 'beku',
+  'ice-wedge': 'beku',
+  lightning: 'lumpuh',
+  storm: 'lumpuh',
+  spatial: 'lumpuh',
+  gravity: 'lumpuh',
+  poison: 'racun',
+  'poison-plant': 'racun',
+  blood: 'racun',
+  thread: 'terikat',
+  vine: 'terikat',
+  chain: 'terikat',
+  briar: 'terikat',
+  plant: 'terikat',
+};
+
+/** Status yang diberikan serangan berunsur atribut tertentu (null bila tak ada). */
+export function statusForAttribute(attribute: string): BattleStatusId | null {
+  return STATUS_BY_ATTRIBUTE[attribute] ?? null;
+}
+
+export function statusesOf(c: Combatant): BattleStatus[] {
+  return c.statuses ?? [];
+}
+
+export function hasStatus(c: Combatant, id: BattleStatusId): boolean {
+  return statusesOf(c).some((s) => s.id === id);
+}
+
+/** Tambah/segarkan status pada combatant (fungsi murni). */
+export function addStatus(c: Combatant, id: BattleStatusId, turns: number = STATUS_DURATION[id]): Combatant {
+  const current = statusesOf(c);
+  const existing = current.find((s) => s.id === id);
+  const next = existing
+    ? current.map((s) => (s.id === id ? { ...s, turns: Math.max(s.turns, turns) } : s))
+    : [...current, { id, turns }];
+  return { ...c, statuses: next };
+}
+
+export interface StatusTickResult {
+  combatant: Combatant;
+  /** Kerusakan damage-over-time yang terjadi (id + angka). */
+  dot: { id: BattleStatusId; damage: number }[];
+  /** Status yang membuat giliran ini terlewat (beku/lumpuh), atau null. */
+  stunned: BattleStatusId | null;
+}
+
+/**
+ * Tick status di awal giliran combatant: damage-over-time dikurangi dari HP, status
+ * beku/lumpuh menandai giliran terlewat, lalu sisa giliran semua status berkurang.
+ */
+export function tickTurnStatuses(c: Combatant): StatusTickResult {
+  const statuses = statusesOf(c);
+  if (statuses.length === 0) return { combatant: c, dot: [], stunned: null };
+  let hp = c.hp;
+  const dot: { id: BattleStatusId; damage: number }[] = [];
+  for (const s of statuses) {
+    const ratio = STATUS_DOT_RATIO[s.id];
+    if (ratio) {
+      const damage = Math.max(1, Math.round(c.maxHp * ratio));
+      const real = Math.min(hp, damage);
+      hp -= real;
+      dot.push({ id: s.id, damage: real });
+    }
+  }
+  const stunned = statuses.find((s) => STUN_STATUSES.includes(s.id))?.id ?? null;
+  const remaining = statuses
+    .map((s) => ({ ...s, turns: s.turns - 1 }))
+    .filter((s) => s.turns > 0);
+  return { combatant: { ...c, hp: Math.max(0, hp), statuses: remaining }, dot, stunned };
+}
+
 /**
  * Rumus damage resmi:
  * (Magic Power x power) - (Defense x 0,5), minimal 1;
  * lalu dikali pengali elemen (1,3 unggul / 0,7 lemah), kritikal (x1,5),
  * dan dibagi dua bila target sedang bertahan.
+ * Status tempur: Serangan Naik +15% Magic Power; Tahan Naik +25% Defense; Terikat −20% Defense.
  */
 export function computeDamage(attacker: Combatant, defender: Combatant, power: number, rngState: number): DamageResult {
   const critChance = Math.min(0.5, CRIT_CHANCE_BASE + attacker.luck * CRIT_CHANCE_PER_LUCK);
@@ -46,7 +168,11 @@ export function computeDamage(attacker: Combatant, defender: Combatant, power: n
   const crit = critRoll.value < critChance;
   const rng = critRoll.state;
 
-  const base = Math.max(1, attacker.magicPower * power - defender.defense * DEFENSE_FACTOR);
+  const attackPower = hasStatus(attacker, 'serang-naik') ? attacker.magicPower * ATTACK_UP_MULT : attacker.magicPower;
+  let defense = defender.defense;
+  if (hasStatus(defender, 'tahan-naik')) defense *= DEFENSE_UP_MULT;
+  if (hasStatus(defender, 'terikat')) defense *= BOUND_DEFENSE_MULT;
+  const base = Math.max(1, attackPower * power - defense * DEFENSE_FACTOR);
   const elementMult = getElementMultiplier(attacker.attribute, defender.attribute);
   let dmg = base * elementMult;
   if (crit) dmg *= CRIT_MULTIPLIER;
@@ -85,10 +211,20 @@ export function buildQueue(player: Combatant, enemy: Combatant, rngState: number
   return { queue: roll.value === 0 ? ['player', 'enemy'] : ['enemy', 'player'], rngState: roll.state };
 }
 
-export function makePlayerCombatant(character: Character): Combatant {
+export function makePlayerCombatant(character: Character, grimoireJenis?: GrimoireJenis): Combatant {
   const attr = getAttribute(character.attribute);
   const level = character.level;
   const skills = attr.skills.filter((s) => s.unlockLevel <= level);
+  const bonus = applyGrimoireCombatBonus(
+    {
+      magicPower: character.stats.magicPower,
+      maxMana: character.stats.maxMana,
+      mana: character.stats.maxMana,
+      defense: character.stats.defense,
+      luck: character.stats.luck,
+    },
+    grimoireJenis,
+  );
   return {
     id: 'player',
     name: character.name,
@@ -97,17 +233,18 @@ export function makePlayerCombatant(character: Character): Combatant {
     level,
     hp: character.stats.maxHp,
     maxHp: character.stats.maxHp,
-    mana: character.stats.maxMana,
-    maxMana: character.stats.maxMana,
-    magicPower: character.stats.magicPower,
+    mana: bonus.mana,
+    maxMana: bonus.maxMana,
+    magicPower: bonus.magicPower,
     strength: character.stats.strength,
-    defense: character.stats.defense,
+    defense: bonus.defense,
     speed: character.stats.speed,
-    luck: character.stats.luck,
+    luck: bonus.luck,
     skillIds: skills.map((s) => s.id),
     ultimateId: attr.ultimate.unlockLevel <= level ? attr.ultimate.id : null,
     ultimateUsed: false,
     defending: false,
+    statuses: [],
   };
 }
 
@@ -137,6 +274,7 @@ export function makeEnemyCombatant(def: EnemyDef, level: number, attribute: Comb
     ultimateId: attr.ultimate.unlockLevel <= lv ? attr.ultimate.id : null,
     ultimateUsed: false,
     defending: false,
+    statuses: [],
   };
 }
 
@@ -165,12 +303,23 @@ function applyAttack(
   const defender = side === 'player' ? state.enemy : state.player;
   const dmg = computeDamage(attacker, defender, move.power, rngState);
   const defenderHp = Math.max(0, defender.hp - dmg.damage);
-  const nextAttacker: Combatant = {
+  let nextAttacker: Combatant = {
     ...attacker,
     mana: Math.max(0, attacker.mana - move.manaCost),
     ultimateUsed: attacker.ultimateUsed || move.isUltimate,
   };
-  const nextDefender: Combatant = { ...defender, hp: defenderHp };
+  let nextDefender: Combatant = { ...defender, hp: defenderHp };
+  // Tahap 13: skill & ultimate memberi status sesuai atribut penyerang; ultimate menaikkan serangan sendiri.
+  let statusNote = '';
+  if ((move.id !== 'basic' || move.isUltimate) && defenderHp > 0) {
+    const st = statusForAttribute(attacker.attribute);
+    if (st && !hasStatus(nextDefender, st)) {
+      nextDefender = addStatus(nextDefender, st);
+      statusNote = ` ${defender.name} terkena ${STATUS_LABELS[st]} (${STATUS_DURATION[st]} giliran).`;
+    }
+  }
+  if (move.isUltimate) nextAttacker = addStatus(nextAttacker, 'serang-naik');
+
   let nextState: BattleState =
     side === 'player'
       ? { ...state, player: nextAttacker, enemy: nextDefender }
@@ -191,7 +340,7 @@ function applyAttack(
     round: nextState.round,
     actor: side,
     kind: move.isUltimate ? 'ultimate' : move.id === 'basic' ? 'basic' : 'skill',
-    text,
+    text: `${text}${statusNote}`,
     damage: dmg.damage,
     crit: dmg.crit,
     effectiveness: dmg.effectiveness,
@@ -239,6 +388,38 @@ function runAutoTurns(state: BattleState, rngState: number): { battle: BattleSta
     // Mulai giliran musuh.
     const enemy = beginTurn(current.enemy);
     current = { ...current, enemy };
+    // Tahap 13: tick status (damage-over-time / beku / lumpuh) sebelum musuh bertindak.
+    const tick = tickTurnStatuses(current.enemy);
+    current = { ...current, enemy: tick.combatant };
+    for (const d of tick.dot) {
+      current = pushLog(current, {
+        round: current.round,
+        actor: 'enemy',
+        kind: 'info',
+        text: `${current.enemy.name} terkena ${STATUS_LABELS[d.id]} (−${d.damage} HP).`,
+        damage: d.damage,
+        target: 'enemy',
+      });
+    }
+    if (current.enemy.hp <= 0) {
+      current = { ...current, enemy: { ...current.enemy, hp: 0 }, status: 'won' };
+      const by = tick.dot.length > 0 ? STATUS_LABELS[tick.dot[0]!.id] : 'efek status';
+      current = pushLog(current, {
+        round: current.round,
+        actor: 'enemy',
+        kind: 'end',
+        text: `${current.enemy.name} tumbang oleh ${by}. ${current.player.name} memenangkan pertarungan!`,
+      });
+      return { battle: current, rngState: rng };
+    }
+    if (tick.stunned) {
+      current = pushLog(current, {
+        round: current.round,
+        actor: 'enemy',
+        kind: 'info',
+        text: `${current.enemy.name} tidak bisa bertindak (${STATUS_LABELS[tick.stunned]}).`,
+      });
+    } else {
     const chosen = chooseEnemyAction(current, rng);
     rng = chosen.rngState;
     const action = chosen.action;
@@ -295,6 +476,7 @@ function runAutoTurns(state: BattleState, rngState: number): { battle: BattleSta
         text: `${current.enemy.name} menahan posisi.`,
       });
     }
+    }
 
     if (current.player.hp <= 0) {
       current = { ...current, player: { ...current.player, hp: 0 }, status: 'lost' };
@@ -334,10 +516,11 @@ export function startBattle(
   rngState: number,
   context: BattleState['context'] = 'exam-duel',
   missionId?: string,
+  grimoireJenis?: GrimoireJenis,
 ): StartBattleResult {
   const def = getEnemy(enemyDefId);
   if (!def) throw new Error(`Musuh tidak dikenal: ${enemyDefId}`);
-  const player = makePlayerCombatant(character);
+  const player = makePlayerCombatant(character, grimoireJenis);
   const attrStep = pickEnemyAttribute(rngState, def.attributes);
   let rng = attrStep.rngState;
   const enemy = makeEnemyCombatant(def, character.level, attrStep.attribute);
@@ -386,11 +569,64 @@ export function performPlayerAction(battle: BattleState, action: BattleAction, r
     return { battle, rngState, usedSkillId: null };
   }
   let rng = rngState;
-  const playerAtStart = beginTurn(battle.player);
+  const began = beginTurn(battle.player);
+  // Tahap 13: tick status pemain di awal giliran (DoT & beku/lumpuh).
+  const tick = tickTurnStatuses(began);
+  const playerAtStart = tick.combatant;
   let state: BattleState = { ...battle, player: playerAtStart };
   let usedSkillId: string | null = null;
+  for (const d of tick.dot) {
+    state = pushLog(state, {
+      round: state.round,
+      actor: 'player',
+      kind: 'info',
+      text: `${playerAtStart.name} terkena ${STATUS_LABELS[d.id]} (−${d.damage} HP).`,
+      damage: d.damage,
+      target: 'player',
+    });
+  }
+  if (state.player.hp <= 0) {
+    state = { ...state, player: { ...state.player, hp: 0 }, status: 'lost' };
+    const fight = state.context === 'lethal-encounter' ? 'pertarungan' : 'duel';
+    const by = tick.dot.length > 0 ? STATUS_LABELS[tick.dot[0]!.id] : 'efek status';
+    state = pushLog(state, {
+      round: state.round,
+      actor: 'player',
+      kind: 'end',
+      text: `${playerAtStart.name} tumbang oleh ${by}. ${state.enemy.name} memenangkan ${fight}.`,
+    });
+    return { battle: state, rngState: rng, usedSkillId: null };
+  }
+  if (tick.stunned) {
+    state = pushLog(state, {
+      round: state.round,
+      actor: 'player',
+      kind: 'info',
+      text: `${playerAtStart.name} tidak bisa bertindak (${STATUS_LABELS[tick.stunned]}).`,
+    });
+    let queue = state.queue.slice(1);
+    let round = state.round;
+    if (queue.length === 0) {
+      round += 1;
+      const rebuilt = buildQueue(state.player, state.enemy, rng);
+      queue = rebuilt.queue;
+      rng = rebuilt.rngState;
+    }
+    state = { ...state, queue, round };
+    const advanced = runAutoTurns(state, rng);
+    return { battle: advanced.battle, rngState: advanced.rngState, usedSkillId: null };
+  }
 
   if (action.type === 'flee') {
+    if (hasStatus(playerAtStart, 'terikat')) {
+      state = pushLog(state, {
+        round: state.round,
+        actor: 'player',
+        kind: 'info',
+        text: `${playerAtStart.name} terikat! Tidak bisa kabur sampai ikatan lepas.`,
+      });
+      return { battle: state, rngState: rng, usedSkillId: null };
+    }
     const lethal = state.context === 'lethal-encounter';
     state = { ...state, player: { ...playerAtStart, defending: false }, status: 'fled' };
     state = pushLog(state, {
@@ -412,12 +648,13 @@ export function performPlayerAction(battle: BattleState, action: BattleAction, r
   }
 
   if (action.type === 'defend') {
-    state = { ...state, player: { ...playerAtStart, defending: true } };
+    const guarded = addStatus({ ...playerAtStart, defending: true }, 'tahan-naik');
+    state = { ...state, player: guarded };
     state = pushLog(state, {
       round: state.round,
       actor: 'player',
       kind: 'defend',
-      text: `${playerAtStart.name} bersiap bertahan. Damage masuk berikutnya berkurang setengah sampai giliran berikutnya.`,
+      text: `${playerAtStart.name} bersiap bertahan. Damage masuk berikutnya berkurang setengah sampai giliran berikutnya, dan Tahan Naik (+25% Defense) aktif 2 giliran.`,
     });
   } else if (action.type === 'basic') {
     const res = applyAttack(

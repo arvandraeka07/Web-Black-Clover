@@ -4,16 +4,39 @@
     "name": "Asta",
     "squad": "Black Bulls",
     "profil": "Knight Black Bulls yang tumbuh di Panti Gereja Hage. Tidak punya mana, tetapi memegang grimoire lima daun berisi Anti-Sihir dan tidak pernah menyerah.",
-    "personalityTags": ["bersemangat", "keras-kepala", "setia", "tak-menyerah", "ceplas-ceplos"],
+    "personalityTags": [
+      "bersemangat",
+      "keras-kepala",
+      "setia",
+      "tak-menyerah",
+      "ceplas-ceplos"
+    ],
     "goals": [
       "Menjadi Wizard King",
       "Membuktikan bahwa orang tanpa mana pun bisa menjadi Magic Knight",
       "Melindungi Desa Hage dan saudara-saudaranya"
     ],
-    "availability": { "bulan": [1, 5, 9], "lokasi": ["hage"] },
+    "availability": {
+      "bulan": [
+        1,
+        5,
+        9
+      ],
+      "lokasi": [
+        "hage"
+      ]
+    },
     "relationshipRules": {
-      "suka": ["sifat:bertekad", "sifat:brave", "sifat:keras-kepala", "asal:commoner", "asal:forsaken"],
-      "tidakSuka": ["sifat:ambitious"]
+      "suka": [
+        "sifat:bertekad",
+        "sifat:brave",
+        "sifat:keras-kepala",
+        "asal:commoner",
+        "asal:forsaken"
+      ],
+      "tidakSuka": [
+        "sifat:ambitious"
+      ]
     },
     "sikap": {
       "suka": "\"Oh, kamu! Pas sekali, aku lagi cari teman latihan!\" Asta menyambutmu dengan senyum lebar.",
@@ -28,18 +51,30 @@
           {
             "teks": "Tantang dia latihan bersama",
             "balasan": "\"HAHA! Akhirnya ada yang berani! Ayo, mana energimu?\" Asta menunjuk lapangan kosong di dekat gereja.",
-            "efek": { "affinity": 2, "trust": 1 },
+            "efek": {
+              "affinity": 2,
+              "trust": 1
+            },
             "next": "latihan"
           },
           {
             "teks": "Tanya soal grimoire Anti-Sihir",
             "balasan": "\"Grimoire-ku memang lima daun dan isinya pedang hitam. Tapi aku tetap berlatih keras setiap hari!\"",
-            "efek": { "affinity": 1, "trust": 1, "reputation": 1 }
+            "efek": {
+              "affinity": 1,
+              "trust": 1,
+              "reputation": 1
+            }
           },
           {
             "teks": "Pamit karena sedang sibuk",
             "balasan": "\"Oh, sibuk ya? Ya sudahlah, hati-hati di jalan!\" Asta melambai singkat lalu kembali berlatih.",
-            "efek": { "affinity": -1, "flags": ["menolak_ajakan_asta"] }
+            "efek": {
+              "affinity": -1,
+              "flags": [
+                "menolak_ajakan_asta"
+              ]
+            }
           }
         ]
       },
@@ -54,8 +89,12 @@
               "affinity": 3,
               "trust": 2,
               "reputation": 1,
-              "akses": ["latihan-asta"],
-              "worldFlags": { "hageLatihanBersama": true },
+              "akses": [
+                "latihan-asta"
+              ],
+              "worldFlags": {
+                "hageLatihanBersama": true
+              },
               "kronik": {
                 "judul": "Latihan Bersama di Hage",
                 "teks": "Asta dan seorang Magic Knight muda mengajak warga Desa Hage berlatih fisik di lapangan gereja."
@@ -65,12 +104,19 @@
           {
             "teks": "Minta dia mengajari cara membaca gerakan lawan",
             "balasan": "\"Caranya cuma satu: sering berlatih! Tapi... aku bisa tunjukkan cara aku menghindar.\"",
-            "efek": { "affinity": 2, "trust": 1, "reputation": 1 }
+            "efek": {
+              "affinity": 2,
+              "trust": 1,
+              "reputation": 1
+            }
           },
           {
             "teks": "Cukup menonton dari bangku",
             "balasan": "\"Lho, katanya mau latihan? Ya sudah, lihat saja dulu!\"",
-            "efek": { "affinity": -1, "trust": -1 }
+            "efek": {
+              "affinity": -1,
+              "trust": -1
+            }
           }
         ]
       }
@@ -83,19 +129,44 @@
       }
     ],
     "sumber": "[BC]",
-    "provisional": true
+    "provisional": true,
+    "role": "penjaga"
   },
   {
     "id": "yuno",
     "name": "Yuno",
     "squad": "Golden Dawn",
     "profil": "Pemilik grimoire empat daun dan saingan Asta sejak kecil. Pendiam, dingin, dan sangat ambisius menjadi Wizard King.",
-    "personalityTags": ["dingin", "serius", "ambisius", "protektif"],
-    "goals": ["Menjadi Wizard King", "Melindungi Desa Hage dengan caranya sendiri"],
-    "availability": { "bulan": [1, 7], "lokasi": ["hage"] },
+    "personalityTags": [
+      "dingin",
+      "serius",
+      "ambisius",
+      "protektif"
+    ],
+    "goals": [
+      "Menjadi Wizard King",
+      "Melindungi Desa Hage dengan caranya sendiri"
+    ],
+    "availability": {
+      "bulan": [
+        1,
+        7
+      ],
+      "lokasi": [
+        "hage"
+      ]
+    },
     "relationshipRules": {
-      "suka": ["sifat:ambitious", "sifat:bertekad", "sifat:kompetitif", "pasukan:golden-dawn"],
-      "tidakSuka": ["sifat:menggoda", "sifat:lahir-beruntung"]
+      "suka": [
+        "sifat:ambitious",
+        "sifat:bertekad",
+        "sifat:kompetitif",
+        "pasukan:golden-dawn"
+      ],
+      "tidakSuka": [
+        "sifat:menggoda",
+        "sifat:lahir-beruntung"
+      ]
     },
     "sikap": {
       "suka": "Yuno mengangguk tipis. \"Kamu punya tekad. Itu sudah cukup untuk didengar.\"",
@@ -110,18 +181,30 @@
           {
             "teks": "Tantang dia duel ramah",
             "balasan": "\"Duel tanpa tujuan hanya buang waktu.\" Tetap saja, angin di sekelilingnya mereda sedikit. \"...Tapi kalau kamu serius, aku pertimbangkan.\"",
-            "efek": { "affinity": -1, "trust": 2 },
+            "efek": {
+              "affinity": -1,
+              "trust": 2
+            },
             "next": "serius"
           },
           {
             "teks": "Bicara soal target dan latihanmu",
             "balasan": "\"Target yang jelas lebih berguna daripada obrolan kosong. Terus berlatih.\"",
-            "efek": { "affinity": 2, "trust": 1 }
+            "efek": {
+              "affinity": 2,
+              "trust": 1
+            }
           },
           {
             "teks": "Minta dia ikut menjaga keamanan Hage",
             "balasan": "\"Aku selalu menjaga desa ini. Kamu tidak perlu memintanya.\"",
-            "efek": { "affinity": 1, "trust": 2, "flags": ["permintaan_jaga_yuno"] }
+            "efek": {
+              "affinity": 1,
+              "trust": 2,
+              "flags": [
+                "permintaan_jaga_yuno"
+              ]
+            }
           }
         ]
       },
@@ -132,18 +215,31 @@
           {
             "teks": "Akui kelemahanmu dan minta arahan",
             "balasan": "\"Mengakui kelemahan itu langkah pertama. Latih kendali mana-mu setiap hari, bukan hanya saat mau bertarung.\"",
-            "efek": { "affinity": 3, "trust": 2, "reputation": 1 },
-            "syarat": { "minTrust": 3, "label": "Butuh Trust 3 dengan Yuno." }
+            "efek": {
+              "affinity": 3,
+              "trust": 2,
+              "reputation": 1
+            },
+            "syarat": {
+              "minTrust": 3,
+              "label": "Butuh Trust 3 dengan Yuno."
+            }
           },
           {
             "teks": "Tunjukkan kendali mana terbaikmu",
             "balasan": "\"Belum buruk. Masih banyak yang bisa diperbaiki.\"",
-            "efek": { "affinity": 1, "trust": 1 }
+            "efek": {
+              "affinity": 1,
+              "trust": 1
+            }
           },
           {
             "teks": "Bercanda untuk mencairkan suasana",
             "balasan": "Yuno menatapmu tanpa ekspresi. \"Kalau sudah selesai bercanda, aku mau pergi.\"",
-            "efek": { "affinity": -2, "trust": -1 }
+            "efek": {
+              "affinity": -2,
+              "trust": -1
+            }
           }
         ]
       }
@@ -156,19 +252,39 @@
       }
     ],
     "sumber": "[BC]",
-    "provisional": true
+    "provisional": true,
+    "role": "pengelana"
   },
   {
     "id": "sister-lily",
     "name": "Sister Lily",
     "squad": "Gereja Desa Hage",
     "profil": "Biarawati yang mengasuh anak-anak Panti Gereja Hage, termasuk Asta dan Yuno. Lembut, sabar, tetapi tegas bila perlu.",
-    "personalityTags": ["lembut", "sabar", "tegas", "penuh-kasih"],
-    "goals": ["Mengasuh anak-anak panti Hage", "Menjaga ketenangan warga desa"],
-    "availability": { "lokasi": ["hage"] },
+    "personalityTags": [
+      "lembut",
+      "sabar",
+      "tegas",
+      "penuh-kasih"
+    ],
+    "goals": [
+      "Mengasuh anak-anak panti Hage",
+      "Menjaga ketenangan warga desa"
+    ],
+    "availability": {
+      "lokasi": [
+        "hage"
+      ]
+    },
     "relationshipRules": {
-      "suka": ["sifat:kind", "sifat:hati-baik", "sifat:calm"],
-      "tidakSuka": ["sifat:menggoda", "sifat:keras-kepala"]
+      "suka": [
+        "sifat:kind",
+        "sifat:hati-baik",
+        "sifat:calm"
+      ],
+      "tidakSuka": [
+        "sifat:menggoda",
+        "sifat:keras-kepala"
+      ]
     },
     "sikap": {
       "suka": "Sister Lily tersenyum hangat. \"Tuhan memberkatimu, nak. Silakan masuk.\"",
@@ -183,18 +299,29 @@
           {
             "teks": "Bantu merapikan teras dan ruang belajar",
             "balasan": "\"Terima kasih. Kalau mau, bantu aku menyiapkan makan malam juga?\"",
-            "efek": { "affinity": 2, "trust": 2, "reputation": 1 },
+            "efek": {
+              "affinity": 2,
+              "trust": 2,
+              "reputation": 1
+            },
             "next": "bantu"
           },
           {
             "teks": "Tanya kabar anak-anak panti",
             "balasan": "\"Mereka sehat. Nash makin sering bicara soal menjadi Magic Knight, rupanya terinspirasi kamu juga.\"",
-            "efek": { "affinity": 2, "trust": 1 }
+            "efek": {
+              "affinity": 2,
+              "trust": 1
+            }
           },
           {
             "teks": "Minta bekal obat untuk misi",
             "balasan": "\"Ini ramuan penyembuh dari tabib desa. Selalu tersedia untuk Magic Knight yang menjaga Hage.\"",
-            "efek": { "affinity": 1, "trust": 1, "item": "ramuan-obat" }
+            "efek": {
+              "affinity": 1,
+              "trust": 1,
+              "item": "ramuan-obat"
+            }
           }
         ]
       },
@@ -209,7 +336,9 @@
               "affinity": 3,
               "trust": 2,
               "reputation": 2,
-              "worldFlags": { "pantiHageTerjaga": true },
+              "worldFlags": {
+                "pantiHageTerjaga": true
+              },
               "kronik": {
                 "judul": "Panti Hage Terjaga",
                 "teks": "Seorang Magic Knight muda bersama Sister Lily menjaga panti gereja Hage hingga malam."
@@ -219,7 +348,9 @@
           {
             "teks": "Hanya memotong sayur lalu pamit",
             "balasan": "\"Cukup, kok. Terima kasih sudah mampir.\"",
-            "efek": { "trust": 1 }
+            "efek": {
+              "trust": 1
+            }
           }
         ]
       }
@@ -232,19 +363,40 @@
       }
     ],
     "sumber": "[BC]",
-    "provisional": true
+    "provisional": true,
+    "role": "tabib"
   },
   {
     "id": "father-orsi",
     "name": "Father Orsi",
     "squad": "Gereja Desa Hage",
     "profil": "Kepala Panti Gereja Hage yang membesarkan Asta, Yuno, dan anak-anak lain. Hangat, mudah tersentuh, dan keras pada hal prinsip.",
-    "personalityTags": ["hangat", "kebapakan", "emosional", "pelindung"],
-    "goals": ["Melihat anak-anak panti tumbuh baik", "Menjaga panti tetap berdiri"],
-    "availability": { "lokasi": ["hage"] },
+    "personalityTags": [
+      "hangat",
+      "kebapakan",
+      "emosional",
+      "pelindung"
+    ],
+    "goals": [
+      "Melihat anak-anak panti tumbuh baik",
+      "Menjaga panti tetap berdiri"
+    ],
+    "availability": {
+      "lokasi": [
+        "hage"
+      ]
+    },
     "relationshipRules": {
-      "suka": ["sifat:kind", "sifat:hati-baik", "asal:forsaken", "asal:commoner"],
-      "tidakSuka": ["sifat:ambitious", "sifat:menggoda"]
+      "suka": [
+        "sifat:kind",
+        "sifat:hati-baik",
+        "asal:forsaken",
+        "asal:commoner"
+      ],
+      "tidakSuka": [
+        "sifat:ambitious",
+        "sifat:menggoda"
+      ]
     },
     "sikap": {
       "suka": "Father Orsi tertawa lebar. \"Ayo masuk, ayo masuk! Ada susu hangat!\"",
@@ -259,18 +411,30 @@
           {
             "teks": "Bantu memperbaiki atap panti yang bocor",
             "balasan": "\"Oh, syukurlah! Tangga ada di gudang. Hati-hati, ya.\"",
-            "efek": { "affinity": 2, "trust": 1, "reputation": 1 },
+            "efek": {
+              "affinity": 2,
+              "trust": 1,
+              "reputation": 1
+            },
             "next": "atap"
           },
           {
             "teks": "Dengarkan cerita masa kecil Asta dan Yuno",
             "balasan": "\"Mereka berdua sama-sama keras kepala. Tapi tidak ada yang pernah menyerah meninggalkan anak lain.\"",
-            "efek": { "affinity": 2, "trust": 2 }
+            "efek": {
+              "affinity": 2,
+              "trust": 2
+            }
           },
           {
             "teks": "Minta restu sebelum bertugas",
             "balasan": "\"Semoga kau selalu kembali dengan selamat. Itu doa terbaik seorang ayah.\"",
-            "efek": { "trust": 1, "flags": ["restu_father_orsi"] }
+            "efek": {
+              "trust": 1,
+              "flags": [
+                "restu_father_orsi"
+              ]
+            }
           }
         ]
       },
@@ -281,12 +445,19 @@
           {
             "teks": "Selesaikan sampai atap benar-benar rapat",
             "balasan": "\"Kamu pekerja keras juga, rupanya! Malam ini anak-anak tidak akan kedinginan lagi.\"",
-            "efek": { "affinity": 3, "trust": 2, "reputation": 1 }
+            "efek": {
+              "affinity": 3,
+              "trust": 2,
+              "reputation": 1
+            }
           },
           {
             "teks": "Perbaiki seadanya lalu turun",
             "balasan": "\"Ya... lumayan untuk sementara. Nanti aku minta tolong warga menambalnya lagi.\"",
-            "efek": { "affinity": -1, "trust": -1 }
+            "efek": {
+              "affinity": -1,
+              "trust": -1
+            }
           }
         ]
       }
@@ -299,19 +470,42 @@
       }
     ],
     "sumber": "[BC]",
-    "provisional": true
+    "provisional": true,
+    "role": "tetua"
   },
   {
     "id": "nash",
     "name": "Nash",
     "squad": "Panti Gereja Hage",
     "profil": "Anak laki-laki di Panti Gereja Hage yang mengagumi Asta. Cerewet, keras kepala, tetapi cepat kagum pada siapa pun yang mau mengajarnya sihir.",
-    "personalityTags": ["cerewet", "keras-kepala", "kagum-pada-asta", "penasaran"],
-    "goals": ["Menjadi Magic Knight seperti Asta", "Suatu hari bisa membuka grimoire sendiri"],
-    "availability": { "lokasi": ["hage"] },
+    "personalityTags": [
+      "cerewet",
+      "keras-kepala",
+      "kagum-pada-asta",
+      "penasaran"
+    ],
+    "goals": [
+      "Menjadi Magic Knight seperti Asta",
+      "Suatu hari bisa membuka grimoire sendiri"
+    ],
+    "availability": {
+      "lokasi": [
+        "hage"
+      ]
+    },
     "relationshipRules": {
-      "suka": ["sifat:bertekad", "sifat:brave", "asal:forsaken", "asal:commoner", "pasukan:black-bulls"],
-      "tidakSuka": ["asal:royal", "asal:noble", "sifat:calm"]
+      "suka": [
+        "sifat:bertekad",
+        "sifat:brave",
+        "asal:forsaken",
+        "asal:commoner",
+        "pasukan:black-bulls"
+      ],
+      "tidakSuka": [
+        "asal:royal",
+        "asal:noble",
+        "sifat:calm"
+      ]
     },
     "sikap": {
       "suka": "Nash menyeringai. \"Wah, keren! Kamu pasti bisa ajari aku jurus, kan?\"",
@@ -326,18 +520,28 @@
           {
             "teks": "Ajari dia kendali mana dasar",
             "balasan": "\"Serius?! Oke, aku akan konsentrasi!\" Nash menutup mata dengan wajah tegang.",
-            "efek": { "affinity": 2, "trust": 1 },
+            "efek": {
+              "affinity": 2,
+              "trust": 1
+            },
             "next": "mana"
           },
           {
             "teks": "Dengarkan ceritanya tentang Asta",
             "balasan": "\"Asta itu keren! Walau tidak punya mana, dia bisa bikin semua orang semangat. Aku mau seperti itu!\"",
-            "efek": { "affinity": 2, "trust": 1, "reputation": 1 }
+            "efek": {
+              "affinity": 2,
+              "trust": 1,
+              "reputation": 1
+            }
           },
           {
             "teks": "Katakan bahwa dia masih terlalu kecil",
             "balasan": "Nash cemberut. \"Aku sudah besar! Dasar sombong!\"",
-            "efek": { "affinity": -2, "trust": -1 }
+            "efek": {
+              "affinity": -2,
+              "trust": -1
+            }
           }
         ]
       },
@@ -348,12 +552,19 @@
           {
             "teks": "Sabarkan dan minta dia mencoba lagi",
             "balasan": "\"Oke... aku coba lagi! Sedikit lagi, kan? Aku rasa aku mulai merasakannya!\"",
-            "efek": { "affinity": 2, "trust": 2, "reputation": 1 }
+            "efek": {
+              "affinity": 2,
+              "trust": 2,
+              "reputation": 1
+            }
           },
           {
             "teks": "Tertawa dan bilang mungkin nanti saja",
             "balasan": "\"Jangan ditertawakan! Aku bakal lebih hebat dari Asta!\" Nash berlari ke dalam panti.",
-            "efek": { "affinity": -2, "trust": -1 }
+            "efek": {
+              "affinity": -2,
+              "trust": -1
+            }
           }
         ]
       }
@@ -366,19 +577,45 @@
       }
     ],
     "sumber": "[BC]",
-    "provisional": true
+    "provisional": true,
+    "role": "anak"
   },
   {
     "id": "noelle-silva",
     "name": "Noelle Silva",
     "squad": "Black Bulls",
     "profil": "Putri keluarga Silva yang bergabung dengan Black Bulls. Sombong di luar tetapi peka, dan berjuang keras mengendalikan sihir airnya.",
-    "personalityTags": ["tsundere", "angkuh-di-luar", "peka", "keras-kepala"],
-    "goals": ["Menguasai sihir airnya", "Diakui oleh keluarganya dan rekan pasukan"],
-    "availability": { "bulan": [4, 8, 12], "lokasi": ["hage"] },
+    "personalityTags": [
+      "tsundere",
+      "angkuh-di-luar",
+      "peka",
+      "keras-kepala"
+    ],
+    "goals": [
+      "Menguasai sihir airnya",
+      "Diakui oleh keluarganya dan rekan pasukan"
+    ],
+    "availability": {
+      "bulan": [
+        4,
+        8,
+        12
+      ],
+      "lokasi": [
+        "hage"
+      ]
+    },
     "relationshipRules": {
-      "suka": ["sifat:kind", "sifat:hati-baik", "sifat:bertekad", "pasukan:black-bulls"],
-      "tidakSuka": ["sifat:menggoda", "sifat:ambitious"]
+      "suka": [
+        "sifat:kind",
+        "sifat:hati-baik",
+        "sifat:bertekad",
+        "pasukan:black-bulls"
+      ],
+      "tidakSuka": [
+        "sifat:menggoda",
+        "sifat:ambitious"
+      ]
     },
     "sikap": {
       "suka": "Noelle menoleh dengan pipi sedikit merah. \"K-kebetulan aku lewat sini. Bukan karena mencarimu, lho.\"",
@@ -393,18 +630,28 @@
           {
             "teks": "Puji usahanya mengendalikan air",
             "balasan": "\"S-siapa yang butuh pujianmu? ...Tapi, memangnya kelihatan bagus?\"",
-            "efek": { "affinity": 2, "trust": 1 },
+            "efek": {
+              "affinity": 2,
+              "trust": 1
+            },
             "next": "kendali"
           },
           {
             "teks": "Tanya tentang keluarganya",
             "balasan": "Wajah Noelle mengeras. \"Itu bukan urusanmu.\"",
-            "efek": { "affinity": -2, "trust": 1 }
+            "efek": {
+              "affinity": -2,
+              "trust": 1
+            }
           },
           {
             "teks": "Tawarkan bantuan latihan kendali mana",
             "balasan": "\"H-hmph. Kalau kamu memang serius, kita coba sebentar.\"",
-            "efek": { "affinity": 1, "trust": 1, "reputation": 1 }
+            "efek": {
+              "affinity": 1,
+              "trust": 1,
+              "reputation": 1
+            }
           }
         ]
       },
@@ -415,12 +662,22 @@
           {
             "teks": "Latih pernapasan bersamanya sampai airnya stabil",
             "balasan": "\"Lihat! Aku bisa! ...Terima kasih sudah bertahan menemaniku.\"",
-            "efek": { "affinity": 3, "trust": 2, "reputation": 1, "akses": ["latihan-kendali-air"] }
+            "efek": {
+              "affinity": 3,
+              "trust": 2,
+              "reputation": 1,
+              "akses": [
+                "latihan-kendali-air"
+              ]
+            }
           },
           {
             "teks": "Ambil alih dan tunjukkan caramu",
             "balasan": "\"Aku tidak minta kamu menggantikanku! Tapi... caramu lumayan.\"",
-            "efek": { "affinity": -1, "trust": 1 }
+            "efek": {
+              "affinity": -1,
+              "trust": 1
+            }
           }
         ]
       }
@@ -433,19 +690,46 @@
       }
     ],
     "sumber": "[BC]",
-    "provisional": true
+    "provisional": true,
+    "role": "bangsawan"
   },
   {
     "id": "magna-swing",
     "name": "Magna Swing",
     "squad": "Black Bulls",
     "profil": "Senior Black Bulls yang cepat panas dan setia. Bangga pada sihir api serta sapu terbangnya, dan benci diremehkan.",
-    "personalityTags": ["cepat-panas", "setia", "senior", "pamer"],
-    "goals": ["Menjadi senior yang diandalkan di Black Bulls", "Membuktikan bahwa anak daerah terbuang bisa jadi hebat"],
-    "availability": { "bulan": [2, 6, 10], "lokasi": ["hage"] },
+    "personalityTags": [
+      "cepat-panas",
+      "setia",
+      "senior",
+      "pamer"
+    ],
+    "goals": [
+      "Menjadi senior yang diandalkan di Black Bulls",
+      "Membuktikan bahwa anak daerah terbuang bisa jadi hebat"
+    ],
+    "availability": {
+      "bulan": [
+        2,
+        6,
+        10
+      ],
+      "lokasi": [
+        "hage"
+      ]
+    },
     "relationshipRules": {
-      "suka": ["sifat:brave", "sifat:kompetitif", "pasukan:black-bulls", "asal:forsaken"],
-      "tidakSuka": ["asal:royal", "asal:noble", "sifat:calm"]
+      "suka": [
+        "sifat:brave",
+        "sifat:kompetitif",
+        "pasukan:black-bulls",
+        "asal:forsaken"
+      ],
+      "tidakSuka": [
+        "asal:royal",
+        "asal:noble",
+        "sifat:calm"
+      ]
     },
     "sikap": {
       "suka": "Magna menyeringai dan menepuk bahumu. \"Nah, ini anak muda yang aku suka!\"",
@@ -460,18 +744,31 @@
           {
             "teks": "Minta diajari teknik sihir api",
             "balasan": "\"HAHA! Berani juga! Tapi api tidak bisa dipelajari lewat obrolan saja.\"",
-            "efek": { "affinity": 2, "trust": 1, "reputation": 1 },
+            "efek": {
+              "affinity": 2,
+              "trust": 1,
+              "reputation": 1
+            },
             "next": "api"
           },
           {
             "teks": "Puji sapu terbangnya",
             "balasan": "\"Heh, kamu tahu barang bagus! Sapu ini sudah menemaniku banyak patroli.\"",
-            "efek": { "affinity": 2, "trust": 1 }
+            "efek": {
+              "affinity": 2,
+              "trust": 1
+            }
           },
           {
             "teks": "Ajak dia berpatroli menjaga jalur Hage",
             "balasan": "\"Oke, itu baru berguna! Kuserahkan jalur utara, aku ambil sisi sungai.\"",
-            "efek": { "affinity": 1, "trust": 1, "flags": ["patroli_hage_magna"] }
+            "efek": {
+              "affinity": 1,
+              "trust": 1,
+              "flags": [
+                "patroli_hage_magna"
+              ]
+            }
           }
         ]
       },
@@ -482,18 +779,34 @@
           {
             "teks": "Ikut naik sapu terbangnya",
             "balasan": "\"Pegangan kuat-kuat! Jangan teriak-teriak, nanti warga mengira ada monster!\"",
-            "efek": { "affinity": 2, "trust": 1, "flags": ["naik_sapu_magna"] }
+            "efek": {
+              "affinity": 2,
+              "trust": 1,
+              "flags": [
+                "naik_sapu_magna"
+              ]
+            }
           },
           {
             "teks": "Latihan mengolah napas api bersamanya",
             "balasan": "\"Bagus! Api butuh napas yang stabil. Kamu punya bakat, junior!\"",
-            "efek": { "affinity": 3, "trust": 2, "reputation": 1 },
-            "syarat": { "minTrust": 3, "label": "Butuh Trust 3 dengan Magna." }
+            "efek": {
+              "affinity": 3,
+              "trust": 2,
+              "reputation": 1
+            },
+            "syarat": {
+              "minTrust": 3,
+              "label": "Butuh Trust 3 dengan Magna."
+            }
           },
           {
             "teks": "Menolak karena takut ketinggian",
             "balasan": "\"Hah? Dasar pengecut! Ya sudah, tunggu di bawah.\"",
-            "efek": { "affinity": -2, "trust": -1 }
+            "efek": {
+              "affinity": -2,
+              "trust": -1
+            }
           }
         ]
       }
@@ -506,6 +819,7 @@
       }
     ],
     "sumber": "[BC]",
-    "provisional": true
+    "provisional": true,
+    "role": "penjaga"
   }
 ]

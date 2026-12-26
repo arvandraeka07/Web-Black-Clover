@@ -7,7 +7,10 @@ import { STAT_KEYS } from './progression';
 import { emptyWorldState } from './world';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 14;
+export const SAVE_VERSION = 15;
+
+const VALID_GRIMOIRE_JENIS = ['biasa', 'kegelapan', 'kosong', 'kuno', 'roh', 'suci'];
+const EQUIPMENT_SLOTS = ['weapon', 'zirah', 'sepatu', 'jimat'] as const;
 
 const VALID_PHASES: Phase[] = [
   'create',
@@ -24,6 +27,9 @@ const VALID_ATTRIBUTES: string[] = ATTRIBUTES.map((a) => a.id);
 const VALID_ORIGINS: string[] = ORIGINS.map((o) => o.id);
 const VALID_NATURES: string[] = NATURES.map((n) => n.id);
 const VALID_BATTLE_STATUS = ['ongoing', 'won', 'lost', 'fled'];
+const VALID_COMBAT_STATUS_IDS = [
+  'beku', 'lumpuh', 'racun', 'terbakar', 'terikat', 'pendarahan', 'serang-naik', 'tahan-naik',
+];
 
 export interface ParseSuccess {
   ok: true;
@@ -128,6 +134,15 @@ function validateActions(a: unknown): string | null {
   // v8: luka yang ditanggung (0..3).
   if (!isNum(a.wounds) || !Number.isInteger(a.wounds) || a.wounds < 0 || a.wounds > 3) {
     return 'Data aksi (wounds) tidak valid.';
+  }
+  // v15: perlengkapan yang dimiliki & yang sedang dipakai per slot.
+  if (!Array.isArray(a.ownedEquipment) || a.ownedEquipment.some((e) => typeof e !== 'string')) {
+    return 'Daftar perlengkapan dimiliki tidak valid.';
+  }
+  if (!isRecord(a.equipment)) return 'Data perlengkapan terpakai tidak valid.';
+  for (const slot of EQUIPMENT_SLOTS) {
+    const v = (a.equipment as Record<string, unknown>)[slot];
+    if (v !== null && typeof v !== 'string') return `Slot perlengkapan (${slot}) tidak valid.`;
   }
   return null;
 }
@@ -270,6 +285,10 @@ export function validateGameState(input: unknown): string | null {
   if (!isNum((s.story as Record<string, unknown>).sceneIndex)) return 'Data adegan cerita tidak valid.';
 
   if (!isRecord(s.grimoire)) return 'Data grimoire tidak valid.';
+  const grimoireJenis = (s.grimoire as Record<string, unknown>).jenis;
+  if (grimoireJenis !== undefined && (typeof grimoireJenis !== 'string' || !VALID_GRIMOIRE_JENIS.includes(grimoireJenis))) {
+    return 'Jenis grimoire tidak dikenal.';
+  }
   if (!isRecord(s.flags)) return 'Data flag tidak valid.';
   if (!isRecord(s.relationships)) return 'Data hubungan tidak valid.';
   if (!isRecord(s.eventHistory)) return 'Riwayat event tidak valid.';
@@ -310,6 +329,23 @@ export function validateGameState(input: unknown): string | null {
       return 'Data pertarungan rusak.';
     }
     if (typeof b.status !== 'string' || !VALID_BATTLE_STATUS.includes(b.status)) return 'Status pertarungan tidak dikenal.';
+    // v15: status tempur aktif (beku/lumpuh/racun/...) tiap combatant — opsional untuk simpan lama.
+    for (const unit of [b.player, b.enemy] as Record<string, unknown>[]) {
+      if (unit.statuses === undefined) continue;
+      if (!Array.isArray(unit.statuses)) return 'Status tempur tidak valid.';
+      for (const st of unit.statuses) {
+        if (
+          !isRecord(st) ||
+          typeof st.id !== 'string' ||
+          !VALID_COMBAT_STATUS_IDS.includes(st.id) ||
+          !isNum(st.turns) ||
+          !Number.isInteger(st.turns) ||
+          st.turns < 1
+        ) {
+          return 'Status tempur tidak valid.';
+        }
+      }
+    }
   }
   if (phase === 'squad' && (s.offers as unknown[]).length === 0) return 'Tawaran pasukan kosong.';
 
@@ -333,6 +369,8 @@ type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string }
  *   ringkasan epilog (`epilogue`, default null; simpan lama yang sudah di fase epilog disusun ulang).
  * - v13 → v14: kalender tahunan (Tahap 9) — bulan selalu 1, AP tahunan (`apMax` = 12, sisa AP lama dijepit),
  *   dan state masa bayi mulai usia 0 untuk permainan baru.
+ * - v14 → v15: sistem perlengkapan (Tahap 13) — `actions.ownedEquipment` (default kosong),
+ *   `actions.equipment` (semua slot null), dan `grimoire.jenis` (default 'biasa').
  */
 function migrateState(state: unknown, fromVersion: number): MigrateResult {
   if (fromVersion === SAVE_VERSION) return { ok: true, state };
@@ -381,10 +419,40 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
   const legacyAp = isNum(actions.ap) && actions.ap >= 0 ? actions.ap : legacyApMax;
   const apMax = Math.max(AP_MAX, Math.round(legacyApMax));
   const ap = Math.max(0, Math.min(apMax, Math.round(legacyAp)));
+  // v15: perlengkapan (default dari createActionState) + jenis grimoire yang belum ada/invalid → 'biasa'.
+  const ownedEquipment = isValidStringList(actions.ownedEquipment) ? actions.ownedEquipment : [];
+  const equipmentRaw: Record<string, unknown> = isRecord(actions.equipment) ? actions.equipment : {};
+  const equipment = {
+    weapon: typeof equipmentRaw.weapon === 'string' ? equipmentRaw.weapon : null,
+    zirah: typeof equipmentRaw.zirah === 'string' ? equipmentRaw.zirah : null,
+    sepatu: typeof equipmentRaw.sepatu === 'string' ? equipmentRaw.sepatu : null,
+    jimat: typeof equipmentRaw.jimat === 'string' ? equipmentRaw.jimat : null,
+  };
+  const rawGrimoire = isRecord(state.grimoire) ? state.grimoire : {};
+  const rawJenis = rawGrimoire.jenis;
+  const grimoire =
+    state.grimoire === undefined
+      ? state.grimoire
+      : {
+          ...rawGrimoire,
+          jenis: typeof rawJenis === 'string' && VALID_GRIMOIRE_JENIS.includes(rawJenis) ? rawJenis : 'biasa',
+        };
   const base = {
     ...state,
     version: SAVE_VERSION,
-    actions: { ...actions, month: 1, ap, apMax, clearedMissions, apPurchases, wounds, pendingWorldEventId },
+    actions: {
+      ...actions,
+      month: 1,
+      ap,
+      apMax,
+      clearedMissions,
+      apPurchases,
+      wounds,
+      pendingWorldEventId,
+      ownedEquipment,
+      equipment,
+    },
+    ...(grimoire === undefined ? {} : { grimoire }),
     legacy,
     world,
     canonRelations,

@@ -3,7 +3,9 @@
 Tanggal: 26 Desember 2026
 Status: disetujui pengguna (26 Des 2026); Tahap 4-6 selesai, Tahap 6.5 (syarat konten §8 nomor 3) selesai,
 Tahap 7 (alternate timeline, save v12) selesai, Tahap 8 (kematian & legacy, save v13) selesai,
-Tahap 9–10 (kalender tahunan, mulai bayi, save v14; aset pixel-art) selesai.
+Tahap 9–10 (kalender tahunan, mulai bayi, save v14; aset pixel-art) selesai,
+Tahap 11–12 (paket aset lanjutan + Galeri Aset, optimasi bobot) selesai,
+Tahap 13 (status tempur, 3 bos, 54 perlengkapan, 5 jenis grimoire, 8 peran warga, 14 latar lokasi, save v15) selesai.
 Sumber: `BitGrimoire_Web_v0.3_Design_and_OpenCode_Prompt.md` (isi: Pembaruan Rancangan v0.4) + keputusan pengguna di sesi ini.
 
 ## 1. Maksud dan alasan

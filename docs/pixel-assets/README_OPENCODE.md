@@ -37,3 +37,7 @@ Ukuran frame karakter, monster, dan efek 64x64. Selalu ambil ukuran dan jumlah f
 
 ## Senjata dan cuaca
 - `senjata/{jenis}/{kelangkaan}.png` 48x48. `cuaca/` sprite sheet 160x96, 8 frame, diulang di atas latar. Hormati prefers-reduced-motion.
+
+## Latar lokasi, judul, perlengkapan
+- `backgrounds/lokasi/{id}.png`: id sama dengan `worldLocations.json`.
+- `ui/judul.png`: judul untuk beranda. `perlengkapan/{zirah|sepatu|jimat}/{kelangkaan}.png`.

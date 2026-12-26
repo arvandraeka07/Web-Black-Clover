@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
 import { findSkillDef, getAttribute, getEnemy, getLocation } from '../data';
-import { critChancePercent } from '../game/combat';
+import { STATUS_LABELS, critChancePercent } from '../game/combat';
 import { getEffectiveness } from '../game/elements';
 import { toRoman } from '../game/roman';
 import { useGame } from '../state/GameContext';
-import type { BattleAction, BattleLogEntry, Side } from '../types/game';
+import type { BattleAction, BattleLogEntry, Combatant, Side } from '../types/game';
 import { PixelPortrait } from '../art/PixelPortrait';
 import { PixelSprite } from '../art/PixelSprite';
 import {
-  backgroundAssetKey,
+  battleBackgroundAsset,
   battleBackgroundKey,
   bossSpriteSprite,
   characterSpriteSprite,
@@ -104,6 +104,27 @@ function ThinBar({ value, max, color }: { value: number; max: number; color: str
         />
       </span>
     </span>
+  );
+}
+
+/** Daftar status tempur aktif pada satu combatant (ikon icons/status/*.png). */
+function StatusRow({ combatant }: { combatant: Combatant }) {
+  const statuses = combatant.statuses ?? [];
+  if (statuses.length === 0) return null;
+  return (
+    <div className="mt-1.5 flex flex-wrap gap-1" aria-label={`Status ${combatant.name}`}>
+      {statuses.map((s) => (
+        <span key={s.id} className="pixel-pill border-rose/50 bg-rose/10 text-rose" title={`${STATUS_LABELS[s.id]} · ${s.turns} giliran`}>
+          <PixelImage
+            assetKey={statusIconKey(s.id)}
+            size={14}
+            alt=""
+            fallback={<Icon name="alert" size={10} />}
+          />
+          {STATUS_LABELS[s.id]} {s.turns}
+        </span>
+      ))}
+    </div>
   );
 }
 
@@ -284,7 +305,7 @@ export function BattleScreen() {
   const enemySpriteScale = enemySpriteRef.kind === 'boss' ? 1 : 2;
   const locationDef = getLocation(state.world.locationId);
   const battleBgName = battleBackgroundKey(battle.context, locationDef?.kingdom, state.world.locationId);
-  const battleBgKey = backgroundAssetKey(battleBgName);
+  const battleBgKey = battleBackgroundAsset(battle.context, locationDef?.kingdom, state.world.locationId);
   const weatherKey = weatherForBackground(battleBgName);
   const weatherFx = weatherKey ? weatherSpriteAsset(weatherKey) : null;
   const playStamp = `${lastEvent?.id ?? 0}-${battle.status}-${battle.round}`;
@@ -379,6 +400,7 @@ export function BattleScreen() {
                   </span>
                 )}
               </div>
+              <StatusRow combatant={enemy} />
             </div>
 
             <div className={`relative mt-1 w-[112px] shrink-0 sm:w-[150px] ${shakeEnemy ? 'anim-shake' : ''}`}>
@@ -462,6 +484,7 @@ export function BattleScreen() {
                 )}
                 {player.ultimateUsed && <span className="pixel-pill border-amethyst bg-night/80 text-steel">Ultimate terpakai</span>}
               </div>
+              <StatusRow combatant={player} />
             </div>
           </div>
         </div>

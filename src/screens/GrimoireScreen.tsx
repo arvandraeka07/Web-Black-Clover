@@ -5,7 +5,9 @@ import { CodexModal } from '../components/CodexModal';
 import { Icon, attributeGradientStyle } from '../components/Icon';
 import { GrimoireArt, GrimoireKingdomArt } from '../components/PixelIcon';
 import { PixelSprite } from '../art/PixelSprite';
-import { grimoireKingdomSprite } from '../art/assets';
+import { grimoireJenisKey, grimoireKingdomSprite } from '../art/assets';
+import { grimoireJenisInfo } from '../game/grimoire';
+import { PixelImage } from '../components/PixelIcon';
 import { Logo } from '../components/Logo';
 import { RarityChip } from '../components/RarityChip';
 import { SceneBackground } from '../components/SceneBackground';
@@ -26,6 +28,9 @@ export function GrimoireScreen() {
   const raritySlug = g.whatIf ? 'mitos' : 'umum';
   const melayangSprite = grimoireKingdomSprite('clover', 'melayang');
   const bukaSprite = grimoireKingdomSprite('clover', 'buka');
+  const jenisInfo = grimoireJenisInfo(g.jenis);
+  const jenisKey = g.jenis ? grimoireJenisKey(g.jenis) : null;
+  const specialJenis = Boolean(g.jenis && g.jenis !== 'biasa');
 
   return (
     <div className="relative overflow-hidden rounded-2xl">
@@ -137,6 +142,12 @@ export function GrimoireScreen() {
                         <Icon name="sparkles" size={12} /> What If · 1%
                       </span>
                     )}
+                    {specialJenis && (
+                      <span className="chip !border-magenta/70 !bg-magenta/15 !text-rose">
+                        {jenisKey ? <PixelImage assetKey={jenisKey} size={16} alt="" /> : <Icon name="sparkles" size={12} />}
+                        {jenisInfo.label}
+                      </span>
+                    )}
                     <RarityChip rarity={attr.rarity} />
                     {attr.canon && (
                       <span className="rounded-full border border-amethyst/60 bg-night/60 px-1.5 py-0 text-[9px] font-bold uppercase tracking-wider text-steel">
@@ -163,6 +174,12 @@ export function GrimoireScreen() {
                     <p className="mt-3 rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-xs leading-relaxed text-steel">
                       Grimoire tiga daun adalah milik 99% penyihir Kerajaan Clover. Di dalamnya, mantra atributmu mulai
                       tertulis satu per satu.
+                    </p>
+                  )}
+                  {specialJenis && (
+                    <p className="mt-2 rounded-xl border border-magenta/40 bg-night/50 px-3 py-2 text-xs leading-relaxed text-silver/90">
+                      <strong className="text-gold">{jenisInfo.label}:</strong> {jenisInfo.deskripsi}{' '}
+                      <span className="font-semibold text-rose">{jenisInfo.efek}</span>
                     </p>
                   )}
                   <div className="mt-3 grid grid-cols-2 gap-1.5 text-[11px]">

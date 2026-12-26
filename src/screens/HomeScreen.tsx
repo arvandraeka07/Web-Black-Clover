@@ -11,6 +11,7 @@ import { SaveModal } from '../components/SaveModal';
 import { SettingsModal } from '../components/SettingsModal';
 import { HintModal } from '../components/HintModal';
 import { PixelAvatar } from '../components/PixelAvatar';
+import { pixelAssetUrl, titleArtKey } from '../art/assets';
 
 export interface HomeScreenProps {
   onNewGame: () => void;
@@ -175,6 +176,18 @@ export function HomeScreen({ onNewGame }: HomeScreenProps) {
 
           {/* Panggung chibi */}
           <div className="panel anim-rise relative overflow-hidden px-4 py-6 text-center sm:px-6" style={{ animationDelay: '100ms' }}>
+            {titleArtKey() && (
+              <img
+                src={pixelAssetUrl(titleArtKey()!)}
+                alt="Black Clover: Kitab Takdirku"
+                draggable={false}
+                className="relative mx-auto mb-2 block h-auto max-h-[190px] w-full max-w-[440px] object-contain"
+                style={{ imageRendering: 'pixelated' }}
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                }}
+              />
+            )}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-[#123a2c]" aria-hidden="true" />
             <div className="pointer-events-none absolute inset-x-0 bottom-24 h-1 bg-[#2f6b45]" aria-hidden="true" />
 

@@ -45,7 +45,7 @@ const SECTIONS: { title: string; items: NavEntry[] }[] = [
       { key: 'character', label: 'Character', icon: 'user', stage: 1 },
       { key: 'status', label: 'Status', icon: 'star', stage: 1 },
       { key: 'grimoire', label: 'Grimoire & Skills', icon: 'bookOpen', stage: 1 },
-      { key: 'equipment', label: 'Equipment', icon: 'shield', stage: 2 },
+      { key: 'equipment', label: 'Equipment', icon: 'shield', stage: 1 },
       { key: 'career', label: 'Career', icon: 'swords', stage: 2 },
     ],
   },

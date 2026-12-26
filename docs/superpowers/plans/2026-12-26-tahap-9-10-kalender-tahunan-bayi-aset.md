@@ -171,15 +171,47 @@
   lokasi (baru 6 latar), definisi musuh untuk monster/bos lain di `enemies.json`, logo/art judul, dan art perlengkapan
   non-senjata (zirah/sepatu/jimat).
 
+## Tahap 13 — Aset paket (9) jadi mekanik: status tempur, 3 bos, 54 perlengkapan, grimoire jenis, warga, latar lokasi (save v15)
+
+- **Aset paket `(9)`**: 655 PNG (±1,14 MB) diekstrak ke `public/pixel-assets/` → total **644 kunci manifest**
+  (`src/art/pixelAssetsManifest.json` = `docs/pixel-assets/manifest.json`): 14 latar `backgrounds/lokasi/{id}.png`,
+  18 ikon `perlengkapan/{zirah,sepatu,jimat}/{rarity}.png`, `ui/judul.png`; 36 `senjata/{jenis}/{rarity}.png`,
+  `npc/{8 peran}/{potret,idle}.png`, `icons/status/*.png`, `grimoires/lainnya/*.png` sudah ada sebelumnya.
+- **5 status tempur nyata** (`src/game/combat.ts`): `beku`/`lumpuh` melewatkan giliran, `terikat` melarang kabur & −20%
+  Defense, `racun`/`terbakar`/`pendarahan` DoT 5%/7%/4% Max HP per giliran, `serang-naik` +15% Magic Power (ultimate),
+  `tahan-naik` +25% Defense (bertahan pemain). Skill/ultimate memberi status sesuai atribut penyerang
+  (`statusForAttribute`). `BattleScreen` menampilkan chip status aktif (ikon `icons/status/{id}.png`).
+- **3 bos baru** (`enemies.json`): `golem-lumut`, `raja-lendir`, `serigala-bara` + 3 misi mematikan (`missions.json`:
+  `golem-lumut-purba`, `raja-lendir-pelabuhan`, `serigala-bara-perbatasan`).
+- **54 perlengkapan** (`src/game/equipment.ts`): 36 senjata (6 jenis × 6 kelangkaan) + 18 zirah/sepatu/jimat.
+  Beli dengan Yul; pakai/lepas mengubah statistik karakter persis (efek lama dikurangkan lebih dulu); jual setengah
+  harga (tidak bisa saat sedang dipakai). Panel **Equipment** (`src/components/EquipmentPanel.tsx`) terbuka di Sidebar
+  (stage 1) lewat `HubPanels`/`App` (`HubKey`).
+- **5 jenis grimoire khusus** (`src/game/grimoire.ts`): diundi deterministik saat `GRIMOIRE_OPEN` (bobot: biasa 70,
+  kegelapan 7, kosong 7, kuno 5, roh 5, suci 6); kegelapan +12% Magic Power, kosong +20 Max Mana, kuno +15% EXP,
+  roh +10 Max Mana/+2 Luck, suci +3 Defense/+2 Luck. Tampil di layar Grimoire & panel grimoire dengan
+  `grimoires/lainnya/{jenis}.png`.
+- **8 peran warga** (`src/game/warga.ts`, aksi `MEET_WARGA`): anak/bangsawan/guru/pedagang/pengelana/penjaga/tabib/tetua;
+  tiap peran ada di lokasi tertentu dan bisa ditemui 1× per tahun dengan biaya 1 AP. Panel Local menampilkan potret,
+  sprite idle, hadiah, dan tombol **Temui**. Relasi kanon memakai field `role` di `canonCharacters.json` untuk
+  potret/idle NPC.
+- **Latar lokasi & judul**: `backgrounds/lokasi/{id}.png` dipakai di `LocalPanel` dan `battleBackgroundAsset`
+  (encounter mematikan memakai latar lokasi, duel ujian tetap arena); `ui/judul.png` di beranda.
+- **Save v15** (`src/game/save.ts`): field baru `actions.ownedEquipment`, `actions.equipment` per slot,
+  `grimoire.jenis`, `combatant.statuses` (divalidasi bila ada); migrasi v1–v14 mengisi default (`ownedEquipment: []`,
+  semua slot null, `jenis: 'biasa'`). Tes baru `src/game/tahap13.test.ts` (23 tes) + update
+  `actions.test.ts`/`save.test.ts`/`assets.test.ts`.
+
 ## Verifikasi
 
 - `npx tsc -b` exit 0
-- `npx vitest run` → 348/348 hijau (26 berkas)
-- `npm run build` exit 0 (dist memuat 322 berkas `dist/pixel-assets/`)
-- QA preview `http://127.0.0.1:4188`: game baru mulai di usia 0 (bayi), penutup "Akhiri Tahun",
-  sprite & ikon pixel termuat (HTTP 200), fallback tetap aman, konsol bersih.
+- `npx vitest run --poolOptions.forks.maxForks=1 --poolOptions.forks.minForks=1` → **376/376 hijau (27 berkas)**
+- `npm run build` exit 0 (chunk terpisah; `dist` ±2 MB)
+- QA preview `http://127.0.0.1:4188`: beranda menampilkan `ui/judul.png`; save lama (v14) termigrasi otomatis ke v15 saat
+  "Lanjutkan"; panel **Equipment** (54 item; beli → pakai → tetap terpakai setelah reload), panel **Local** (latar
+  `hage.png`, strip warga + potret/idle + tombol Temui) tampil; konsol bersih.
 
 ## Belum
 
-- Ekonomi (Equipment/Career/Market) tetap terkunci.
-- Sprite petarung belum memetakan monster khusus ke tiap musuh (baru iblis → wraith; lainnya fallback).
+- Career & Market tetap terkunci (perlengkapan sudah aktif; ekonomi lain belum).
+- Status `pendarahan` belum diberikan jurus mana pun (mekanik DoT-nya siap; ikon `pendarahan/pulih/tidur` masih tampil di Galeri).

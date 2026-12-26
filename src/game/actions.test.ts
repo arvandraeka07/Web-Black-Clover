@@ -56,6 +56,8 @@ describe('Actions tahunan (Tahap 9)', () => {
       clearedMissions: [],
       apPurchases: 0,
       wounds: 0,
+      ownedEquipment: [],
+      equipment: { weapon: null, zirah: null, sepatu: null, jimat: null },
     });
     expect(AP_MAX).toBe(12);
     expect(calendarLabel(createActionState())).toBe('Tahun 1');
