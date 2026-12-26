@@ -35,7 +35,7 @@ const CATEGORY_LABEL: Record<string, string> = ACTIVITY_CATEGORY_LABELS;
 
 /** Panel Local: tempat pemain sekarang, misi khusus tempat ini, aktivitas lokal, dan bonus tempat. */
 export function LocalPanel({ onClose, inline = false, onNavigate }: LocalPanelProps) {
-  const { state, dispatch, play } = useGame();
+  const { state, dispatch, play, settings } = useGame();
   if (!state) return null;
 
   const def = currentLocationDef(state);
@@ -151,8 +151,21 @@ export function LocalPanel({ onClose, inline = false, onNavigate }: LocalPanelPr
                       <span className="rounded-[4px] border border-gold/50 bg-gold/10 px-1.5 py-0.5 text-[9px] font-bold text-gold">
                         {mission.apCost} AP
                       </span>
+                      {mission.lethal && (
+                        <span className="inline-flex items-center gap-1 rounded-[4px] border border-blood/70 bg-blood/20 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-rose">
+                          <Icon name="skull" size={9} /> Mematikan
+                        </span>
+                      )}
                     </div>
                     <p className="mt-0.5 text-[11px] leading-relaxed text-steel">{mission.description}</p>
+                    {mission.lethal && (
+                      <p className="mt-1 rounded-[3px] border border-blood/60 bg-blood/10 px-2 py-1 text-[10px] font-semibold leading-relaxed text-rose">
+                        Peringatan: pertarungan mematikan melawan iblis.{' '}
+                        {settings.deathRisk === 'safe'
+                          ? 'Mode Aman aktif — kalah hanya membuat pingsan.'
+                          : 'Kalah berarti gugur (matikan di Pengaturan → Mode Aman untuk menonaktifkan permadeath).'}
+                      </p>
+                    )}
                     {rewards.length > 0 && (
                       <div className="mt-1 flex flex-wrap gap-1">
                         {rewards.map((line) => (
@@ -177,7 +190,7 @@ export function LocalPanel({ onClose, inline = false, onNavigate }: LocalPanelPr
                       play('levelup');
                     }}
                   >
-                    <Icon name="swords" size={13} /> Jalankan
+                    <Icon name={mission.lethal ? 'skull' : 'swords'} size={13} /> {mission.lethal ? 'Masuk Pertarungan' : 'Jalankan'}
                   </button>
                 </li>
               );

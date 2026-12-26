@@ -577,7 +577,10 @@ export interface BattleLogEntry {
 }
 
 export interface BattleState {
-  context: 'exam-duel';
+  /** `exam-duel` = duel ujian; `lethal-encounter` = misi mematikan (Tahap 8). */
+  context: 'exam-duel' | 'lethal-encounter';
+  /** Misi yang sedang dijalani bila `context === 'lethal-encounter'`. */
+  missionId?: string;
   enemyDefId: string;
   player: Combatant;
   enemy: Combatant;
@@ -690,6 +693,10 @@ export interface MissionDef {
   lokasi?: string[];
   /** Syarat tambahan: keluarga, pangkat, pasukan, stat (tahap 8.3). */
   syarat?: EventRequirement;
+  /** Tahap 8 (v13): misi ini memulai pertarungan berisiko mematikan dengan peringatan jelas. */
+  lethal?: boolean;
+  /** Musuh (id pada enemies.json) yang dihadapi pada pertarungan mematikan. */
+  enemyId?: string;
 }
 
 /** Hadiah kode (mirip fitur Codes di BitGrimoire). */
@@ -1121,6 +1128,46 @@ export interface LegacyState {
   totalReputation: number;
   /** Nama generasi sebelumnya (maks. 8 terakhir). */
   names: string[];
+  /** v13: gelar keluarga yang terkumpul lintas generasi. */
+  titles?: string[];
+  /** v13: nama pusaka keluarga (barang berharga mendiang, tanpa stat). */
+  heirlooms?: string[];
+  /** v13: porsi Yul mendiang yang diwariskan (dibawa penerus). */
+  inheritedYul?: number;
+  /** v13: sebab berakhirnya kehidupan terakhir. */
+  causeOfDeath?: string;
+  /** v13: usia saat kehidupan terakhir berakhir. */
+  ageAtDeath?: number;
+  /** v13: catatan sejarah penting yang dikenang keluarga. */
+  chronicleHighlights?: string[];
+}
+
+/** Tahap 8 (v13): jenis akhir kehidupan. */
+export type DeathCause = 'usia tua' | 'pensiun' | 'gugur';
+
+/** Tahap 8 (v13): pengaturan risiko kematian. `legacy` = encounter mematikan bisa menamatkan kehidupan. */
+export type DeathRisk = 'legacy' | 'safe';
+
+/** Tahap 8 (v13): ringkasan hidup mendiang yang disimpan di save agar epilog tidak hilang. */
+export interface EpilogueSummary {
+  cause: DeathCause;
+  /** Kalimat penyebab kematian/pensiun untuk ditampilkan. */
+  causeLabel: string;
+  age: number;
+  name: string;
+  rank: string;
+  level: number;
+  squadName: string | null;
+  /** Gelar yang disandang semasa hidup. */
+  titles: string[];
+  /** Pencapaian terakhir (dari jurnal Pencapaian/Promosi). */
+  achievements: string[];
+  /** Relasi penting dengan karakter kanon (yang sudah ditemui). */
+  relations: Array<{ id: string; name: string; affinity: number; trust: number }>;
+  /** Aset yang ditinggalkan. */
+  assets: { yul: number; clovers: number; gear: number; inheritedYul: number; heirlooms: string[] };
+  /** Catatan sejarah/Kronik penting. */
+  chronicleHighlights: string[];
 }
 
 export interface GameState {
@@ -1151,6 +1198,8 @@ export interface GameState {
   world: WorldState;
   /** Relasi pemain dengan karakter kanon Black Clover (v10). */
   canonRelations: Record<string, CanonRelation>;
+  /** Ringkasan hidup mendiang saat fase epilog (v13); null selama masih hidup. */
+  epilogue: EpilogueSummary | null;
 }
 
 export interface SaveEnvelope {
@@ -1163,6 +1212,8 @@ export interface Settings {
   sound: boolean;
   reduceAnimations: boolean;
   showHints: boolean;
+  /** Tahap 8 (v13): `legacy` (bawaan) = kematian di encounter mematikan; `safe` = kalah hanya pingsan. */
+  deathRisk: DeathRisk;
 }
 
 export interface SlotInfo {

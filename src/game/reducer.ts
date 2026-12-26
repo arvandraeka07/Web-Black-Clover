@@ -11,6 +11,7 @@ import type {
   BattleAction,
   Character,
   CharacterInput,
+  DeathRisk,
   EffectMap,
   ExamState,
   GameState,
@@ -21,6 +22,7 @@ import type {
 } from '../types/game';
 import { createActionState, doActivity, doMission, endMonth, redeemCode, resolveMonthlyEvent } from './actions';
 import { canInherit, emptyLegacy, retireLife } from './legacy';
+import { finishLethalEncounter } from './lethal';
 import { fateBlessedSpin, fateSpin, toggleFateLock } from './fate';
 import { buyItem } from './shop';
 import { allSkillIds, createCharacter } from './character';
@@ -61,7 +63,7 @@ export type GameAction =
   | { type: 'EXAM_CHOOSE'; optionId: string }
   | { type: 'EXAM_CONTINUE' }
   | { type: 'BATTLE_ACTION'; action: BattleAction }
-  | { type: 'BATTLE_FINISH' }
+  | { type: 'BATTLE_FINISH'; deathRisk?: DeathRisk }
   | { type: 'SQUAD_CHOOSE'; index: number }
   | { type: 'SQUAD_CONTINUE' }
   | { type: 'ALLOCATE_STAT'; stat: StatKey }
@@ -155,6 +157,7 @@ export function createPlaceholderState(): GameState {
     legacy: emptyLegacy(),
     world: emptyWorldState(),
     canonRelations: emptyCanonRelations(),
+    epilogue: null,
   };
 }
 
@@ -240,6 +243,7 @@ export function createNewGame(
     legacy,
     world: emptyWorldState(),
     canonRelations: emptyCanonRelations(),
+    epilogue: null,
   };
   return addJournal(state, {
     yang: 'Awal',
@@ -270,7 +274,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
     case 'INHERIT_LIFE': {
       if (state.phase !== 'epilogue') return state;
-      return { ...state, phase: 'create' };
+      return { ...state, phase: 'create', epilogue: null };
     }
 
     // -----------------------------------------------------------------------
@@ -535,6 +539,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'BATTLE_FINISH': {
       if (state.phase !== 'battle' || !state.battle || state.battle.status === 'ongoing') return state;
       const battle = state.battle;
+      // Tahap 8: pertarungan mematikan punya alur sendiri (menang = misi selesai, kalah = mati/pingsan).
+      if (battle.context === 'lethal-encounter') {
+        return finishLethalEncounter(state, battle, action.deathRisk ?? 'legacy');
+      }
       const duel = makeDuelResult(battle);
       const exam: ExamState = state.exam ?? {
         step: EXAM_DATA.tests.length,

@@ -119,5 +119,30 @@
       "luck": 1
     },
     "hint": "Kael memakai sihir yang sama kuatnya denganmu. Perhatikan keunggulan elemen: unggul x1,3, lemah x0,7."
+  },
+  {
+    "id": "iblis-reruntuhan",
+    "name": "Iblis Reruntuhan",
+    "title": "Penjaga Dungeon",
+    "attributes": ["dark", "shadow", "curse", "poison", "fire", "blood", "bone", "beast"],
+    "base": {
+      "hp": 150,
+      "mana": 60,
+      "magicPower": 28,
+      "strength": 16,
+      "defense": 12,
+      "speed": 12,
+      "luck": 8
+    },
+    "perLevel": {
+      "hp": 14,
+      "mana": 5,
+      "magicPower": 3,
+      "strength": 1,
+      "defense": 1,
+      "speed": 1,
+      "luck": 1
+    },
+    "hint": "Iblis dungeon menyerang tanpa ampun. Bila kalah dalam pertarungan mematikan ini, nyawamu bisa melayang (kecuali Mode Aman di Pengaturan)."
   }
 ]

@@ -30,6 +30,12 @@ export function LegacyCard() {
       {legacy.names.length > 0 && (
         <p className="mt-1 text-[10px] leading-relaxed text-steel">Jejak: {legacy.names.join(' · ')}</p>
       )}
+      {legacy.titles && legacy.titles.length > 0 && (
+        <p className="mt-1 text-[10px] leading-relaxed text-steel">Gelar keluarga: {legacy.titles.slice(-3).join(' · ')}</p>
+      )}
+      {legacy.heirlooms && legacy.heirlooms.length > 0 && (
+        <p className="mt-1 text-[10px] leading-relaxed text-steel">Pusaka keluarga: {legacy.heirlooms.join(' · ')}</p>
+      )}
       {nearOldAge && (
         <p className="mt-2 rounded-lg border border-gold/40 bg-gold/10 px-2.5 py-1.5 text-[10px] leading-relaxed text-gold">
           <Icon name="hourglass" size={11} className="inline" /> Usia senja: kehidupan otomatis berakhir pada usia{' '}

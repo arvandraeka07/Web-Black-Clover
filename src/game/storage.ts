@@ -23,6 +23,7 @@ export const DEFAULT_SETTINGS: Settings = {
   sound: true,
   reduceAnimations: false,
   showHints: true,
+  deathRisk: 'legacy',
 };
 
 function safeGet(storage: StorageLike, key: string): string | null {
@@ -170,11 +171,20 @@ export function loadLegacy(storage: StorageLike | null): LegacyState {
     const p = parsed as Partial<LegacyState>;
     const lives = typeof p.lives === 'number' && Number.isInteger(p.lives) && p.lives >= 0 ? p.lives : 0;
     const names = Array.isArray(p.names) ? p.names.filter((n): n is string => typeof n === 'string').slice(-8) : [];
+    const strings = (v: unknown): string[] =>
+      Array.isArray(v) ? v.filter((s): s is string => typeof s === 'string') : [];
     return {
       lives,
       bestRank: typeof p.bestRank === 'string' ? p.bestRank : '',
       totalReputation: typeof p.totalReputation === 'number' && p.totalReputation >= 0 ? p.totalReputation : 0,
       names,
+      // v13: gelar, pusaka, porsi Yul, sebab kematian, usia, catatan sejarah.
+      titles: strings(p.titles),
+      heirlooms: strings(p.heirlooms),
+      inheritedYul: typeof p.inheritedYul === 'number' && p.inheritedYul >= 0 ? p.inheritedYul : 0,
+      causeOfDeath: typeof p.causeOfDeath === 'string' ? p.causeOfDeath : '',
+      ageAtDeath: typeof p.ageAtDeath === 'number' && p.ageAtDeath >= 0 ? p.ageAtDeath : 0,
+      chronicleHighlights: strings(p.chronicleHighlights),
     };
   } catch {
     return emptyLegacy();
@@ -203,6 +213,8 @@ export function loadSettings(storage: StorageLike | null): Settings {
       sound: typeof p.sound === 'boolean' ? p.sound : DEFAULT_SETTINGS.sound,
       reduceAnimations: typeof p.reduceAnimations === 'boolean' ? p.reduceAnimations : DEFAULT_SETTINGS.reduceAnimations,
       showHints: typeof p.showHints === 'boolean' ? p.showHints : DEFAULT_SETTINGS.showHints,
+      // v13: risiko kematian (nilai asing/absen = 'legacy').
+      deathRisk: p.deathRisk === 'safe' ? 'safe' : 'legacy',
     };
   } catch {
     return { ...DEFAULT_SETTINGS };

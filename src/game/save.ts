@@ -2,12 +2,12 @@ import { ATTRIBUTES, FATE_CARDS, NATURES, ORIGINS } from '../data';
 import type { GameState, Phase, SaveEnvelope } from '../types/game';
 import { createActionState } from './actions';
 import { CANON_AFFINITY_MAX, CANON_AFFINITY_MIN, emptyCanonRelations } from './canon';
-import { emptyLegacy } from './legacy';
+import { buildEpilogueSummary, emptyLegacy } from './legacy';
 import { STAT_KEYS } from './progression';
 import { emptyWorldState } from './world';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 12;
+export const SAVE_VERSION = 13;
 
 const VALID_PHASES: Phase[] = [
   'create',
@@ -138,6 +138,49 @@ function validateLegacy(l: unknown): string | null {
   if (typeof l.bestRank !== 'string') return 'Data warisan (bestRank) tidak valid.';
   if (!isNum(l.totalReputation) || l.totalReputation < 0) return 'Data warisan (totalReputation) tidak valid.';
   if (!Array.isArray(l.names) || l.names.some((n) => typeof n !== 'string')) return 'Data warisan (names) tidak valid.';
+  // v13: gelar, pusaka, porsi Yul, sebab kematian, usia, catatan sejarah (opsional untuk simpan lama).
+  if (l.titles !== undefined && !isValidStringList(l.titles)) return 'Data warisan (titles) tidak valid.';
+  if (l.heirlooms !== undefined && !isValidStringList(l.heirlooms)) return 'Data warisan (heirlooms) tidak valid.';
+  if (l.inheritedYul !== undefined && (!isNum(l.inheritedYul) || l.inheritedYul < 0)) {
+    return 'Data warisan (inheritedYul) tidak valid.';
+  }
+  if (l.causeOfDeath !== undefined && typeof l.causeOfDeath !== 'string') return 'Data warisan (causeOfDeath) tidak valid.';
+  if (l.ageAtDeath !== undefined && (!isNum(l.ageAtDeath) || l.ageAtDeath < 0)) {
+    return 'Data warisan (ageAtDeath) tidak valid.';
+  }
+  if (l.chronicleHighlights !== undefined && !isValidStringList(l.chronicleHighlights)) {
+    return 'Data warisan (chronicleHighlights) tidak valid.';
+  }
+  return null;
+}
+
+const VALID_DEATH_CAUSES = ['usia tua', 'pensiun', 'gugur'];
+
+// v13: ringkasan hidup mendiang untuk layar epilog.
+function validateEpilogue(e: unknown): string | null {
+  if (e === null) return null;
+  if (!isRecord(e)) return 'Data epilog tidak valid.';
+  if (typeof e.cause !== 'string' || !VALID_DEATH_CAUSES.includes(e.cause)) return 'Sebab kematian epilog tidak dikenal.';
+  if (typeof e.causeLabel !== 'string' || typeof e.name !== 'string' || typeof e.rank !== 'string') {
+    return 'Data epilog tidak valid.';
+  }
+  if (!isNum(e.age) || e.age < 0 || !isNum(e.level) || e.level < 1) return 'Usia/level epilog tidak valid.';
+  if (e.squadName !== null && typeof e.squadName !== 'string') return 'Nama pasukan epilog tidak valid.';
+  for (const key of ['titles', 'achievements', 'chronicleHighlights'] as const) {
+    if (!isValidStringList(e[key])) return `Data epilog (${key}) tidak valid.`;
+  }
+  if (!Array.isArray(e.relations)) return 'Relasi epilog tidak valid.';
+  for (const rel of e.relations) {
+    if (!isRecord(rel) || typeof rel.id !== 'string' || typeof rel.name !== 'string' || !isNum(rel.affinity) || !isNum(rel.trust)) {
+      return 'Relasi epilog rusak.';
+    }
+  }
+  if (!isRecord(e.assets)) return 'Aset epilog tidak valid.';
+  const assets = e.assets as Record<string, unknown>;
+  for (const key of ['yul', 'clovers', 'gear', 'inheritedYul'] as const) {
+    if (!isNum(assets[key]) || (assets[key] as number) < 0) return `Aset epilog (${key}) tidak valid.`;
+  }
+  if (!isValidStringList(assets.heirlooms)) return 'Pusaka epilog tidak valid.';
   return null;
 }
 
@@ -251,6 +294,11 @@ export function validateGameState(input: unknown): string | null {
   const canonErr = validateCanonRelations(s.canonRelations);
   if (canonErr) return canonErr;
 
+  // v13: ringkasan hidup mendiang (null selama masih hidup).
+  if (s.epilogue === undefined) return 'Data epilog tidak ditemukan.';
+  const epilogueErr = validateEpilogue(s.epilogue);
+  if (epilogueErr) return epilogueErr;
+
   const phase = s.phase;
   if (phase === 'exam') {
     if (!isRecord(s.exam)) return 'Data ujian tidak ditemukan.';
@@ -281,6 +329,8 @@ type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string }
  * - v9 → v10: relasi karakter kanon (kosong untuk simpan lama).
  * - v10 → v11: riwayat lokasi yang dikunjungi (`world.visitedLocations`).
  * - v11 → v12: peristiwa dunia bercabang yang tertunda (`actions.pendingWorldEventId`, default null).
+ * - v12 → v13: warisan diperluas (gelar, pusaka, porsi Yul, sebab kematian, usia, catatan sejarah) dan
+ *   ringkasan epilog (`epilogue`, default null; simpan lama yang sudah di fase epilog disusun ulang).
  */
 function migrateState(state: unknown, fromVersion: number): MigrateResult {
   if (fromVersion === SAVE_VERSION) return { ok: true, state };
@@ -292,7 +342,17 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
   const existing = state.actions;
   const actions = fromVersion === 1 || !isRecord(existing) ? defaults : { ...defaults, ...existing };
   // v5: warisan lintas kehidupan (default kosong untuk simpan lama).
-  const legacy = isRecord(state.legacy) ? state.legacy : emptyLegacy();
+  const legacyRaw = isRecord(state.legacy) ? state.legacy : emptyLegacy();
+  // v13: warisan diperluas — isi nilai default untuk field yang belum ada tanpa menimpa yang valid.
+  const legacy = {
+    ...legacyRaw,
+    titles: isValidStringList(legacyRaw.titles) ? legacyRaw.titles : [],
+    heirlooms: isValidStringList(legacyRaw.heirlooms) ? legacyRaw.heirlooms : [],
+    inheritedYul: isNum(legacyRaw.inheritedYul) && legacyRaw.inheritedYul >= 0 ? legacyRaw.inheritedYul : 0,
+    causeOfDeath: typeof legacyRaw.causeOfDeath === 'string' ? legacyRaw.causeOfDeath : '',
+    ageAtDeath: isNum(legacyRaw.ageAtDeath) && legacyRaw.ageAtDeath >= 0 ? legacyRaw.ageAtDeath : 0,
+    chronicleHighlights: isValidStringList(legacyRaw.chronicleHighlights) ? legacyRaw.chronicleHighlights : [],
+  };
   // v6: daftar misi yang sudah diselesaikan pada kehidupan ini (bonus pertama Clover).
   const clearedMissions = Array.isArray(actions.clearedMissions) ? actions.clearedMissions : [];
   // v7: penghitung pembelian AP Ekstra pada bulan berjalan.
@@ -314,17 +374,20 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
     typeof actions.pendingWorldEventId === 'string' && actions.pendingWorldEventId
       ? actions.pendingWorldEventId
       : null;
-  return {
-    ok: true,
-    state: {
-      ...state,
-      version: SAVE_VERSION,
-      actions: { ...actions, clearedMissions, apPurchases, wounds, pendingWorldEventId },
-      legacy,
-      world,
-      canonRelations,
-    },
+  const base = {
+    ...state,
+    version: SAVE_VERSION,
+    actions: { ...actions, clearedMissions, apPurchases, wounds, pendingWorldEventId },
+    legacy,
+    world,
+    canonRelations,
   };
+  // v13: ringkasan epilog (simpan lama yang sudah di fase epilog disusun dari datanya sendiri).
+  let epilogue: unknown = state.epilogue === undefined ? null : state.epilogue;
+  if (epilogue === null && state.phase === 'epilogue') {
+    epilogue = buildEpilogueSummary({ ...base, epilogue: null } as unknown as GameState, 'usia tua');
+  }
+  return { ok: true, state: { ...base, epilogue } };
 }
 
 export function createEnvelope(state: GameState, savedAt: string = new Date().toISOString()): SaveEnvelope {

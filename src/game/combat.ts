@@ -298,11 +298,12 @@ function runAutoTurns(state: BattleState, rngState: number): { battle: BattleSta
 
     if (current.player.hp <= 0) {
       current = { ...current, player: { ...current.player, hp: 0 }, status: 'lost' };
+      const fight = current.context === 'lethal-encounter' ? 'pertarungan' : 'duel';
       current = pushLog(current, {
         round: current.round,
         actor: 'player',
         kind: 'end',
-        text: `${current.player.name} tidak mampu melanjutkan. ${current.enemy.name} memenangkan duel.`,
+        text: `${current.player.name} tidak mampu melanjutkan. ${current.enemy.name} memenangkan ${fight}.`,
       });
       return { battle: current, rngState: rng };
     }
@@ -326,12 +327,13 @@ export interface StartBattleResult {
   rngState: number;
 }
 
-/** Mulai duel ujian melawan musuh dari data enemies.json. */
+/** Mulai pertarungan melawan musuh dari data enemies.json (duel ujian atau encounter mematikan). */
 export function startBattle(
   character: Character,
   enemyDefId: string,
   rngState: number,
   context: BattleState['context'] = 'exam-duel',
+  missionId?: string,
 ): StartBattleResult {
   const def = getEnemy(enemyDefId);
   if (!def) throw new Error(`Musuh tidak dikenal: ${enemyDefId}`);
@@ -344,6 +346,7 @@ export function startBattle(
 
   let battle: BattleState = {
     context,
+    ...(missionId ? { missionId } : {}),
     enemyDefId,
     player,
     enemy,
@@ -358,7 +361,7 @@ export function startBattle(
   battle = pushLog(battle, {
     round: 1,
     kind: 'info',
-    text: `Duel dimulai! ${player.name} (${getAttribute(player.attribute).name}) melawan ${enemy.name} (${getAttribute(enemy.attribute).name}).`,
+    text: `${context === 'lethal-encounter' ? 'Pertarungan mematikan dimulai!' : 'Duel dimulai!'} ${player.name} (${getAttribute(player.attribute).name}) melawan ${enemy.name} (${getAttribute(enemy.attribute).name}).`,
   });
   battle = pushLog(battle, {
     round: 1,
@@ -388,19 +391,22 @@ export function performPlayerAction(battle: BattleState, action: BattleAction, r
   let usedSkillId: string | null = null;
 
   if (action.type === 'flee') {
+    const lethal = state.context === 'lethal-encounter';
     state = { ...state, player: { ...playerAtStart, defending: false }, status: 'fled' };
     state = pushLog(state, {
       round: state.round,
       actor: 'player',
       kind: 'flee',
-      text: `${playerAtStart.name} memilih mundur dari duel.`,
+      text: lethal ? `${playerAtStart.name} memilih mundur dari pertarungan.` : `${playerAtStart.name} memilih mundur dari duel.`,
       target: 'enemy',
     });
     state = pushLog(state, {
       round: state.round,
       actor: 'player',
       kind: 'end',
-      text: `Duel dihentikan. ${playerAtStart.name} mundur dengan hormat.`,
+      text: lethal
+        ? `Pertarungan dihentikan. ${playerAtStart.name} mundur dengan selamat.`
+        : `Duel dihentikan. ${playerAtStart.name} mundur dengan hormat.`,
     });
     return { battle: state, rngState: rng, usedSkillId: null };
   }
@@ -448,11 +454,12 @@ export function performPlayerAction(battle: BattleState, action: BattleAction, r
 
   if (state.enemy.hp <= 0) {
     state = { ...state, enemy: { ...state.enemy, hp: 0 }, status: 'won' };
+    const fight = state.context === 'lethal-encounter' ? 'pertarungan' : 'duel';
     state = pushLog(state, {
       round: state.round,
       actor: 'enemy',
       kind: 'end',
-      text: `${state.enemy.name} tidak mampu melanjutkan. ${playerAtStart.name} memenangkan duel!`,
+      text: `${state.enemy.name} tidak mampu melanjutkan. ${playerAtStart.name} memenangkan ${fight}!`,
     });
     return { battle: state, rngState: rng, usedSkillId };
   }

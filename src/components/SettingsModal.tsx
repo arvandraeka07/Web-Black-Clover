@@ -65,6 +65,13 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
           description="Tombol petunjuk kontekstual di bilah atas dan beranda."
           icon={<Icon name="info" size={18} />}
         />
+        <Toggle
+          checked={settings.deathRisk === 'legacy'}
+          onChange={(legacy) => updateSettings({ deathRisk: legacy ? 'legacy' : 'safe' })}
+          label="Risiko kematian di misi mematikan (matikan untuk Mode Aman)"
+          description="Aktif (bawaan): kalah dalam pertarungan mematikan seperti Hadapi Sarang Iblis menamatkan kehidupan dan membuka epilog. Nonaktif (Mode Aman): kalah hanya membuat pingsan dan kehilangan sisa AP. Misi biasa, aktivitas, dan duel ujian tidak pernah mematikan."
+          icon={<Icon name="skull" size={18} />}
+        />
       </div>
       <p className="mt-4 text-xs leading-relaxed text-steel">
         Pengaturan juga menghormati preferensi sistem operasi “kurangi gerakan”. Perubahan langsung berlaku.

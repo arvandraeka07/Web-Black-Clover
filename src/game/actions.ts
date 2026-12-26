@@ -19,6 +19,7 @@ import type {
   MonthlyEventDef,
 } from '../types/game';
 import { applyEffects } from './events';
+import { startBattle } from './combat';
 import { createFateLocks, isNoManaSifat, sifatRarityBonus } from './fate';
 import { OLD_AGE_LIMIT, retireLife } from './legacy';
 import { raceActivityBonus, raceMissionExpMultiplier, raceTrainingExpMultiplier, raceYulMultiplier } from './race';
@@ -351,11 +352,14 @@ export function missionLockReason(state: GameState, missionId: string): string |
   return null;
 }
 
-/** Ambil dan selesaikan satu misi pasukan. Menaikkan misi selesai, lalu cek promosi pangkat. */
-export function doMission(state: GameState, missionId: string): GameState {
-  const def: MissionDef | undefined = getMission(missionId);
-  if (!def || missionLockReason(state, missionId)) return state;
+/** Apakah misi ini adalah encounter mematikan yang memulai pertarungan (Tahap 8). */
+export function isLethalMission(missionId: string): boolean {
+  const def = getMission(missionId);
+  return Boolean(def?.lethal && def.enemyId);
+}
 
+/** Terapkan hadiah, jurnal, vitalitas, dan promosi satu misi yang sudah dimenangkan (tanpa memotong AP). */
+export function applyMissionCompletion(state: GameState, def: MissionDef): GameState {
   const applied = applyEffects(state.character, def.effects, raceMissionExpMultiplier(state));
   // Clover: hadiah tetap per misi + bonus sekali saat pertama kali diselesaikan per kehidupan.
   const firstClear = Boolean(def.firstClearBonus) && !state.actions.clearedMissions.includes(def.id);
@@ -365,7 +369,6 @@ export function doMission(state: GameState, missionId: string): GameState {
     character: applied.levelResult.character,
     actions: {
       ...state.actions,
-      ap: state.actions.ap - def.apCost,
       missionsDone: state.actions.missionsDone + 1,
       clovers: state.actions.clovers + clovers,
       clearedMissions: firstClear ? [...state.actions.clearedMissions, def.id] : state.actions.clearedMissions,
@@ -397,6 +400,33 @@ export function doMission(state: GameState, missionId: string): GameState {
     });
   }
   return next;
+}
+
+/** Ambil dan selesaikan satu misi pasukan. Misi mematikan memulai pertarungan lebih dulu (Tahap 8). */
+export function doMission(state: GameState, missionId: string): GameState {
+  const def: MissionDef | undefined = getMission(missionId);
+  if (!def || missionLockReason(state, missionId)) return state;
+  if (def.lethal && def.enemyId) {
+    const started = startBattle(state.character, def.enemyId, state.rngState, 'lethal-encounter', def.id);
+    let next: GameState = {
+      ...state,
+      phase: 'battle',
+      battle: started.battle,
+      rngState: started.rngState,
+      actions: { ...state.actions, ap: state.actions.ap - def.apCost },
+    };
+    next = appendJournal(next, {
+      yang: 'Misi',
+      judul: `${def.name} — Misi Mematikan`,
+      teks: `${state.character.name} memasuki ${def.name} dan berhadapan dengan ${started.battle.enemy.name}. Kekalahan dalam pertarungan ini bisa menamatkan kehidupan (kecuali Mode Aman di Pengaturan).`,
+    });
+    return next;
+  }
+  const paid: GameState = {
+    ...state,
+    actions: { ...state.actions, ap: state.actions.ap - def.apCost },
+  };
+  return applyMissionCompletion(paid, def);
 }
 
 // ---------------------------------------------------------------------------

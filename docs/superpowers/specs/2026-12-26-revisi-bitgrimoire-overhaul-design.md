@@ -2,7 +2,8 @@
 
 Tanggal: 26 Desember 2026
 Status: disetujui pengguna (26 Des 2026); Tahap 4-6 selesai, Tahap 6.5 (syarat konten §8 nomor 3) selesai,
-Tahap 7 (alternate timeline, save v12) selesai; Tahap 8 menyusul.
+Tahap 7 (alternate timeline, save v12) selesai, Tahap 8 (kematian & legacy, save v13) selesai;
+perubahan kalender (time skip per tahun + mulai bayi, save v14) menyusul.
 Sumber: `BitGrimoire_Web_v0.3_Design_and_OpenCode_Prompt.md` (isi: Pembaruan Rancangan v0.4) + keputusan pengguna di sesi ini.
 
 ## 1. Maksud dan alasan

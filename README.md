@@ -16,6 +16,12 @@ relasi karakter kanon, akses lokasi (`akses_latihan-asta` → Hutan Penyihir), d
 semuanya tercatat di Kronik `Alternatif` dengan sebab yang terlacak, plus `fallback` bila syarat tak terpenuhi.
 Save naik ke **v12** (save v1–v11 dimigrasi otomatis).
 
+**Tahap 8:** kematian & legacy (`src/game/lethal.ts`, `src/game/legacy.ts`, save **v13**): kematian hanya lewat
+pertarungan mematikan berperingatan jelas (misi **Hadapi Sarang Iblis** melawan Iblis Reruntuhan; pengaturan
+`deathRisk: legacy | safe`, bawaan `legacy`); kalah = gugur → epilog berisi ringkasan hidup (gelar, pencapaian,
+relasi penting, aset, catatan sejarah) dan warisan yang lebih kaya (gelar keluarga, pusaka, 10% Yul, catatan sejarah);
+Mode Aman membuat kekalahan hanya pingsan. Usia tua & pensiun tetap berakhir di epilog. Save v1–v12 dimigrasi otomatis.
+
 Konten pilihan karakter: **95 atribut grimoire** (35 dari daftar referensi + 60 atribut kanon anime/manga), **27 sifat
 (Nature)**, dan **34 garis keturunan** (29 keluarga + 5 garis generik). Semua bisa dilihat di **Ensiklopedia Takdir**
 (peluang, kelangkaan, efek) dari layar pembuatan karakter, layar Grimoire, atau dasbor.
@@ -45,7 +51,7 @@ Perintah lain:
 | `npm run dev` | Server pengembangan dengan hot reload. |
 | `npm run build` | Cek tipe TypeScript (`tsc -b`) lalu build produksi ke `dist/`. |
 | `npm run preview` | Menyajikan hasil build `dist/` secara lokal. |
-| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (328 tes, 24 berkas). |
+| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (341 tes, 25 berkas). |
 | `npm run test:watch` | Tes Vitest mode watch. |
 | `node scripts/generate-content.mjs` | Membangkitkan ulang `src/data/attributes.json`, `elements.json`, `natures.json`, `lineages.json` dari tabel konten di skrip. |
 
@@ -77,12 +83,15 @@ Petunjuk kontekstual tersedia lewat tombol **“Langkah Berikutnya”** (ikon �
 ## Penyimpanan
 
 - LocalStorage key: `bcktk:autosave` (otomatis), `bcktk:slot:1`…`bcktk:slot:3` (manual), `bcktk:settings` (pengaturan), `bcktk:legacy` (warisan).
-- Format simpan ber-versi. Versi saat ini **v12** (`src/game/save.ts`): simpanan **v1–v11 tetap bisa diimpor** dan otomatis dimigrasi
-  ke v12; v8 mendapat `world` default (lokasi `hage`, kronik kosong, flags, pengaruh faksi, peristiwa dunia terpicu kosong),
-  v9 mendapat `canonRelations` kosong, v10 mendapat `world.visitedLocations`, v11 mendapat `actions.pendingWorldEventId: null`.
+- Format simpan ber-versi. Versi saat ini **v13** (`src/game/save.ts`): simpanan **v1–v12 tetap bisa diimpor** dan otomatis dimigrasi
+  ke v13; v8 mendapat `world` default (lokasi `hage`, kronik kosong, flags, pengaruh faksi, peristiwa dunia terpicu kosong),
+  v9 mendapat `canonRelations` kosong, v10 mendapat `world.visitedLocations`, v11 mendapat `actions.pendingWorldEventId: null`,
+  v12 mendapat `epilogue: null` dan field warisan baru (`titles`, `heirlooms`, `inheritedYul`, `causeOfDeath`, `ageAtDeath`,
+  `chronicleHighlights`).
   Data rusak/versi tak dikenal ditolak dengan pesan, bukan crash (`src/game/save.ts`, diuji di `save.test.ts` dan `world.test.ts`).
 - Ekspor/impor JSON tersedia di dialog **Simpan & Muat Game**.
-- Pengaturan: efek suara Web Audio (mute), kurangi animasi (`data-reduce` di `<html>`), tampilkan tombol petunjuk.
+- Pengaturan: efek suara Web Audio (mute), kurangi animasi (`data-reduce` di `<html>`), tampilkan tombol petunjuk,
+  risiko kematian (`legacy` = kalah dalam pertarungan mematikan menamatkan kehidupan; `safe` = kalah hanya pingsan).
 
 ## Struktur folder
 

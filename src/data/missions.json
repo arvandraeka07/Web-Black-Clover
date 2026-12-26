@@ -74,13 +74,15 @@
   {
     "id": "serangan-iblis",
     "name": "Hadapi Sarang Iblis",
-    "description": "Misi berisiko tinggi: hanya untuk ksatria senior yang siap menghadapi mana iblis.",
-    "icon": "flame",
+    "description": "Misi mematikan: bertarung langsung melawan iblis dungeon. Kalah bisa menamatkan kehidupanmu — kecuali Mode Aman di Pengaturan.",
+    "icon": "skull",
     "apCost": 3,
     "minRank": 6,
     "lokasi": ["hutan-penyihir", "benteng-diamond", "kuil-bawah-laut"],
     "clovers": 14,
     "firstClearBonus": 35,
+    "lethal": true,
+    "enemyId": "iblis-reruntuhan",
     "effects": { "yul": 110, "reputation": 18, "exp": 120, "magicPower": 2, "hp": -10 }
   },
   {

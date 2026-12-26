@@ -3,8 +3,11 @@ import type { CharacterInput, GameState, LegacyState } from '../types/game';
 import { createNewGame } from './reducer';
 import {
   LEGACY_MAX_LIVES,
+  LEGACY_YUL_CAP,
   OLD_AGE_LIMIT,
+  buildEpilogueSummary,
   canInherit,
+  deriveTitles,
   emptyLegacy,
   legacyBonus,
   legacyBonusLabel,
@@ -152,5 +155,74 @@ describe('warisan lintas kehidupan', () => {
     expect(heir.character.stats.maxHp).toBe(plain.character.stats.maxHp + 18);
     expect(heir.character.stats.maxMana).toBe(plain.character.stats.maxMana + 9);
     expect(heir.legacy.lives).toBe(3);
+  });
+
+  it('v13: warisan mencatat gelar, pusaka, porsi Yul, sebab kematian, dan catatan sejarah', () => {
+    const base = newState();
+    const state: GameState = {
+      ...base,
+      phase: 'dashboard',
+      character: {
+        ...base.character,
+        name: 'Lumi',
+        rank: 'Knight Elit',
+        squad: 'black-bulls',
+        age: 33,
+        stats: { ...base.character.stats, reputation: 150, yul: 900 },
+      },
+      actions: { ...base.actions, missionsDone: 12, gear: ['pedang', 'zirah'] },
+      flags: { ...base.flags, festivalJuara: true },
+      world: {
+        ...base.world,
+        chronicle: [
+          { id: 'c1', tahun: 1, bulan: 4, judul: 'Upacara Grimoire', teks: '...', jenis: 'kanon' },
+          { id: 'c2', tahun: 1, bulan: 10, judul: 'Hutan Penyihir', teks: '...', jenis: 'alternatif' },
+        ],
+      },
+    };
+    expect(deriveTitles(state)).toContain('Knight Elit');
+    expect(deriveTitles(state)).toContain('Ksatria Black Bulls');
+    expect(deriveTitles(state)).toContain('Veteran Misi');
+    expect(deriveTitles(state)).toContain('Juara Lomba Kendali Mana');
+    expect(deriveTitles(state)).toContain('Penulis Sejarah Alternatif');
+
+    const legacy = legacyFromState(state, 'Gugur dalam pertempuran.');
+    expect(legacy.titles).toContain('Knight Elit');
+    expect(legacy.heirlooms).toEqual(['Pedang Latihan', 'Zirah Kulit']);
+    expect(legacy.inheritedYul).toBe(90); // 10% dari 900
+    expect(legacy.causeOfDeath).toBe('Gugur dalam pertempuran.');
+    expect(legacy.ageAtDeath).toBe(33);
+    expect(legacy.chronicleHighlights).toEqual(['Tahun 1 · Bulan 4 — Upacara Grimoire', 'Tahun 1 · Bulan 10 — Hutan Penyihir']);
+    // Porsi Yul diwariskan ke penerus lewat bonus Yul, dan dibatasi LEGACY_YUL_CAP.
+    expect(legacyBonus(legacy).yul).toBeGreaterThanOrEqual(90);
+    expect(legacyFromState({ ...state, character: { ...state.character, stats: { ...state.character.stats, yul: 99999 } } }).inheritedYul).toBe(LEGACY_YUL_CAP);
+  });
+
+  it('v13: ringkasan epilog memuat relasi penting, pencapaian, aset, dan gelar', () => {
+    const base = newState();
+    const state: GameState = {
+      ...base,
+      phase: 'dashboard',
+      character: { ...base.character, rank: 'Knight Elit', squad: 'black-bulls', level: 14, stats: { ...base.character.stats, yul: 300 } },
+      actions: { ...base.actions, clovers: 12, gear: ['pedang'] },
+      canonRelations: { asta: { affinity: 22, trust: 15, met: true, alive: true }, yuno: { affinity: 2, trust: 1, met: true, alive: true } },
+      journal: [
+        ...base.journal,
+        { id: 'jx', yang: 'Pencapaian', judul: 'Duel Ujian', teks: '...', usia: 15 },
+      ],
+    };
+    const summary = buildEpilogueSummary(state, 'pensiun');
+    expect(summary.cause).toBe('pensiun');
+    expect(summary.name).toBe('Arka');
+    expect(summary.squadName).toBe('Black Bulls');
+    expect(summary.level).toBe(14);
+    expect(summary.relations.map((r) => r.id)).toEqual(['asta']);
+    expect(summary.achievements).toContain('Duel Ujian');
+    expect(summary.assets).toMatchObject({ yul: 300, clovers: 12, gear: 1, inheritedYul: 30, heirlooms: ['Pedang Latihan'] });
+    expect(summary.titles).toContain('Knight Elit');
+    // retireLife mengisi epilogue di state.
+    const epilog = retireLife(state, 'pensiun');
+    expect(epilog.epilogue?.cause).toBe('pensiun');
+    expect(epilog.epilogue?.assets.inheritedYul).toBe(30);
   });
 });

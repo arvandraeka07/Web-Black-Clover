@@ -156,7 +156,7 @@ describe('format simpan', () => {
     if (res.ok) {
       expect(res.migratedFrom).toBe(8);
       expect(res.state.version).toBe(SAVE_VERSION);
-      expect(SAVE_VERSION).toBe(12);
+      expect(SAVE_VERSION).toBe(13);
       expect(res.state.world).toEqual({
         locationId: 'hage',
         visitedLocations: ['hage'],
@@ -238,6 +238,91 @@ describe('format simpan', () => {
     (bad.actions as Record<string, unknown>).pendingWorldEventId = 42;
     const res = parseSave({ version: SAVE_VERSION, savedAt: 'x', state: bad });
     expect(res.ok).toBe(false);
+  });
+
+  it('simpan v12 tanpa epilogue dan warisan lama dimigrasi ke v13 dengan default terisi', () => {
+    const base = newState();
+    const v12 = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
+    v12.version = 12;
+    delete v12.epilogue;
+    const legacy = v12.legacy as Record<string, unknown>;
+    delete legacy.titles;
+    delete legacy.heirlooms;
+    delete legacy.inheritedYul;
+    delete legacy.causeOfDeath;
+    delete legacy.ageAtDeath;
+    delete legacy.chronicleHighlights;
+    legacy.lives = 2;
+    legacy.names = ['Aria', 'Baku'];
+    const res = parseSave({ version: 12, savedAt: '2026-01-13T00:00:00.000Z', state: v12 });
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.migratedFrom).toBe(12);
+      expect(res.state.version).toBe(SAVE_VERSION);
+      expect(res.state.epilogue).toBeNull();
+      expect(res.state.legacy).toMatchObject({
+        lives: 2,
+        names: ['Aria', 'Baku'],
+        titles: [],
+        heirlooms: [],
+        inheritedYul: 0,
+        causeOfDeath: '',
+        ageAtDeath: 0,
+        chronicleHighlights: [],
+      });
+    }
+  });
+
+  it('simpan v12 yang sudah di fase epilog mendapat ringkasan epilog dari datanya sendiri', () => {
+    const base = newState();
+    const v12 = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
+    v12.version = 12;
+    v12.phase = 'epilogue';
+    delete v12.epilogue;
+    const res = parseSave({ version: 12, savedAt: 'x', state: v12 });
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.state.epilogue?.name).toBe(v12.character ? (v12.character as Record<string, unknown>).name : '');
+      expect(res.state.epilogue?.cause).toBe('usia tua');
+    }
+  });
+
+  it('ringkasan epilog valid bertahan dan data rusak ditolak (v13)', () => {
+    const base = newState();
+    const epilogue = {
+      cause: 'gugur',
+      causeLabel: 'Gugur dalam misi Hadapi Sarang Iblis melawan Iblis Reruntuhan pada usia 20 tahun.',
+      age: 20,
+      name: 'Arka',
+      rank: 'Knight Elit',
+      level: 18,
+      squadName: 'Black Bulls',
+      titles: ['Knight Elit'],
+      achievements: ['Duel Ujian'],
+      relations: [{ id: 'asta', name: 'Asta', affinity: 20, trust: 12 }],
+      assets: { yul: 120, clovers: 8, gear: 1, inheritedYul: 12, heirlooms: ['Pedang Latihan'] },
+      chronicleHighlights: ['Tahun 1 · Bulan 4 — Upacara Grimoire'],
+    };
+    const ok = parseSave({ version: SAVE_VERSION, savedAt: 'x', state: { ...base, phase: 'epilogue', epilogue } });
+    expect(ok.ok).toBe(true);
+    if (ok.ok) expect(ok.state.epilogue).toEqual(epilogue);
+
+    const mutate = (fn: (e: Record<string, unknown>) => void): unknown => {
+      const copy = JSON.parse(JSON.stringify({ ...base, phase: 'epilogue', epilogue })) as Record<string, unknown>;
+      fn(copy.epilogue as Record<string, unknown>);
+      return { version: SAVE_VERSION, savedAt: 'x', state: copy };
+    };
+    for (const bad of [
+      mutate((e) => { e.cause = 'diculik'; }),
+      mutate((e) => { e.age = 'dua puluh'; }),
+      mutate((e) => { e.titles = 'Knight Elit'; }),
+      mutate((e) => { e.relations = 'asta'; }),
+      mutate((e) => { (e.assets as Record<string, unknown>).yul = -1; }),
+      { ...base, epilogue: 'rusak' },
+      { ...base, epilogue: undefined },
+    ]) {
+      expect(parseSave({ version: SAVE_VERSION, savedAt: 'x', state: bad }).ok).toBe(false);
+    }
   });
 
   it('data relasi kanon rusak ditolak saat validasi', () => {
@@ -409,7 +494,18 @@ describe('format simpan', () => {
     if (res.ok) {
       expect(res.migratedFrom).toBe(4);
       expect(res.state.version).toBe(SAVE_VERSION);
-      expect(res.state.legacy).toEqual({ lives: 0, bestRank: '', totalReputation: 0, names: [] });
+      expect(res.state.legacy).toEqual({
+        lives: 0,
+        bestRank: '',
+        totalReputation: 0,
+        names: [],
+        titles: [],
+        heirlooms: [],
+        inheritedYul: 0,
+        causeOfDeath: '',
+        ageAtDeath: 0,
+        chronicleHighlights: [],
+      });
     }
   });
 
@@ -681,14 +777,17 @@ describe('penyimpanan lokal & slot', () => {
 describe('pengaturan', () => {
   it('default, roundtrip, dan data rusak', () => {
     const storage = createMemoryStorage();
-    expect(loadSettings(storage)).toEqual({ sound: true, reduceAnimations: false, showHints: true });
-    const custom = { sound: false, reduceAnimations: true, showHints: false };
+    expect(loadSettings(storage)).toEqual({ sound: true, reduceAnimations: false, showHints: true, deathRisk: 'legacy' });
+    const custom = { sound: false, reduceAnimations: true, showHints: false, deathRisk: 'safe' as const };
     expect(saveSettings(storage, custom)).toBe(true);
     expect(loadSettings(storage)).toEqual(custom);
 
     const corrupt = createMemoryStorage({ 'bcktk:settings': '{rusak' });
     expect(loadSettings(corrupt)).toEqual(DEFAULT_SETTINGS);
     const partial = createMemoryStorage({ 'bcktk:settings': JSON.stringify({ sound: false }) });
-    expect(loadSettings(partial)).toEqual({ sound: false, reduceAnimations: false, showHints: true });
+    expect(loadSettings(partial)).toEqual({ sound: false, reduceAnimations: false, showHints: true, deathRisk: 'legacy' });
+    // v13: nilai deathRisk asing jatuh ke 'legacy' (bawaan).
+    const weird = createMemoryStorage({ 'bcktk:settings': JSON.stringify({ deathRisk: 'nekat' }) });
+    expect(loadSettings(weird).deathRisk).toBe('legacy');
   });
 });

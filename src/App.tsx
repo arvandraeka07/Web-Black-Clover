@@ -170,7 +170,8 @@ export default function App() {
 
         {/* Area tengah */}
         <main className="min-w-0 flex-1 pb-mobilenav lg:pb-10">
-          {panel ? (
+          {/* Pertarungan & epilog selalu tampil penuh, menutupi panel hub yang sedang terbuka. */}
+          {panel && state.phase !== 'battle' && state.phase !== 'epilogue' ? (
             <HubPanelModal
               panel={panel}
               inline

@@ -87,7 +87,7 @@ function MoveButton({
 
 /** Layar duel 1v1 bergaya Pokémon: sprite lawan di kanan-atas, sprite pemain di kiri-bawah, kotak HP, kotak pesan, dan menu 4 gerakan. */
 export function BattleScreen() {
-  const { state, dispatch, play } = useGame();
+  const { state, dispatch, play, settings } = useGame();
   const battle = state?.battle ?? null;
   const [menu, setMenu] = useState<'root' | 'skills'>('root');
 
@@ -136,9 +136,30 @@ export function BattleScreen() {
     dispatch({ type: 'BATTLE_ACTION', action });
   };
 
-  const resultTitle = battle.status === 'won' ? 'Kemenangan!' : battle.status === 'fled' ? 'Mundur dari Duel' : 'Duel Berakhir';
-  const resultText =
-    battle.status === 'won'
+  const lethal = battle.context === 'lethal-encounter';
+  const safeMode = lethal && settings.deathRisk === 'safe';
+  const resultTitle = lethal
+    ? battle.status === 'won'
+      ? 'Kemenangan!'
+      : battle.status === 'fled'
+        ? 'Mundur dari Pertarungan'
+        : safeMode
+          ? 'Pingsan'
+          : 'Gugur'
+    : battle.status === 'won'
+      ? 'Kemenangan!'
+      : battle.status === 'fled'
+        ? 'Mundur dari Duel'
+        : 'Duel Berakhir';
+  const resultText = lethal
+    ? battle.status === 'won'
+      ? `${enemy.name} tumbang. Misi mematikan selesai dan hadiahnya menantimu.`
+      : battle.status === 'fled'
+        ? 'Kamu memilih mundur dengan hormat. AP tetap terpakai, tetapi nyawamu utuh.'
+        : safeMode
+          ? `Kamu dikalahkan ${enemy.name}, tetapi Mode Aman aktif: kamu hanya pingsan dan kehilangan sisa AP bulan ini.`
+          : `Kamu dikalahkan ${enemy.name}. Nyawa ${player.name} berakhir di medan pertempuran — warisannya diteruskan ke generasi berikutnya.`
+    : battle.status === 'won'
       ? 'Kael tidak mampu melanjutkan. Penonton bersorak, dan para kapten pasukan mencatat namamu.'
       : battle.status === 'fled'
         ? 'Kamu memilih mundur dengan hormat. Nilai duel kecil, tetapi nyawamu utuh.'
@@ -171,7 +192,7 @@ export function BattleScreen() {
   return (
     <div className="space-y-3">
       {/* ===== Layar duel ala Pokémon ===== */}
-      <section className="relative overflow-hidden rounded-[4px] border-2 border-magenta/70 bg-[#0b1a16]" aria-label="Arena duel ujian">
+      <section className="relative overflow-hidden rounded-[4px] border-2 border-magenta/70 bg-[#0b1a16]" aria-label={lethal ? 'Arena misi mematikan' : 'Arena duel ujian'}>
         <div className="relative h-[400px] sm:h-[460px]">
           <div className="absolute inset-0">
             <BattleField accent={enemyAccent} />
@@ -179,9 +200,14 @@ export function BattleScreen() {
 
           {/* HUD atas: jenis duel, ronde, elemen, peluang kritis */}
           <div className="absolute inset-x-0 top-0 z-10 flex flex-wrap items-center gap-1.5 p-2.5">
-            <span className="chip !border-gold/60 !bg-night/90 !text-gold">
-              <Icon name="swords" size={12} /> Duel Ujian
+            <span className={`chip !bg-night/90 ${lethal ? '!border-blood/70 !text-rose' : '!border-gold/60 !text-gold'}`}>
+              <Icon name={lethal ? 'skull' : 'swords'} size={12} /> {lethal ? 'Misi Mematikan' : 'Duel Ujian'}
             </span>
+            {lethal && (
+              <span className={`chip !bg-night/90 ${safeMode ? '!border-sky/60 !text-sky' : '!border-blood/70 !text-rose'}`}>
+                <Icon name={safeMode ? 'shield' : 'alert'} size={12} /> {safeMode ? 'Mode Aman' : 'Risiko Kematian'}
+              </span>
+            )}
             <span className="chip !bg-night/90">Ronde {toRoman(battle.round)}</span>
             <span
               className={`chip !bg-night/90 ${eff === 'strong' ? '!border-magenta/60 !text-rose' : eff === 'weak' ? '!border-blood/60 !text-rose' : ''}`}
@@ -280,13 +306,17 @@ export function BattleScreen() {
                 ? myTurn
                   ? `Apa yang akan dilakukan ${player.name}?`
                   : `Menunggu giliran ${enemy.name}…`
-                : 'Duel selesai — lihat hasilnya pada banner di atas.'}
+                : lethal
+                  ? 'Pertarungan selesai — lihat hasilnya pada banner di atas.'
+                  : 'Duel selesai — lihat hasilnya pada banner di atas.'}
             </p>
           </div>
 
           <div className="p-2.5">
             {!ongoing ? (
-              <p className="grid h-full min-h-[112px] place-items-center text-[12px] text-steel">Duel telah berakhir.</p>
+              <p className="grid h-full min-h-[112px] place-items-center text-[12px] text-steel">
+                {lethal ? 'Pertarungan telah berakhir.' : 'Duel telah berakhir.'}
+              </p>
             ) : !myTurn ? (
               <p className="grid h-full min-h-[112px] place-items-center text-[12px] text-steel">Musuh sedang bergerak…</p>
             ) : menu === 'root' ? (
@@ -305,7 +335,7 @@ export function BattleScreen() {
                   />
                 </div>
                 <button type="button" className="btn-danger mt-1.5 w-full !py-1.5 !text-[11px]" onClick={() => act({ type: 'flee' })}>
-                  <Icon name="flag" size={12} /> Kabur dari duel
+                  <Icon name="flag" size={12} /> {lethal ? 'Kabur dari pertarungan' : 'Kabur dari duel'}
                 </button>
               </div>
             ) : (
@@ -347,7 +377,7 @@ export function BattleScreen() {
           <div className="anim-fade absolute inset-0 z-30 flex items-center justify-center bg-black/85 p-4">
             <div className="panel-gold anim-rise w-full max-w-md p-5 text-center">
               <span className="mx-auto grid h-14 w-14 place-items-center rounded-[4px] border-2 border-gold/60 bg-gold/15 text-gold">
-                <Icon name={battle.status === 'won' ? 'star' : battle.status === 'fled' ? 'flag' : 'shield'} size={26} />
+                <Icon name={battle.status === 'won' ? 'star' : battle.status === 'fled' ? 'flag' : lethal && !safeMode ? 'skull' : 'shield'} size={26} />
               </span>
               <h2 className="mt-3 font-display text-4xl leading-none text-gold text-shadow-gold">{resultTitle}</h2>
               <p className="mt-2 text-sm leading-relaxed text-silver">{resultText}</p>
@@ -370,10 +400,10 @@ export function BattleScreen() {
                 className="btn-gold mt-4 w-full !py-3"
                 onClick={() => {
                   play('confirm');
-                  dispatch({ type: 'BATTLE_FINISH' });
+                  dispatch({ type: 'BATTLE_FINISH', deathRisk: settings.deathRisk });
                 }}
               >
-                Lihat Hasil Ujian <Icon name="arrowRight" size={17} />
+                {lethal ? 'Lanjutkan' : 'Lihat Hasil Ujian'} <Icon name="arrowRight" size={17} />
               </button>
             </div>
           </div>

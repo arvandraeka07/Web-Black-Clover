@@ -5,6 +5,7 @@ import {
   ACTIVITY_CATEGORY_LABELS,
   activityLockReason,
   calendarLabel,
+  isLethalMission,
   missionLockReason,
 } from '../game/actions';
 import { sifatRarityBonus, isNoManaSifat } from '../game/fate';
@@ -102,25 +103,32 @@ function MissionCard({
   def,
   locked,
   firstClear,
+  deathRisk,
   onPick,
 }: {
   def: MissionDef;
   locked: string | null;
   firstClear: boolean;
+  deathRisk: 'legacy' | 'safe';
   onPick: () => void;
 }) {
   const rewards = formatEffectSummary(def.effects);
+  const lethal = Boolean(def.lethal);
   return (
     <button
       type="button"
-      className="action-card"
+      className={`action-card ${lethal ? '!border-blood/70' : ''}`}
       disabled={locked !== null}
       onClick={onPick}
       title={locked ?? `${def.name} — biaya ${def.apCost} AP`}
-      aria-label={`${def.name}. Hadiah: ${rewards.join(', ')}. Biaya ${def.apCost} AP.`}
+      aria-label={`${def.name}. Hadiah: ${rewards.join(', ')}. Biaya ${def.apCost} AP.${lethal ? ' Misi mematikan.' : ''}`}
     >
       <span className="flex items-start gap-2.5">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[3px] border-2 border-violet/60 bg-violet/15 text-violet">
+        <span
+          className={`grid h-10 w-10 shrink-0 place-items-center rounded-[3px] border-2 ${
+            lethal ? 'border-blood/70 bg-blood/15 text-rose' : 'border-violet/60 bg-violet/15 text-violet'
+          }`}
+        >
           <Icon name={(def.icon as IconName) ?? 'flag'} size={22} />
         </span>
         <span className="min-w-0 flex-1">
@@ -134,7 +142,21 @@ function MissionCard({
         </span>
       </span>
       <span className="block text-[11px] leading-relaxed text-steel">{def.description}</span>
+      {lethal && (
+        <span className="block rounded-[3px] border border-blood/60 bg-blood/10 px-2 py-1.5 text-[10px] font-semibold leading-relaxed text-rose">
+          <Icon name="skull" size={11} className="me-1 inline" />
+          Peringatan: pertarungan mematikan.{' '}
+          {deathRisk === 'safe'
+            ? 'Mode Aman aktif — kalah hanya membuat pingsan, bukan mati.'
+            : 'Kalah dalam pertarungan ini akan menamatkan kehidupan. Matikan di Pengaturan → Mode Aman bila tidak ingin permadeath.'}
+        </span>
+      )}
       <span className="mt-auto flex flex-wrap gap-1 pt-1">
+        {lethal && (
+          <span className="pixel-pill border-blood/70 bg-blood/20 text-rose">
+            <Icon name="skull" size={10} /> Mematikan
+          </span>
+        )}
         {rewards.map((r) => (
           <span key={r} className="pixel-pill border-magenta/50 bg-magenta/10 text-rose">
             {r}
@@ -158,7 +180,7 @@ function MissionCard({
 
 /** Panel Actions: kalender bulanan, 3 AP, 8 aktivitas deterministik, misi pasukan, dan tombol Akhiri Bulan. */
 export function ActionsPanel() {
-  const { state, dispatch, play } = useGame();
+  const { state, dispatch, play, settings } = useGame();
   const [filter, setFilter] = useState<Filter>('semua');
   const [toast, setToast] = useState<string | null>(null);
   const [confirmEnd, setConfirmEnd] = useState(false);
@@ -214,6 +236,18 @@ export function ActionsPanel() {
   };
 
   const onMission = (def: MissionDef) => {
+    if (isLethalMission(def.id)) {
+      dispatch({ type: 'DO_MISSION', missionId: def.id });
+      play('confirm');
+      setToast(
+        `Memasuki misi mematikan: ${def.name}. ${
+          settings.deathRisk === 'safe'
+            ? 'Mode Aman aktif: kalah hanya membuat pingsan.'
+            : 'Kalah dalam pertarungan berarti gugur — nyawa taruhannya.'
+        }`,
+      );
+      return;
+    }
     dispatch({ type: 'DO_MISSION', missionId: def.id });
     play(def.effects.reputation && def.effects.reputation >= 10 ? 'victory' : 'levelup');
     const rewards = formatEffectSummary(def.effects);
@@ -319,6 +353,7 @@ export function ActionsPanel() {
                 def={def}
                 locked={reason}
                 firstClear={firstClear}
+                deathRisk={settings.deathRisk}
                 onPick={() => onMission(def)}
               />
             );
