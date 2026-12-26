@@ -7,7 +7,7 @@ import { STAT_KEYS } from './progression';
 import { emptyWorldState } from './world';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 11;
+export const SAVE_VERSION = 12;
 
 const VALID_PHASES: Phase[] = [
   'create',
@@ -88,6 +88,10 @@ function validateActions(a: unknown): string | null {
   // Fase 2/3: denyut kehidupan, misi, dan kode.
   if (!isNum(a.happiness) || a.happiness < 0 || a.happiness > 100) return 'Kebahagiaan tidak valid.';
   if (a.pendingEventId !== null && typeof a.pendingEventId !== 'string') return 'Peristiwa bulanan tidak valid.';
+  // v12: peristiwa dunia bercabang yang menunggu pilihan.
+  if (a.pendingWorldEventId !== null && typeof a.pendingWorldEventId !== 'string') {
+    return 'Peristiwa dunia tidak valid.';
+  }
   for (const key of ['clovers', 'spins', 'blessedSpins', 'missionsDone'] as const) {
     if (!isNum(a[key]) || !Number.isInteger(a[key]) || (a[key] as number) < 0) return `Data aksi (${key}) tidak valid.`;
   }
@@ -276,6 +280,7 @@ type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string }
  * - v8 → v9: state dunia (lokasi awal, kronik kosong, flags, pengaruh faksi, peristiwa yang sudah terjadi).
  * - v9 → v10: relasi karakter kanon (kosong untuk simpan lama).
  * - v10 → v11: riwayat lokasi yang dikunjungi (`world.visitedLocations`).
+ * - v11 → v12: peristiwa dunia bercabang yang tertunda (`actions.pendingWorldEventId`, default null).
  */
 function migrateState(state: unknown, fromVersion: number): MigrateResult {
   if (fromVersion === SAVE_VERSION) return { ok: true, state };
@@ -304,12 +309,17 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
   const world = { ...rawWorld, visitedLocations };
   // v10: relasi karakter kanon (simpan lama mendapat relasi kosong).
   const canonRelations = state.canonRelations === undefined ? emptyCanonRelations() : state.canonRelations;
+  // v12: peristiwa dunia bercabang yang tertunda (simpan lama tidak punya).
+  const pendingWorldEventId =
+    typeof actions.pendingWorldEventId === 'string' && actions.pendingWorldEventId
+      ? actions.pendingWorldEventId
+      : null;
   return {
     ok: true,
     state: {
       ...state,
       version: SAVE_VERSION,
-      actions: { ...actions, clearedMissions, apPurchases, wounds },
+      actions: { ...actions, clearedMissions, apPurchases, wounds, pendingWorldEventId },
       legacy,
       world,
       canonRelations,

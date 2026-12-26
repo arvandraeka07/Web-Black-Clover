@@ -19,6 +19,11 @@ export const INITIAL_LOCATION_ID = 'hage';
 export const FACTION_STANDING_MIN = -100;
 export const FACTION_STANDING_MAX = 100;
 
+/** Flag dunia untuk perubahan harga Toko Clover (persen; negatif = diskon), v12. */
+export const HARGA_TOKO_FLAG = 'hargaToko';
+export const HARGA_TOKO_MIN = -80;
+export const HARGA_TOKO_MAX = 200;
+
 export function emptyWorldState(): WorldState {
   return {
     locationId: INITIAL_LOCATION_ID,
@@ -87,7 +92,8 @@ export function worldEventEligible(def: WorldEventDef, state: GameState): boolea
   return true;
 }
 
-function clampStanding(value: number): number {
+/** Jaga nilai pengaruh faksi tetap di dalam batas -100..100. */
+export function clampStanding(value: number): number {
   return Math.max(FACTION_STANDING_MIN, Math.min(FACTION_STANDING_MAX, value));
 }
 

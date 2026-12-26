@@ -1,0 +1,97 @@
+[
+  {
+    "id": "festival-panen-hage-pilihan",
+    "judul": "Malam Penutupan Festival Panen",
+    "ringkasan": "Alun-alun Hage dipenuhi lentera kertas. Warga desa meminta pemain ikut memeriahkan malam terakhir festival panen.",
+    "pemicuFlag": "festivalPanenHage",
+    "syarat": {
+      "locationId": "hage"
+    },
+    "pilihan": [
+      {
+        "teks": "Ikut lomba kendali mana di alun-alun",
+        "ringkasan": "Menunjukkan kendali sihir di depan warga dan Asta.",
+        "efek": {
+          "flags": { "festivalJuara": true },
+          "factionStandings": { "clover": 5 },
+          "canonRelations": [{ "id": "asta", "affinity": 6, "trust": 4 }],
+          "harga": -15
+        }
+      },
+      {
+        "teks": "Bantu warga mengemas hasil panen",
+        "ringkasan": "Bekerja di balik layar bersama Sister Lily dan warga desa.",
+        "efek": {
+          "flags": { "festivalPeduliWarga": true },
+          "factionStandings": { "clover": 3 },
+          "canonRelations": [{ "id": "sister-lily", "affinity": 5, "trust": 4 }],
+          "playerFlags": ["kenal_warga_hage"]
+        }
+      }
+    ],
+    "hasilPerPilihan": [
+      {
+        "judul": "Juara Lomba Kendali Mana",
+        "teks": "Sihir pemain memukau alun-alun Hage. Warga bersorak, pedagang desa memberi diskon di toko, dan Asta menepuk bahu pemain dengan bangga."
+      },
+      {
+        "judul": "Festival yang Hangat",
+        "teks": "Berkat bantuan pemain, hasil panen terkemas rapi sebelum hujan turun. Sister Lily mendoakan perjalanan pemain, dan warga Hage mengingat nama pemain."
+      }
+    ],
+    "fallback": {
+      "judul": "Festival Panen Tanpa Pemain",
+      "teks": "Festival Panen di Hage berlangsung meriah tanpa kehadiran pemain. Kabar tentang lomba kendali mana hanya sampai lewat surat dari desa."
+    },
+    "sumber": "[USULAN]",
+    "provisional": true
+  },
+  {
+    "id": "pencarian-hutan-penyihir",
+    "judul": "Ajakan ke Hutan Penyihir",
+    "ringkasan": "Rombongan Magic Knight bersiap mencari cara memulihkan lengan Asta di Hutan Penyihir. Kepercayaan yang sudah terbangun dan pengaruh pemain di Clover menentukan apakah pemain diajak.",
+    "year": 1,
+    "month": 10,
+    "syarat": {
+      "factionStandings": { "clover": 2 },
+      "canonRelations": [{ "id": "asta", "minTrust": 4, "alive": true }]
+    },
+    "pilihan": [
+      {
+        "teks": "Ikut rombongan Asta menyusuri Hutan Penyihir",
+        "ringkasan": "Membuka izin latihan bersama Asta dan akses ke Hutan Penyihir.",
+        "efek": {
+          "flags": { "hutanAlternatif": true },
+          "factionStandings": { "clover": 4 },
+          "canonRelations": [{ "id": "asta", "affinity": 5, "trust": 3 }],
+          "akses": ["latihan-asta"]
+        }
+      },
+      {
+        "teks": "Tetap di markas dan jaga jalur perbatasan",
+        "ringkasan": "Menjaga garis depan bersama Magna Swing.",
+        "efek": {
+          "flags": { "hutanDijagaPemain": true },
+          "factionStandings": { "clover": 2 },
+          "canonRelations": [{ "id": "magna-swing", "affinity": 4, "trust": 2 }]
+        }
+      }
+    ],
+    "hasilPerPilihan": [
+      {
+        "judul": "Jalan Alternatif ke Hutan Penyihir",
+        "teks": "Berkat kepercayaan Asta, pemain ikut menembus Hutan Penyihir dan diakui klan penjaga hutan. Izin latihan bersama Asta kini terbuka."
+      },
+      {
+        "judul": "Garis Depan Tetap Terjaga",
+        "teks": "Pemain memilih menjaga perbatasan bersama Magna Swing. Rombongan Asta kembali dengan selamat, dan pengaruh pemain di Clover semakin diakui."
+      }
+    ],
+    "fallback": {
+      "judul": "Rombongan Berangkat Tanpa Pemain",
+      "teks": "Tanpa cukup kepercayaan dari Asta dan pengaruh di Clover, pemain tidak diajak ke Hutan Penyihir. Rombongan tetap berangkat tanpa pemain."
+    },
+    "sumber": "[USULAN]",
+    "provisional": true
+  }
+]

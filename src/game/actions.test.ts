@@ -42,6 +42,7 @@ describe('Actions bulanan', () => {
       recent: [],
       happiness: HAPPINESS_START,
       pendingEventId: null,
+      pendingWorldEventId: null,
       clovers: 0,
       spins: 0,
       blessedSpins: 0,

@@ -156,7 +156,7 @@ describe('format simpan', () => {
     if (res.ok) {
       expect(res.migratedFrom).toBe(8);
       expect(res.state.version).toBe(SAVE_VERSION);
-      expect(SAVE_VERSION).toBe(11);
+      expect(SAVE_VERSION).toBe(12);
       expect(res.state.world).toEqual({
         locationId: 'hage',
         visitedLocations: ['hage'],
@@ -205,6 +205,39 @@ describe('format simpan', () => {
       expect(res.migratedFrom).toBe(9);
       expect(res.state.canonRelations).toEqual(canonRelations);
     }
+  });
+
+  it('simpan v11 tanpa pendingWorldEventId dimigrasi ke v12 dan tidak menghapus data lain', () => {
+    const base = newState();
+    const v11 = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
+    v11.version = 11;
+    const actions = v11.actions as Record<string, unknown>;
+    delete actions.pendingWorldEventId;
+    const res = parseSave({ version: 11, savedAt: '2026-01-12T00:00:00.000Z', state: v11 });
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.migratedFrom).toBe(11);
+      expect(res.state.version).toBe(SAVE_VERSION);
+      expect(res.state.actions.pendingWorldEventId).toBeNull();
+      expect(res.state.actions.pendingEventId).toBe(base.actions.pendingEventId);
+      expect(res.state.world).toEqual(base.world);
+    }
+  });
+
+  it('simpan v12 mempertahankan peristiwa dunia bercabang yang tertunda dan menolak nilai rusak', () => {
+    const base = newState();
+    const pending: GameState = {
+      ...base,
+      actions: { ...base.actions, pendingWorldEventId: 'pencarian-hutan-penyihir' },
+    };
+    const ok = parseSave(serializeState(pending));
+    expect(ok.ok).toBe(true);
+    if (ok.ok) expect(ok.state.actions.pendingWorldEventId).toBe('pencarian-hutan-penyihir');
+
+    const bad = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
+    (bad.actions as Record<string, unknown>).pendingWorldEventId = 42;
+    const res = parseSave({ version: SAVE_VERSION, savedAt: 'x', state: bad });
+    expect(res.ok).toBe(false);
   });
 
   it('data relasi kanon rusak ditolak saat validasi', () => {

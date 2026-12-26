@@ -752,6 +752,8 @@ export interface ActionState {
   happiness: number;
   /** Event bulanan yang menunggu pilihan pemain (null bila tidak ada). */
   pendingEventId: string | null;
+  /** Peristiwa dunia bercabang yang menunggu pilihan pemain (v12, null bila tidak ada). */
+  pendingWorldEventId: string | null;
   /** Mata uang Clover (didapat dari event dan kode). */
   clovers: number;
   /** Putaran Takdir biasa (token putaran gratis). */
@@ -910,6 +912,88 @@ export interface WorldEventDef {
   sumber: WorldEventSource;
   syarat?: WorldEventCondition;
   efek?: WorldEventEffect;
+}
+
+// ---------------------------------------------------------------------------
+// Peristiwa dunia bercabang / alternate timeline (v12)
+// ---------------------------------------------------------------------------
+
+/** Syarat sebuah peristiwa dunia bercabang. Semua syarat yang ada harus terpenuhi. */
+export interface WorldBranchEventCondition {
+  /** Flag dunia yang wajib bernilai tertentu. */
+  flags?: Record<string, number | boolean>;
+  /** Pengaruh faksi minimal (mis. { clover: 2 }); faksi yang belum tercatat dihitung 0. */
+  factionStandings?: Record<string, number>;
+  /** Relasi karakter kanon minimal. */
+  canonRelations?: WorldRelationCondition[];
+  /** Pemain harus berada di lokasi ini (id pada worldLocations.json). */
+  locationId?: string;
+}
+
+export interface WorldRelationCondition {
+  /** Id karakter kanon (mis. "asta"). */
+  id: string;
+  minAffinity?: number;
+  minTrust?: number;
+  /** true = karakter harus masih hidup; false = harus sudah gugur. */
+  alive?: boolean;
+}
+
+/** Efek eksplisit satu pilihan peristiwa dunia bercabang. */
+export interface WorldEventChoiceEffects {
+  /** Flag dunia yang diubah (world.flags). */
+  flags?: Record<string, number | boolean>;
+  /** Perubahan pengaruh faksi (delta, dijepit -100..100). */
+  factionStandings?: Record<string, number>;
+  /** Perubahan relasi karakter kanon (affinity/trust berupa delta). */
+  canonRelations?: WorldRelationEffect[];
+  /** Akses yang dibuka; disimpan sebagai flag pemain `akses_<id>`. */
+  akses?: string[];
+  /** Perubahan harga Toko Clover dalam persen (mis. -15 = diskon 15%). */
+  harga?: number;
+  /** Flag pemain tambahan (state.flags). */
+  playerFlags?: string[];
+  /** Catatan Kronik alternatif bila ingin judul/teks khusus. */
+  kronik?: { judul: string; teks: string };
+}
+
+export interface WorldRelationEffect {
+  id: string;
+  /** Perubahan affinity (delta). */
+  affinity?: number;
+  /** Perubahan trust (delta). */
+  trust?: number;
+  /** Status hidup karakter setelah peristiwa. */
+  alive?: boolean;
+}
+
+export interface WorldBranchChoice {
+  teks: string;
+  /** Ringkasan akibat yang terlihat sebelum memilih. */
+  ringkasan?: string;
+  efek: WorldEventChoiceEffects;
+}
+
+/** Peristiwa dunia bercabang: pilihan pemain mengubah dunia & Kronik secara permanen. */
+export interface WorldBranchEventDef {
+  id: string;
+  judul: string;
+  ringkasan: string;
+  /** Jatuh tempo pada tahun kalender ini (bersama `month`). */
+  year?: number;
+  /** Jatuh tempo pada bulan kalender ini (bersama `year`). */
+  month?: number;
+  /** Pemicu alternatif: peristiwa jatuh tempo begitu flag dunia ini aktif. */
+  pemicuFlag?: string;
+  /** Syarat utama; bila tidak terpenuhi saat jatuh tempo, `fallback` yang berjalan. */
+  syarat?: WorldBranchEventCondition;
+  pilihan: WorldBranchChoice[];
+  /** Hasil berbeda per pilihan; indeks mengikuti `pilihan`. */
+  hasilPerPilihan?: Array<{ judul: string; teks: string }>;
+  /** Hasil bila syarat utama tidak terpenuhi saat jatuh tempo (tanpa pilihan pemain). */
+  fallback: { judul: string; teks: string };
+  sumber: WorldEventSource;
+  provisional?: true;
 }
 
 // ---------------------------------------------------------------------------

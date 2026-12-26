@@ -85,7 +85,7 @@ export function retireLife(state: GameState, reason: 'pensiun' | 'usia tua' = 'p
     ...state,
     phase: 'epilogue',
     legacy,
-    actions: { ...state.actions, pendingEventId: null },
+    actions: { ...state.actions, pendingEventId: null, pendingWorldEventId: null },
   };
   const teks =
     reason === 'usia tua'

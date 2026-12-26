@@ -29,6 +29,7 @@ import { normalizeTimingMultiplier } from './timing';
 import { locationBonus } from './travel';
 import { drainVitality, monthlyRecovery } from './vitality';
 import { advanceWorld, contentRequirementMet, locationAllowed } from './world';
+import { advanceWorldBranches } from './worldEvents';
 
 export const AP_MAX = 3;
 export const MONTHS_PER_YEAR = 12;
@@ -70,6 +71,7 @@ export function createActionState(): ActionState {
     recent: [],
     happiness: HAPPINESS_START,
     pendingEventId: null,
+    pendingWorldEventId: null,
     clovers: 0,
     spins: 0,
     blessedSpins: 0,
@@ -257,6 +259,8 @@ export function endMonth(state: GameState): GameState {
   }
   // Timeline paralel: peristiwa dunia yang bertanggal bulan baru ini tercatat di Kronik Kerajaan.
   next = advanceWorld(next);
+  // Tahap 7: peristiwa dunia bercabang (atau fallback-nya) yang jatuh tempo bulan ini.
+  next = advanceWorldBranches(next);
   if (next.character.age >= OLD_AGE_LIMIT) {
     // Usia tua: kehidupan ditutup dan warisannya diteruskan.
     return retireLife(next, 'usia tua');

@@ -14,6 +14,7 @@ import { RarityChip } from '../components/RarityChip';
 import { SkillList } from '../components/SkillList';
 import { StatsPanel } from '../components/StatsPanel';
 import { MonthlyEventCard } from '../components/MonthlyEventCard';
+import { WorldEventCard } from '../components/WorldEventCard';
 import { LegacyCard } from '../components/LegacyCard';
 import { VitalityPanel } from '../components/VitalityPanel';
 import { raceName } from '../game/race';
@@ -110,6 +111,9 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
 
       {/* Peristiwa bulanan (Fase 2): pilihan yang mengubah cerita hidup */}
       <MonthlyEventCard />
+
+      {/* Peristiwa dunia bercabang (Tahap 7): pilihan mengubah dunia & Kronik alternatif */}
+      <WorldEventCard />
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start">
         <div className="min-w-0 space-y-4">

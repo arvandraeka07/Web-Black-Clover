@@ -15,6 +15,7 @@ import { useGame } from '../state/GameContext';
 import type { ActivityCategory, ActivityDef, EffectMap, MissionDef } from '../types/game';
 import { Icon, type IconName } from './Icon';
 import { MonthlyEventCard } from './MonthlyEventCard';
+import { WorldEventCard } from './WorldEventCard';
 import { TimingModal } from './TimingModal';
 import { VitalityPanel } from './VitalityPanel';
 
@@ -247,6 +248,7 @@ export function ActionsPanel() {
     <div className="space-y-4">
       <VitalityPanel compact />
       <MonthlyEventCard />
+      <WorldEventCard />
       {/* Kalender & AP */}
       <section className="flex flex-wrap items-center justify-between gap-3 rounded-[4px] border-2 border-magenta/60 bg-abyss/90 px-4 py-3">
         <div>

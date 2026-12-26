@@ -37,6 +37,7 @@ import { drainVitality, healAtClinic } from './vitality';
 import { emptyWorldState } from './world';
 import { emptyCanonRelations, resolveCanonChoice } from './canon';
 import { travel } from './travel';
+import { resolveWorldBranchEvent } from './worldEvents';
 import {
   applyStatEffects,
   allocateAttrPoint,
@@ -67,6 +68,7 @@ export type GameAction =
   | { type: 'DO_ACTIVITY'; activityId: string; multiplier?: number }
   | { type: 'END_MONTH' }
   | { type: 'RESOLVE_EVENT'; choiceIndex: number }
+  | { type: 'RESOLVE_WORLD_EVENT'; choiceIndex: number }
   | { type: 'DO_MISSION'; missionId: string }
   | { type: 'REDEEM_CODE'; code: string }
   | { type: 'FATE_SPIN' }
@@ -620,6 +622,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return endMonth(state);
     case 'RESOLVE_EVENT':
       return resolveMonthlyEvent(state, action.choiceIndex);
+    case 'RESOLVE_WORLD_EVENT':
+      return resolveWorldBranchEvent(state, action.choiceIndex);
     case 'DO_MISSION':
       return doMission(state, action.missionId);
     case 'REDEEM_CODE':

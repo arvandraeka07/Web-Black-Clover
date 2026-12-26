@@ -9,7 +9,12 @@ Jurnal Takdir, dan simpanan otomatis.
 **Tahap 6–6.5:** peta dunia 4 kerajaan (14 lokasi, panel **Kingdom** + **Local**), perjalanan antar-lokasi
 (biaya AP/Yul, gerbang syarat), serta syarat konten berbasis keluarga, lokasi, dan pangkat untuk event bulanan
 (29/40), seluruh misi pasukan (9/9), dan aktivitas (6/8) — kartu terkunci selalu menampilkan alasannya.
-Save tetap v11.
+
+**Tahap 7:** alternate timeline lewat peristiwa dunia bercabang (`src/data/worldEvents.json`,
+`src/game/worldEvents.ts`, kartu **Peristiwa Dunia**): pilihan pemain mengubah flag dunia, pengaruh faksi,
+relasi karakter kanon, akses lokasi (`akses_latihan-asta` → Hutan Penyihir), dan harga Toko Clover;
+semuanya tercatat di Kronik `Alternatif` dengan sebab yang terlacak, plus `fallback` bila syarat tak terpenuhi.
+Save naik ke **v12** (save v1–v11 dimigrasi otomatis).
 
 Konten pilihan karakter: **95 atribut grimoire** (35 dari daftar referensi + 60 atribut kanon anime/manga), **27 sifat
 (Nature)**, dan **34 garis keturunan** (29 keluarga + 5 garis generik). Semua bisa dilihat di **Ensiklopedia Takdir**
@@ -40,7 +45,7 @@ Perintah lain:
 | `npm run dev` | Server pengembangan dengan hot reload. |
 | `npm run build` | Cek tipe TypeScript (`tsc -b`) lalu build produksi ke `dist/`. |
 | `npm run preview` | Menyajikan hasil build `dist/` secara lokal. |
-| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (320 tes, 23 berkas). |
+| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (328 tes, 24 berkas). |
 | `npm run test:watch` | Tes Vitest mode watch. |
 | `node scripts/generate-content.mjs` | Membangkitkan ulang `src/data/attributes.json`, `elements.json`, `natures.json`, `lineages.json` dari tabel konten di skrip. |
 
@@ -72,9 +77,9 @@ Petunjuk kontekstual tersedia lewat tombol **“Langkah Berikutnya”** (ikon �
 ## Penyimpanan
 
 - LocalStorage key: `bcktk:autosave` (otomatis), `bcktk:slot:1`…`bcktk:slot:3` (manual), `bcktk:settings` (pengaturan), `bcktk:legacy` (warisan).
-- Format simpan ber-versi. Versi saat ini **v10** (`src/game/save.ts`): simpanan **v1–v9 tetap bisa diimpor** dan otomatis dimigrasi
-  ke v10; v8 mendapat `world` default (lokasi `hage`, kronik kosong, flags, pengaruh faksi, peristiwa dunia terpicu kosong),
-  v9 mendapat `canonRelations` kosong.
+- Format simpan ber-versi. Versi saat ini **v12** (`src/game/save.ts`): simpanan **v1–v11 tetap bisa diimpor** dan otomatis dimigrasi
+  ke v12; v8 mendapat `world` default (lokasi `hage`, kronik kosong, flags, pengaruh faksi, peristiwa dunia terpicu kosong),
+  v9 mendapat `canonRelations` kosong, v10 mendapat `world.visitedLocations`, v11 mendapat `actions.pendingWorldEventId: null`.
   Data rusak/versi tak dikenal ditolak dengan pesan, bukan crash (`src/game/save.ts`, diuji di `save.test.ts` dan `world.test.ts`).
 - Ekspor/impor JSON tersedia di dialog **Simpan & Muat Game**.
 - Pengaturan: efek suara Web Audio (mute), kurangi animasi (`data-reduce` di `<html>`), tampilkan tombol petunjuk.

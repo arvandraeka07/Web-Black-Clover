@@ -6,17 +6,26 @@ import type { ActionState, Character, EffectMap, GameState, JournalEntry, ShopIt
 import { applyEffects } from './events';
 import { applyStatEffects, formatEffectSummary } from './progression';
 import { WOUND_CAP_RATIOS, vitalityCap, woundCount } from './vitality';
+import { HARGA_TOKO_FLAG } from './world';
 
 export { SHOP_ITEMS };
 
 /** Harga AP Ekstra naik bertingkat per pembelian dalam satu bulan. */
 const AP_COST_STEPS = [5, 10, 20, 40];
 
-/** Harga barang saat ini (AP Ekstra memakai harga bertingkat per bulan). */
+/** Harga barang saat ini (AP Ekstra memakai harga bertingkat per bulan; diskon peristiwa dunia v12). */
 export function shopItemCost(state: GameState, item: ShopItemDef): number {
-  if (item.effect !== 'ap') return item.cost;
-  const step = Math.min(state.actions.apPurchases ?? 0, AP_COST_STEPS.length - 1);
-  return AP_COST_STEPS[step]!;
+  let base = item.cost;
+  if (item.effect === 'ap') {
+    const step = Math.min(state.actions.apPurchases ?? 0, AP_COST_STEPS.length - 1);
+    base = AP_COST_STEPS[step]!;
+  }
+  // Peristiwa dunia bercabang bisa mengubah harga toko (persen; negatif = diskon).
+  const pct = state.world?.flags?.[HARGA_TOKO_FLAG];
+  if (typeof pct === 'number' && Number.isFinite(pct) && pct !== 0) {
+    return Math.max(1, Math.round(base * (1 + pct / 100)));
+  }
+  return base;
 }
 
 /** Alasan barang belum bisa dibeli, atau null bila boleh. */
