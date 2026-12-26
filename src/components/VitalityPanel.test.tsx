@@ -63,6 +63,7 @@ describe('VitalityPanel', () => {
 
     fireEvent.click(screen.getByRole('button', { name: new RegExp(`Berobat \\(${CLINIC_COST} Yul\\)`) }));
     expect(dispatch).toHaveBeenCalledWith({ type: 'HEAL_CLINIC' });
+    expect(document.querySelector('.pixel-sprite')).toBeTruthy();
   });
 
   it('menampilkan peringatan pingsan saat HP 0', () => {

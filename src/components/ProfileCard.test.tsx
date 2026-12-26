@@ -40,6 +40,16 @@ function renderCard(state: GameState) {
   );
 }
 
+describe('ProfileCard — potret pixel-art', () => {
+  it('menampilkan potret karakter pixel-art sesuai sprite pemain dengan alt nama', () => {
+    cleanup();
+    renderCard(withLineage('silva'));
+    const img = screen.getByAltText('Potret Aria') as HTMLImageElement;
+    expect(img.getAttribute('src')).toBe('/pixel-assets/characters/ratih/portrait.png');
+    cleanup();
+  });
+});
+
 describe('ProfileCard — garis keturunan', () => {
   it('menampilkan nama dan lencana kelangkaan garis keturunan', () => {
     const def = getLineage('silva')!;

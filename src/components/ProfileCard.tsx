@@ -1,11 +1,12 @@
 import { getAttribute, getLineage, getNature, getOrigin, getSquad } from '../data';
+import { characterPortrait, playerSpriteKey } from '../art/assets';
 import { expToNext } from '../game/progression';
 import { raceName } from '../game/race';
 import { MAX_WOUNDS, isFainted, vitalityCap, woundCount } from '../game/vitality';
 import type { GameState } from '../types/game';
 import { StatBar } from './Bars';
 import { Icon, attributeGradientStyle } from './Icon';
-import { AttributeIcon } from './PixelIcon';
+import { AttributeIcon, PixelImage } from './PixelIcon';
 import { PixelAvatar } from './PixelAvatar';
 import { RarityChip } from './RarityChip';
 
@@ -35,7 +36,15 @@ export function ProfileCard({ state, onOpenSave, onOpenJournal, onOpenSettings, 
       <div className="relative overflow-hidden rounded-xl border border-amethyst/50 bg-night/70">
         <div className="absolute inset-0 opacity-20" style={attributeGradientStyle(attr.color)} />
         <div className="relative flex items-center gap-3 p-3">
-          <PixelAvatar appearance={c.appearance} gender={c.gender} size={78} accent={attr.color} attribute={c.attribute} className="shrink-0" />
+          <span className="grid h-[78px] w-[78px] shrink-0 place-items-center overflow-hidden rounded-lg border border-amethyst/50 bg-night/60">
+            <PixelImage
+              assetKey={characterPortrait(playerSpriteKey({ gender: c.gender, appearance: c.appearance }))}
+              size={78}
+              alt={`Potret ${c.name || 'karakter'}`}
+              style={{ objectFit: 'contain' }}
+              fallback={<PixelAvatar appearance={c.appearance} gender={c.gender} size={78} accent={attr.color} attribute={c.attribute} />}
+            />
+          </span>
           <div className="min-w-0">
             <h2 className="truncate font-display text-2xl leading-none text-gold">{c.name || 'Tanpa Nama'}</h2>
             <p className="mt-1 flex items-center gap-1 text-[11px] text-steel">

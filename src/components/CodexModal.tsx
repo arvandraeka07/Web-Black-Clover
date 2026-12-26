@@ -15,21 +15,23 @@ import { formatEffectSummary } from '../game/progression';
 import type { Rarity } from '../types/game';
 import { Icon, attributeGradientStyle } from './Icon';
 import { AttributeIcon } from './PixelIcon';
+import { GrimoireShowcase, MonsterBestiary } from './EnsiklopediaVisual';
 const GaleriAset = lazy(() => import('./GaleriAset').then((m) => ({ default: m.GaleriAset })));
 import { Modal } from './Modal';
 import { RarityChip } from './RarityChip';
 
-export type CodexTab = 'grimoire' | 'nature' | 'lineage' | 'aset';
+export type CodexTab = 'grimoire' | 'nature' | 'lineage' | 'monster' | 'aset';
 
 export interface CodexModalProps {
   initialTab?: CodexTab;
   onClose: () => void;
 }
 
-const TABS: { id: CodexTab; label: string; icon: 'bookOpen' | 'sparkles' | 'clover' | 'palette' }[] = [
+const TABS: { id: CodexTab; label: string; icon: 'bookOpen' | 'sparkles' | 'clover' | 'palette' | 'swords' }[] = [
   { id: 'grimoire', label: 'Atribut Grimoire', icon: 'bookOpen' },
   { id: 'nature', label: 'Sifat', icon: 'sparkles' },
   { id: 'lineage', label: 'Garis Keturunan', icon: 'clover' },
+  { id: 'monster', label: 'Monster Liar', icon: 'swords' },
   { id: 'aset', label: 'Galeri Aset', icon: 'palette' },
 ];
 
@@ -237,8 +239,13 @@ export function CodexModal({ initialTab = 'grimoire', onClose }: CodexModalProps
                 </ul>
               </>
             )}
+
+            <GrimoireShowcase />
           </>
         )}
+
+        {/* ---------------- MONSTER LIAR ---------------- */}
+        {tab === 'monster' && <MonsterBestiary />}
 
         {/* ---------------- SIFAT ---------------- */}
         {tab === 'nature' && (

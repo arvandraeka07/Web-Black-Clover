@@ -124,7 +124,16 @@
     "id": "iblis-reruntuhan",
     "name": "Iblis Reruntuhan",
     "title": "Penjaga Dungeon",
-    "attributes": ["dark", "shadow", "curse", "poison", "fire", "blood", "bone", "beast"],
+    "attributes": [
+      "dark",
+      "shadow",
+      "curse",
+      "poison",
+      "fire",
+      "blood",
+      "bone",
+      "beast"
+    ],
     "base": {
       "hp": 150,
       "mana": 60,
@@ -149,7 +158,14 @@
     "id": "golem-lumut",
     "name": "Golem Lumut",
     "title": "Penjaga Reruntuhan",
-    "attributes": ["earth", "plant", "rock", "mud", "sandstone", "steel"],
+    "attributes": [
+      "earth",
+      "plant",
+      "rock",
+      "mud",
+      "sandstone",
+      "steel"
+    ],
     "base": {
       "hp": 180,
       "mana": 46,
@@ -174,7 +190,14 @@
     "id": "raja-lendir",
     "name": "Raja Lendir",
     "title": "Penguasa Kolam Pelabuhan",
-    "attributes": ["water", "mucus", "gel", "bubble", "poison", "ice"],
+    "attributes": [
+      "water",
+      "mucus",
+      "gel",
+      "bubble",
+      "poison",
+      "ice"
+    ],
     "base": {
       "hp": 155,
       "mana": 72,
@@ -199,7 +222,14 @@
     "id": "serigala-bara",
     "name": "Serigala Bara",
     "title": "Predator Perbatasan",
-    "attributes": ["fire", "ash", "wind", "dark", "blood", "smoke"],
+    "attributes": [
+      "fire",
+      "ash",
+      "wind",
+      "dark",
+      "blood",
+      "smoke"
+    ],
     "base": {
       "hp": 145,
       "mana": 50,
@@ -219,5 +249,159 @@
       "luck": 1
     },
     "hint": "Serigala berbulu bara yang cepat dan garang. Kalah dalam misi mematikan ini bisa menamatkan kehidupanmu (kecuali Mode Aman)."
+  },
+  {
+    "id": "lendir-rawa",
+    "name": "Lendir Rawa",
+    "title": "Penghuni Jalur Basah",
+    "attributes": [
+      "water",
+      "mucus",
+      "gel",
+      "bubble",
+      "plant"
+    ],
+    "base": {
+      "hp": 72,
+      "mana": 24,
+      "magicPower": 10,
+      "strength": 8,
+      "defense": 4,
+      "speed": 7,
+      "luck": 5
+    },
+    "perLevel": {
+      "hp": 8,
+      "mana": 3,
+      "magicPower": 2,
+      "strength": 1,
+      "defense": 1,
+      "speed": 1,
+      "luck": 1
+    },
+    "hint": "Lendir lengket penyerap sisa mana. Lambat dan rapuh terhadap api; kalah dalam misi mematikan bisa menamatkan kehidupanmu (kecuali Mode Aman)."
+  },
+  {
+    "id": "serigala-abu",
+    "name": "Serigala Abu",
+    "title": "Pemburu Berkawanan",
+    "attributes": [
+      "wind",
+      "beast",
+      "blood",
+      "smoke",
+      "dark"
+    ],
+    "base": {
+      "hp": 80,
+      "mana": 20,
+      "magicPower": 9,
+      "strength": 12,
+      "defense": 4,
+      "speed": 13,
+      "luck": 6
+    },
+    "perLevel": {
+      "hp": 8,
+      "mana": 2,
+      "magicPower": 2,
+      "strength": 2,
+      "defense": 1,
+      "speed": 1,
+      "luck": 1
+    },
+    "hint": "Pemburu cepat yang menyerang lebih dulu. Kalah dalam misi mematikan bisa menamatkan kehidupanmu (kecuali Mode Aman)."
+  },
+  {
+    "id": "golem-batu",
+    "name": "Golem Batu",
+    "title": "Penjaga Reruntuhan",
+    "attributes": [
+      "earth",
+      "rock",
+      "stone",
+      "mud"
+    ],
+    "base": {
+      "hp": 105,
+      "mana": 16,
+      "magicPower": 8,
+      "strength": 13,
+      "defense": 12,
+      "speed": 4,
+      "luck": 3
+    },
+    "perLevel": {
+      "hp": 11,
+      "mana": 2,
+      "magicPower": 1,
+      "strength": 1,
+      "defense": 2,
+      "speed": 1,
+      "luck": 0
+    },
+    "hint": "Bongkahan batu hidup yang lambat tetapi tebal pertahanannya. Kalah dalam misi mematikan bisa menamatkan kehidupanmu (kecuali Mode Aman)."
+  },
+  {
+    "id": "arwah-kabut",
+    "name": "Arwah Kabut",
+    "title": "Sisa Roh Reruntuhan",
+    "attributes": [
+      "dark",
+      "shadow",
+      "mist",
+      "soul",
+      "curse"
+    ],
+    "base": {
+      "hp": 76,
+      "mana": 44,
+      "magicPower": 15,
+      "strength": 7,
+      "defense": 5,
+      "speed": 10,
+      "luck": 5
+    },
+    "perLevel": {
+      "hp": 8,
+      "mana": 4,
+      "magicPower": 2,
+      "strength": 1,
+      "defense": 1,
+      "speed": 1,
+      "luck": 1
+    },
+    "hint": "Sisa roh penjaga yang menyerang lewat kabut tipis dan sihir kegelapan. Kalah dalam misi mematikan bisa menamatkan kehidupanmu (kecuali Mode Aman)."
+  },
+  {
+    "id": "bandit-jalanan",
+    "name": "Bandit Jalanan",
+    "title": "Penyamun Perbatasan",
+    "attributes": [
+      "steel",
+      "sword",
+      "slash",
+      "smoke",
+      "iron"
+    ],
+    "base": {
+      "hp": 88,
+      "mana": 22,
+      "magicPower": 10,
+      "strength": 14,
+      "defense": 7,
+      "speed": 11,
+      "luck": 6
+    },
+    "perLevel": {
+      "hp": 9,
+      "mana": 2,
+      "magicPower": 2,
+      "strength": 2,
+      "defense": 1,
+      "speed": 1,
+      "luck": 1
+    },
+    "hint": "Penyamun manusia yang menghadang kafilah dengan senjata baja. Kalah dalam misi mematikan bisa menamatkan kehidupanmu (kecuali Mode Aman)."
   }
 ]

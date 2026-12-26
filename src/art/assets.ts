@@ -149,6 +149,8 @@ export function enemySpriteKey(
   if (id.includes('raja-lendir') || name.includes('raja lendir')) return { kind: 'boss', key: 'raja-lendir' };
   if (id.includes('golem-lumut') || name.includes('golem lumut')) return { kind: 'boss', key: 'golem-lumut' };
   if (id.includes('serigala-bara') || name.includes('serigala bara')) return { kind: 'boss', key: 'serigala-bara' };
+  if (id.includes('lendir') || id.includes('slime') || name.includes('lendir') || name.includes('slime')) return { kind: 'monster', key: 'slime' };
+  if (id.includes('arwah') || id.includes('wraith') || id.includes('kabut') || name.includes('arwah') || name.includes('wraith')) return { kind: 'monster', key: 'wraith' };
   if (id.includes('golem') || name.includes('golem') || name.includes('batu')) return { kind: 'monster', key: 'golem' };
   if (id.includes('serigala') || name.includes('serigala') || name.includes('wolf')) return { kind: 'monster', key: 'wolf' };
   if (id.includes('bandit') || name.includes('bandit') || name.includes('penyamun')) return { kind: 'monster', key: 'bandit' };
@@ -394,6 +396,11 @@ export function backgroundAssetKey(name: BattleBackgroundKey): string | null {
   return hasPixelAsset(key) ? key : null;
 }
 
+/** Latar kerajaan (backgrounds/{clover|diamond|heart|spade}.png) untuk banner wilayah & ensiklopedia. */
+export function kingdomBannerKey(kingdom: GrimoireKingdom): string | null {
+  return backgroundAssetKey(kingdom);
+}
+
 /** Latar khusus tiap lokasi (backgrounds/lokasi/{id}.png, 320×180) — id sama dengan worldLocations.json. */
 export function locationBackgroundKey(locationId: string): string | null {
   const key = `backgrounds/lokasi/${locationId}.png`;
@@ -401,11 +408,12 @@ export function locationBackgroundKey(locationId: string): string | null {
 }
 
 /**
- * Latar pertarungan: duel ujian → arena-ujian; encounter di lokasi → latar lokasi itu
- * (backgrounds/lokasi/{id}.png); fallback latar kerajaan.
+ * Latar pertarungan: duel ujian → arena-ujian; misi mematikan di hutan penyihir → suasana
+ * malam (`hutan-malam`); encounter lain di lokasi → latar lokasi itu; fallback latar kerajaan.
  */
 export function battleBackgroundAsset(context: string, kingdom?: string, locationId?: string): string | null {
   if (context === 'exam-duel') return backgroundAssetKey('arena-ujian');
+  if (context === 'lethal-encounter' && locationId === 'hutan-penyihir') return backgroundAssetKey('hutan-malam');
   if (locationId) {
     const loc = locationBackgroundKey(locationId);
     if (loc) return loc;
@@ -413,11 +421,20 @@ export function battleBackgroundAsset(context: string, kingdom?: string, locatio
   return backgroundAssetKey(battleBackgroundKey(context, kingdom, locationId));
 }
 
-/** Jenis grimoire khusus (grimoires/lainnya/{kegelapan|kosong|kuno|roh|suci}.png); null untuk grimoire biasa. */
-export function grimoireJenisKey(jenis: string): string | null {
+/**
+ * Grimoire jenis khusus: `base` = sampul, `terbuka` = halaman terbuka; null untuk grimoire biasa.
+ * Jenis yang dikenal: kegelapan, kosong, kuno, roh, suci, terkutuk, tersegel, usang, tanpa_kerajaan.
+ */
+export function grimoireJenisKey(jenis: string, variant: 'base' | 'terbuka' = 'base'): string | null {
   if (!jenis || jenis === 'biasa') return null;
-  const key = `grimoires/lainnya/${jenis}.png`;
+  const key = `grimoires/lainnya/${jenis}${variant === 'terbuka' ? '-terbuka' : ''}.png`;
   return hasPixelAsset(key) ? key : null;
+}
+
+/** Sprite animasi grimoire jenis khusus: `buka` (4 frame, sekali) atau `melayang` (4 frame, berulang). */
+export function grimoireJenisSprite(jenis: string, variant: 'buka' | 'melayang'): SpriteAsset | null {
+  if (!jenis || jenis === 'biasa') return null;
+  return resolveSprite([`grimoires/lainnya/${jenis}-${variant}.png`]);
 }
 
 /** Ikon perlengkapan 48×48: senjata → senjata/{kind}/{rarity}; zirah/sepatu/jimat → perlengkapan/{kind}/{rarity}. */

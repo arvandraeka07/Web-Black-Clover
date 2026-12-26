@@ -11,6 +11,7 @@ import {
   battleBackgroundAsset,
   battleBackgroundKey,
   bossSpriteSprite,
+  characterPortrait,
   characterSpriteSprite,
   effectElementFor,
   effectSprite,
@@ -380,11 +381,22 @@ export function BattleScreen() {
           <div className="absolute inset-x-0 top-[46px] flex items-start justify-between gap-2 px-3 sm:px-5">
             <div className="w-[188px] rounded-[4px] border-2 border-gold/70 bg-night/95 px-2.5 py-2 shadow-[0_3px_0_0_rgba(0,0,0,0.55)] sm:w-[248px]">
               <div className="flex items-baseline justify-between gap-2">
-                <span className="truncate font-display text-[15px] font-bold text-silver">{enemy.name}</span>
+                {enemyIsCharacter && (
+                  <PixelImage
+                    assetKey={characterPortrait(enemySpriteRef.key)}
+                    size={30}
+                    alt=""
+                    className="shrink-0 rounded-[3px] border border-amethyst/50"
+                    style={{ objectFit: 'contain' }}
+                  />
+                )}
+                <span className="min-w-0 flex-1 truncate font-display text-[15px] font-bold text-silver">{enemy.name}</span>
                 <span className="shrink-0 text-[10px] font-bold text-gold">Lv {enemy.level}</span>
               </div>
               <div className="mt-1.5 flex items-center gap-1.5">
-                <span className="text-[9px] font-bold text-steel">HP</span>
+                <span title="HP" className="inline-flex shrink-0 items-center">
+                  <UiIcon name="hp" size={12} fallbackIcon="heart" />
+                </span>
                 <HpBar value={Math.max(0, enemy.hp)} max={enemy.maxHp} />
                 <span className="w-[46px] text-right text-[10px] font-semibold tabular-nums text-steel sm:w-[58px]">
                   {Math.max(0, Math.ceil(enemy.hp))}/{enemy.maxHp}
@@ -455,14 +467,18 @@ export function BattleScreen() {
                 <span className="shrink-0 text-[10px] font-bold text-gold">Lv {player.level}</span>
               </div>
               <div className="mt-1.5 flex items-center gap-1.5">
-                <span className="text-[9px] font-bold text-steel">HP</span>
+                <span title="HP" className="inline-flex shrink-0 items-center">
+                  <UiIcon name="hp" size={12} fallbackIcon="heart" />
+                </span>
                 <HpBar value={Math.max(0, player.hp)} max={player.maxHp} />
                 <span className="w-[52px] text-right text-[10px] font-semibold tabular-nums text-steel sm:w-[64px]">
                   {Math.max(0, Math.ceil(player.hp))}/{player.maxHp}
                 </span>
               </div>
               <div className="mt-1 flex items-center gap-1.5">
-                <Icon name="sparkles" size={10} className="shrink-0 text-sky" />
+                <span title="Mana" className="inline-flex shrink-0 items-center">
+                  <UiIcon name="mana" size={12} fallbackIcon="sparkles" />
+                </span>
                 <ThinBar value={player.mana} max={Math.max(1, player.maxMana)} color="#38c6e8" />
                 <span className="w-[52px] text-right text-[10px] font-semibold tabular-nums text-sky sm:w-[64px]">
                   {player.mana}/{player.maxMana}
@@ -532,7 +548,7 @@ export function BattleScreen() {
                   />
                 </div>
                 <button type="button" className="btn-danger mt-1.5 w-full !py-1.5 !text-[11px]" onClick={() => act({ type: 'flee' })}>
-                  <Icon name="flag" size={12} /> {lethal ? 'Kabur dari pertarungan' : 'Kabur dari duel'}
+                  <UiIcon name="flee" size={13} fallbackIcon="flag" /> {lethal ? 'Kabur dari pertarungan' : 'Kabur dari duel'}
                 </button>
               </div>
             ) : (

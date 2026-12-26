@@ -15,6 +15,7 @@ import type { TimingMultiplier } from '../game/timing';
 import { useGame } from '../state/GameContext';
 import type { ActivityCategory, ActivityDef, EffectMap, MissionDef } from '../types/game';
 import { Icon, type IconName } from './Icon';
+import { UiIcon } from './PixelIcon';
 import { MonthlyEventCard } from './MonthlyEventCard';
 import { WorldEventCard } from './WorldEventCard';
 import { TimingModal } from './TimingModal';
@@ -325,6 +326,11 @@ export function ActionsPanel() {
               play('click');
             }}
           >
+            {f.key === 'misi' && (
+              <span className="me-1 inline-flex align-[-2px]">
+                <UiIcon name="quest" size={13} fallbackIcon="flag" />
+              </span>
+            )}
             {f.label}
             <span className="ms-1.5 text-[10px] tabular-nums opacity-70">
               {f.key === 'semua'

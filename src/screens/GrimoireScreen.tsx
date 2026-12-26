@@ -5,7 +5,7 @@ import { CodexModal } from '../components/CodexModal';
 import { Icon, attributeGradientStyle } from '../components/Icon';
 import { GrimoireArt, GrimoireKingdomArt } from '../components/PixelIcon';
 import { PixelSprite } from '../art/PixelSprite';
-import { grimoireJenisKey, grimoireKingdomSprite } from '../art/assets';
+import { grimoireJenisKey, grimoireJenisSprite, grimoireKingdomSprite } from '../art/assets';
 import { grimoireJenisInfo } from '../game/grimoire';
 import { PixelImage } from '../components/PixelIcon';
 import { Logo } from '../components/Logo';
@@ -31,6 +31,9 @@ export function GrimoireScreen() {
   const jenisInfo = grimoireJenisInfo(g.jenis);
   const jenisKey = g.jenis ? grimoireJenisKey(g.jenis) : null;
   const specialJenis = Boolean(g.jenis && g.jenis !== 'biasa');
+  const jenisTerbukaKey = specialJenis ? grimoireJenisKey(g.jenis ?? '', 'terbuka') : null;
+  const openAnimSprite = (specialJenis ? grimoireJenisSprite(g.jenis ?? '', 'buka') : null) ?? bukaSprite;
+  const jenisMelayangSprite = specialJenis ? grimoireJenisSprite(g.jenis ?? '', 'melayang') : null;
 
   return (
     <div className="relative overflow-hidden rounded-2xl">
@@ -102,17 +105,27 @@ export function GrimoireScreen() {
                     className="relative grid h-64 w-52 place-items-center overflow-hidden rounded-xl border-2 border-gold/70 p-4 shadow-goldglow"
                     style={attributeGradientStyle(attr.color)}
                   >
-                    <GrimoireKingdomArt
-                      kingdom="clover"
-                      rarity={raritySlug}
-                      variant="open"
-                      size={170}
-                      className="pointer-events-none absolute inset-0 m-auto opacity-80"
-                    />
+                    {jenisTerbukaKey ? (
+                      <PixelImage
+                        assetKey={jenisTerbukaKey}
+                        size={170}
+                        alt=""
+                        className="pointer-events-none absolute inset-0 m-auto opacity-80"
+                        style={{ objectFit: 'contain' }}
+                      />
+                    ) : (
+                      <GrimoireKingdomArt
+                        kingdom="clover"
+                        rarity={raritySlug}
+                        variant="open"
+                        size={170}
+                        className="pointer-events-none absolute inset-0 m-auto opacity-80"
+                      />
+                    )}
                     <div className="absolute inset-2 rounded-lg border border-white/25" />
                     <div className="relative flex flex-col items-center gap-2 text-white">
-                      {bukaSprite && (
-                        <PixelSprite sprite={bukaSprite} scale={1} loop={false} playKey="buka" label="Grimoire terbuka" />
+                      {openAnimSprite && (
+                        <PixelSprite sprite={openAnimSprite} scale={1} loop={false} playKey={`buka-${g.jenis ?? 'clover'}`} label="Grimoire terbuka" />
                       )}
                       <GrimoireArt attribute={state.character.attribute} size={80} className="drop-shadow-[0_6px_10px_rgba(0,0,0,0.45)]" />
                       <span className="font-display text-2xl leading-none text-shadow-gold">{g.name}</span>
@@ -178,6 +191,11 @@ export function GrimoireScreen() {
                   )}
                   {specialJenis && (
                     <p className="mt-2 rounded-xl border border-magenta/40 bg-night/50 px-3 py-2 text-xs leading-relaxed text-silver/90">
+                      {jenisMelayangSprite && (
+                        <span className="float-right ms-2 inline-block">
+                          <PixelSprite sprite={jenisMelayangSprite} scale={1} loop playKey={`jenis-${g.jenis}`} label={`${jenisInfo.label} melayang`} />
+                        </span>
+                      )}
                       <strong className="text-gold">{jenisInfo.label}:</strong> {jenisInfo.deskripsi}{' '}
                       <span className="font-semibold text-rose">{jenisInfo.efek}</span>
                     </p>

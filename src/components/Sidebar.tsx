@@ -1,4 +1,5 @@
 import { Icon, type IconName } from './Icon';
+import { UiIcon } from './PixelIcon';
 import { Logo } from './Logo';
 
 export type PanelKey =
@@ -135,7 +136,7 @@ export function Sidebar({ active, onSelect, className, onNavigate, brand = true 
                         className={locked ? 'opacity-50' : active === item.key ? 'text-magenta' : 'text-steel'}
                       />
                       <span className="flex-1 truncate">{item.label}</span>
-                      {locked && <Icon name="lock" size={11} className="opacity-50" />}
+                      {locked && <UiIcon name="lock" size={12} fallbackIcon="lock" className="opacity-50" />}
                     </button>
                   </li>
                 );

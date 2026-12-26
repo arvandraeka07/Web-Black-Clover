@@ -13,8 +13,8 @@ import {
 } from '../game/travel';
 import { useGame } from '../state/GameContext';
 import type { WorldKingdomDef, WorldLocationDef } from '../types/game';
-import { pixelAssetUrl, worldMapKey } from '../art/assets';
-import { GrimoireKingdomArt } from './PixelIcon';
+import { backgroundAssetKey, pixelAssetUrl, worldMapKey } from '../art/assets';
+import { GrimoireKingdomArt, PixelImage } from './PixelIcon';
 import { Icon, type IconName } from './Icon';
 import { Modal } from './Modal';
 
@@ -406,6 +406,17 @@ export function KingdomPanel({ onClose, inline = false }: KingdomPanelProps) {
                 </span>
               </div>
               <p className="mb-1.5 text-[11px] leading-relaxed text-steel">{kingdom.ringkasan}</p>
+              {backgroundAssetKey(kingdom.id) && (
+                <div className="mb-2 h-20 overflow-hidden rounded-lg border border-amethyst/50 bg-night/70 sm:h-24">
+                  <PixelImage
+                    assetKey={backgroundAssetKey(kingdom.id)}
+                    size={96}
+                    alt=""
+                    className="pointer-events-none"
+                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
+                </div>
+              )}
               <div className="grid gap-2 sm:grid-cols-2">
                 {list.map((def) => (
                   <PlaceCard key={def.id} def={def} onTravel={onTravel} />

@@ -216,3 +216,33 @@
 
 - Career & Market tetap terkunci (perlengkapan sudah aktif; ekonomi lain belum).
 - Status `pendarahan` belum diberikan jurus mana pun (mekanik DoT-nya siap; ikon `pendarahan/pulih/tidur` masih tampil di Galeri).
+
+## Tahap 14 - Aset cadangan dipakai di mekanik & UI (save tetap v15)
+
+- **Potret karakter**: 7 `characters/{raka,sekar,bima,ratih,jati,lintang,kael}/portrait.png` dipakai `ProfileCard`
+  lewat `characterPortrait(playerSpriteKey(...))` + `PixelImage`; gagal muat jatuh ke `PixelAvatar`.
+- **Ikon UI**: `icons/ui/{hp,mana,flee,quest,time,lock}.png` via `UiIcon` di HUD duel (HP/Mana), tombol kabur,
+  filter Misi, bilah tahun TopBar, dan menu Sidebar terkunci (fallback ikon lama).
+- **Efek heal**: `effects/*/heal.png` via `effectSprite(effectElementFor(attribute), 'heal')` tampil di
+  `VitalityPanel` setiap tombol Berobat ditekan.
+- **5 monster liar jadi musuh nyata**: 5 musuh baru (`lendir-rawa`, `serigala-abu`, `golem-batu`, `arwah-kabut`,
+  `bandit-jalanan`) di `enemies.json` + 5 misi mematikan (`lendir-rawa-hutan`, `serigala-abu-hutan`,
+  `golem-batu-reruntuhan`, `arwah-kabut-reruntuhan`, `bandit-jalanan-pelabuhan`) di `missions.json`; total 10 musuh
+  dan 17 misi. `enemySpriteKey` memetakan id baru ke `monsters/{slime,wolf,golem,wraith,bandit}/{idle,attack,hurt}.png`
+  sehingga tampil di `BattleScreen`; ketiganya juga dipajang di Ensiklopedia -> tab Monster Liar.
+- **Latar kerajaan & hutan malam**: `backgrounds/{clover,diamond,heart,spade}.png` via `kingdomBannerKey` menjadi
+  banner kerajaan di `KingdomPanel` dan Ensiklopedia; `battleBackgroundAsset` memakai `backgrounds/hutan-malam.png`
+  untuk encounter mematikan di lokasi `hutan-penyihir`.
+- **Grimoire lengkap**: `grimoireJenisKey(jenis, 'terbuka')` + `grimoireJenisSprite(jenis, 'buka' | 'melayang')`;
+  `GrimoireShowcase` (Ensiklopedia -> Atribut Grimoire) menampilkan 9 jenis x 4 varian, 4 kerajaan x (6 tingkat +
+  terbuka + buka + melayang), dan 6 tingkat umum (tertutup/terbuka); `GrimoireScreen` memakai varian jenis khusus.
+- **Tes**: `src/art/assets.test.ts` (helper baru + pemetaan monster) dan `src/game/tahap14.test.ts` (5 musuh, misi
+  mematikan, sprite, `doMission` -> battle). Total **380 tes, 28 berkas**.
+
+### Verifikasi Tahap 14
+
+- `npx tsc -b` exit 0
+- `npx vitest run --poolOptions.forks.maxForks=1 --poolOptions.forks.minForks=1` -> **380/380 hijau (28 berkas)**
+- `npm run build` exit 0
+- Preview `http://127.0.0.1:4188/` 200; aset `backgrounds/hutan-malam.png` 200 `image/png`.
+- Belum ada perubahan skema save (tetap v15); manifest tetap 655 kunci (tidak ada PNG baru).

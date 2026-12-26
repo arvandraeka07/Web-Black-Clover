@@ -4,6 +4,7 @@ import { currentLocationDef, kingdomOf } from '../game/travel';
 import type { GameState } from '../types/game';
 import { Icon } from './Icon';
 import { Logo } from './Logo';
+import { UiIcon } from './PixelIcon';
 
 export interface TopBarProps {
   state: GameState;
@@ -106,7 +107,7 @@ export function TopBar({
               onClick={onOpenJournal}
               title="Kalender takdir — buka jurnal"
             >
-              <Icon name="clock" size={12} className="shrink-0" />
+              <UiIcon name="time" size={13} fallbackIcon="clock" className="shrink-0" />
               <span className="truncate tabular-nums">
                 Tahun {year}
               </span>

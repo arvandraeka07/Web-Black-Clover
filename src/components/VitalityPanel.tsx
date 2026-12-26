@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { CLINIC_COST, MAX_WOUNDS, clinicLockReason, isFainted, vitalityCap, woundCount } from '../game/vitality';
 import { useGame } from '../state/GameContext';
-import { statusIconKey } from '../art/assets';
+import { effectElementFor, effectSprite, statusIconKey } from '../art/assets';
+import { PixelSprite } from '../art/PixelSprite';
 import { StatBar } from './Bars';
 import { Icon } from './Icon';
 import { PixelImage } from './PixelIcon';
@@ -15,6 +17,7 @@ const WOUND_TINT = [
 /** Panel vitalitas (Tahap 3c): HP, luka, plafon, status pingsan, dan tombol Berobat. */
 export function VitalityPanel({ compact = false }: { compact?: boolean }) {
   const { state, dispatch, play } = useGame();
+  const [healFx, setHealFx] = useState(0);
   if (!state) return null;
 
   const c = state.character;
@@ -24,9 +27,15 @@ export function VitalityPanel({ compact = false }: { compact?: boolean }) {
   const fainted = isFainted(state);
   const lock = clinicLockReason(state);
   const tint = WOUND_TINT[Math.min(wounds, WOUND_TINT.length - 1)]!;
+  const healSprite = effectSprite(effectElementFor(c.attribute), 'heal');
 
   return (
-    <section className={`panel ${compact ? 'p-3' : 'p-4'}`} aria-labelledby="vitalitas-title">
+    <section className={`panel relative ${compact ? 'p-3' : 'p-4'}`} aria-labelledby="vitalitas-title">
+      {healFx > 0 && healSprite && (
+        <span key={healFx} className="pointer-events-none absolute end-2 top-10 z-10 opacity-90" aria-hidden="true">
+          <PixelSprite sprite={healSprite} scale={1} loop={false} playKey={`heal-${healFx}`} />
+        </span>
+      )}
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <p className="section-label">Vitalitas</p>
@@ -99,6 +108,7 @@ export function VitalityPanel({ compact = false }: { compact?: boolean }) {
           title={lock ?? `Berobat ke tabib desa (${CLINIC_COST} Yul)`}
           onClick={() => {
             play('confirm');
+            setHealFx((n) => n + 1);
             dispatch({ type: 'HEAL_CLINIC' });
           }}
         >

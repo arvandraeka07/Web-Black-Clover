@@ -3,6 +3,7 @@ import { ATTRIBUTES, SHOP_ITEMS, WORLD_LOCATIONS } from '../data';
 import {
   CAPTAIN_SLUGS,
   EFFECT_ELEMENTS,
+  MONSTER_SPRITES,
   NPC_ROLES,
   PIXEL_MANIFEST,
   SQUAD_CAPTAIN_SPRITE,
@@ -28,11 +29,13 @@ import {
   equipmentAssetKey,
   grimoireAttributeKey,
   grimoireJenisKey,
+  grimoireJenisSprite,
   grimoireKingdomKey,
   grimoireKingdomSprite,
   grimoireRarityKey,
   hasPixelAsset,
   itemIconKey,
+  kingdomBannerKey,
   locationBackgroundKey,
   locationScene,
   monsterSpriteSprite,
@@ -104,6 +107,10 @@ describe('aset pixel-art: manifest & pemetaan', () => {
     expect(enemySpriteKey('kael', 'Kael')).toEqual({ kind: 'character', key: 'kael' });
     expect(enemySpriteKey('iblis-reruntuhan', 'Iblis Reruntuhan')).toEqual({ kind: 'boss', key: 'hantu-merah' });
     expect(enemySpriteKey('golem-batu', 'Golem Batu')).toEqual({ kind: 'monster', key: 'golem' });
+    expect(enemySpriteKey('lendir-rawa', 'Lendir Rawa')).toEqual({ kind: 'monster', key: 'slime' });
+    expect(enemySpriteKey('serigala-abu', 'Serigala Abu')).toEqual({ kind: 'monster', key: 'wolf' });
+    expect(enemySpriteKey('arwah-kabut', 'Arwah Kabut')).toEqual({ kind: 'monster', key: 'wraith' });
+    expect(enemySpriteKey('bandit-jalanan', 'Bandit Jalanan')).toEqual({ kind: 'monster', key: 'bandit' });
     const unknown = enemySpriteKey('musuh-misterius');
     expect(unknown.kind).toBe('monster');
     for (const anim of ['idle', 'attack', 'hurt'] as const) {
@@ -267,9 +274,7 @@ describe('aset pixel-art: manifest & pemetaan', () => {
       expect(locationBackgroundKey(loc.id)).toBe(`backgrounds/lokasi/${loc.id}.png`);
     }
     expect(locationBackgroundKey('tidak-ada')).toBeNull();
-    expect(battleBackgroundAsset('lethal-encounter', 'clover', 'hutan-penyihir')).toBe(
-      'backgrounds/lokasi/hutan-penyihir.png',
-    );
+    expect(battleBackgroundAsset('lethal-encounter', 'clover', 'hutan-penyihir')).toBe('backgrounds/hutan-malam.png');
     expect(battleBackgroundAsset('exam-duel', 'clover', 'hage')).toBe('backgrounds/arena-ujian.png');
     expect(battleBackgroundAsset('lethal-encounter', 'clover', 'tidak-ada')).toBe('backgrounds/clover.png');
     expect(titleArtKey()).toBe('ui/judul.png');
@@ -297,5 +302,35 @@ describe('aset pixel-art: manifest & pemetaan', () => {
     expect([...NPC_ROLES].sort()).toEqual(
       ['anak', 'bangsawan', 'guru', 'pedagang', 'pengelana', 'penjaga', 'tabib', 'tetua'].sort(),
     );
+  });
+
+  it('paket ensiklopedia visual: seluruh jenis/kerajaan/tingkat grimoire, banner kerajaan, & monster liar', () => {
+    const jenisList = ['kegelapan', 'kosong', 'kuno', 'roh', 'suci', 'terkutuk', 'tersegel', 'usang', 'tanpa_kerajaan'];
+    for (const jenis of jenisList) {
+      expect(grimoireJenisKey(jenis), jenis).toBe(`grimoires/lainnya/${jenis}.png`);
+      expect(grimoireJenisKey(jenis, 'terbuka'), jenis).toBe(`grimoires/lainnya/${jenis}-terbuka.png`);
+      expect(grimoireJenisSprite(jenis, 'buka')?.meta).toMatchObject({ frameWidth: 48, frames: 4 });
+      expect(grimoireJenisSprite(jenis, 'melayang')?.meta).toMatchObject({ frameWidth: 48, frames: 4 });
+    }
+    expect(grimoireJenisKey('biasa', 'terbuka')).toBeNull();
+    expect(grimoireJenisSprite('biasa', 'buka')).toBeNull();
+    const kingdoms = ['clover', 'diamond', 'heart', 'spade'] as const;
+    const rarities = ['umum', 'tidak-biasa', 'langka', 'epik', 'legendaris', 'mitos'];
+    for (const kingdom of kingdoms) {
+      expect(kingdomBannerKey(kingdom)).toBe(`backgrounds/${kingdom}.png`);
+      for (const rarity of rarities) {
+        expect(grimoireKingdomKey(kingdom, rarity, 'cover')).toBe(`grimoires/kingdoms/${kingdom}/${rarity}.png`);
+        expect(grimoireRarityKey(rarity)).toBe(`grimoires/rarity/${rarity}.png`);
+        expect(grimoireRarityKey(rarity, true)).toBe(`grimoires/rarity/${rarity}-open.png`);
+      }
+      expect(grimoireKingdomKey(kingdom, 'umum', 'open')).toBe(`grimoires/kingdoms/${kingdom}/terbuka.png`);
+      expect(grimoireKingdomSprite(kingdom, 'buka')?.meta.frames).toBe(4);
+      expect(grimoireKingdomSprite(kingdom, 'melayang')?.meta.frames).toBe(4);
+    }
+    for (const key of MONSTER_SPRITES) {
+      expect(monsterSpriteSprite(key, 'idle')?.key).toBe(`monsters/${key}/idle.png`);
+      expect(monsterSpriteSprite(key, 'attack')?.key).toBe(`monsters/${key}/attack.png`);
+      expect(monsterSpriteSprite(key, 'hurt')?.key).toBe(`monsters/${key}/hurt.png`);
+    }
   });
 });

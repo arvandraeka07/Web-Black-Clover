@@ -37,7 +37,7 @@ oleh `PixelSprite`/`PixelIcon` di layar pertarungan (sprite pemain & lawan terma
 cuaca), Toko, Grimoire, relasi, profil, dsb. **11 kapten kanon** (Asta, Yuno, Yami, Nozel, Charlotte, Fuegoleon,
 William, Dorothy, Jack, Rill, Kaiser) dipotong dari lembar gambar kapten ke `public/pixel-assets/captains/` dan
 tampil di tawaran pasukan, panel Squad, serta relasi Asta/Yuno. Gambar gagal dimuat selalu jatuh ke tampilan lama.
-Seluruh 611 aset paket juga bisa dilihat di **Ensiklopedia → Galeri Aset**; berkas pengembangan paket (`galeri.html`,
+Seluruh 655 aset paket juga bisa dilihat di **Ensiklopedia → Galeri Aset**; berkas pengembangan paket (`galeri.html`,
 `DAFTAR_ASET.md`, `README_OPENCODE.md`, `preview.png`, `manifest.json` publik) disimpan di `docs/pixel-assets/` agar tidak
 membebani `dist`. Layar & modal dimuat *lazy* (code-splitting); `dist` ± 2 MB, `public/pixel-assets` ± 1,1 MB.
 
@@ -49,6 +49,17 @@ serang-naik +15% Magic Power, tahan-naik +25% Defense) dengan chip ikon di layar
 yang bisa dibeli/dipakai/lepas/dijual di panel **Equipment**; **5 jenis grimoire khusus** (kegelapan/kosong/kuno/roh/suci)
 diundi saat upacara; **8 peran warga** yang bisa ditemui 1× per tahun (1 AP) di panel Local; latar tiap lokasi untuk
 Local & pertarungan, serta gambar judul di beranda. Save v1–v14 dimigrasi otomatis ke **v15**.
+
+**Tahap 14 (aset cadangan kini dipakai di mekanik & UI — save tetap v15):** 7 potret karakter
+(`characters/*/portrait.png`) tampil di kartu profil sesuai sprite pemain; 6 ikon UI (`hp`, `mana`, `flee`, `quest`,
+`time`, `lock`) dipakai di HUD duel, tombol kabur, filter Misi, bilah tahun, dan menu terkunci; efek `heal` per unsur
+tampil di panel Vitalitas setelah Berobat. **5 monster liar** (`monsters/{slime,wolf,golem,wraith,bandit}/`) menjadi
+musuh nyata lewat 5 musuh baru di `enemies.json` dan 5 misi mematikan di `missions.json` (Lendir Rawa, Serigala Abu,
+Golem Batu, Arwah Kabut, Bandit Jalanan; total 10 musuh & 17 misi); tampil di pertarungan dan Ensiklopedia → Monster
+Liar. 5 latar `backgrounds/{clover,diamond,heart,spade,hutan-malam}.png` menjadi banner 4 kerajaan (panel Kingdom &
+Ensiklopedia) serta latar encounter mematikan di Hutan Penyihir (`hutan-malam.png`). Seluruh grimoire — 9 jenis × 4
+varian (sampul, terbuka, animasi buka, animasi melayang), 4 kerajaan × (6 tingkat + terbuka + buka + melayang), dan 6
+tingkat umum (tertutup/terbuka) — tampil di Ensiklopedia → Atribut Grimoire; layar Grimoire memakai varian khusus.
 
 Konten pilihan karakter: **95 atribut grimoire** (35 dari daftar referensi + 60 atribut kanon anime/manga), **27 sifat
 (Nature)**, dan **34 garis keturunan** (29 keluarga + 5 garis generik). Semua bisa dilihat di **Ensiklopedia Takdir**
@@ -79,7 +90,7 @@ Perintah lain:
 | `npm run dev` | Server pengembangan dengan hot reload. |
 | `npm run build` | Cek tipe TypeScript (`tsc -b`) lalu build produksi ke `dist/`. |
 | `npm run preview` | Menyajikan hasil build `dist/` secara lokal. |
-| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (376 tes, 27 berkas). |
+| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (380 tes, 28 berkas). |
 | `npm run test:watch` | Tes Vitest mode watch. |
 | `node scripts/generate-content.mjs` | Membangkitkan ulang `src/data/attributes.json`, `elements.json`, `natures.json`, `lineages.json` dari tabel konten di skrip. |
 

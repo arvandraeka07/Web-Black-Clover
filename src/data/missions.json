@@ -6,10 +6,17 @@
     "icon": "flag",
     "apCost": 2,
     "minRank": 0,
-    "lokasi": ["markas-black-bulls", "markas-golden-dawn"],
+    "lokasi": [
+      "markas-black-bulls",
+      "markas-golden-dawn"
+    ],
     "clovers": 2,
     "firstClearBonus": 5,
-    "effects": { "yul": 22, "reputation": 4, "exp": 26 }
+    "effects": {
+      "yul": 22,
+      "reputation": 4,
+      "exp": 26
+    }
   },
   {
     "id": "basmi-monster",
@@ -18,10 +25,19 @@
     "icon": "swords",
     "apCost": 2,
     "minRank": 0,
-    "lokasi": ["hage", "hutan-penyihir", "reruntuhan-kuno"],
+    "lokasi": [
+      "hage",
+      "hutan-penyihir",
+      "reruntuhan-kuno"
+    ],
     "clovers": 3,
     "firstClearBonus": 8,
-    "effects": { "yul": 28, "reputation": 5, "exp": 34, "strength": 1 }
+    "effects": {
+      "yul": 28,
+      "reputation": 5,
+      "exp": 34,
+      "strength": 1
+    }
   },
   {
     "id": "antar-surat",
@@ -30,10 +46,19 @@
     "icon": "parchment",
     "apCost": 1,
     "minRank": 1,
-    "lokasi": ["markas-black-bulls", "markas-golden-dawn", "ibu-kota"],
+    "lokasi": [
+      "markas-black-bulls",
+      "markas-golden-dawn",
+      "ibu-kota"
+    ],
     "clovers": 2,
     "firstClearBonus": 5,
-    "effects": { "yul": 18, "reputation": 3, "exp": 18, "speed": 1 }
+    "effects": {
+      "yul": 18,
+      "reputation": 3,
+      "exp": 18,
+      "speed": 1
+    }
   },
   {
     "id": "jaga-desa",
@@ -42,10 +67,18 @@
     "icon": "shield",
     "apCost": 2,
     "minRank": 2,
-    "lokasi": ["hage", "ibu-kota"],
+    "lokasi": [
+      "hage",
+      "ibu-kota"
+    ],
     "clovers": 4,
     "firstClearBonus": 10,
-    "effects": { "yul": 36, "reputation": 7, "exp": 44, "defense": 1 }
+    "effects": {
+      "yul": 36,
+      "reputation": 7,
+      "exp": 44,
+      "defense": 1
+    }
   },
   {
     "id": "telusuri-reruntuhan",
@@ -54,10 +87,18 @@
     "icon": "compass",
     "apCost": 2,
     "minRank": 3,
-    "lokasi": ["reruntuhan-kuno", "dungeon-bawah-tanah"],
+    "lokasi": [
+      "reruntuhan-kuno",
+      "dungeon-bawah-tanah"
+    ],
     "clovers": 6,
     "firstClearBonus": 15,
-    "effects": { "yul": 44, "reputation": 8, "exp": 52, "intelligence": 1 }
+    "effects": {
+      "yul": 44,
+      "reputation": 8,
+      "exp": 52,
+      "intelligence": 1
+    }
   },
   {
     "id": "bantu-kerajaan",
@@ -66,10 +107,19 @@
     "icon": "clover",
     "apCost": 3,
     "minRank": 5,
-    "lokasi": ["ibu-kota", "pelabuhan-raque"],
+    "lokasi": [
+      "ibu-kota",
+      "pelabuhan-raque"
+    ],
     "clovers": 10,
     "firstClearBonus": 25,
-    "effects": { "yul": 70, "reputation": 12, "exp": 80, "magicPower": 1, "maxMana": 2 }
+    "effects": {
+      "yul": 70,
+      "reputation": 12,
+      "exp": 80,
+      "magicPower": 1,
+      "maxMana": 2
+    }
   },
   {
     "id": "serangan-iblis",
@@ -78,12 +128,22 @@
     "icon": "skull",
     "apCost": 3,
     "minRank": 6,
-    "lokasi": ["hutan-penyihir", "benteng-diamond", "kuil-bawah-laut"],
+    "lokasi": [
+      "hutan-penyihir",
+      "benteng-diamond",
+      "kuil-bawah-laut"
+    ],
     "clovers": 14,
     "firstClearBonus": 35,
     "lethal": true,
     "enemyId": "iblis-reruntuhan",
-    "effects": { "yul": 110, "reputation": 18, "exp": 120, "magicPower": 2, "hp": -10 }
+    "effects": {
+      "yul": 110,
+      "reputation": 18,
+      "exp": 120,
+      "magicPower": 2,
+      "hp": -10
+    }
   },
   {
     "id": "golem-lumut-purba",
@@ -92,12 +152,20 @@
     "icon": "mountain",
     "apCost": 2,
     "minRank": 3,
-    "lokasi": ["reruntuhan-kuno", "dungeon-bawah-tanah"],
+    "lokasi": [
+      "reruntuhan-kuno",
+      "dungeon-bawah-tanah"
+    ],
     "clovers": 7,
     "firstClearBonus": 15,
     "lethal": true,
     "enemyId": "golem-lumut",
-    "effects": { "yul": 46, "reputation": 9, "exp": 58, "defense": 1 }
+    "effects": {
+      "yul": 46,
+      "reputation": 9,
+      "exp": 58,
+      "defense": 1
+    }
   },
   {
     "id": "raja-lendir-pelabuhan",
@@ -106,12 +174,20 @@
     "icon": "droplet",
     "apCost": 2,
     "minRank": 4,
-    "lokasi": ["pelabuhan-raque", "kuil-bawah-laut"],
+    "lokasi": [
+      "pelabuhan-raque",
+      "kuil-bawah-laut"
+    ],
     "clovers": 9,
     "firstClearBonus": 20,
     "lethal": true,
     "enemyId": "raja-lendir",
-    "effects": { "yul": 60, "reputation": 11, "exp": 70, "maxMana": 2 }
+    "effects": {
+      "yul": 60,
+      "reputation": 11,
+      "exp": 70,
+      "maxMana": 2
+    }
   },
   {
     "id": "serigala-bara-perbatasan",
@@ -120,12 +196,21 @@
     "icon": "flame",
     "apCost": 3,
     "minRank": 5,
-    "lokasi": ["benteng-diamond", "hutan-penyihir"],
+    "lokasi": [
+      "benteng-diamond",
+      "hutan-penyihir"
+    ],
     "clovers": 11,
     "firstClearBonus": 25,
     "lethal": true,
     "enemyId": "serigala-bara",
-    "effects": { "yul": 80, "reputation": 13, "exp": 90, "strength": 1, "magicPower": 1 }
+    "effects": {
+      "yul": 80,
+      "reputation": 13,
+      "exp": 90,
+      "strength": 1,
+      "magicPower": 1
+    }
   },
   {
     "id": "ujian-wizard-king",
@@ -134,10 +219,19 @@
     "icon": "star",
     "apCost": 3,
     "minRank": 7,
-    "lokasi": ["ibu-kota", "istana-spade"],
+    "lokasi": [
+      "ibu-kota",
+      "istana-spade"
+    ],
     "clovers": 20,
     "firstClearBonus": 50,
-    "effects": { "yul": 160, "reputation": 26, "exp": 180, "magicPower": 2, "strength": 2 }
+    "effects": {
+      "yul": 160,
+      "reputation": 26,
+      "exp": 180,
+      "magicPower": 2,
+      "strength": 2
+    }
   },
   {
     "id": "latihan-bersama-asta",
@@ -146,11 +240,127 @@
     "icon": "bolt",
     "apCost": 1,
     "minRank": 0,
-    "lokasi": ["markas-black-bulls"],
+    "lokasi": [
+      "markas-black-bulls"
+    ],
     "clovers": 2,
     "firstClearBonus": 4,
-    "effects": { "yul": 12, "reputation": 2, "exp": 24, "strength": 1 },
+    "effects": {
+      "yul": 12,
+      "reputation": 2,
+      "exp": 24,
+      "strength": 1
+    },
     "syaratFlag": "akses_latihan-asta",
     "syaratPesan": "Butuh undangan latihan dari Asta (temui Asta lalu pilih latihan fisik bersama)."
+  },
+  {
+    "id": "lendir-rawa-hutan",
+    "name": "Bersihkan Lendir Rawa",
+    "description": "Misi mematikan: bersihkan gumpalan lendir rawa yang menyerap mana di jalur basah dekat Desa Hage. Kalah bisa menamatkan kehidupanmu — kecuali Mode Aman di Pengaturan.",
+    "icon": "droplet",
+    "apCost": 1,
+    "minRank": 0,
+    "lokasi": [
+      "hage",
+      "hutan-penyihir"
+    ],
+    "clovers": 3,
+    "firstClearBonus": 6,
+    "lethal": true,
+    "enemyId": "lendir-rawa",
+    "effects": {
+      "yul": 18,
+      "reputation": 3,
+      "exp": 22
+    }
+  },
+  {
+    "id": "serigala-abu-hutan",
+    "name": "Halau Serigala Abu",
+    "description": "Misi mematikan: halau kawanan serigala abu yang memangsa hewan ternak di tepi Hutan Penyihir. Kalah bisa menamatkan kehidupanmu — kecuali Mode Aman di Pengaturan.",
+    "icon": "wind",
+    "apCost": 2,
+    "minRank": 1,
+    "lokasi": [
+      "hutan-penyihir",
+      "benteng-diamond"
+    ],
+    "clovers": 5,
+    "firstClearBonus": 9,
+    "lethal": true,
+    "enemyId": "serigala-abu",
+    "effects": {
+      "yul": 28,
+      "reputation": 5,
+      "exp": 36,
+      "speed": 1
+    }
+  },
+  {
+    "id": "golem-batu-reruntuhan",
+    "name": "Bangunkan Golem Batu",
+    "description": "Misi mematikan: hadapi golem batu yang menjaga lorong Reruntuhan Sihir Kuno. Kalah bisa menamatkan kehidupanmu — kecuali Mode Aman di Pengaturan.",
+    "icon": "mountain",
+    "apCost": 2,
+    "minRank": 2,
+    "lokasi": [
+      "reruntuhan-kuno",
+      "dungeon-bawah-tanah"
+    ],
+    "clovers": 6,
+    "firstClearBonus": 11,
+    "lethal": true,
+    "enemyId": "golem-batu",
+    "effects": {
+      "yul": 34,
+      "reputation": 6,
+      "exp": 42,
+      "defense": 1
+    }
+  },
+  {
+    "id": "arwah-kabut-reruntuhan",
+    "name": "Tenangkan Arwah Kabut",
+    "description": "Misi mematikan: telusuri kabut tebal di reruntuhan dan tenangkan arwah penjaganya. Kalah bisa menamatkan kehidupanmu — kecuali Mode Aman di Pengaturan.",
+    "icon": "mist",
+    "apCost": 2,
+    "minRank": 2,
+    "lokasi": [
+      "reruntuhan-kuno",
+      "dungeon-bawah-tanah"
+    ],
+    "clovers": 6,
+    "firstClearBonus": 12,
+    "lethal": true,
+    "enemyId": "arwah-kabut",
+    "effects": {
+      "yul": 36,
+      "reputation": 6,
+      "exp": 44,
+      "maxMana": 1
+    }
+  },
+  {
+    "id": "bandit-jalanan-pelabuhan",
+    "name": "Bekuk Bandit Jalanan",
+    "description": "Misi mematikan: bekuk bandit jalanan yang menghadang kafilah di jalur pelabuhan. Kalah bisa menamatkan kehidupanmu — kecuali Mode Aman di Pengaturan.",
+    "icon": "sword",
+    "apCost": 2,
+    "minRank": 2,
+    "lokasi": [
+      "pelabuhan-raque",
+      "ibu-kota"
+    ],
+    "clovers": 6,
+    "firstClearBonus": 12,
+    "lethal": true,
+    "enemyId": "bandit-jalanan",
+    "effects": {
+      "yul": 36,
+      "reputation": 7,
+      "exp": 44,
+      "strength": 1
+    }
   }
 ]
