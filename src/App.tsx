@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import type { PanelKey } from './components/Sidebar';
 import { Sidebar } from './components/Sidebar';
 import { TopBar } from './components/TopBar';
@@ -6,26 +6,36 @@ import { ProfileCard } from './components/ProfileCard';
 import { PlayerCard, RightRail } from './components/RailProfile';
 import { WorldFeed } from './components/WorldFeed';
 import { MobileNav } from './components/MobileNav';
-import { HubPanelModal } from './components/HubPanels';
-import { JournalModal } from './components/JournalModal';
-import { SettingsModal } from './components/SettingsModal';
-import { SaveModal } from './components/SaveModal';
-import { HintModal } from './components/HintModal';
 import { Icon } from './components/Icon';
 import { Logo } from './components/Logo';
 import { getHint } from './game/hints';
 import { useGame } from './state/GameContext';
 import type { NavKey } from './nav';
 import { HomeScreen } from './screens/HomeScreen';
-import { CreateCharacterScreen } from './screens/CreateCharacterScreen';
-import { ChildhoodScreen } from './screens/ChildhoodScreen';
-import { GrimoireScreen } from './screens/GrimoireScreen';
-import { StoryScreen } from './screens/StoryScreen';
-import { ExamScreen } from './screens/ExamScreen';
-import { BattleScreen } from './screens/BattleScreen';
-import { SquadScreen } from './screens/SquadScreen';
-import { DashboardScreen } from './screens/DashboardScreen';
-import { EpilogueScreen } from './screens/EpilogueScreen';
+// Layar & modal besar dimuat terpisah (code-splitting) agar bundel awal lebih ringan.
+const CreateCharacterScreen = lazy(() => import('./screens/CreateCharacterScreen').then((m) => ({ default: m.CreateCharacterScreen })));
+const ChildhoodScreen = lazy(() => import('./screens/ChildhoodScreen').then((m) => ({ default: m.ChildhoodScreen })));
+const GrimoireScreen = lazy(() => import('./screens/GrimoireScreen').then((m) => ({ default: m.GrimoireScreen })));
+const StoryScreen = lazy(() => import('./screens/StoryScreen').then((m) => ({ default: m.StoryScreen })));
+const ExamScreen = lazy(() => import('./screens/ExamScreen').then((m) => ({ default: m.ExamScreen })));
+const BattleScreen = lazy(() => import('./screens/BattleScreen').then((m) => ({ default: m.BattleScreen })));
+const SquadScreen = lazy(() => import('./screens/SquadScreen').then((m) => ({ default: m.SquadScreen })));
+const DashboardScreen = lazy(() => import('./screens/DashboardScreen').then((m) => ({ default: m.DashboardScreen })));
+const EpilogueScreen = lazy(() => import('./screens/EpilogueScreen').then((m) => ({ default: m.EpilogueScreen })));
+const HubPanelModal = lazy(() => import('./components/HubPanels').then((m) => ({ default: m.HubPanelModal })));
+const JournalModal = lazy(() => import('./components/JournalModal').then((m) => ({ default: m.JournalModal })));
+const SettingsModal = lazy(() => import('./components/SettingsModal').then((m) => ({ default: m.SettingsModal })));
+const SaveModal = lazy(() => import('./components/SaveModal').then((m) => ({ default: m.SaveModal })));
+const HintModal = lazy(() => import('./components/HintModal').then((m) => ({ default: m.HintModal })));
+
+/** Fallback ringan saat potongan layar/modal sedang dimuat. */
+function LoadingPanel() {
+  return (
+    <div className="panel p-4 text-center text-xs text-steel" role="status">
+      Memuat…
+    </div>
+  );
+}
 
 type GameModal = null | 'journal' | 'settings' | 'save' | 'hint';
 type HubKey =
@@ -91,18 +101,26 @@ export default function App() {
   }, [panel]);
 
   if (!state) {
-    if (creating) return <CreateCharacterScreen onCancel={() => setCreating(false)} />;
+    if (creating) {
+      return (
+        <Suspense fallback={<LoadingPanel />}>
+          <CreateCharacterScreen onCancel={() => setCreating(false)} />
+        </Suspense>
+      );
+    }
     return <HomeScreen onNewGame={() => setCreating(true)} />;
   }
   // Tahap 8: warisan — setelah epilog, fase 'create' membuka layar pembuatan karakter penerus.
   if (state.phase === 'create') {
     return (
-      <CreateCharacterScreen
-        onCancel={() => {
-          setCreating(false);
-          exitToHome();
-        }}
-      />
+      <Suspense fallback={<LoadingPanel />}>
+        <CreateCharacterScreen
+          onCancel={() => {
+            setCreating(false);
+            exitToHome();
+          }}
+        />
+      </Suspense>
     );
   }
 
@@ -182,16 +200,18 @@ export default function App() {
         {/* Area tengah */}
         <main className="min-w-0 flex-1 pb-mobilenav lg:pb-10">
           {/* Pertarungan & epilog selalu tampil penuh, menutupi panel hub yang sedang terbuka. */}
-          {panel && state.phase !== 'battle' && state.phase !== 'epilogue' ? (
-            <HubPanelModal
-              panel={panel}
-              inline
-              onClose={() => setPanel(null)}
-              onNavigate={(key) => setPanel(isHubKey(key) ? key : null)}
-            />
-          ) : (
-            <div className="anim-fade">{screen}</div>
-          )}
+          <Suspense fallback={<LoadingPanel />}>
+            {panel && state.phase !== 'battle' && state.phase !== 'epilogue' ? (
+              <HubPanelModal
+                panel={panel}
+                inline
+                onClose={() => setPanel(null)}
+                onNavigate={(key) => setPanel(isHubKey(key) ? key : null)}
+              />
+            ) : (
+              <div className="anim-fade">{screen}</div>
+            )}
+          </Suspense>
         </main>
 
         {/* Kolom kanan desktop: Akhiri Bulan, kartu karakter, kronik */}
@@ -286,10 +306,12 @@ export default function App() {
       )}
 
       {/* Modal & panel */}
-      {modal === 'journal' && <JournalModal onClose={() => setModal(null)} />}
-      {modal === 'settings' && <SettingsModal onClose={() => setModal(null)} />}
-      {modal === 'save' && <SaveModal mode="save" onClose={() => setModal(null)} />}
-      {modal === 'hint' && <HintModal title={hint.title} text={hint.text} onClose={() => setModal(null)} />}
+      <Suspense fallback={null}>
+        {modal === 'journal' && <JournalModal onClose={() => setModal(null)} />}
+        {modal === 'settings' && <SettingsModal onClose={() => setModal(null)} />}
+        {modal === 'save' && <SaveModal mode="save" onClose={() => setModal(null)} />}
+        {modal === 'hint' && <HintModal title={hint.title} text={hint.text} onClose={() => setModal(null)} />}
+      </Suspense>
     </div>
   );
 }

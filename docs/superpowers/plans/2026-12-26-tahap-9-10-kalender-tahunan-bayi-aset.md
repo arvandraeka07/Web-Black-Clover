@@ -147,6 +147,30 @@
      penuh bisa OOM saat worker paralel; `npx vitest run --poolOptions.forks.maxForks=2 --poolOptions.forks.minForks=1`
      lulus 352/352.
 
+## Tahap 12 — Optimasi bobot & inventaris aset
+
+- **Ukuran**: `public/pixel-assets` 4,08 MB → **1,07 MB** (11 potret kapten dipotong ulang ke tinggi 144 px: 2,1 MB → 293 KB;
+  `galeri.html` 1,1 MB, `preview.png`, `README_OPENCODE.md`, `DAFTAR_ASET.md`, `manifest.json` publik dipindah ke
+  `docs/pixel-assets/` sehingga tidak ikut `dist`). Total `dist` 5,0 MB → **2,0 MB**.
+- **Code-splitting**: semua layar (`CreateCharacterScreen`, `ChildhoodScreen`, `GrimoireScreen`, `StoryScreen`, `ExamScreen`,
+  `BattleScreen`, `SquadScreen`, `DashboardScreen`, `EpilogueScreen`), `HubPanels`, modal (Journal/Settings/Save/Hint),
+  dan `GaleriAset` dimuat `React.lazy` + `Suspense`; `vite.config.ts` memisahkan chunk `vendor` (165 KB), `data` (308 KB),
+  `game` (90 KB), `index` (89 KB) — tidak ada chunk > 500 KB; JS awal ±166 KB gzip (sebelumnya satu chunk 849 KB / 205 KB gzip).
+- **Inventaris**: zip `(1)`–`(8)` → `(8)` superset (hanya `(1)`/`(2)` memuat format monster lama `monsters/*.png` 48 px
+  yang sudah digantikan `monsters/*/{idle,attack,hurt}.png` 64 px). Paket `(8)`: 615 berkas = **611 PNG + 4 dokumen**;
+  seluruh 611 PNG ada di `public/pixel-assets/` + 11 potret kapten kanon tambahan = **622 PNG**. `manifest.json` identik
+  dengan `src/art/pixelAssetsManifest.json` (611 kunci).
+- **Sudah dipakai di layar**: sprite/efek/latar/cuaca pertarungan, ikon atribut & barang, grimoire atribut/kerajaan/animasi,
+  NPC, peta dunia, 9-slice panel/tombol/bar, bangunan & benda (Local), senjata Pedang/Pedang Perak, kapten kanon &
+  kapten original, 5 ikon status nyata — sisanya tampil di **Ensiklopedia → Galeri Aset** (semua 611 aset).
+- **Belum ada mekanik/data untuk aset ini** (masih galeri): 5 ikon status (beku, lumpuh, racun, terbakar, terikat),
+  3 bos lain (golem-lumut, raja-lendir, serigala-bara), 34 senjata lain (belum ada sistem equipment), 5 grimoire
+  `lainnya` (kegelapan, kosong, kuno, roh, suci), sebagian NPC role, efek 16 unsur yang dipakai lewat atribut terdekat.
+- **Aset yang belum tersedia dari paket** (kalau ingin ditambah nanti): potret khusus 5 karakter kanon selain Asta/Yuno
+  (Noelle, Magna, Sister Lily, Father Orsi, Nash), animasi untuk 11 kapten kanon (JPEG hanya diam), latar spesifik 14
+  lokasi (baru 6 latar), definisi musuh untuk monster/bos lain di `enemies.json`, logo/art judul, dan art perlengkapan
+  non-senjata (zirah/sepatu/jimat).
+
 ## Verifikasi
 
 - `npx tsc -b` exit 0

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import {
   ATTRIBUTES,
   ATTRIBUTE_WEIGHT_TOTAL,
@@ -15,7 +15,7 @@ import { formatEffectSummary } from '../game/progression';
 import type { Rarity } from '../types/game';
 import { Icon, attributeGradientStyle } from './Icon';
 import { AttributeIcon } from './PixelIcon';
-import { GaleriAset } from './GaleriAset';
+const GaleriAset = lazy(() => import('./GaleriAset').then((m) => ({ default: m.GaleriAset })));
 import { Modal } from './Modal';
 import { RarityChip } from './RarityChip';
 
@@ -158,7 +158,11 @@ export function CodexModal({ initialTab = 'grimoire', onClose }: CodexModalProps
 
       <div role="tabpanel">
         {/* ---------------- GALERI ASET ---------------- */}
-        {tab === 'aset' && <GaleriAset />}
+        {tab === 'aset' && (
+          <Suspense fallback={<p className="py-6 text-center text-sm text-steel">Memuat galeri…</p>}>
+            <GaleriAset />
+          </Suspense>
+        )}
 
         {/* ---------------- GRIMOIRE ---------------- */}
         {tab === 'grimoire' && (

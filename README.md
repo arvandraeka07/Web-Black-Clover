@@ -37,6 +37,9 @@ oleh `PixelSprite`/`PixelIcon` di layar pertarungan (sprite pemain & lawan terma
 cuaca), Toko, Grimoire, relasi, profil, dsb. **11 kapten kanon** (Asta, Yuno, Yami, Nozel, Charlotte, Fuegoleon,
 William, Dorothy, Jack, Rill, Kaiser) dipotong dari lembar gambar kapten ke `public/pixel-assets/captains/` dan
 tampil di tawaran pasukan, panel Squad, serta relasi Asta/Yuno. Gambar gagal dimuat selalu jatuh ke tampilan lama.
+Seluruh 611 aset paket juga bisa dilihat di **Ensiklopedia → Galeri Aset**; berkas pengembangan paket (`galeri.html`,
+`DAFTAR_ASET.md`, `README_OPENCODE.md`, `preview.png`, `manifest.json` publik) disimpan di `docs/pixel-assets/` agar tidak
+membebani `dist`. Layar & modal dimuat *lazy* (code-splitting); `dist` ± 2 MB, `public/pixel-assets` ± 1,1 MB.
 
 Konten pilihan karakter: **95 atribut grimoire** (35 dari daftar referensi + 60 atribut kanon anime/manga), **27 sifat
 (Nature)**, dan **34 garis keturunan** (29 keluarga + 5 garis generik). Semua bisa dilihat di **Ensiklopedia Takdir**
