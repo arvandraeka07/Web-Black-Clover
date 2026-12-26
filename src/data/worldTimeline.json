@@ -1,0 +1,121 @@
+[
+  {
+    "id": "misi-pertama-asta-yuno",
+    "year": 1,
+    "month": 2,
+    "judul": "Misi Pertama Asta dan Yuno",
+    "ringkasan": "Asta dari Banteng Hitam dan Yuno dari Fajar Emas menjalankan misi pertama mereka sebagai Magic Knight di wilayah Kerajaan Clover.",
+    "canon": true,
+    "sumber": "[BC]"
+  },
+  {
+    "id": "festival-panen-hage",
+    "year": 1,
+    "month": 3,
+    "judul": "Festival Panen di Hage",
+    "ringkasan": "Warga desa biasa merayakan musim panen dengan pasar kecil, lomba kendali mana, dan hidangan hangat di alun-alun.",
+    "canon": false,
+    "sumber": "[USULAN]",
+    "efek": {
+      "flags": { "festivalPanenHage": true }
+    }
+  },
+  {
+    "id": "dungeon-perbatasan",
+    "year": 1,
+    "month": 4,
+    "judul": "Ekspedisi Dungeon di Perbatasan",
+    "ringkasan": "Asta, Noelle, dan Yuno memasuki dungeon kuno di perbatasan; mereka berhadapan dengan Mars dari Kerajaan Diamond.",
+    "canon": true,
+    "sumber": "[BC]"
+  },
+  {
+    "id": "serangan-ibu-kota",
+    "year": 1,
+    "month": 6,
+    "judul": "Serangan ke Ibu Kota Kerajaan",
+    "ringkasan": "Eye of the Midnight Sun menyerang upacara penghargaan di ibu kota Kerajaan Clover; para Magic Knight dikerahkan untuk melindungi warga.",
+    "canon": true,
+    "sumber": "[BC]"
+  },
+  {
+    "id": "kuil-bawah-laut",
+    "year": 1,
+    "month": 8,
+    "judul": "Perebutan Kuil Bawah Laut",
+    "ringkasan": "Ekspedisi ke kuil bawah laut mempertemukan para Magic Knight dengan pasukan Eye of the Midnight Sun dalam perebutan batu sihir.",
+    "canon": true,
+    "sumber": "[BC]"
+  },
+  {
+    "id": "badai-mana-perbatasan",
+    "year": 1,
+    "month": 9,
+    "judul": "Badai Mana di Perbatasan",
+    "ringkasan": "Badai mana melanda jalur perbatasan Clover–Diamond; rute misi dialihkan sementara dan penjagaan wilayah diperketat.",
+    "canon": false,
+    "sumber": "[USULAN]",
+    "efek": {
+      "flags": { "badaiManaPerbatasan": true },
+      "factionStandings": { "clover": 1 }
+    }
+  },
+  {
+    "id": "hutan-penyihir",
+    "year": 1,
+    "month": 10,
+    "judul": "Pencarian di Hutan Penyihir",
+    "ringkasan": "Rombongan Magic Knight mencari cara memulihkan lengan Asta dan terlibat konflik di Hutan Penyihir.",
+    "canon": true,
+    "sumber": "[BC]"
+  },
+  {
+    "id": "seleksi-royal-knights",
+    "year": 1,
+    "month": 12,
+    "judul": "Seleksi Royal Knights",
+    "ringkasan": "Turnamen seleksi Royal Knights digelar di ibu kota; pasukan pilihan bersiap menyerang markas musuh.",
+    "canon": true,
+    "sumber": "[BC]"
+  },
+  {
+    "id": "kebangkitan-elf",
+    "year": 2,
+    "month": 2,
+    "judul": "Kebangkitan Kaum Elf",
+    "ringkasan": "Segel kuno terlepas dan kaum elf mengambil alih tubuh para penyihir; Kerajaan Clover dilanda kekacauan.",
+    "canon": true,
+    "sumber": "[BC]"
+  },
+  {
+    "id": "gelombang-pengungsi-perbatasan",
+    "year": 2,
+    "month": 3,
+    "judul": "Gelombang Pengungsi di Perbatasan",
+    "ringkasan": "Warga dari wilayah yang dilanda konflik mulai berdatangan ke perbatasan Clover; pos-pos bantuan dibuka di desa-desa terdekat.",
+    "canon": false,
+    "sumber": "[USULAN]",
+    "efek": {
+      "flags": { "pengungsiPerbatasan": true },
+      "factionStandings": { "clover": 1 }
+    }
+  },
+  {
+    "id": "latihan-heart-kingdom",
+    "year": 2,
+    "month": 5,
+    "judul": "Latihan di Kerajaan Heart",
+    "ringkasan": "Asta dan rekan-rekannya berlatih di Kerajaan Heart untuk mempersiapkan diri menghadapi ancaman Dark Triad.",
+    "canon": true,
+    "sumber": "[BC]"
+  },
+  {
+    "id": "operasi-spade",
+    "year": 2,
+    "month": 8,
+    "judul": "Operasi Penyelamatan Spade",
+    "ringkasan": "Pasukan gabungan bergerak menuju Kerajaan Spade untuk menghadapi Dark Triad dan menyelamatkan para kapten yang tertawan.",
+    "canon": true,
+    "sumber": "[BC]"
+  }
+]

@@ -71,7 +71,7 @@ export function TopBar({
   const name = character.name || 'Tanpa Nama';
   return (
     <header className="sticky top-0 z-30 border-b-2 border-magenta/70 bg-[#07100c]/95">
-      <div className="mx-auto flex w-full max-w-[1640px] items-center gap-2 px-2 py-1.5 sm:px-3">
+      <div className="mx-auto flex w-full max-w-[1640px] items-center gap-1.5 px-1.5 py-1.5 sm:gap-2 sm:px-3">
         <button type="button" className="btn-icon lg:hidden" onClick={onToggleNav} aria-label="Buka menu navigasi">
           <Icon name="menu" size={16} />
         </button>
@@ -90,27 +90,30 @@ export function TopBar({
           <Pip icon="sparkles" value={character.stats.mana} max={character.stats.maxMana} color="#e06aa0" />
         </div>
 
-        <div className="ms-auto flex min-w-0 items-center gap-1.5">
+        <div className="ms-auto flex min-w-0 items-center gap-1 sm:gap-1.5">
           {inLife ? (
             <button
               type="button"
-              className="pixel-pill border-gold/80 bg-gold/10 px-2 py-1 text-[11px] text-gold"
+              className="pixel-pill min-w-0 border-gold/80 bg-gold/10 px-1.5 py-1 text-[11px] text-gold sm:px-2"
               onClick={onOpenJournal}
               title="Kalender takdir — buka jurnal"
             >
-              <Icon name="clock" size={12} />
+              <Icon name="clock" size={12} className="shrink-0" />
               <span className="truncate tabular-nums">
                 Tahun {year} · Bulan {month}
               </span>
             </button>
           ) : (
-            <span className="pixel-pill border-gold/80 bg-gold/10 px-2 py-1 text-[11px] text-gold">
-              <Icon name="clock" size={12} />
-              {name} · Usia {character.age}
+            <span className="pixel-pill min-w-0 border-gold/80 bg-gold/10 px-2 py-1 text-[11px] text-gold">
+              <Icon name="clock" size={12} className="shrink-0" />
+              <span className="truncate">
+                {name} · Usia {character.age}
+              </span>
             </span>
           )}
 
-          <span className="pixel-pill border-gold/70 bg-gold/10 px-2 py-1 text-[11px] text-gold" title="Yul — mata uang dalam game">
+          {/* Di layar sempit (< sm) pill Yul disembunyikan; Yul tetap tampil di kartu dasbor. */}
+          <span className="pixel-pill hidden border-gold/70 bg-gold/10 px-2 py-1 text-[11px] text-gold sm:inline-flex" title="Yul — mata uang dalam game">
             <Icon name="coin" size={12} />
             <span className="tabular-nums">{character.stats.yul}</span>
           </span>
@@ -139,7 +142,8 @@ export function TopBar({
               <Icon name="info" size={16} />
             </button>
           )}
-          <button type="button" className="btn-icon" onClick={onOpenJournal} aria-label="Buka Jurnal Takdir" title="Jurnal Takdir">
+          {/* Di layar sempit (< sm) tombol jurnal disembunyikan karena pill kalender membuka jurnal yang sama. */}
+          <button type="button" className="btn-icon hidden sm:inline-flex" onClick={onOpenJournal} aria-label="Buka Jurnal Takdir" title="Jurnal Takdir">
             <Icon name="parchment" size={16} />
           </button>
           <button type="button" className="btn-icon hidden sm:inline-flex" onClick={onOpenSave} aria-label="Simpan atau muat permainan" title="Simpan / Muat">

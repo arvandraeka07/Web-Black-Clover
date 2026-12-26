@@ -142,6 +142,96 @@ describe('format simpan', () => {
     }
   });
 
+  it('simpan v8 tanpa world dimigrasi ke v9 dengan dunia default', () => {
+    const base = newState();
+    const v8 = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
+    v8.version = 8;
+    delete v8.world;
+    const actions = v8.actions as Record<string, unknown>;
+    actions.wounds = 2;
+    actions.gear = ['ramuan-obat'];
+    const res = parseSave({ version: 8, savedAt: '2026-01-09T00:00:00.000Z', state: v8 });
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.migratedFrom).toBe(8);
+      expect(res.state.version).toBe(SAVE_VERSION);
+      expect(SAVE_VERSION).toBe(9);
+      expect(res.state.world).toEqual({
+        locationId: 'hage',
+        chronicle: [],
+        flags: {},
+        factionStandings: {},
+        firedWorldEvents: [],
+      });
+      expect(res.state.actions.wounds).toBe(2);
+      expect(res.state.actions.gear).toEqual(['ramuan-obat']);
+    }
+  });
+
+  it('simpan v9 dengan dunia valid dimuat apa adanya', () => {
+    const base = newState();
+    const world = {
+      locationId: 'hage',
+      chronicle: [
+        {
+          id: 'world-festival-panen-hage',
+          tahun: 1,
+          bulan: 3,
+          judul: 'Festival Panen di Hage',
+          teks: 'Warga desa merayakan panen.',
+          jenis: 'terjadi' as const,
+        },
+      ],
+      flags: { festivalPanenHage: true },
+      factionStandings: { clover: 2 },
+      firedWorldEvents: ['festival-panen-hage'],
+    };
+    const res = parseSave({ version: SAVE_VERSION, savedAt: 'x', state: { ...base, world } });
+    expect(res.ok).toBe(true);
+    if (res.ok) expect(res.state.world).toEqual(world);
+  });
+
+  it('data dunia rusak ditolak saat validasi', () => {
+    const base = newState();
+    const mutate = (fn: (w: Record<string, unknown>) => void): unknown => {
+      const copy = JSON.parse(JSON.stringify(base)) as GameState;
+      fn(copy.world as unknown as Record<string, unknown>);
+      return { version: SAVE_VERSION, savedAt: 'x', state: copy };
+    };
+    const bad: unknown[] = [
+      (() => {
+        const copy = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
+        delete copy.world;
+        return { version: SAVE_VERSION, savedAt: 'x', state: copy };
+      })(),
+      mutate((w) => {
+        w.locationId = '';
+      }),
+      mutate((w) => {
+        w.chronicle = 'bukan array';
+      }),
+      mutate((w) => {
+        w.chronicle = [{ id: 'x', tahun: 1, bulan: 3, judul: 'Tanpa teks', jenis: 'kanon' }];
+      }),
+      mutate((w) => {
+        w.chronicle = [{ id: 'x', tahun: 1, bulan: 13, judul: 'A', teks: 'B', jenis: 'kanon' }];
+      }),
+      mutate((w) => {
+        w.chronicle = [{ id: 'x', tahun: 1, bulan: 3, judul: 'A', teks: 'B', jenis: 'ramalan' }];
+      }),
+      mutate((w) => {
+        w.flags = { festivalPanenHage: 'ya' };
+      }),
+      mutate((w) => {
+        w.factionStandings = { clover: 'tinggi' };
+      }),
+      mutate((w) => {
+        w.firedWorldEvents = ['festival-panen-hage', 3];
+      }),
+    ];
+    for (const c of bad) expect(parseSave(c).ok).toBe(false);
+  });
+
   it('simpan v7 tanpa wounds dimigrasi ke v8 dengan luka 0', () => {
     const base = newState();
     const v7 = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;

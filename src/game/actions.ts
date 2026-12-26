@@ -9,6 +9,7 @@ import { earnedRankIndex, rankIndex, rankName } from './ranks';
 import { weightedIndex } from './rng';
 import { normalizeTimingMultiplier } from './timing';
 import { drainVitality, monthlyRecovery } from './vitality';
+import { advanceWorld } from './world';
 
 export const AP_MAX = 3;
 export const MONTHS_PER_YEAR = 12;
@@ -186,6 +187,8 @@ export function endMonth(state: GameState): GameState {
       teks: `${state.character.name} memasuki Tahun ${nextYear} dan genap berusia ${age} tahun.`,
     });
   }
+  // Timeline paralel: peristiwa dunia yang bertanggal bulan baru ini tercatat di Kronik Kerajaan.
+  next = advanceWorld(next);
   if (next.character.age >= OLD_AGE_LIMIT) {
     // Usia tua: kehidupan ditutup dan warisannya diteruskan.
     return retireLife(next, 'usia tua');

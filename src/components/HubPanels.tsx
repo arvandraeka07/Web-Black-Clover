@@ -15,6 +15,7 @@ import { SkillList } from './SkillList';
 import { StatsPanel } from './StatsPanel';
 import { CodesPanel } from './CodesPanel';
 import { FatePanel } from './FatePanel';
+import { ChroniclePanel } from './ChroniclePanel';
 import { ShopPanel } from './ShopPanel';
 import { RadarStats } from './RadarStats';
 import { currentLocation } from './TopBar';
@@ -353,6 +354,10 @@ export function HubPanelModal({ panel, onClose, inline = false }: HubPanelModalP
         </p>
       </Modal>
     );
+  }
+
+  if (panel === 'chronicle') {
+    return <ChroniclePanel inline={inline} onClose={onClose} />;
   }
 
   if (panel === 'fate') {

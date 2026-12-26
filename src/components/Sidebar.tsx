@@ -9,6 +9,7 @@ export type PanelKey =
   | 'lineage'
   | 'local'
   | 'journal'
+  | 'chronicle'
   | 'settings'
   | 'goals'
   | 'save'
@@ -62,6 +63,7 @@ const SECTIONS: { title: string; items: NavEntry[] }[] = [
   {
     title: 'Kisah Anda',
     items: [
+      { key: 'chronicle', label: 'Kronik Kerajaan', icon: 'crown', stage: 1 },
       { key: 'journal', label: 'Journal', icon: 'parchment', stage: 1 },
       { key: 'goals', label: 'Goals', icon: 'target', stage: 1 },
     ],

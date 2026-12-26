@@ -121,6 +121,20 @@ describe('Actions bulanan', () => {
     expect(typeof next.actions.pendingEventId).toBe('string');
   });
 
+  it('endMonth mencatat peristiwa dunia bertanggal pada bulan baru', () => {
+    const s = dashboard();
+    const next = endMonth(s);
+    expect(next.actions.month).toBe(2);
+    expect(next.world.chronicle).toHaveLength(1);
+    expect(next.world.chronicle[0]).toMatchObject({
+      tahun: 1,
+      bulan: 2,
+      jenis: 'kanon',
+      judul: 'Misi Pertama Asta dan Yuno',
+    });
+    expect(next.world.firedWorldEvents).toContain('misi-pertama-asta-yuno');
+  });
+
   it('endMonth dari Bulan 12 naik ke Tahun 2 Bulan 1, usia +1, jurnal tonggak', () => {
     const s0 = dashboard();
     const s = { ...s0, actions: { ...s0.actions, year: 1, month: 12, ap: 1 } };

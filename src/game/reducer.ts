@@ -34,6 +34,7 @@ import {
 } from './events';
 import { computeExamTotal, computeSquadOffers, makeDuelResult, resolveExamTest } from './exam';
 import { drainVitality, healAtClinic } from './vitality';
+import { emptyWorldState } from './world';
 import {
   applyStatEffects,
   allocateAttrPoint,
@@ -146,6 +147,7 @@ export function createPlaceholderState(): GameState {
     eventHistory: {},
     actions: createActionState(),
     legacy: emptyLegacy(),
+    world: emptyWorldState(),
   };
 }
 
@@ -229,6 +231,7 @@ export function createNewGame(
     eventHistory: {},
     actions: createActionState(),
     legacy,
+    world: emptyWorldState(),
   };
   return addJournal(state, {
     yang: 'Awal',

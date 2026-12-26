@@ -15,6 +15,7 @@ import missionsJson from './missions.json';
 import codesJson from './codes.json';
 import fateCardsJson from './fateCards.json';
 import shopJson from './shop.json';
+import worldTimelineJson from './worldTimeline.json';
 import type {
   ActivityDef,
   AttributeDef,
@@ -36,6 +37,7 @@ import type {
   SquadDef,
   SquadId,
   TrainingDef,
+  WorldEventDef,
 } from '../types/game';
 
 export const ATTRIBUTES = attributesJson as unknown as AttributeDef[];
@@ -55,6 +57,7 @@ export const MISSIONS = missionsJson as unknown as MissionDef[];
 export const CODES = codesJson as unknown as CodeDef[];
 export const FATE_CARDS = fateCardsJson as unknown as FateCategoryDef[];
 export const SHOP_ITEMS = shopJson as unknown as ShopItemDef[];
+export const WORLD_TIMELINE = worldTimelineJson as unknown as WorldEventDef[];
 
 /** Seluruh atribut grimoire yang dapat dipilih pemain (95 atribut: 35 referensi + 60 kanon; Anti-Sihir tidak termasuk). */
 export const SELECTABLE_ATTRIBUTES: AttributeId[] = ATTRIBUTES.map((a) => a.id);

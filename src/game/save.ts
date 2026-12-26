@@ -3,9 +3,10 @@ import type { GameState, Phase, SaveEnvelope } from '../types/game';
 import { createActionState } from './actions';
 import { emptyLegacy } from './legacy';
 import { STAT_KEYS } from './progression';
+import { emptyWorldState } from './world';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 8;
+export const SAVE_VERSION = 9;
 
 const VALID_PHASES: Phase[] = [
   'create',
@@ -135,6 +136,39 @@ function validateLegacy(l: unknown): string | null {
   return null;
 }
 
+const VALID_CHRONICLE_KINDS = ['kanon', 'terjadi', 'alternatif'];
+
+function validateWorld(w: unknown): string | null {
+  if (!isRecord(w)) return 'Data dunia tidak valid.';
+  if (typeof w.locationId !== 'string' || w.locationId.trim().length === 0) return 'Lokasi dunia tidak valid.';
+  if (!Array.isArray(w.chronicle)) return 'Kronik dunia tidak valid.';
+  for (const entry of w.chronicle) {
+    if (!isRecord(entry) || typeof entry.id !== 'string' || typeof entry.judul !== 'string' || typeof entry.teks !== 'string') {
+      return 'Isi kronik dunia rusak.';
+    }
+    if (!isNum(entry.tahun) || !Number.isInteger(entry.tahun) || entry.tahun < 1) return 'Tahun kronik dunia tidak valid.';
+    if (!isNum(entry.bulan) || !Number.isInteger(entry.bulan) || entry.bulan < 1 || entry.bulan > 12) {
+      return 'Bulan kronik dunia tidak valid.';
+    }
+    if (typeof entry.jenis !== 'string' || !VALID_CHRONICLE_KINDS.includes(entry.jenis)) {
+      return 'Jenis kronik dunia tidak dikenal.';
+    }
+    if (entry.sebab !== undefined && typeof entry.sebab !== 'string') return 'Sebab kronik dunia tidak valid.';
+  }
+  if (!isRecord(w.flags)) return 'Flag dunia tidak valid.';
+  for (const value of Object.values(w.flags)) {
+    if (typeof value !== 'boolean' && !isNum(value)) return 'Nilai flag dunia tidak valid.';
+  }
+  if (!isRecord(w.factionStandings)) return 'Pengaruh faksi tidak valid.';
+  for (const value of Object.values(w.factionStandings)) {
+    if (!isNum(value)) return 'Nilai pengaruh faksi tidak valid.';
+  }
+  if (!Array.isArray(w.firedWorldEvents) || w.firedWorldEvents.some((id) => typeof id !== 'string')) {
+    return 'Daftar peristiwa dunia tidak valid.';
+  }
+  return null;
+}
+
 /** Validasi bentuk GameState. Mengembalikan pesan error atau null bila valid. */
 export function validateGameState(input: unknown): string | null {
   if (!isRecord(input)) return 'State game tidak valid.';
@@ -171,6 +205,10 @@ export function validateGameState(input: unknown): string | null {
   const legacyErr = validateLegacy(s.legacy);
   if (legacyErr) return legacyErr;
 
+  // v9: dunia & Kronik Kerajaan.
+  const worldErr = validateWorld(s.world);
+  if (worldErr) return worldErr;
+
   const phase = s.phase;
   if (phase === 'exam') {
     if (!isRecord(s.exam)) return 'Data ujian tidak ditemukan.';
@@ -197,10 +235,11 @@ type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string }
  * - v5 → v6: daftar misi yang sudah diselesaikan (bonus pertama Clover).
  * - v6 → v7: penghitung pembelian AP Ekstra per bulan (harga bertingkat).
  * - v7 → v8: jumlah luka (vitalitas); simpan lama dianggap tanpa luka.
+ * - v8 → v9: state dunia (lokasi awal, kronik kosong, flags, pengaruh faksi, peristiwa yang sudah terjadi).
  */
 function migrateState(state: unknown, fromVersion: number): MigrateResult {
   if (fromVersion === SAVE_VERSION) return { ok: true, state };
-  if (fromVersion < 1 || fromVersion > 7) {
+  if (fromVersion < 1 || fromVersion >= SAVE_VERSION) {
     return { ok: false, error: `Versi simpan v${fromVersion} tidak didukung.` };
   }
   if (!isRecord(state)) return { ok: false, error: `State simpan v${fromVersion} tidak valid.` };
@@ -215,6 +254,8 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
   const apPurchases = isNum(actions.apPurchases) && actions.apPurchases >= 0 ? actions.apPurchases : 0;
   // v8: luka vitalitas (simpan lama dianggap tanpa luka).
   const wounds = isNum(actions.wounds) ? Math.max(0, Math.min(3, Math.round(actions.wounds))) : 0;
+  // v9: dunia & kronik (simpan lama mendapat dunia default; dunia yang ada dibiarkan untuk divalidasi).
+  const world = state.world === undefined ? emptyWorldState() : state.world;
   return {
     ok: true,
     state: {
@@ -222,6 +263,7 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
       version: SAVE_VERSION,
       actions: { ...actions, clearedMissions, apPurchases, wounds },
       legacy,
+      world,
     },
   };
 }

@@ -756,6 +756,56 @@ export interface ActionState {
   wounds: number;
 }
 
+/** Jenis catatan dalam Kronik Kerajaan. */
+export type ChronicleKind = 'kanon' | 'terjadi' | 'alternatif';
+
+/** Satu catatan peristiwa dunia di Kronik Kerajaan. */
+export interface ChronicleEntry {
+  id: string;
+  tahun: number;
+  bulan: number;
+  judul: string;
+  teks: string;
+  jenis: ChronicleKind;
+  sebab?: string;
+}
+
+/** Keadaan dunia yang berjalan paralel dengan kehidupan pemain (v9). */
+export interface WorldState {
+  /** Lokasi pemain saat ini (id lokasi dunia; Tahap 6 memakai peta penuh). */
+  locationId: string;
+  chronicle: ChronicleEntry[];
+  flags: Record<string, number | boolean>;
+  factionStandings: Record<string, number>;
+  firedWorldEvents: string[];
+}
+
+export type WorldEventSource = '[BC]' | '[USULAN]' | '[REF]';
+
+export interface WorldEventCondition {
+  minAge?: number;
+  flags?: Record<string, number | boolean>;
+}
+
+export interface WorldEventEffect {
+  flags?: Record<string, number | boolean>;
+  factionStandings?: Record<string, number>;
+}
+
+/** Peristiwa dunia berjangkar kalender (timeline paralel era Asta/Yuno). */
+export interface WorldEventDef {
+  id: string;
+  year: number;
+  month: number; // 1..12
+  judul: string;
+  ringkasan: string;
+  /** true = peristiwa kanon Black Clover; false = usulan dunia game ini. */
+  canon: boolean;
+  sumber: WorldEventSource;
+  syarat?: WorldEventCondition;
+  efek?: WorldEventEffect;
+}
+
 export type Phase =
   | 'create'
   | 'childhood'
@@ -803,6 +853,8 @@ export interface GameState {
   actions: ActionState;
   /** Warisan kehidupan sebelumnya yang dibawa ke kehidupan ini (v5). */
   legacy: LegacyState;
+  /** Timeline dunia paralel dan Kronik Kerajaan (v9). */
+  world: WorldState;
 }
 
 export interface SaveEnvelope {
