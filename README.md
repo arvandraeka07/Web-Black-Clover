@@ -67,8 +67,9 @@ Petunjuk kontekstual tersedia lewat tombol **“Langkah Berikutnya”** (ikon �
 ## Penyimpanan
 
 - LocalStorage key: `bcktk:autosave` (otomatis), `bcktk:slot:1`…`bcktk:slot:3` (manual), `bcktk:settings` (pengaturan), `bcktk:legacy` (warisan).
-- Format simpan ber-versi. Versi saat ini **v9** (`src/game/save.ts`): simpanan **v1–v8 tetap bisa diimpor** dan otomatis dimigrasi
-  ke v9; v8 mendapat `world` default (lokasi `hage`, kronik kosong, flags, pengaruh faksi, peristiwa dunia terpicu kosong).
+- Format simpan ber-versi. Versi saat ini **v10** (`src/game/save.ts`): simpanan **v1–v9 tetap bisa diimpor** dan otomatis dimigrasi
+  ke v10; v8 mendapat `world` default (lokasi `hage`, kronik kosong, flags, pengaruh faksi, peristiwa dunia terpicu kosong),
+  v9 mendapat `canonRelations` kosong.
   Data rusak/versi tak dikenal ditolak dengan pesan, bukan crash (`src/game/save.ts`, diuji di `save.test.ts` dan `world.test.ts`).
 - Ekspor/impor JSON tersedia di dialog **Simpan & Muat Game**.
 - Pengaturan: efek suara Web Audio (mute), kurangi animasi (`data-reduce` di `<html>`), tampilkan tombol petunjuk.
@@ -135,6 +136,21 @@ dan belum diuji ada di **[DOKUMENTASI-TAHAP-1.md](./DOKUMENTASI-TAHAP-1.md)**.
 - `GameState.world` (`WorldState`: `locationId`, `chronicle`, `flags`, `factionStandings`, `firedWorldEvents`) disimpan di save v9.
 - Panel **Kronik Kerajaan** di sidebar grup "Kisah Anda" dengan filter Semua / Kanon / Terjadi / Alternatif.
 - Bilah atas dipadatkan di layar < 640 px (pill Yul dan tombol jurnal disembunyikan; kalender tetap membuka jurnal) agar muat di 360 px.
+
+## Tahap 5 — Relasi karakter kanon
+
+- `src/data/canonCharacters.json`: 7 karakter kanon (`asta`, `yuno`, `noelle-silva`, `magna-swing`, `sister-lily`,
+  `father-orsi`, `nash`), semuanya `provisional: true` dengan sumber `[BC]` — profil, sifat, tujuan, jadwal bulan, aturan
+  suka/tidak suka, dan pohon dialog bertingkat.
+- `src/game/canon.ts` (murni): `canonLockReason`, `canonDialogEntry`/`canonResumeNodeId`, `choiceLockReason`,
+  `resolveCanonChoice`, `canonAttitude`/`canonGreeting`, `describeCanonEffects`. Satu kunjungan = 1 AP dan hanya pada
+  bulannya; node lanjutan gratis tetapi hanya di bulan yang sama dan tidak bisa diulang.
+- Efek pilihan menulis ke `affinity`/`trust` (clamp −100..100), reputasi, `flags`, `akses_<id>`, barang, `world.flags`,
+  Kronik (`jenis: 'alternatif'`), dan Jurnal (`yang: 'Relasi'`).
+- `GameState.canonRelations` disimpan di save v10. Misi baru `latihan-bersama-asta` memakai `syaratFlag: "akses_latihan-asta"`;
+  `missionLockReason` menolak misi yang flag-nya belum dimiliki.
+- Panel **Relationships** (`src/components/RelationshipsPanel.tsx`) menampilkan badge sikap, meter affinity/trust, jadwal,
+  alasan terkunci, dialog bercabang, ringkasan efek tiap pilihan, serta bagian relasi peristiwa lama.
 
 ## Batasan
 

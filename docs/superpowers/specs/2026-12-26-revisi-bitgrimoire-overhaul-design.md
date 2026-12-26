@@ -1,7 +1,7 @@
 # Revisi Kitab Takdirku ke arah BitGrimoire (Clover Overhaul) — Desain
 
 Tanggal: 26 Desember 2026
-Status: disetujui pengguna (26 Des 2026); Tahap 4 selesai, Tahap 5–8 menyusul.
+Status: disetujui pengguna (26 Des 2026); Tahap 4–5 selesai, Tahap 6–8 menyusul.
 Sumber: `BitGrimoire_Web_v0.3_Design_and_OpenCode_Prompt.md` (isi: Pembaruan Rancangan v0.4) + keputusan pengguna di sesi ini.
 
 ## 1. Maksud dan alasan

@@ -154,3 +154,23 @@ dikerjakan bertahap Tahap 4–8). Tahap 4 selesai:
   `Sidebar` ("Kisah Anda"), `HubPanels`, dan whitelist `HubKey` di `App.tsx`; tes `world.test.ts`, `save.test.ts`,
   `actions.test.ts`, `ChroniclePanel.test.tsx`.
 - **Responsif 360 px**: `TopBar` menyembunyikan pill Yul dan tombol jurnal di < 640 px (kalender tetap membuka jurnal).
+
+## 9. Revisi v0.4 — Tahap 5 (relasi karakter kanon)
+
+Tahap 5 selesai:
+
+- **Save v10**: `GameState.canonRelations: Record<string, CanonRelation>`; v1–v9 dimigrasi otomatis (v9 mendapat objek kosong),
+  entri relasi rusak ditolak `validateCanonRelations` (`src/game/save.ts`).
+- **Data**: `src/data/canonCharacters.json` — 7 karakter kanon, sumber `[BC]`, `provisional: true`, jadwal bulan, aturan
+  suka/tidak suka per tag sifat/asal, dan pohon dialog node `next`. Misi baru `latihan-bersama-asta` dengan
+  `MissionDef.syaratFlag` / `syaratPesan`.
+- **Mesin murni** `src/game/canon.ts`: `CanonRelation.answered`/`reached` menyimpan id node. Node akar butuh
+  `canonLockReason === null`, berbiaya 1 AP, dan mereset riwayat percakapan; node lanjutan gratis, hanya pada bulan yang
+  sama, harus `reachableByNext`, sudah ada di `reached`, dan hanya sekali. `canonResumeNodeId`/`canonDialogEntry`
+  memulihkan sesi yang belum selesai; `choiceLockReason(state, rel, choice)` memakai `syarat.label` untuk alasan kunci.
+- **Efek**: `affinity`/`trust` clamp −100..100, reputasi lewat `applyEffects`, `flags`, `akses_<id>`, barang lewat
+  `applyShopItemEffect` (diekstrak dari `shop.ts`), `world.flags`, Kronik `jenis: 'alternatif'` (id
+  `canon-<char>-<node>-<idx>`, tidak duplikat), dan Jurnal `yang: 'Relasi'`.
+- **UI**: `RelationshipsPanel` (badge sikap, meter affinity/trust, jadwal + sumber, alasan terkunci, dialog bercabang dengan
+  ringkasan efek dan tombol Lanjut/Selesai, bagian "Relasi Peristiwa") di grup "Kisah Anda"; tes `canon.test.ts` (17),
+  `RelationshipsPanel.test.tsx` (8), `save.test.ts` diperluas.
