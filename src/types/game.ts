@@ -287,18 +287,26 @@ export interface LineageRoll {
   revealText?: string;
 }
 
+export interface SquadMemberDef {
+  nama: string;
+  peran: string;
+  kutipan: string;
+}
+
 export interface SquadDef {
   id: SquadId;
   name: string;
   captain: string;
   description: string;
   style: string;
-  /** Ciri/bonus pasukan (teks; efek gameplay tahap lanjut). */
+  /** Ciri/bonus pasukan (teks). */
   bonus: string;
   /** Urutan prestise untuk pemilihan tawaran (kecil = lebih bergengsi). */
   prestige: number;
   /** Penjelasan aturan tawaran untuk transparansi. */
   offerRule: string;
+  /** Tahap 15: rekan satu pasukan yang tampil di panel Squad. */
+  anggota?: SquadMemberDef[];
 }
 
 // ---------------------------------------------------------------------------
@@ -323,6 +331,8 @@ export interface EventRequirement {
   minLevel?: number;
   /** Wajib sudah bergabung dengan pasukan Magic Knights. */
   perluPasukan?: boolean;
+  /** Tahap 15: hanya untuk anggota pasukan tertentu (mis. event kehidupan pasukan). */
+  squad?: SquadId[];
   flag?: string;
   notFlag?: string;
   minStat?: Partial<Stats>;
@@ -689,6 +699,8 @@ export interface MonthlyEventDef {
   teks: string;
   bobot: number;
   minAge?: number;
+  /** Tahap 15: event perjalanan hanya dipicu saat berpindah lokasi, bukan pool tahunan. */
+  perjalanan?: boolean;
   /** Syarat tambahan: keluarga, lokasi, pangkat, pasukan (tahap 8.3). */
   syarat?: EventRequirement;
   pilihan: MonthlyEventChoice[];
@@ -720,6 +732,45 @@ export interface MissionDef {
   lethal?: boolean;
   /** Musuh (id pada enemies.json) yang dihadapi pada pertarungan mematikan. */
   enemyId?: string;
+  /** Tahap 15: misi khusus satu pasukan (hanya tampil & bisa diambil anggota pasukan itu). */
+  squad?: SquadId;
+}
+
+/** Tahap 15: jalur karier tahunan yang memberi gaji & lembur. */
+export interface CareerDef {
+  id: string;
+  name: string;
+  icon: string;
+  deskripsi: string;
+  syarat?: {
+    minAge?: number;
+    minLevel?: number;
+    minRank?: number;
+    perluPasukan?: boolean;
+    minStat?: Partial<Stats>;
+  };
+  gajiDasar: number;
+  gajiPerLevel: number;
+  /** Hadiah lembur sekali per tahun (biaya 1 AP). */
+  lembur: { yul: number; exp: number; reputation?: number; stat?: Partial<Stats> };
+  bonusTeks: string;
+}
+
+/** Tahap 15: barang pasar lokal yang dibeli dengan Yul di lokasi sekarang. */
+export interface MarketGoodDef {
+  id: string;
+  name: string;
+  deskripsi: string;
+  icon: string;
+  harga: number;
+  /** Id lokasi yang menjual barang ini; kosong = tersedia di semua pasar. */
+  lokasi?: string[];
+  /** Batas pembelian per tahun (default 1). */
+  batasPerTahun: number;
+  efek?: EffectMap;
+  kebahagiaan?: number;
+  /** Jumlah luka yang disembuhkan (0/kosong = tidak menyembuhkan luka). */
+  sembuhLuka?: number;
 }
 
 /** Hadiah kode (mirip fitur Codes di BitGrimoire). */
@@ -813,6 +864,12 @@ export interface ActionState {
   /** Tahap 13 (v15): perlengkapan yang dimiliki (id equipment) & yang sedang dipakai per slot. */
   ownedEquipment: string[];
   equipment: EquipmentState;
+  /** Tahap 15 (v16): karier yang sedang dijalani (id careers.json) atau null. */
+  careerId: string | null;
+  /** Tahun saat lembur karier sudah dipakai (sekali per tahun); null = belum. */
+  careerOvertimeYear: number | null;
+  /** Tahap 15 (v16): jumlah pembelian tiap barang pasar pada tahun berjalan (direset tiap Akhiri Tahun). */
+  marketBought: Record<string, number>;
 }
 
 export type EquipmentSlot = 'weapon' | 'zirah' | 'sepatu' | 'jimat';

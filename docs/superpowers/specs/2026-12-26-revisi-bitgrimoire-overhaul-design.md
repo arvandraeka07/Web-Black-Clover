@@ -11,7 +11,9 @@ banner kerajaan, latar hutan-malam, ensiklopedia grimoire lengkap; save tetap v1
 Tahap 14b (perbaikan bug: nomor misi, lokasi TopBar, copy misi mematikan, misi lokal per daftar lokasi, arena duel
 360 px anti-tumpuk, perluasan ikon pixel UI; tes 385/29 berkas; save tetap v15) selesai;
 Tahap 14c (23 ikon UI pixel baru, manifest 678, status Pendarahan aktif untuk atribut tebasan/pedang/darah dll.,
-audit copy basi "Tahap 1"; tes 391/30 berkas; save tetap v15) selesai.
+audit copy basi "Tahap 1"; tes 391/30 berkas; save tetap v15) selesai;
+Tahap 15 (Career 5 karier tahunan + lembur, Market 17 barang lokal dengan kuota tahunan, 4 event kehidupan + 6 encounter
+perjalanan, rekan satu pasukan & 8 misi khusus pasukan, save v16; tes 423/34 berkas) selesai.
 Sumber: `BitGrimoire_Web_v0.3_Design_and_OpenCode_Prompt.md` (isi: Pembaruan Rancangan v0.4) + keputusan pengguna di sesi ini.
 
 ## 1. Maksud dan alasan
@@ -159,9 +161,11 @@ Susunan yang dipertahankan (sudah sesuai dokumen v0.4):
 - Top bar (jam dunia, AP, HP, Mana, Yul, Clover) + sidebar kiri (kelompok nav) + panel utama + kolom kanan (Identitas, Jurnal Terbaru, Legacy) + modal; mobile: top bar ringkas + bottom nav + drawer.
 - Panel baru (`Kronik Kerajaan`, `Relationships` diperluas, peta `Kingdom`, ringkasan epilog) memakai gaya panel yang ada: `panel`, `chip`, `pixel-tab`, `SectionLabel`, ikon `Icon`.
 - Tab terkunci yang tersisa setelah tiap tahap tetap ikon gembok, tanpa tombol mati.
-- Tab yang akan dibuka: `Kingdom` (Tahap 6). `Equipment`, `Career`, `Market` tetap terkunci sampai tahap ekonomi berikutnya (di luar cakupan revisi ini, kecuali disetujui).
+- Tab yang akan dibuka: `Kingdom` (Tahap 6). `Equipment` (Tahap 13), `Career` dan `Market` (Tahap 15) sudah aktif; tidak ada lagi menu sidebar yang terkunci.
 
 ### 7.7a Syarat konten: keluarga, lokasi, dan pangkat (Tahap 6.5, §8 nomor 3)
+
+> Tahap 15: `EventRequirement.squad[]` menambah syarat pasukan (diperiksa `contentRequirementMet` dan ditampilkan `requirementLabels`), `MissionDef.squad` mengunci misi ke anggota pasukan tertentu, dan `MonthlyEventDef.perjalanan: true` menandai encounter perjalanan yang hanya dipicu `travel()`. Katalog event kini 50 (44 tahunan + 6 perjalanan).
 
 - **Satu pengecek bersama**: `contentRequirementMet(req, state)` + `locationAllowed(lokasi, state)` di `src/game/world.ts`.
   Dipakai event bulanan, misi pasukan, dan aktivitas — jadi aturannya tidak bercabang.
@@ -179,7 +183,7 @@ Susunan yang dipertahankan (sudah sesuai dokumen v0.4):
 
 ### 7.8 Konten yang mengikuti (di luar lima tahap pilar)
 
-- `Equipment`, `Career`, `Market`, property, dan ekonomi lanjutan adalah bagian v0.4 yang belum masuk cakupan ini; datanya sudah ada (`shop.json`, `gear`), tetapi sistemnya belum. Usulan: jadi Tahap 9 setelah Tahap 8 lulus, dengan persetujuan pengguna.
+- `Equipment` (Tahap 13), `Career`, `Market`, event kehidupan, encounter perjalanan, dan misi khusus pasukan (Tahap 15) sudah masuk. Yang belum: property, Chapter 2–11, Sandbox, Relationships Chemistry/Romance/Squad Members penuh, Lineage pohon keluarga, dan ekonomi lanjutan lain.
 
 ## 8. Kontrak data dan save
 

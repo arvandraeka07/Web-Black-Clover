@@ -156,9 +156,12 @@ describe('format simpan', () => {
     if (res.ok) {
       expect(res.migratedFrom).toBe(8);
       expect(res.state.version).toBe(SAVE_VERSION);
-      expect(SAVE_VERSION).toBe(15);
+      expect(SAVE_VERSION).toBe(16);
       expect(res.state.actions.ownedEquipment).toEqual([]);
       expect(res.state.actions.equipment).toEqual({ weapon: null, zirah: null, sepatu: null, jimat: null });
+      expect(res.state.actions.careerId).toBeNull();
+      expect(res.state.actions.careerOvertimeYear).toBeNull();
+      expect(res.state.actions.marketBought).toEqual({});
       expect(res.state.grimoire.jenis).toBe('biasa');
       expect(res.state.world).toEqual({
         locationId: 'hage',
@@ -172,6 +175,54 @@ describe('format simpan', () => {
       expect(res.state.actions.wounds).toBe(2);
       expect(res.state.actions.gear).toEqual(['ramuan-obat']);
     }
+  });
+
+  it('simpan v15 dimigrasi ke v16: karier & pasar default, nilai valid dipertahankan, data rusak ditolak', () => {
+    const base = newState();
+    const v15 = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
+    v15.version = 15;
+    const actions = v15.actions as Record<string, unknown>;
+    delete actions.careerId;
+    delete actions.careerOvertimeYear;
+    delete actions.marketBought;
+    const res = parseSave({ version: 15, savedAt: '2026-01-11T00:00:00.000Z', state: v15 });
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.migratedFrom).toBe(15);
+      expect(res.state.version).toBe(SAVE_VERSION);
+      expect(res.state.actions.careerId).toBeNull();
+      expect(res.state.actions.careerOvertimeYear).toBeNull();
+      expect(res.state.actions.marketBought).toEqual({});
+    }
+
+    const working: GameState = {
+      ...base,
+      phase: 'dashboard',
+      actions: {
+        ...base.actions,
+        careerId: 'guru',
+        careerOvertimeYear: 2,
+        marketBought: { 'roti-hangat': 2, 'kue-madu-hage': 1 },
+      },
+    };
+    const kept = parseSave(serializeState(working, 'x'));
+    expect(kept.ok).toBe(true);
+    if (kept.ok) {
+      expect(kept.state.actions.careerId).toBe('guru');
+      expect(kept.state.actions.careerOvertimeYear).toBe(2);
+      expect(kept.state.actions.marketBought).toEqual({ 'roti-hangat': 2, 'kue-madu-hage': 1 });
+    }
+
+    const bad = (patch: Record<string, unknown>) =>
+      parseSave({
+        version: SAVE_VERSION,
+        savedAt: 'x',
+        state: { ...base, actions: { ...base.actions, ...patch } },
+      });
+    expect(bad({ careerId: 5 }).ok).toBe(false);
+    expect(bad({ careerOvertimeYear: 0 }).ok).toBe(false);
+    expect(bad({ marketBought: [] }).ok).toBe(false);
+    expect(bad({ marketBought: { 'roti-hangat': -1 } }).ok).toBe(false);
   });
 
   it('simpan v9 tanpa canonRelations dimigrasi ke versi terbaru dengan relasi kosong', () => {

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { WORLD_KINGDOMS, WORLD_LOCATIONS, getLocation } from '../data';
+import { MONTHLY_EVENTS, SQUADS, WORLD_KINGDOMS, WORLD_LOCATIONS, getLocation, getMission, getMonthlyEvent } from '../data';
 import type { CharacterInput, GameState } from '../types/game';
 import { createNewGame } from './reducer';
+import { missionLockReason, pickMonthlyEvent, requirementLabels } from './actions';
 import {
   CROSS_KINGDOM_AP,
   DANGER_LABELS,
@@ -11,6 +12,7 @@ import {
   localMissions,
   locationName,
   locationsOfKingdom,
+  pickTravelEvent,
   travel,
   travelApCost,
   travelLockReason,
@@ -212,5 +214,81 @@ describe('isi lokasi', () => {
   it('label bahaya tersedia untuk setiap tingkat', () => {
     expect(DANGER_LABELS.aman).toBe('Aman');
     expect(DANGER_LABELS.tinggi).toBe('Bahaya tinggi');
+  });
+});
+
+describe('Tahap 15 — encounter perjalanan', () => {
+  it('travel memicu peristiwa perjalanan (perjalanan: true) bila belum ada peristiwa tertunda', () => {
+    const state = withYul(life(), 100);
+    const next = travel(state, 'menara-grimoire');
+    expect(typeof next.actions.pendingEventId).toBe('string');
+    const ev = getMonthlyEvent(next.actions.pendingEventId!)!;
+    expect(ev.perjalanan).toBe(true);
+    expect(next.flags.monthlyLastEventId).toBe(ev.id);
+    // Jurnal perjalanan tetap menjadi entri terakhir; peristiwa dicatat saat dijawab.
+    expect(next.journal[next.journal.length - 1]!.yang).toBe('Perjalanan');
+  });
+
+  it('travel tidak menimpa peristiwa yang sudah menunggu', () => {
+    const base = withYul(life(), 100);
+    const s: GameState = { ...base, actions: { ...base.actions, pendingEventId: 'pasar-pagi' } };
+    const next = travel(s, 'menara-grimoire');
+    expect(next.actions.pendingEventId).toBe('pasar-pagi');
+  });
+
+  it('pickTravelEvent hanya memilih event perjalanan yang syaratnya terpenuhi dan menghindari pengulangan', () => {
+    const noSquad: GameState = { ...life(), character: { ...life().character, squad: null } };
+    for (let seed = 1; seed <= 40; seed++) {
+      const picked = pickTravelEvent(seed, noSquad);
+      expect(picked).not.toBeNull();
+      expect(picked!.event.perjalanan).toBe(true);
+      expect(picked!.event.id).not.toBe('kereta-pasokan');
+    }
+    const first = pickTravelEvent(11, life())!.event;
+    const second = pickTravelEvent(11, { ...life(), flags: { ...life().flags, monthlyLastEventId: first.id } })!.event;
+    expect(second.id).not.toBe(first.id);
+  });
+
+  it('pool event tahunan tidak pernah memilih event perjalanan', () => {
+    const travelIds = new Set(MONTHLY_EVENTS.filter((e) => e.perjalanan).map((e) => e.id));
+    for (let seed = 1; seed <= 80; seed++) {
+      for (const age of [15, 18, 25, 40]) {
+        const picked = pickMonthlyEvent(seed * 31, age, null, life());
+        expect(travelIds.has(picked.event.id), `${picked.event.id}`).toBe(false);
+        expect(travelIds.has(pickMonthlyEvent(seed * 31, age, null).event.id)).toBe(false);
+      }
+    }
+  });
+});
+
+describe('Tahap 15 — misi & syarat pasukan', () => {
+  it('misi pasukan hanya bisa diambil anggota pasukan yang sesuai', () => {
+    const base = withYul(life(), 100);
+    const state: GameState = {
+      ...base,
+      character: { ...base.character, rank: 'Knight Elit' },
+      world: { ...base.world, locationId: 'markas-golden-dawn' },
+    };
+    expect(getMission('antar-surat')!.squad).toBe('golden-dawn');
+    expect(missionLockReason(state, 'antar-surat')).toContain('Golden Dawn');
+    const golden: GameState = { ...state, character: { ...state.character, squad: 'golden-dawn' } };
+    expect(missionLockReason(golden, 'antar-surat')).toBeNull();
+  });
+
+  it('requirementLabels menampilkan syarat pasukan', () => {
+    const labels = requirementLabels({ syarat: { perluPasukan: true, squad: ['black-bulls'] } });
+    expect(labels).toContain('Anggota Magic Knights');
+    expect(labels).toContain('Pasukan: Black Bulls');
+  });
+
+  it('setiap pasukan punya rekan anggota dengan nama, peran, dan kutipan', () => {
+    for (const squad of SQUADS) {
+      expect(squad.anggota && squad.anggota.length > 0, squad.id).toBe(true);
+      for (const m of squad.anggota!) {
+        expect(m.nama.length).toBeGreaterThan(0);
+        expect(m.peran.length).toBeGreaterThan(0);
+        expect(m.kutipan.length).toBeGreaterThan(0);
+      }
+    }
   });
 });

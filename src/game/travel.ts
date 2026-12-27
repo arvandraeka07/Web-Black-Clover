@@ -1,14 +1,26 @@
 // Peta dunia & perjalanan (Tahap 6): lokasi berjerat gerbang progres, biaya
 // perjalanan Yul (dan AP bila menyeberang kerajaan). Semua fungsi murni.
 
-import { WORLD_KINGDOMS, WORLD_LOCATIONS, MISSIONS, getActivity, getKingdom, getLocation, getMission } from '../data';
+import {
+  MONTHLY_EVENTS,
+  WORLD_KINGDOMS,
+  WORLD_LOCATIONS,
+  MISSIONS,
+  getActivity,
+  getKingdom,
+  getLocation,
+  getMission,
+} from '../data';
 import { rankIndex, rankName } from './ranks';
+import { weightedIndex } from './rng';
+import { contentRequirementMet } from './world';
 import type {
   ActivityDef,
   GameState,
   JournalEntry,
   LocationDanger,
   MissionDef,
+  MonthlyEventDef,
   WorldGate,
   WorldKingdomDef,
   WorldLocationDef,
@@ -133,7 +145,34 @@ function appendJournal(state: GameState, entry: { yang: string; judul: string; t
   return { ...state, journal: [...state.journal, full], journalCounter: state.journalCounter + 1 };
 }
 
-/** Perjalanan ke lokasi lain: potong Yul (+AP bila antar-kerajaan) dan pindahkan pemain. */
+export interface TravelEventPick {
+  event: MonthlyEventDef;
+  rngState: number;
+}
+
+/**
+ * Tahap 15: pilih peristiwa perjalanan (`perjalanan: true`) yang syaratnya terpenuhi.
+ * Event perjalanan tidak pernah masuk pool event tahunan; dipicu hanya saat tiba di lokasi baru.
+ */
+export function pickTravelEvent(rngState: number, state: GameState): TravelEventPick | null {
+  const eligible = MONTHLY_EVENTS.filter(
+    (e) =>
+      e.perjalanan === true &&
+      (typeof e.minAge !== 'number' || state.character.age >= e.minAge) &&
+      contentRequirementMet(e.syarat, state),
+  );
+  if (eligible.length === 0) return null;
+  const lastId = typeof state.flags.monthlyLastEventId === 'string' ? state.flags.monthlyLastEventId : null;
+  const pool = eligible.length > 1 ? eligible.filter((e) => e.id !== lastId) : eligible;
+  const list = pool.length > 0 ? pool : eligible;
+  const step = weightedIndex(
+    rngState,
+    list.map((e) => e.bobot),
+  );
+  return { event: list[step.value] ?? list[0]!, rngState: step.state };
+}
+
+/** Perjalanan ke lokasi lain: potong Yul (+AP bila antar-kerajaan), pindahkan pemain, lalu picu encounter perjalanan bila belum ada peristiwa tertunda. */
 export function travel(state: GameState, locationId: string): GameState {
   if (travelLockReason(state, locationId)) return state;
   const def = getLocation(locationId)!;
@@ -161,6 +200,17 @@ export function travel(state: GameState, locationId: string): GameState {
     judul: `Tiba di ${def.name}`,
     teks: `${nepak.join(' · ')}${kingdom ? ` — ${kingdom.name}` : ''}. ${def.deskripsi}`,
   });
+  if (!next.actions.pendingEventId) {
+    const picked = pickTravelEvent(next.rngState, next);
+    if (picked) {
+      next = {
+        ...next,
+        rngState: picked.rngState,
+        flags: { ...next.flags, monthlyLastEventId: picked.event.id },
+        actions: { ...next.actions, pendingEventId: picked.event.id },
+      };
+    }
+  }
   return next;
 }
 

@@ -16,6 +16,8 @@ import missionsJson from './missions.json';
 import codesJson from './codes.json';
 import fateCardsJson from './fateCards.json';
 import shopJson from './shop.json';
+import careersJson from './careers.json';
+import marketGoodsJson from './marketGoods.json';
 import worldTimelineJson from './worldTimeline.json';
 import worldLocationsJson from './worldLocations.json';
 import worldEventsJson from './worldEvents.json';
@@ -25,6 +27,7 @@ import type {
   AttributeDef,
   AttributeId,
   CanonCharacterDef,
+  CareerDef,
   ChapterDef,
   CodeDef,
   ElementChart,
@@ -33,6 +36,7 @@ import type {
   FateCategoryDef,
   GameEvent,
   LineageDef,
+  MarketGoodDef,
   MissionDef,
   MonthlyEventDef,
   NatureDef,
@@ -68,6 +72,8 @@ export const MISSIONS = missionsJson as unknown as MissionDef[];
 export const CODES = codesJson as unknown as CodeDef[];
 export const FATE_CARDS = fateCardsJson as unknown as FateCategoryDef[];
 export const SHOP_ITEMS = shopJson as unknown as ShopItemDef[];
+export const CAREERS = careersJson as unknown as CareerDef[];
+export const MARKET_GOODS = marketGoodsJson as unknown as MarketGoodDef[];
 export const WORLD_TIMELINE = worldTimelineJson as unknown as WorldEventDef[];
 export const WORLD_BRANCH_EVENTS = worldEventsJson as unknown as WorldBranchEventDef[];
 export const CANON_CHARACTERS = canonCharactersJson as unknown as CanonCharacterDef[];
@@ -207,6 +213,14 @@ export function getCode(input: string): CodeDef | undefined {
 
 export function getShopItem(id: string): ShopItemDef | undefined {
   return SHOP_ITEMS.find((i) => i.id === id);
+}
+
+export function getCareer(id: string): CareerDef | undefined {
+  return CAREERS.find((c) => c.id === id);
+}
+
+export function getMarketGood(id: string): MarketGoodDef | undefined {
+  return MARKET_GOODS.find((g) => g.id === id);
 }
 
 export function getCanonCharacter(id: string): CanonCharacterDef | undefined {

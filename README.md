@@ -78,6 +78,19 @@ gagal dimuat atau ikon terlalu kecil. Status **Pendarahan** kini benar-benar dap
 pernah dipakai). Copy lama yang menyebut "Tahap 1 / tahap berikutnya" diperbarui agar sesuai kondisi game saat ini.
 Tes naik menjadi **391 tes, 30 berkas**.
 
+**Tahap 15 (Career, Market, event kehidupan & encounter perjalanan, pasukan — save v16):** panel **Career** membuka 5
+karier tahunan (`guru`, `penjaga`, `pandai-besi`, `tabib`, `perwira`) dengan syarat usia/level/pangkat/pasukan/stat yang
+ditampilkan sebagai checklist; gaji `gajiDasar + gajiPerLevel × (level − 1)` dibayarkan otomatis tiap Akhiri Tahun, dan
+lembur (1 AP, sekali per tahun) memberi Yul/EXP/stat atau reputasi. Panel **Market** menjual 17 barang (3 barang dasar
+selalu ada + 1 barang khas di masing-masing 14 lokasi) dengan Yul, kuota per tahun yang direset tiap Akhiri Tahun, efek
+HP/Mana/stat/EXP, kebahagiaan, dan Ramuan Tabib yang menyembuhkan 1 luka (HP dijepit plafon luka). `monthlyEvents.json`
+bertambah 4 event kehidupan (termasuk event khusus Black Bulls dengan syarat `squad`) dan 6 **encounter perjalanan**
+(`perjalanan: true`) yang dipicu `travel()` setelah tiba bila belum ada peristiwa tertunda — event perjalanan tidak
+pernah masuk pool event tahunan, dan kartunya juga tampil di panel Local. `squads.json` kini memuat `anggota` (rekan satu
+pasukan: nama, peran, kutipan) yang tampil di panel Squad; 8 misi di `missions.json` punya `squad` sehingga hanya bisa
+diambil anggota pasukan tersebut. Save v1–v15 dimigrasi otomatis ke **v16** (`actions.careerId: null`,
+`actions.careerOvertimeYear: null`, `actions.marketBought: {}`). Tes naik menjadi **423 tes, 34 berkas**.
+
 Konten pilihan karakter: **95 atribut grimoire** (35 dari daftar referensi + 60 atribut kanon anime/manga), **27 sifat
 (Nature)**, dan **34 garis keturunan** (29 keluarga + 5 garis generik). Semua bisa dilihat di **Ensiklopedia Takdir**
 (peluang, kelangkaan, efek) dari layar pembuatan karakter, layar Grimoire, atau dasbor.
@@ -107,7 +120,7 @@ Perintah lain:
 | `npm run dev` | Server pengembangan dengan hot reload. |
 | `npm run build` | Cek tipe TypeScript (`tsc -b`) lalu build produksi ke `dist/`. |
 | `npm run preview` | Menyajikan hasil build `dist/` secara lokal. |
-| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (391 tes, 30 berkas). |
+| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (423 tes, 34 berkas). |
 | `npm run test:watch` | Tes Vitest mode watch. |
 | `node scripts/generate-content.mjs` | Membangkitkan ulang `src/data/attributes.json`, `elements.json`, `natures.json`, `lineages.json` dari tabel konten di skrip. |
 
@@ -139,12 +152,13 @@ Petunjuk kontekstual tersedia lewat tombol **“Langkah Berikutnya”** (ikon �
 ## Penyimpanan
 
 - LocalStorage key: `bcktk:autosave` (otomatis), `bcktk:slot:1`…`bcktk:slot:3` (manual), `bcktk:settings` (pengaturan), `bcktk:legacy` (warisan).
-- Format simpan ber-versi. Versi saat ini **v15** (`src/game/save.ts`): simpanan **v1–v14 tetap bisa diimpor** dan otomatis dimigrasi
-  ke v15; v8 mendapat `world` default (lokasi `hage`, kronik kosong, flags, pengaruh faksi, peristiwa dunia terpicu kosong),
+- Format simpan ber-versi. Versi saat ini **v16** (`src/game/save.ts`): simpanan **v1–v15 tetap bisa diimpor** dan otomatis dimigrasi
+  ke v16; v8 mendapat `world` default (lokasi `hage`, kronik kosong, flags, pengaruh faksi, peristiwa dunia terpicu kosong),
   v9 mendapat `canonRelations` kosong, v10 mendapat `world.visitedLocations`, v11 mendapat `actions.pendingWorldEventId: null`,
   v12 mendapat `epilogue: null` dan field warisan baru (`titles`, `heirlooms`, `inheritedYul`, `causeOfDeath`, `ageAtDeath`,
   `chronicleHighlights`), v13 dinormalkan ke kalender tahunan (`month: 1`, `apMax` 12, sisa AP dijepit), v14 mendapat
-  `actions.ownedEquipment: []`, `actions.equipment` (4 slot `null`), dan `grimoire.jenis: 'biasa'`.
+  `actions.ownedEquipment: []`, `actions.equipment` (4 slot `null`), dan `grimoire.jenis: 'biasa'`, v15 mendapat
+  `actions.careerId: null`, `actions.careerOvertimeYear: null`, dan `actions.marketBought: {}`.
   Data rusak/versi tak dikenal ditolak dengan pesan, bukan crash (`src/game/save.ts`, diuji di `save.test.ts` dan `world.test.ts`).
 - Ekspor/impor JSON tersedia di dialog **Simpan & Muat Game**.
 - Pengaturan: efek suara Web Audio (mute), kurangi animasi (`data-reduce` di `<html>`), tampilkan tombol petunjuk,
@@ -231,8 +245,9 @@ dan belum diuji ada di **[DOKUMENTASI-TAHAP-1.md](./DOKUMENTASI-TAHAP-1.md)**.
 
 ## Batasan
 
-- Fitur yang belum ada: perluasan Chapter 2–11, pasar, party/roh iblis, dan Sandbox.
-  Menu yang belum tersedia — Career, Market — tetap terkunci dengan ikon gembok dan tidak bisa diklik (Equipment sudah aktif di Tahap 13). Grimoire
+- Fitur yang belum ada: perluasan Chapter 2–11, party/roh iblis, Sandbox, Relationships Chemistry/Romance/Squad Members
+  penuh, dan Lineage pohon keluarga/pasangan/anak/pusaka. Career, Market, karier tahunan, pasar lokal, rekan satu pasukan,
+  dan misi khusus pasukan sudah aktif di Tahap 15; tidak ada lagi menu sidebar yang terkunci. Grimoire
   bentuk iblis/“True Magic” dan Anti-Sihir hanya tampil sebagai catatan ensiklopedia (tidak dapat dimainkan).
 - Tidak ada backend, akun, iklan, atau transaksi uang nyata. Semua ekonomi memakai Yul dalam game.
 - Font judul Pixelify Sans dan font isi Inter dimuat dari Google Fonts; tanpa internet game tetap berjalan memakai font cadangan.

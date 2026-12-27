@@ -1,0 +1,175 @@
+[
+  {
+    "id": "roti-hangat",
+    "name": "Roti Hangat",
+    "deskripsi": "Roti gandum yang baru keluar dari tungku. Harum dan mengenyangkan.",
+    "icon": "food",
+    "harga": 6,
+    "batasPerTahun": 3,
+    "efek": { "hp": 8 },
+    "kebahagiaan": 4
+  },
+  {
+    "id": "teh-herbal",
+    "name": "Teh Herbal",
+    "deskripsi": "Seduhan daun mint dan akar manis untuk menenangkan pikiran.",
+    "icon": "leaf",
+    "harga": 5,
+    "batasPerTahun": 3,
+    "efek": { "mana": 6 },
+    "kebahagiaan": 3
+  },
+  {
+    "id": "ramuan-tabib",
+    "name": "Ramuan Tabib",
+    "deskripsi": "Obat penutup luka buatan tabib desa. Menutup satu luka dan memulihkan HP.",
+    "icon": "droplet",
+    "harga": 14,
+    "batasPerTahun": 2,
+    "efek": { "hp": 16 },
+    "sembuhLuka": 1
+  },
+  {
+    "id": "kue-madu-hage",
+    "name": "Kue Madu Hage",
+    "deskripsi": "Kue lapis madu khas Desa Hage yang manis dan lengket.",
+    "icon": "food",
+    "harga": 9,
+    "lokasi": ["hage"],
+    "batasPerTahun": 2,
+    "efek": { "hp": 6 },
+    "kebahagiaan": 8
+  },
+  {
+    "id": "buku-catatan-menara",
+    "name": "Buku Catatan Menara",
+    "deskripsi": "Salinan ringkas teori mana dari perpustakaan Menara Grimoire.",
+    "icon": "bookOpen",
+    "harga": 18,
+    "lokasi": ["menara-grimoire"],
+    "batasPerTahun": 1,
+    "efek": { "intelligence": 2, "exp": 10 }
+  },
+  {
+    "id": "alat-tulis-akademi",
+    "name": "Alat Tulis Akademi",
+    "deskripsi": "Pena bulu dan tinta kualitas akademi untuk mencatat pelajaran.",
+    "icon": "parchment",
+    "harga": 12,
+    "lokasi": ["akademi"],
+    "batasPerTahun": 1,
+    "efek": { "intelligence": 1, "exp": 8 }
+  },
+  {
+    "id": "roti-bakar-bulls",
+    "name": "Roti Bakar Black Bulls",
+    "deskripsi": "Roti tebal dibakar di atas api unggun markas. Kasar, hangat, menguatkan.",
+    "icon": "food",
+    "harga": 10,
+    "lokasi": ["markas-black-bulls"],
+    "batasPerTahun": 2,
+    "efek": { "hp": 12, "strength": 1 }
+  },
+  {
+    "id": "teh-emas-dawn",
+    "name": "Teh Emas Golden Dawn",
+    "deskripsi": "Teh bunga yang disajikan di ruang tamu markas Golden Dawn.",
+    "icon": "leaf",
+    "harga": 16,
+    "lokasi": ["markas-golden-dawn"],
+    "batasPerTahun": 1,
+    "efek": { "exp": 12, "reputation": 1 },
+    "kebahagiaan": 4
+  },
+  {
+    "id": "kelopak-mawar-ibu-kota",
+    "name": "Kelopak Mawar Ibu Kota",
+    "deskripsi": "Parfum kelopak mawar yang dijual di sudut pasar bangsawan.",
+    "icon": "sparkles",
+    "harga": 16,
+    "lokasi": ["ibu-kota"],
+    "batasPerTahun": 2,
+    "efek": { "luck": 1 },
+    "kebahagiaan": 6
+  },
+  {
+    "id": "serpihan-rune",
+    "name": "Serpihan Rune",
+    "deskripsi": "Pecahan batu berukir rune kuno dari reruntuhan. Berdenyut samar saat disentuh.",
+    "icon": "star",
+    "harga": 20,
+    "lokasi": ["reruntuhan-kuno"],
+    "batasPerTahun": 1,
+    "efek": { "magicPower": 1, "maxMana": 6 }
+  },
+  {
+    "id": "ikan-asap-raque",
+    "name": "Ikan Asap Raque",
+    "deskripsi": "Ikan asap khas pelabuhan yang diasinkan lalu dikeringkan di atas bara.",
+    "icon": "food",
+    "harga": 12,
+    "lokasi": ["pelabuhan-raque"],
+    "batasPerTahun": 2,
+    "efek": { "hp": 10, "luck": 1 }
+  },
+  {
+    "id": "madu-hutan",
+    "name": "Madu Hutan Penyihir",
+    "deskripsi": "Madu lebah liar dari sarang di pepohonan tinggi. Rasanya pekat dan hangat.",
+    "icon": "leaf",
+    "harga": 10,
+    "lokasi": ["hutan-penyihir"],
+    "batasPerTahun": 2,
+    "efek": { "hp": 12, "exp": 6 }
+  },
+  {
+    "id": "bara-tempa-diamond",
+    "name": "Bara Tempa Diamond",
+    "deskripsi": "Bongkahan bara yang tetap panas berhari-hari, dipakai pandai besi perbatasan.",
+    "icon": "flame",
+    "harga": 20,
+    "lokasi": ["benteng-diamond"],
+    "batasPerTahun": 1,
+    "efek": { "strength": 2, "exp": 8 }
+  },
+  {
+    "id": "jamur-gua",
+    "name": "Jamur Gua",
+    "deskripsi": "Jamur biru bercahaya dari lorong bawah tanah. Dimakan mentah menambah stamina mana.",
+    "icon": "cloud",
+    "harga": 14,
+    "lokasi": ["dungeon-bawah-tanah"],
+    "batasPerTahun": 2,
+    "efek": { "mana": 14, "hp": 6 }
+  },
+  {
+    "id": "air-suci-heart",
+    "name": "Air Suci Heart",
+    "deskripsi": "Air jernih dari mata air di bawah pohon raksasa Istana Heart.",
+    "icon": "droplet",
+    "harga": 18,
+    "lokasi": ["istana-heart"],
+    "batasPerTahun": 1,
+    "efek": { "mana": 12, "maxMana": 6 }
+  },
+  {
+    "id": "permata-laut",
+    "name": "Permata Laut",
+    "deskripsi": "Batu biru yang dipoles ombak bawah laut. Konon membawa keberuntungan pelaut.",
+    "icon": "star",
+    "harga": 22,
+    "lokasi": ["kuil-bawah-laut"],
+    "batasPerTahun": 1,
+    "efek": { "luck": 2 }
+  },
+  {
+    "id": "kristal-salju-abadi",
+    "name": "Kristal Salju Abadi",
+    "deskripsi": "Kristal es yang tidak meleleh di genggaman. Dinginnya menajamkan konsentrasi.",
+    "icon": "snowflake",
+    "harga": 24,
+    "lokasi": ["istana-spade"],
+    "batasPerTahun": 1,
+    "efek": { "maxMana": 10, "exp": 8 }
+  }
+]

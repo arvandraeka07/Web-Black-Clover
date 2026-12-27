@@ -451,8 +451,8 @@ describe('Tahap 13 — 3 bos baru & misi mematikan', () => {
 });
 
 describe('Tahap 13 — simpan v15', () => {
-  it('v14 → v15: perlengkapan default kosong, grimoire.jenis default biasa', () => {
-    expect(SAVE_VERSION).toBe(15);
+  it('v14 → versi terbaru: perlengkapan default kosong, grimoire.jenis default biasa', () => {
+    expect(SAVE_VERSION).toBe(16);
     const base = createNewGame(INPUT, 7, '2026-01-01T00:00:00.000Z');
     const v14 = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
     v14.version = 14;
@@ -467,6 +467,8 @@ describe('Tahap 13 — simpan v15', () => {
       expect(res.state.version).toBe(SAVE_VERSION);
       expect(res.state.actions.ownedEquipment).toEqual([]);
       expect(res.state.actions.equipment).toEqual({ weapon: null, zirah: null, sepatu: null, jimat: null });
+      expect(res.state.actions.careerId).toBeNull();
+      expect(res.state.actions.marketBought).toEqual({});
       expect(res.state.grimoire.jenis).toBe('biasa');
     }
   });

@@ -28,6 +28,8 @@ import { canInherit, emptyLegacy, retireLife } from './legacy';
 import { finishLethalEncounter } from './lethal';
 import { grimoireJenisInfo, rollGrimoireJenis } from './grimoire';
 import { buyEquipment, equipItem, sellEquipment, unequipSlot } from './equipment';
+import { buyMarketGood } from './market';
+import { chooseCareer, doOvertime } from './career';
 import { meetWarga } from './warga';
 import { fateBlessedSpin, fateSpin, toggleFateLock } from './fate';
 import { buyItem } from './shop';
@@ -92,7 +94,10 @@ export type GameAction =
   | { type: 'EQUIP_ITEM'; itemId: string }
   | { type: 'UNEQUIP_SLOT'; slot: EquipmentSlot }
   | { type: 'SELL_EQUIPMENT'; itemId: string }
-  | { type: 'MEET_WARGA'; role: string };
+  | { type: 'MEET_WARGA'; role: string }
+  | { type: 'CHOOSE_CAREER'; careerId: string }
+  | { type: 'CAREER_OVERTIME' }
+  | { type: 'BUY_MARKET_GOOD'; goodId: string };
 
 export const DUEL_ENEMY_ID = ENEMIES[0]?.id ?? 'kael';
 export const CHILDHOOD_START_AGE = 0;
@@ -703,6 +708,12 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return sellEquipment(state, action.itemId);
     case 'MEET_WARGA':
       return meetWarga(state, action.role);
+    case 'CHOOSE_CAREER':
+      return chooseCareer(state, action.careerId);
+    case 'CAREER_OVERTIME':
+      return doOvertime(state);
+    case 'BUY_MARKET_GOOD':
+      return buyMarketGood(state, action.goodId);
     default:
       return state;
   }

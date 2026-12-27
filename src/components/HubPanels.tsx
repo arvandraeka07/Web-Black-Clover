@@ -25,6 +25,8 @@ import { KingdomPanel } from './KingdomPanel';
 import { LocalPanel } from './LocalPanel';
 import { ShopPanel } from './ShopPanel';
 import { EquipmentPanel } from './EquipmentPanel';
+import { CareerPanel } from './CareerPanel';
+import { MarketPanel } from './MarketPanel';
 import { RadarStats } from './RadarStats';
 import type { PanelKey } from './Sidebar';
 import { rankIndex } from '../game/ranks';
@@ -54,7 +56,7 @@ function goalList(state: GameState): { label: string; done: boolean; locked?: bo
 }
 
 export interface HubPanelModalProps {
-  panel: Exclude<PanelKey, 'career' | 'market' | 'journal' | 'settings'>;
+  panel: Exclude<PanelKey, 'journal' | 'settings'>;
   onClose: () => void;
   /** Render sebagai panel di dalam halaman, bukan dialog mengambang. */
   inline?: boolean;
@@ -252,9 +254,25 @@ export function HubPanelModal({ panel, onClose, inline = false, onNavigate }: Hu
               <div className="stat-tile"><dt className="text-steel">Bonus pasukan</dt><dd className="font-semibold text-[#c5f0dc]">{squad.bonus}</dd></div>
               <div className="stat-tile"><dt className="text-steel">Aturan tawaran</dt><dd className="text-silver/90">{squad.offerRule}</dd></div>
             </dl>
+            {squad.anggota && squad.anggota.length > 0 && (
+              <div className="mt-3">
+                <p className="section-label mb-1.5">Rekan Satu Pasukan</p>
+                <ul className="grid gap-2 sm:grid-cols-2">
+                  {squad.anggota.map((m) => (
+                    <li key={m.nama} className="panel-soft px-3 py-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <p className="text-[13px] font-bold leading-tight text-silver">{m.nama}</p>
+                        <span className="chip !px-2 !py-0 !text-[10px]">{m.peran}</span>
+                      </div>
+                      <p className="mt-0.5 text-[11px] italic leading-relaxed text-steel">“{m.kutipan}”</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <p className="mt-3 text-[11px] leading-relaxed text-steel">
-              Saat ini keanggotaan, pangkat, dan +2 reputasi tercatat. Misi khusus pasukan, markas, dan rekan satu pasukan
-              belum tersedia.
+              Keanggotaan, pangkat, +2 reputasi, dan rekan satu pasukan tercatat di sini. Sebagian misi pasukan hanya bisa
+              diambil anggota pasukan tertentu; karier dan pasar lokal tersedia lewat menu Career dan Market.
             </p>
           </div>
         ) : (
@@ -350,6 +368,14 @@ export function HubPanelModal({ panel, onClose, inline = false, onNavigate }: Hu
 
   if (panel === 'equipment') {
     return <EquipmentPanel inline={inline} onClose={onClose} />;
+  }
+
+  if (panel === 'career') {
+    return <CareerPanel inline={inline} onClose={onClose} />;
+  }
+
+  if (panel === 'market') {
+    return <MarketPanel inline={inline} onClose={onClose} />;
   }
 
   if (panel === 'codes') {

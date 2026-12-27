@@ -41,6 +41,7 @@
   },
   {
     "id": "antar-surat",
+    "squad": "golden-dawn",
     "name": "Antar Surat Kapten",
     "description": "Bawa surat penting kapten pasukan ke markas lain sebelum matahari terbenam.",
     "icon": "parchment",
@@ -82,6 +83,7 @@
   },
   {
     "id": "telusuri-reruntuhan",
+    "squad": "purple-orcas",
     "name": "Telusuri Reruntuhan Sihir",
     "description": "Memetakan reruntuhan kuno bekas peradaban penyihir; kaya jebakan dan artefak.",
     "icon": "compass",
@@ -102,6 +104,7 @@
   },
   {
     "id": "bantu-kerajaan",
+    "squad": "silver-eagles",
     "name": "Operasi Bersama Kerajaan",
     "description": "Turun langsung dalam misi gabungan dengan kapten pasukan untuk menumpas sarang penyihir gelap.",
     "icon": "clover",
@@ -147,6 +150,7 @@
   },
   {
     "id": "golem-lumut-purba",
+    "squad": "green-mantises",
     "name": "Golem Lumut Purba",
     "description": "Misi mematikan: bangunkan dan kalahkan golem batu berlumut penjaga reruntuhan. Kalah bisa menamatkan kehidupanmu — kecuali Mode Aman di Pengaturan.",
     "icon": "mountain",
@@ -169,6 +173,7 @@
   },
   {
     "id": "raja-lendir-pelabuhan",
+    "squad": "aqua-deer",
     "name": "Raja Lendir Pelabuhan",
     "description": "Misi mematikan: hadapi raja lendir raksasa yang menguasai kolam pelabuhan dan meracuni air. Kalah bisa menamatkan kehidupanmu — kecuali Mode Aman di Pengaturan.",
     "icon": "droplet",
@@ -191,6 +196,7 @@
   },
   {
     "id": "serigala-bara-perbatasan",
+    "squad": "crimson-lion-kings",
     "name": "Serigala Bara Perbatasan",
     "description": "Misi mematikan: buru serigala berbulu bara yang memangsa kafilah di jalur perbatasan. Kalah bisa menamatkan kehidupanmu — kecuali Mode Aman di Pengaturan.",
     "icon": "flame",
@@ -256,6 +262,7 @@
   },
   {
     "id": "lendir-rawa-hutan",
+    "squad": "black-bulls",
     "name": "Bersihkan Lendir Rawa",
     "description": "Misi mematikan: bersihkan gumpalan lendir rawa yang menyerap mana di jalur basah dekat Desa Hage. Kalah bisa menamatkan kehidupanmu — kecuali Mode Aman di Pengaturan.",
     "icon": "droplet",
@@ -321,6 +328,7 @@
   },
   {
     "id": "arwah-kabut-reruntuhan",
+    "squad": "black-bulls",
     "name": "Tenangkan Arwah Kabut",
     "description": "Misi mematikan: telusuri kabut tebal di reruntuhan dan tenangkan arwah penjaganya. Kalah bisa menamatkan kehidupanmu — kecuali Mode Aman di Pengaturan.",
     "icon": "cloud",

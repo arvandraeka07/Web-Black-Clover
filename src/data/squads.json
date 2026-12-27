@@ -7,7 +7,29 @@
     "style": "Elit dan terhormat",
     "bonus": "EXP misi naik",
     "prestige": 1,
-    "offerRule": "Skor ujian >= 80, atau >= 70 sebagai keluarga kerajaan, atau >= 72 dengan sifat Ambisius."
+    "offerRule": "Skor ujian >= 80, atau >= 70 sebagai keluarga kerajaan, atau >= 72 dengan sifat Ambisius.",
+    "anggota": [
+      {
+        "nama": "Yuno",
+        "peran": "Rookie berbakat",
+        "kutipan": "Kalau aku harus jadi yang terbaik, aku akan melakukannya dengan caraku sendiri."
+      },
+      {
+        "nama": "Klaus Lunettes",
+        "peran": "Mentor disiplin",
+        "kutipan": "Aturan ada supaya kita tidak kehilangan arah di medan tempur."
+      },
+      {
+        "nama": "Mimosa Vermillion",
+        "peran": "Penyembuh pasukan",
+        "kutipan": "Luka seberat apa pun masih punya kesempatan selama aku berdiri."
+      },
+      {
+        "nama": "Langris Vaude",
+        "peran": "Petarung garis depan",
+        "kutipan": "Cepat selesai, cepat kembali. Itu saja."
+      }
+    ]
   },
   {
     "id": "black-bulls",
@@ -17,7 +39,34 @@
     "style": "Bebas dan kacau",
     "bonus": "Bonus limit break",
     "prestige": 9,
-    "offerRule": "Selalu menjadi pilihan cadangan."
+    "offerRule": "Selalu menjadi pilihan cadangan.",
+    "anggota": [
+      {
+        "nama": "Asta",
+        "peran": "Rookie tanpa mana",
+        "kutipan": "Kalau tidak punya sihir, ya berlatih sampai tubuh ini bisa bicara sendiri!"
+      },
+      {
+        "nama": "Noelle Silva",
+        "peran": "Pengendali air",
+        "kutipan": "Jangan salah paham. Aku hanya tidak suka melihat teman terjatuh."
+      },
+      {
+        "nama": "Luck Voltia",
+        "peran": "Petarung kilat",
+        "kutipan": "Ayo, cari lawan yang bisa bikin darahku mendidih!"
+      },
+      {
+        "nama": "Magna Swing",
+        "peran": "Penyihir api",
+        "kutipan": "Api yang panas itu bukti kerja keras, bukan bakat."
+      },
+      {
+        "nama": "Vanessa Enoteca",
+        "peran": "Penyihir benang",
+        "kutipan": "Santai saja. Hidup ini terlalu singkat untuk terus tegang."
+      }
+    ]
   },
   {
     "id": "silver-eagles",
@@ -27,7 +76,24 @@
     "style": "Bangsawan, Magic Power",
     "bonus": "Magic Power",
     "prestige": 2,
-    "offerRule": "Skor ujian >= 65 dan berasal dari keluarga kerajaan/bangsawan, atau skor >= 85."
+    "offerRule": "Skor ujian >= 65 dan berasal dari keluarga kerajaan/bangsawan, atau skor >= 85.",
+    "anggota": [
+      {
+        "nama": "Nebra Silva",
+        "peran": "Kakak tertua Silva",
+        "kutipan": "Standar pasukan ini tidak ditentukan oleh orang biasa."
+      },
+      {
+        "nama": "Solid Silva",
+        "peran": "Anggota bangsawan",
+        "kutipan": "Kekuatan mana memang warisan. Gunakan dengan pantas."
+      },
+      {
+        "nama": "Knight Senior",
+        "peran": "Pengawal upacara",
+        "kutipan": "Prosesi kerajaan harus berjalan tanpa cela."
+      }
+    ]
   },
   {
     "id": "crimson-lion-kings",
@@ -37,7 +103,24 @@
     "style": "Semangat tempur, Strength",
     "bonus": "Strength",
     "prestige": 3,
-    "offerRule": "Skor ujian >= 52 dan (sifat Pemberani atau Strength >= 20 atau pilihan strategi menyerang)."
+    "offerRule": "Skor ujian >= 52 dan (sifat Pemberani atau Strength >= 20 atau pilihan strategi menyerang).",
+    "anggota": [
+      {
+        "nama": "Leopold Vermillion",
+        "peran": "Rookie bersemangat",
+        "kutipan": "Kapten akan melihatku berdiri di garis paling depan!"
+      },
+      {
+        "nama": "Mereoleona Vermillion",
+        "peran": "Petarung bara",
+        "kutipan": "Keringat di medan latihan lebih jujur daripada sepatah kata pun."
+      },
+      {
+        "nama": "Knight Senior",
+        "peran": "Pelatih rekrutan",
+        "kutipan": "Bara yang baik ditempa berulang kali."
+      }
+    ]
   },
   {
     "id": "blue-rose",
@@ -47,7 +130,19 @@
     "style": "Pertahanan dan disiplin",
     "bonus": "Defense",
     "prestige": 4,
-    "offerRule": "Skor ujian >= 58 dan (sifat Tenang/Penyayang atau Defense >= 16)."
+    "offerRule": "Skor ujian >= 58 dan (sifat Tenang/Penyayang atau Defense >= 16).",
+    "anggota": [
+      {
+        "nama": "Sol Marron",
+        "peran": "Penjaga pertahanan",
+        "kutipan": "Tidak ada yang menembus barisan kami selama aku masih bernapas."
+      },
+      {
+        "nama": "Knight Senior",
+        "peran": "Perwira disiplin",
+        "kutipan": "Ketertiban adalah bentuk penghormatan pada pasukan."
+      }
+    ]
   },
   {
     "id": "coral-peacocks",
@@ -57,7 +152,19 @@
     "style": "Dukungan dan efek status",
     "bonus": "Efek status",
     "prestige": 5,
-    "offerRule": "Skor ujian >= 48 dan (sifat Penyayang atau Intelligence >= 18 atau Luck >= 14)."
+    "offerRule": "Skor ujian >= 48 dan (sifat Penyayang atau Intelligence >= 18 atau Luck >= 14).",
+    "anggota": [
+      {
+        "nama": "Kirsch Vermillion",
+        "peran": "Wakil kapten",
+        "kutipan": "Keindahan sejati lahir dari latihan yang tak terlihat."
+      },
+      {
+        "nama": "Knight Senior",
+        "peran": "Ahli sihir dukungan",
+        "kutipan": "Setiap kutukan punya irama yang bisa dibaca."
+      }
+    ]
   },
   {
     "id": "green-mantises",
@@ -67,7 +174,24 @@
     "style": "Serangan jarak dekat",
     "bonus": "Damage jarak dekat",
     "prestige": 6,
-    "offerRule": "Skor ujian >= 46 dan (Strength >= 18 atau Speed >= 18 atau sifat Pemberani)."
+    "offerRule": "Skor ujian >= 46 dan (Strength >= 18 atau Speed >= 18 atau sifat Pemberani).",
+    "anggota": [
+      {
+        "nama": "En Ringard",
+        "peran": "Perwira pasukan",
+        "kutipan": "Cari celahnya, lalu potong sekali selesai."
+      },
+      {
+        "nama": "Sekke Bronzazza",
+        "peran": "Anggota ambisius",
+        "kutipan": "Memang aku hebat, tapi jangan lupa nama Sekke!"
+      },
+      {
+        "nama": "Knight Senior",
+        "peran": "Penjaga markas",
+        "kutipan": "Pisau yang tajam selalu dirawat."
+      }
+    ]
   },
   {
     "id": "purple-orcas",
@@ -77,7 +201,19 @@
     "style": "Intrik dan skandal",
     "bonus": "Intrik",
     "prestige": 7,
-    "offerRule": "Skor ujian >= 42 dan (sifat Ambisius atau Luck >= 12 atau dari keluarga bangsawan)."
+    "offerRule": "Skor ujian >= 42 dan (sifat Ambisius atau Luck >= 12 atau dari keluarga bangsawan).",
+    "anggota": [
+      {
+        "nama": "Revchi Salik",
+        "peran": "Mantan anggota",
+        "kutipan": "Kekuatan tanpa kecerdikan hanya jadi alat orang lain."
+      },
+      {
+        "nama": "Knight Senior",
+        "peran": "Pencatat rahasia",
+        "kutipan": "Tidak semua kebenaran perlu ditulis di papan pengumuman."
+      }
+    ]
   },
   {
     "id": "aqua-deer",
@@ -87,6 +223,18 @@
     "style": "Sihir kreatif",
     "bonus": "Sihir kreatif",
     "prestige": 8,
-    "offerRule": "Skor ujian >= 46 dan (Intelligence >= 16 atau sifat Tenang atau memilih strategi kreatif)."
+    "offerRule": "Skor ujian >= 46 dan (Intelligence >= 16 atau sifat Tenang atau memilih strategi kreatif).",
+    "anggota": [
+      {
+        "nama": "Fragil Tormenta",
+        "peran": "Anggota kreatif",
+        "kutipan": "Ide aneh hari ini bisa jadi jurus baru besok."
+      },
+      {
+        "nama": "Knight Senior",
+        "peran": "Perancang formasi",
+        "kutipan": "Formasi yang baik seperti gambar: punya ruang bernapas."
+      }
+    ]
   }
 ]

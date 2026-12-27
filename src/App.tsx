@@ -53,7 +53,9 @@ type HubKey =
   | 'codes'
   | 'fate'
   | 'shop'
-  | 'equipment';
+  | 'equipment'
+  | 'career'
+  | 'market';
 const HUB_KEYS: HubKey[] = [
   'actions',
   'character',
@@ -70,6 +72,8 @@ const HUB_KEYS: HubKey[] = [
   'fate',
   'shop',
   'equipment',
+  'career',
+  'market',
 ];
 function isHubKey(key: NavKey): key is HubKey {
   return (HUB_KEYS as string[]).includes(key);

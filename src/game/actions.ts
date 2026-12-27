@@ -1,11 +1,13 @@
 import {
   MONTHLY_EVENTS,
   getActivity,
+  getCareer,
   getCode,
   getLineage,
   getLocation,
   getMission,
   getMonthlyEvent,
+  getSquad,
   MISSIONS,
 } from '../data';
 import type {
@@ -20,6 +22,7 @@ import type {
   MonthlyEventDef,
 } from '../types/game';
 import { applyEffects } from './events';
+import { careerSalary } from './career';
 import { startBattle } from './combat';
 import { emptyEquipment } from './equipment';
 import { createFateLocks, isNoManaSifat, sifatRarityBonus } from './fate';
@@ -92,6 +95,9 @@ export function createActionState(): ActionState {
     wounds: 0,
     ownedEquipment: [],
     equipment: emptyEquipment(),
+    careerId: null,
+    careerOvertimeYear: null,
+    marketBought: {},
   };
 }
 
@@ -200,8 +206,9 @@ export function doActivity(state: GameState, activityId: string, multiplier = 1)
   return next;
 }
 
-/** Apakah event bulanan boleh muncul untuk state ini (usia + syarat keluarga/lokasi/pangkat). */
+/** Apakah event bulanan boleh muncul untuk state ini (usia + syarat keluarga/lokasi/pangkat). Event perjalanan tidak ikut pool tahunan. */
 export function monthlyEventEligible(def: MonthlyEventDef, state: GameState): boolean {
+  if (def.perjalanan) return false;
   if (typeof def.minAge === 'number' && state.character.age < def.minAge) return false;
   if (!contentRequirementMet(def.syarat, state)) return false;
   return true;
@@ -226,12 +233,13 @@ export function pickMonthlyEvent(
   lastEventId: string | null,
   state?: GameState,
 ): { event: MonthlyEventDef; rngState: number } {
-  const eligible = MONTHLY_EVENTS.filter((e) =>
+  const annual = MONTHLY_EVENTS.filter((e) => !e.perjalanan);
+  const eligible = annual.filter((e) =>
     state ? monthlyEventEligible(e, state) : typeof e.minAge !== 'number' || age >= e.minAge,
   );
-  const withFallback = eligible.length > 0 ? eligible : [...MONTHLY_EVENTS];
+  const withFallback = eligible.length > 0 ? eligible : annual;
   const pool = withFallback.length > 1 ? withFallback.filter((e) => e.id !== lastEventId) : withFallback;
-  const list = pool.length > 0 ? pool : [...MONTHLY_EVENTS];
+  const list = pool.length > 0 ? pool : annual;
   const step = weightedIndex(
     rngState,
     list.map((e) => monthlyEventWeight(e, state)),
@@ -253,16 +261,37 @@ export function endYear(state: GameState): GameState {
   const completedYear = state.actions.year;
   const nextYear = completedYear + 1;
   const age = state.character.age + 1;
+  const career = state.actions.careerId ? getCareer(state.actions.careerId) : undefined;
+  const salary = career ? careerSalary(career, state.character.level) : 0;
   let next: GameState = {
     ...state,
-    character: { ...state.character, age },
-    actions: { ...state.actions, year: nextYear, month: 1, ap: state.actions.apMax, apPurchases: 0 },
+    character: {
+      ...state.character,
+      age,
+      ...(salary > 0 ? { stats: { ...state.character.stats, yul: state.character.stats.yul + salary } } : {}),
+    },
+    actions: {
+      ...state.actions,
+      year: nextYear,
+      month: 1,
+      ap: state.actions.apMax,
+      apPurchases: 0,
+      careerOvertimeYear: null,
+      marketBought: {},
+    },
   };
   next = appendJournal(next, {
     yang: 'Tonggak',
     judul: `Usia ${age} Tahun`,
     teks: `${state.character.name} memasuki Tahun ${nextYear} dan genap berusia ${age} tahun.`,
   });
+  if (career && salary > 0) {
+    next = appendJournal(next, {
+      yang: 'Karier',
+      judul: `Gaji Tahunan: ${career.name}`,
+      teks: `Gaji tahunan sebagai ${career.name} dibayarkan: +${salary} Yul.`,
+    });
+  }
   // Timeline paralel: seluruh peristiwa dunia bertanggal pada tahun yang baru selesai.
   next = advanceWorldYear(next, completedYear);
   // Tahap 7/9: peristiwa dunia bercabang (atau fallback-nya) yang jatuh tempo secara tahunan.
@@ -306,6 +335,9 @@ export function requirementLabels(def: { lokasi?: string[]; syarat?: EventRequir
   if (typeof req.minPangkat === 'number') out.push(`Pangkat ${rankName(req.minPangkat)}+`);
   if (typeof req.maxPangkat === 'number') out.push(`Maks. ${rankName(req.maxPangkat)}`);
   if (req.perluPasukan) out.push('Anggota Magic Knights');
+  if (req.squad && req.squad.length > 0) {
+    out.push(`Pasukan: ${req.squad.map((id) => getSquad(id)?.name ?? id).join('/')}`);
+  }
   return out;
 }
 
@@ -349,6 +381,9 @@ export function missionLockReason(state: GameState, missionId: string): string |
   const def = getMission(missionId);
   if (!def) return 'Misi tidak dikenal.';
   if (!state.character.squad) return 'Bergabung dulu dengan pasukan Magic Knights.';
+  if (def.squad && state.character.squad !== def.squad) {
+    return `Hanya untuk anggota ${getSquad(def.squad)?.name ?? def.squad}.`;
+  }
   if (def.syaratFlag && !state.flags[def.syaratFlag]) {
     return def.syaratPesan ?? 'Syarat khusus misi belum terpenuhi.';
   }

@@ -1274,5 +1274,329 @@
         "jurnal": "Nisan Sang Penyihir: Teliti ukirannya."
       }
     ]
+  },
+  {
+    "id": "pesta-desa",
+    "judul": "Pesta Ulang Tahun Desa",
+    "teks": "Warga Desa Hage menggelar pesta kecil di alun-alun: musik sederhana, meja panjang, dan tawa anak-anak yang berlarian.",
+    "bobot": 9,
+    "minAge": 16,
+    "syarat": {
+      "lokasi": [
+        "hage"
+      ]
+    },
+    "pilihan": [
+      {
+        "teks": "Ikut menari di alun-alun",
+        "efek": {
+          "yul": -6
+        },
+        "kebahagiaan": 10,
+        "hasil": "Kamu ikut menari sampai kaki pegal. Warga menepuk tangan riang.",
+        "jurnal": "Pesta Ulang Tahun Desa: Ikut menari di alun-alun."
+      },
+      {
+        "teks": "Bantu juru masak",
+        "efek": {
+          "yul": 10,
+          "reputation": 1,
+          "exp": 6
+        },
+        "kebahagiaan": 4,
+        "hasil": "Juru masak memberimu upah kecil dan sepotong kue paling tebal.",
+        "jurnal": "Pesta Ulang Tahun Desa: Bantu juru masak."
+      }
+    ]
+  },
+  {
+    "id": "upacara-bendera",
+    "judul": "Upacara Bendera Pasukan",
+    "teks": "Seluruh anggota pasukan berbaris di halaman markas. Kapten memeriksa kerapian barisan sebelum upacara dimulai.",
+    "bobot": 9,
+    "minAge": 16,
+    "syarat": {
+      "perluPasukan": true
+    },
+    "pilihan": [
+      {
+        "teks": "Berdiri di barisan terdepan",
+        "efek": {
+          "reputation": 2,
+          "exp": 10
+        },
+        "kebahagiaan": 2,
+        "hasil": "Sikapmu rapi dan tegas. Kapten memberi anggukan singkat.",
+        "jurnal": "Upacara Bendera Pasukan: Berdiri di barisan terdepan."
+      },
+      {
+        "teks": "Latihan fisik usai upacara",
+        "efek": {
+          "strength": 1,
+          "exp": 8
+        },
+        "kebahagiaan": -1,
+        "hasil": "Keringat mengucur, tetapi otot-ototmu terasa lebih kuat.",
+        "jurnal": "Upacara Bendera Pasukan: Latihan fisik usai upacara."
+      }
+    ]
+  },
+  {
+    "id": "bazar-buku",
+    "judul": "Bazar Buku Bekas",
+    "teks": "Meja-meja penuh buku bekas memenuhi koridor: catatan mantra, atlas kerajaan, dan novel lama berdebu.",
+    "bobot": 9,
+    "minAge": 16,
+    "syarat": {
+      "lokasi": [
+        "menara-grimoire",
+        "akademi"
+      ]
+    },
+    "pilihan": [
+      {
+        "teks": "Beli buku catatan mantra",
+        "efek": {
+          "yul": -12,
+          "intelligence": 2,
+          "exp": 8
+        },
+        "kebahagiaan": 2,
+        "hasil": "Di sela halaman buku itu ada rumus lama yang belum pernah kamu lihat.",
+        "jurnal": "Bazar Buku Bekas: Beli buku catatan mantra."
+      },
+      {
+        "teks": "Baca gratis di sudut bazar",
+        "efek": {
+          "intelligence": 1,
+          "exp": 5
+        },
+        "kebahagiaan": 3,
+        "hasil": "Kamu membaca beberapa bab sambil menikmati teh hangat penjual buku.",
+        "jurnal": "Bazar Buku Bekas: Baca gratis di sudut bazar."
+      }
+    ]
+  },
+  {
+    "id": "pesta-markas-bulls",
+    "judul": "Pesta Markas Black Bulls",
+    "teks": "Malam ini markas Black Bulls berisik luar biasa: musik keras, meja penuh makanan, dan beberapa anggota sudah mulai berdebat soal siapa yang paling kuat.",
+    "bobot": 12,
+    "minAge": 16,
+    "syarat": {
+      "perluPasukan": true,
+      "squad": [
+        "black-bulls"
+      ]
+    },
+    "pilihan": [
+      {
+        "teks": "Ikut pesta sampai pagi",
+        "efek": {
+          "yul": -8
+        },
+        "kebahagiaan": 12,
+        "hasil": "Kamu tertawa lepas sepanjang malam. Pagi harinya kepala sedikit pening, tapi hati senang.",
+        "jurnal": "Pesta Markas Black Bulls: Ikut pesta sampai pagi."
+      },
+      {
+        "teks": "Bantu bereskan kekacauan",
+        "efek": {
+          "reputation": 2,
+          "exp": 8,
+          "strength": 1
+        },
+        "kebahagiaan": 4,
+        "hasil": "Saat anggota lain terlelap, markas kembali rapi. Kapten menyunggingkan senyum tipis.",
+        "jurnal": "Pesta Markas Black Bulls: Bantu bereskan kekacauan."
+      }
+    ]
+  },
+  {
+    "id": "pedagang-jalanan",
+    "judul": "Pedagang di Jalan",
+    "teks": "Di tepi jalan menuju tujuanmu, seorang pedagang mendorong pedati berisi roti dan teh hangat.",
+    "bobot": 10,
+    "perjalanan": true,
+    "pilihan": [
+      {
+        "teks": "Beli bekal hangat",
+        "efek": {
+          "yul": -8,
+          "hp": 10
+        },
+        "kebahagiaan": 3,
+        "hasil": "Roti hangat dan teh manis mengembalikan tenagamu di tengah perjalanan.",
+        "jurnal": "Pedagang di Jalan: Beli bekal hangat."
+      },
+      {
+        "teks": "Bantu dorong pedati",
+        "efek": {
+          "yul": 6,
+          "reputation": 1,
+          "exp": 6
+        },
+        "kebahagiaan": 2,
+        "hasil": "Pedagang berterima kasih dan memberi upah kecil sebagai balas budi.",
+        "jurnal": "Pedagang di Jalan: Bantu dorong pedati."
+      },
+      {
+        "teks": "Tanya jalan pintas",
+        "efek": {
+          "exp": 4
+        },
+        "kebahagiaan": 1,
+        "hasil": "Pedagang menunjukkan jalur memutar yang lebih aman dan menarik untuk dilewati.",
+        "jurnal": "Pedagang di Jalan: Tanya jalan pintas."
+      }
+    ]
+  },
+  {
+    "id": "gerobak-rusak",
+    "judul": "Gerobak Rusak",
+    "teks": "Sebuah gerobak pengangkut jerami terjebak di lubang jalan. Pemiliknya mengeluh sambil menatap roda yang miring.",
+    "bobot": 9,
+    "perjalanan": true,
+    "pilihan": [
+      {
+        "teks": "Bantu perbaiki roda",
+        "efek": {
+          "exp": 8,
+          "reputation": 1
+        },
+        "kebahagiaan": 2,
+        "hasil": "Bersama-sama kalian mengangkat gerobak dan mengganjal rodanya. Pemiliknya berterima kasih panjang.",
+        "jurnal": "Gerobak Rusak: Bantu perbaiki roda."
+      },
+      {
+        "teks": "Lanjut tanpa menoleh",
+        "efek": {
+          "speed": 1,
+          "exp": 4
+        },
+        "kebahagiaan": -2,
+        "hasil": "Kamu mempercepat langkah agar tidak tertinggal waktu, meski sedikit merasa bersalah.",
+        "jurnal": "Gerobak Rusak: Lanjut tanpa menoleh."
+      }
+    ]
+  },
+  {
+    "id": "hujan-tiba-tiba",
+    "judul": "Hujan di Tengah Perjalanan",
+    "teks": "Langit mendung sejak pagi, lalu hujan deras turun begitu saja. Jalanan berubah licin dan pandangan menyempit.",
+    "bobot": 9,
+    "perjalanan": true,
+    "pilihan": [
+      {
+        "teks": "Berteduh di bawah pohon",
+        "efek": {
+          "hp": 4,
+          "exp": 4
+        },
+        "kebahagiaan": 3,
+        "hasil": "Kamu menunggu hujan reda sambil menghirup aroma tanah basah. Badan terasa lebih segar.",
+        "jurnal": "Hujan di Tengah Perjalanan: Berteduh di bawah pohon."
+      },
+      {
+        "teks": "Tembus hujan demi cepat sampai",
+        "efek": {
+          "speed": 1,
+          "mana": -4
+        },
+        "kebahagiaan": -2,
+        "hasil": "Kamu tiba lebih cepat, tetapi basah kuyup dan kedinginan.",
+        "jurnal": "Hujan di Tengah Perjalanan: Tembus hujan demi cepat sampai."
+      }
+    ]
+  },
+  {
+    "id": "penyihir-pengembara",
+    "judul": "Penyihir Pengembara",
+    "teks": "Seorang penyihir bertongkat duduk di batu penanda arah, menggambar pola sihir aneh di tanah berdebu.",
+    "bobot": 8,
+    "minAge": 18,
+    "perjalanan": true,
+    "pilihan": [
+      {
+        "teks": "Bertukar teori sihir",
+        "efek": {
+          "intelligence": 1,
+          "exp": 10
+        },
+        "kebahagiaan": 2,
+        "hasil": "Diskusi singkat itu membuka sudut pandang baru tentang aliran mana.",
+        "jurnal": "Penyihir Pengembara: Bertukar teori sihir."
+      },
+      {
+        "teks": "Dengarkan kisah perjalanannya",
+        "efek": {
+          "exp": 5,
+          "luck": 1
+        },
+        "kebahagiaan": 4,
+        "hasil": "Kisah tentang negeri-negeri jauh membuat langkahmu terasa lebih ringan.",
+        "jurnal": "Penyihir Pengembara: Dengarkan kisah perjalanannya."
+      }
+    ]
+  },
+  {
+    "id": "kereta-pasokan",
+    "judul": "Kereta Pasokan",
+    "teks": "Kereta pasokan Magic Knights berhenti di pinggir jalan. Seorang petugas melambai mencari anggota pasukan yang bersedia membantu menjaga muatan.",
+    "bobot": 9,
+    "perjalanan": true,
+    "syarat": {
+      "perluPasukan": true
+    },
+    "pilihan": [
+      {
+        "teks": "Bantu jaga kereta",
+        "efek": {
+          "yul": 10,
+          "reputation": 2,
+          "exp": 8
+        },
+        "kebahagiaan": 1,
+        "hasil": "Perjalanan kereta berjalan aman. Petugas memberimu upah dan mencatat bantuanmu.",
+        "jurnal": "Kereta Pasokan: Bantu jaga kereta."
+      },
+      {
+        "teks": "Tolak dengan sopan",
+        "efek": {
+          "exp": 3
+        },
+        "kebahagiaan": 1,
+        "hasil": "Petugas mengangguk maklum. Kamu melanjutkan perjalanan dengan ritme sendiri.",
+        "jurnal": "Kereta Pasokan: Tolak dengan sopan."
+      }
+    ]
+  },
+  {
+    "id": "kucing-persimpangan",
+    "judul": "Kucing di Persimpangan",
+    "teks": "Kucing hitam bermata kuning duduk di persimpangan jalan, menatapmu tanpa berkedip.",
+    "bobot": 7,
+    "perjalanan": true,
+    "pilihan": [
+      {
+        "teks": "Beri sisa roti",
+        "efek": {
+          "yul": -3
+        },
+        "kebahagiaan": 6,
+        "hasil": "Kucing itu menyantap rotimu dengan lahap lalu berjalan mendahuluimu sejenak, seolah mengantar.",
+        "jurnal": "Kucing di Persimpangan: Beri sisa roti."
+      },
+      {
+        "teks": "Ikuti langkahnya sebentar",
+        "efek": {
+          "luck": 1,
+          "exp": 5
+        },
+        "kebahagiaan": 2,
+        "hasil": "Kucing itu membawamu melewati lorong sempit yang ternyata jauh lebih cepat.",
+        "jurnal": "Kucing di Persimpangan: Ikuti langkahnya sebentar."
+      }
+    ]
   }
 ]

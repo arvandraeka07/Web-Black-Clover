@@ -47,7 +47,7 @@ const SECTIONS: { title: string; items: NavEntry[] }[] = [
       { key: 'status', label: 'Status', icon: 'star', stage: 1 },
       { key: 'grimoire', label: 'Grimoire & Skills', icon: 'bookOpen', stage: 1 },
       { key: 'equipment', label: 'Equipment', icon: 'shield', stage: 1 },
-      { key: 'career', label: 'Career', icon: 'swords', stage: 2 },
+      { key: 'career', label: 'Career', icon: 'swords', stage: 1 },
     ],
   },
   {
@@ -58,7 +58,7 @@ const SECTIONS: { title: string; items: NavEntry[] }[] = [
       { key: 'local', label: 'Local', icon: 'footprints', stage: 1 },
       { key: 'lineage', label: 'Lineage', icon: 'clover', stage: 1 },
       { key: 'kingdom', label: 'Kingdom', icon: 'compass', stage: 1 },
-      { key: 'market', label: 'Market', icon: 'coin', stage: 2 },
+      { key: 'market', label: 'Market', icon: 'coin', stage: 1 },
     ],
   },
   {

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "guru",
+    "name": "Guru Desa",
+    "icon": "bookOpen",
+    "deskripsi": "Mengajari anak-anak desa membaca, menulis, dan mengenali huruf grimoire. Pekerjaan tenang dengan penghasilan stabil.",
+    "syarat": {
+      "minAge": 16,
+      "minLevel": 3,
+      "minStat": { "intelligence": 12 }
+    },
+    "gajiDasar": 20,
+    "gajiPerLevel": 6,
+    "lembur": {
+      "yul": 10,
+      "exp": 8,
+      "stat": { "intelligence": 1 }
+    },
+    "bonusTeks": "Lembur menajamkan Intelligence dan memberi EXP."
+  },
+  {
+    "id": "penjaga",
+    "name": "Penjaga Desa",
+    "icon": "shield",
+    "deskripsi": "Berpatroli di gerbang dan lorong desa setiap malam. Melatih ketahanan tubuh sekaligus melindungi warga.",
+    "syarat": {
+      "minAge": 16,
+      "minLevel": 2,
+      "minStat": { "strength": 10, "defense": 10 }
+    },
+    "gajiDasar": 18,
+    "gajiPerLevel": 5,
+    "lembur": {
+      "yul": 9,
+      "exp": 8,
+      "stat": { "defense": 1 }
+    },
+    "bonusTeks": "Lembur menambah Defense dan EXP."
+  },
+  {
+    "id": "pandai-besi",
+    "name": "Pandai Besi",
+    "icon": "anvil",
+    "deskripsi": "Menempa perkakas dan bilah logam di bengkel desa. Bau bara dan bunyi palu menjadi bahasa sehari-harimu.",
+    "syarat": {
+      "minAge": 16,
+      "minLevel": 3,
+      "minStat": { "strength": 14 }
+    },
+    "gajiDasar": 24,
+    "gajiPerLevel": 7,
+    "lembur": {
+      "yul": 12,
+      "exp": 7,
+      "stat": { "strength": 1 }
+    },
+    "bonusTeks": "Lembur menambah Strength dan EXP."
+  },
+  {
+    "id": "tabib",
+    "name": "Asisten Tabib",
+    "icon": "droplet",
+    "deskripsi": "Meracik ramuan, mengganti perban, dan menemani tabib desa memeriksa pasien. Pengetahuanmu tentang tubuh bertambah.",
+    "syarat": {
+      "minAge": 16,
+      "minLevel": 3,
+      "minStat": { "intelligence": 14, "luck": 8 }
+    },
+    "gajiDasar": 22,
+    "gajiPerLevel": 6,
+    "lembur": {
+      "yul": 10,
+      "exp": 9,
+      "stat": { "luck": 1 }
+    },
+    "bonusTeks": "Lembur menambah Luck dan EXP."
+  },
+  {
+    "id": "perwira",
+    "name": "Perwira Magic Knights",
+    "icon": "swords",
+    "deskripsi": "Menjalani tugas tambahan di markas pasukan: menyusun laporan, melatih rekrutan, dan menjaga nama pasukan.",
+    "syarat": {
+      "minAge": 16,
+      "minRank": 1,
+      "perluPasukan": true
+    },
+    "gajiDasar": 30,
+    "gajiPerLevel": 9,
+    "lembur": {
+      "yul": 14,
+      "exp": 10,
+      "reputation": 1,
+      "stat": { "magicPower": 1 }
+    },
+    "bonusTeks": "Lembur menambah Magic Power, Reputasi, dan EXP."
+  }
+]

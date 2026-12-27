@@ -60,6 +60,7 @@ export function contentRequirementMet(req: EventRequirement | undefined, state: 
   if (typeof req.minPangkat === 'number' && rankIndex(c.rank) < req.minPangkat) return false;
   if (typeof req.maxPangkat === 'number' && rankIndex(c.rank) > req.maxPangkat) return false;
   if (req.perluPasukan && !c.squad) return false;
+  if (req.squad && req.squad.length > 0 && (!c.squad || !req.squad.includes(c.squad))) return false;
   if (typeof req.minAge === 'number' && c.age < req.minAge) return false;
   if (typeof req.maxAge === 'number' && c.age > req.maxAge) return false;
   if (typeof req.minLevel === 'number' && c.level < req.minLevel) return false;

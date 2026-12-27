@@ -305,3 +305,77 @@
   0 error konsol, 0 `<img>` rusak, 73 ikon PNG UI termuat di dasbor, tidak ada teks "Tahap 1" tersisa.
 - Kontak sheet 33 ikon `icons/ui` diperiksa visual (23 baru + 10 lama) — semua terbaca di 24 & 72 px.
 - Save tetap v15; manifest 678 kunci (655 + 23 PNG baru).
+
+## Tahap 15 - Career, Market, event kehidupan & encounter perjalanan, pasukan (save v16)
+
+- **Data**: `src/data/careers.json` (5 karier: guru, penjaga, pandai-besi, tabib, perwira; syarat minAge/minLevel/minRank/
+  perluPasukan/minStat, gajiDasar, gajiPerLevel, lembur{yul, exp, reputation?, stat?}); `src/data/marketGoods.json`
+  (17 barang: 3 dasar + 14 khas lokasi, harga 5-24 Yul, batasPerTahun, efek, kebahagiaan, sembuhLuka); `squads.json`
+  menambah `anggota` (rekan satu pasukan: nama, peran, kutipan) untuk 9 pasukan; `missions.json` menambah `squad` pada 8 misi
+  (golden-dawn: antar-surat; black-bulls: lendir-rawa-hutan, arwah-kabut-reruntuhan; silver-eagles: bantu-kerajaan;
+  crimson-lion-kings: serigala-bara-perbatasan; aqua-deer: raja-lendir-pelabuhan; green-mantises: golem-lumut-purba;
+  purple-orcas: telusuri-reruntuhan); `monthlyEvents.json` menambah 4 event kehidupan (pesta-desa, upacara-bendera,
+  bazar-buku, pesta-markas-bulls khusus Black Bulls) + 6 encounter perjalanan `perjalanan: true` (pedagang-jalanan,
+  gerobak-rusak, hujan-tiba-tiba, penyihir-pengembara, kereta-pasokan, kucing-persimpangan) - total 50 event.
+- **Logika murni**: `src/game/career.ts` (`careerSalary`, `careerLemburEffects`, `careerSyaratChecklist`, `careerLockReason`,
+  `chooseCareer`, `overtimeLockReason`, `doOvertime`); `src/game/market.ts` (`marketGoodsAt`, `marketGoodBought`,
+  `marketGoodRemaining`, `marketGoodSummary`, `marketGoodLockReason`, `buyMarketGood`); `endYear` membayar gaji karier aktif,
+  mereset `careerOvertimeYear` dan `marketBought`; `monthlyEventEligible`/`pickMonthlyEvent` mengecualikan event perjalanan;
+  `travel()` memicu `pickTravelEvent` bila belum ada `pendingEventId`; `missionLockReason` menolak misi pasukan lain dengan
+  "Hanya untuk anggota <Pasukan>."; `contentRequirementMet` memeriksa `syarat.squad`; `requirementLabels` menambah label pasukan.
+- **Reducer**: aksi baru `CHOOSE_CAREER`, `CAREER_OVERTIME`, `BUY_MARKET_GOOD`.
+- **Save v16** (`src/game/save.ts`): field baru `actions.careerId` (null), `actions.careerOvertimeYear` (null),
+  `actions.marketBought` ({}); migrasi v1-v15 + validasi data rusak. `actions.test.ts`, `save.test.ts`, `tahap13.test.ts`
+  disesuaikan.
+- **UI**: `src/components/CareerPanel.tsx` (karier aktif, gaji tahunan, lembur, checklist syarat 5 karier),
+  `src/components/MarketPanel.tsx` (barang di lokasi sekarang, harga, kuota, efek, beli), routing di `HubPanels.tsx`
+  (termasuk daftar rekan pasukan di panel Squad dan penggantian copy "belum tersedia"), nav Career/Market dibuka di
+  `Sidebar.tsx` + `App.tsx`, `MonthlyEventCard` juga tampil di `LocalPanel.tsx` agar encounter perjalanan bisa langsung
+  dijawab; copy `DashboardScreen.tsx` diperbarui.
+- **Tes baru**: `src/game/career.test.ts` (9 tes), `src/game/market.test.ts` (8 tes), `src/components/CareerPanel.test.tsx`
+  (4 tes), `src/components/MarketPanel.test.tsx` (3 tes), tambahan di `src/game/travel.test.ts` (6 tes: encounter perjalanan,
+  pool tahunan, misi & syarat pasukan, anggota pasukan) dan `src/game/save.test.ts` (1 tes migrasi v15 -> v16).
+
+### Verifikasi Tahap 15
+
+- `npx tsc -b` exit 0
+- `npx vitest run --poolOptions.forks.maxForks=1 --poolOptions.forks.minForks=1` -> **423/423 hijau (34 berkas)**
+- `npm run build` exit 0
+- Save v16; manifest aset tetap 678 kunci.
+
+## Tahap 15 - Career, Market, event kehidupan & encounter perjalanan, pasukan (save v16)
+
+- **Data**: `src/data/careers.json` (5 karier: guru, penjaga, pandai-besi, tabib, perwira; syarat minAge/minLevel/minRank/
+  perluPasukan/minStat, gajiDasar, gajiPerLevel, lembur{yul, exp, reputation?, stat?}); `src/data/marketGoods.json`
+  (17 barang: 3 dasar + 14 khas lokasi, harga 5-24 Yul, batasPerTahun, efek, kebahagiaan, sembuhLuka); `squads.json`
+  menambah `anggota` (rekan satu pasukan: nama, peran, kutipan) untuk 9 pasukan; `missions.json` menambah `squad` pada 8 misi
+  (golden-dawn: antar-surat; black-bulls: lendir-rawa-hutan, arwah-kabut-reruntuhan; silver-eagles: bantu-kerajaan;
+  crimson-lion-kings: serigala-bara-perbatasan; aqua-deer: raja-lendir-pelabuhan; green-mantises: golem-lumut-purba;
+  purple-orcas: telusuri-reruntuhan); `monthlyEvents.json` menambah 4 event kehidupan (pesta-desa, upacara-bendera,
+  bazar-buku, pesta-markas-bulls khusus Black Bulls) + 6 encounter perjalanan `perjalanan: true` (pedagang-jalanan,
+  gerobak-rusak, hujan-tiba-tiba, penyihir-pengembara, kereta-pasokan, kucing-persimpangan) - total 50 event.
+- **Logika murni**: `src/game/career.ts` (`careerSalary`, `careerLemburEffects`, `careerSyaratChecklist`, `careerLockReason`,
+  `chooseCareer`, `overtimeLockReason`, `doOvertime`); `src/game/market.ts` (`marketGoodsAt`, `marketGoodBought`,
+  `marketGoodRemaining`, `marketGoodSummary`, `marketGoodLockReason`, `buyMarketGood`); `endYear` membayar gaji karier aktif,
+  mereset `careerOvertimeYear` dan `marketBought`; `monthlyEventEligible`/`pickMonthlyEvent` mengecualikan event perjalanan;
+  `travel()` memicu `pickTravelEvent` bila belum ada `pendingEventId`; `missionLockReason` menolak misi pasukan lain dengan
+  "Hanya untuk anggota <Pasukan>."; `contentRequirementMet` memeriksa `syarat.squad`; `requirementLabels` menambah label pasukan.
+- **Reducer**: aksi baru `CHOOSE_CAREER`, `CAREER_OVERTIME`, `BUY_MARKET_GOOD`.
+- **Save v16** (`src/game/save.ts`): field baru `actions.careerId` (null), `actions.careerOvertimeYear` (null),
+  `actions.marketBought` ({}); migrasi v1-v15 + validasi data rusak. `actions.test.ts`, `save.test.ts`, `tahap13.test.ts`
+  disesuaikan.
+- **UI**: `src/components/CareerPanel.tsx` (karier aktif, gaji tahunan, lembur, checklist syarat 5 karier),
+  `src/components/MarketPanel.tsx` (barang di lokasi sekarang, harga, kuota, efek, beli), routing di `HubPanels.tsx`
+  (termasuk daftar rekan pasukan di panel Squad dan penggantian copy "belum tersedia"), nav Career/Market dibuka di
+  `Sidebar.tsx` + `App.tsx`, `MonthlyEventCard` juga tampil di `LocalPanel.tsx` agar encounter perjalanan bisa langsung
+  dijawab; copy `DashboardScreen.tsx` diperbarui.
+- **Tes baru**: `src/game/career.test.ts` (9 tes), `src/game/market.test.ts` (8 tes), `src/components/CareerPanel.test.tsx`
+  (4 tes), `src/components/MarketPanel.test.tsx` (3 tes), tambahan di `src/game/travel.test.ts` (6 tes: encounter perjalanan,
+  pool tahunan, misi & syarat pasukan, anggota pasukan) dan `src/game/save.test.ts` (1 tes migrasi v15 -> v16).
+
+### Verifikasi Tahap 15
+
+- `npx tsc -b` exit 0
+- `npx vitest run --poolOptions.forks.maxForks=1 --poolOptions.forks.minForks=1` -> **423/423 hijau (34 berkas)**
+- `npm run build` exit 0
+- Save v16; manifest aset tetap 678 kunci.

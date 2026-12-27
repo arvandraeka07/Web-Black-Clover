@@ -7,7 +7,7 @@ import { STAT_KEYS } from './progression';
 import { emptyWorldState } from './world';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 15;
+export const SAVE_VERSION = 16;
 
 const VALID_GRIMOIRE_JENIS = ['biasa', 'kegelapan', 'kosong', 'kuno', 'roh', 'suci'];
 const EQUIPMENT_SLOTS = ['weapon', 'zirah', 'sepatu', 'jimat'] as const;
@@ -143,6 +143,18 @@ function validateActions(a: unknown): string | null {
   for (const slot of EQUIPMENT_SLOTS) {
     const v = (a.equipment as Record<string, unknown>)[slot];
     if (v !== null && typeof v !== 'string') return `Slot perlengkapan (${slot}) tidak valid.`;
+  }
+  // v16: karier, lembur tahunan, dan pembelian pasar tahun berjalan.
+  if (a.careerId !== null && typeof a.careerId !== 'string') return 'Data karier tidak valid.';
+  if (
+    a.careerOvertimeYear !== null &&
+    (!isNum(a.careerOvertimeYear) || !Number.isInteger(a.careerOvertimeYear) || a.careerOvertimeYear < 1)
+  ) {
+    return 'Data lembur karier tidak valid.';
+  }
+  if (!isRecord(a.marketBought)) return 'Data pembelian pasar tidak valid.';
+  for (const v of Object.values(a.marketBought)) {
+    if (!isNum(v) || !Number.isInteger(v) || v < 0) return 'Data pembelian pasar tidak valid.';
   }
   return null;
 }
@@ -371,6 +383,8 @@ type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string }
  *   dan state masa bayi mulai usia 0 untuk permainan baru.
  * - v14 → v15: sistem perlengkapan (Tahap 13) — `actions.ownedEquipment` (default kosong),
  *   `actions.equipment` (semua slot null), dan `grimoire.jenis` (default 'biasa').
+ * - v15 → v16: karier & pasar (Tahap 15) — `actions.careerId` (default null),
+ *   `actions.careerOvertimeYear` (default null), dan `actions.marketBought` (default kosong).
  */
 function migrateState(state: unknown, fromVersion: number): MigrateResult {
   if (fromVersion === SAVE_VERSION) return { ok: true, state };
@@ -428,6 +442,17 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
     sepatu: typeof equipmentRaw.sepatu === 'string' ? equipmentRaw.sepatu : null,
     jimat: typeof equipmentRaw.jimat === 'string' ? equipmentRaw.jimat : null,
   };
+  // v16: karier & pasar (default dari createActionState; nilai valid dipertahankan).
+  const careerId = typeof actions.careerId === 'string' && actions.careerId ? actions.careerId : null;
+  const careerOvertimeYear =
+    isNum(actions.careerOvertimeYear) && Number.isInteger(actions.careerOvertimeYear) && actions.careerOvertimeYear >= 1
+      ? actions.careerOvertimeYear
+      : null;
+  const marketBoughtRaw = isRecord(actions.marketBought) ? actions.marketBought : {};
+  const marketBought: Record<string, number> = {};
+  for (const [key, value] of Object.entries(marketBoughtRaw)) {
+    if (isNum(value) && Number.isInteger(value) && value >= 0) marketBought[key] = value;
+  }
   const rawGrimoire = isRecord(state.grimoire) ? state.grimoire : {};
   const rawJenis = rawGrimoire.jenis;
   const grimoire =
@@ -451,6 +476,9 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
       pendingWorldEventId,
       ownedEquipment,
       equipment,
+      careerId,
+      careerOvertimeYear,
+      marketBought,
     },
     ...(grimoire === undefined ? {} : { grimoire }),
     legacy,

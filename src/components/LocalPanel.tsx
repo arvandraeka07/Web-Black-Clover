@@ -20,6 +20,7 @@ import { Icon, type IconName } from './Icon';
 import { NpcPortraitImage, PixelImage, UiIcon } from './PixelIcon';
 import { PixelSprite } from '../art/PixelSprite';
 import { Modal } from './Modal';
+import { MonthlyEventCard } from './MonthlyEventCard';
 
 export interface LocalPanelProps {
   onClose: () => void;
@@ -73,6 +74,11 @@ export function LocalPanel({ onClose, inline = false, onNavigate }: LocalPanelPr
       onClose={onClose}
       size="lg"
     >
+      {/* Peristiwa yang menunggu jawaban (termasuk encounter perjalanan setelah tiba di lokasi baru) */}
+      <div className="mb-3 first:mt-0 empty:hidden">
+        <MonthlyEventCard />
+      </div>
+
       {/* Kepala tempat */}
       <div className="panel-gold overflow-hidden">
         <div className="flex items-start gap-3 px-3 py-3">
