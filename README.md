@@ -104,6 +104,17 @@ generasi berikutnya lewat `legacyBonus`. Save v1–v16 dimigrasi otomatis ke **v
 `romance` kosong (tanpa pasangan/anak) plus catatan jurnal "Catatan Keluarga Baru" agar pemain tahu fitur ini ada.
 Tes naik menjadi **444 tes, 35 berkas**.
 
+**Tahap 17 (Rebirth/prestige ala BitGrimoire — save v18):** setelah epilog, tombol **Mulai Kehidupan Berikutnya (Rebirth)**
+membuka layar **Rebirth** (`src/screens/RebirthScreen.tsx`) sebelum pembuatan karakter. Pemain memilih **1 dari 6 klan**
+(`src/data/clans.json`), **1 dari 5 ras** (`src/data/races.json`, ada bonus dan penalti), lalu mengundi **1 dari 8 trait
+permanen** (`src/data/traits.json`, berbobot kelangkaan tidak-biasa hingga mitos). Bonus klan/ras/trait **menumpuk secara
+aditif** di atas warisan lama (bonus per generasi, pangkat tertinggi, warisan anak, Yul) dan **tanpa batas jumlah rebirth**;
+trait yang sudah dimiliki tidak terundi lagi sampai semua trait terkumpul. Rebirth bisa dilewati (tetap membawa warisan
+lama). Hasilnya tampil di profil (klan, ras keluarga, trait), kartu Warisan dasbor, epilog, dan panel warisan pembuatan
+karakter. Logika murni di `src/game/rebirth.ts` (24 tes di `rebirth.test.ts`), aksi reducer `REBIRTH_APPLY`/`REBIRTH_SKIP`/
+`REBIRTH_CONFIRM`. Save v1–v17 dimigrasi otomatis ke **v18**: `legacy.rebirths: 0`, `clanId: null`, `raceId: null`,
+`traits: []`, plus catatan jurnal "Rebirth Keluarga Tersedia". Tes naik menjadi **469 tes, 36 berkas**.
+
 Konten pilihan karakter: **95 atribut grimoire** (35 dari daftar referensi + 60 atribut kanon anime/manga), **27 sifat
 (Nature)**, dan **34 garis keturunan** (29 keluarga + 5 garis generik). Semua bisa dilihat di **Ensiklopedia Takdir**
 (peluang, kelangkaan, efek) dari layar pembuatan karakter, layar Grimoire, atau dasbor.
@@ -165,14 +176,15 @@ Petunjuk kontekstual tersedia lewat tombol **“Langkah Berikutnya”** (ikon �
 ## Penyimpanan
 
 - LocalStorage key: `bcktk:autosave` (otomatis), `bcktk:slot:1`…`bcktk:slot:3` (manual), `bcktk:settings` (pengaturan), `bcktk:legacy` (warisan).
-- Format simpan ber-versi. Versi saat ini **v17** (`src/game/save.ts`): simpanan **v1–v16 tetap bisa diimpor** dan otomatis dimigrasi
-  ke v17; v8 mendapat `world` default (lokasi `hage`, kronik kosong, flags, pengaruh faksi, peristiwa dunia terpicu kosong),
+- Format simpan ber-versi. Versi saat ini **v18** (`src/game/save.ts`): simpanan **v1–v17 tetap bisa diimpor** dan otomatis dimigrasi
+  ke v18; v8 mendapat `world` default (lokasi `hage`, kronik kosong, flags, pengaruh faksi, peristiwa dunia terpicu kosong),
   v9 mendapat `canonRelations` kosong, v10 mendapat `world.visitedLocations`, v11 mendapat `actions.pendingWorldEventId: null`,
   v12 mendapat `epilogue: null` dan field warisan baru (`titles`, `heirlooms`, `inheritedYul`, `causeOfDeath`, `ageAtDeath`,
   `chronicleHighlights`), v13 dinormalkan ke kalender tahunan (`month: 1`, `apMax` 12, sisa AP dijepit), v14 mendapat
   `actions.ownedEquipment: []`, `actions.equipment` (4 slot `null`), dan `grimoire.jenis: 'biasa'`, v15 mendapat
-  `actions.careerId: null`, `actions.careerOvertimeYear: null`, dan `actions.marketBought: {}`, serta v16 mendapat
-  `romance` kosong (tanpa pasangan/anak) plus catatan jurnal "Catatan Keluarga Baru".
+  `actions.careerId: null`, `actions.careerOvertimeYear: null`, dan `actions.marketBought: {}`, v16 mendapat
+  `romance` kosong (tanpa pasangan/anak) plus catatan jurnal "Catatan Keluarga Baru", serta v17 mendapat field rebirth
+  (`legacy.rebirths: 0`, `clanId: null`, `raceId: null`, `traits: []`) plus catatan jurnal "Rebirth Keluarga Tersedia".
   Data rusak/versi tak dikenal ditolak dengan pesan, bukan crash (`src/game/save.ts`, diuji di `save.test.ts` dan `world.test.ts`).
 - Ekspor/impor JSON tersedia di dialog **Simpan & Muat Game**.
 - Pengaturan: efek suara Web Audio (mute), kurangi animasi (`data-reduce` di `<html>`), tampilkan tombol petunjuk,

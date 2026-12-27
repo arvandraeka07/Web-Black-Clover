@@ -1,5 +1,6 @@
 import { getAttribute, getLineage, getOrigin, getSquad } from '../data';
 import { OLD_AGE_LIMIT, buildEpilogueSummary, legacyBonusLabel } from '../game/legacy';
+import { rebirthCount, rebirthLabel } from '../game/rebirth';
 import { rankIndex } from '../game/ranks';
 import { toRoman } from '../game/roman';
 import { useGame } from '../state/GameContext';
@@ -187,6 +188,11 @@ export function EpilogueScreen() {
             Gelar keluarga: <span className="text-silver">{legacy.titles.join(' · ')}</span>
           </p>
         )}
+        {rebirthCount(legacy) > 0 && (
+          <p className="mt-1 text-[11px] text-steel">
+            Rebirth ({rebirthCount(legacy)}×): <span className="text-gold">{rebirthLabel(legacy)}</span>
+          </p>
+        )}
         {legacy.names.length > 0 && (
           <p className="mt-1 text-[11px] text-steel">
             Jejak generasi: <span className="text-silver">{legacy.names.join(' · ')}</span>
@@ -194,7 +200,7 @@ export function EpilogueScreen() {
         )}
         <div className="mt-3 flex flex-col gap-2 sm:flex-row">
           <button type="button" className="btn-gold !px-4 !py-2.5 !text-sm" onClick={proceed}>
-            <Icon name="sparkles" size={15} /> Mulai Kehidupan Berikutnya (dengan warisan)
+            <Icon name="sparkles" size={15} /> Mulai Kehidupan Berikutnya (Rebirth)
           </button>
           <button
             type="button"
@@ -208,9 +214,10 @@ export function EpilogueScreen() {
           </button>
         </div>
         <p className="mt-2 text-[10px] leading-relaxed text-steel">
-          Di layar pembuatan karakter kamu bisa memilih <span className="text-silver">"Warisi bonus"</span> (bawaan) atau{' '}
-          <span className="text-silver">"Tanpa bonus"</span> untuk menjalani kehidupan bersih. Warisan tetap tersimpan
-          untuk generasi berikutnya.
+          Berikutnya kamu memilih 1 klan dan 1 ras, lalu mengundi 1 trait permanen di layar{' '}
+          <span className="text-silver">Rebirth</span>. Di layar pembuatan karakter kamu bisa memilih{' '}
+          <span className="text-silver">"Warisi bonus"</span> (bawaan) atau <span className="text-silver">"Tanpa bonus"</span>{' '}
+          untuk menjalani kehidupan bersih. Warisan tetap tersimpan untuk generasi berikutnya.
         </p>
       </section>
 

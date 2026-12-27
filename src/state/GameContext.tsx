@@ -78,7 +78,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
     setAutosaveInfo(peekAutosave(storage));
     if (state.legacy.lives > 0) {
       saveLegacy(storage, state.legacy);
-      setLegacy((prev) => (prev.lives === state.legacy.lives ? prev : state.legacy));
+      // v18: sinkronkan arsip bila ada perubahan apa pun (termasuk klan/ras/trait dari rebirth,
+      // yang tidak mengubah jumlah `lives`).
+      setLegacy((prev) => (JSON.stringify(prev) === JSON.stringify(state.legacy) ? prev : state.legacy));
     }
   }, [state, storage]);
 

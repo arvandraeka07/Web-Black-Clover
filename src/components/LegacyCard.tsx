@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { OLD_AGE_LIMIT } from '../game/actions';
 import { legacyBonusLabel } from '../game/legacy';
+import { rebirthCount, rebirthEffectLabels, rebirthLabel } from '../game/rebirth';
 import { useGame } from '../state/GameContext';
 import { Icon } from './Icon';
 
@@ -27,6 +28,23 @@ export function LegacyCard() {
       <p className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-gold">
         <Icon name="crown" size={13} /> {legacyBonusLabel(legacy)}
       </p>
+      {rebirthCount(legacy) > 0 && (
+        <div className="mt-1.5 rounded-lg border border-gold/40 bg-gold/10 px-2.5 py-1.5">
+          <p className="flex items-start gap-1 text-[11px] font-semibold leading-relaxed text-gold">
+            <Icon name="sparkles" size={12} className="mt-0.5 shrink-0" /> Rebirth {rebirthCount(legacy)}× ·{' '}
+            {rebirthLabel(legacy)}
+          </p>
+          {rebirthEffectLabels(legacy).length > 0 && (
+            <p className="mt-1 flex flex-wrap gap-1">
+              {rebirthEffectLabels(legacy).map((line) => (
+                <span key={line} className="chip !px-2 !py-0.5 !text-[10px]">
+                  {line}
+                </span>
+              ))}
+            </p>
+          )}
+        </div>
+      )}
       {legacy.names.length > 0 && (
         <p className="mt-1 text-[10px] leading-relaxed text-steel">Jejak: {legacy.names.join(' · ')}</p>
       )}

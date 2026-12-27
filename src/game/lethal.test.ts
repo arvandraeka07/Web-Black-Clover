@@ -149,10 +149,20 @@ describe('encounter mematikan (Tahap 8)', () => {
       { ...state.battle!, status: 'lost', player: { ...state.battle!.player, hp: 0 } },
       'legacy',
     );
-    const heir = gameReducer(dead, { type: 'INHERIT_LIFE' });
+    const reborn = gameReducer(dead, { type: 'INHERIT_LIFE' });
+    expect(reborn.phase).toBe('rebirth');
+    expect(reborn.epilogue).toBeNull();
+    expect(reborn.legacy.lives).toBe(1);
+    // v18: pemain lalu memilih klan & ras, trait diundi, dan lanjut membuat karakter.
+    const afterRebirth = gameReducer(reborn, { type: 'REBIRTH_APPLY', clanId: 'verlaine', raceId: 'elf' });
+    expect(afterRebirth.phase).toBe('rebirth');
+    expect(afterRebirth.legacy.rebirths).toBe(1);
+    expect(afterRebirth.legacy.clanId).toBe('verlaine');
+    expect(afterRebirth.legacy.raceId).toBe('elf');
+    expect(afterRebirth.legacy.traits).toHaveLength(1);
+    expect(afterRebirth.journal[afterRebirth.journal.length - 1]?.yang).toBe('Rebirth');
+    const heir = gameReducer(afterRebirth, { type: 'REBIRTH_CONFIRM' });
     expect(heir.phase).toBe('create');
-    expect(heir.epilogue).toBeNull();
-    expect(heir.legacy.lives).toBe(1);
 
     // Penerus membawa porsi Yul warisan (+ bonus pangkat) dan gelar keluarga.
     const withTitles = { ...dead, legacy: { ...dead.legacy, titles: ['Knight Elit'], heirlooms: ['Pedang Latihan'] } };

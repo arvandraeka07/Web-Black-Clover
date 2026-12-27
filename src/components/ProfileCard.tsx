@@ -1,7 +1,8 @@
-import { getAttribute, getLineage, getNature, getOrigin, getSquad } from '../data';
+import { getAttribute, getClan, getLineage, getNature, getOrigin, getRace, getSquad, getTrait } from '../data';
 import { characterPortrait, playerSpriteKey } from '../art/assets';
 import { expToNext } from '../game/progression';
 import { raceName } from '../game/race';
+import { rebirthCount } from '../game/rebirth';
 import { MAX_WOUNDS, isFainted, vitalityCap, woundCount } from '../game/vitality';
 import type { GameState } from '../types/game';
 import { StatBar } from './Bars';
@@ -30,6 +31,11 @@ export function ProfileCard({ state, onOpenSave, onOpenJournal, onOpenSettings, 
   const nextExp = expToNext(c.level);
   const wounds = woundCount(state.actions);
   const fainted = isFainted(state);
+  const legacy = state.legacy;
+  const rebirths = rebirthCount(legacy);
+  const rebirthClan = legacy.clanId ? getClan(legacy.clanId) : undefined;
+  const rebirthRace = legacy.raceId ? getRace(legacy.raceId) : undefined;
+  const rebirthTraits = (legacy.traits ?? []).map((id) => getTrait(id)).filter((t) => Boolean(t));
 
   return (
     <aside className={`panel flex flex-col gap-3 p-3 ${className ?? ''}`} aria-label="Profil karakter">
@@ -114,6 +120,30 @@ export function ProfileCard({ state, onOpenSave, onOpenJournal, onOpenSettings, 
           <span className="text-steel">Ras</span>
           <span className="truncate text-silver">{raceName(state) ?? 'Belum diundi'}</span>
         </p>
+        {rebirths > 0 && (
+          <>
+            <p className="flex justify-between gap-2">
+              <span className="text-steel">Klan</span>
+              <span className="truncate text-silver">{rebirthClan?.name ?? 'Tidak diketahui'}</span>
+            </p>
+            <p className="flex justify-between gap-2">
+              <span className="text-steel">Ras keluarga</span>
+              <span className="truncate text-silver">{rebirthRace?.name ?? 'Tidak diketahui'}</span>
+            </p>
+            {rebirthTraits.length > 0 && (
+              <p className="flex items-start justify-between gap-2">
+                <span className="shrink-0 text-steel">Trait rebirth</span>
+                <span className="flex min-w-0 flex-wrap justify-end gap-1">
+                  {rebirthTraits.map((trait, i) => (
+                    <span key={`${trait!.id}-${i}`} className="chip !border-gold/50 !bg-gold/10 !px-1.5 !py-0 !text-[9px] !text-gold">
+                      {trait!.name}
+                    </span>
+                  ))}
+                </span>
+              </p>
+            )}
+          </>
+        )}
         <p className="flex items-center justify-between gap-2">
           <span className="text-steel">Garis keturunan</span>
           <span className="flex min-w-0 items-center justify-end gap-1 text-silver">

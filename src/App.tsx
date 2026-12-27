@@ -22,6 +22,7 @@ const BattleScreen = lazy(() => import('./screens/BattleScreen').then((m) => ({ 
 const SquadScreen = lazy(() => import('./screens/SquadScreen').then((m) => ({ default: m.SquadScreen })));
 const DashboardScreen = lazy(() => import('./screens/DashboardScreen').then((m) => ({ default: m.DashboardScreen })));
 const EpilogueScreen = lazy(() => import('./screens/EpilogueScreen').then((m) => ({ default: m.EpilogueScreen })));
+const RebirthScreen = lazy(() => import('./screens/RebirthScreen').then((m) => ({ default: m.RebirthScreen })));
 const HubPanelModal = lazy(() => import('./components/HubPanels').then((m) => ({ default: m.HubPanelModal })));
 const JournalModal = lazy(() => import('./components/JournalModal').then((m) => ({ default: m.JournalModal })));
 const SettingsModal = lazy(() => import('./components/SettingsModal').then((m) => ({ default: m.SettingsModal })));
@@ -115,6 +116,14 @@ export default function App() {
       );
     }
     return <HomeScreen onNewGame={() => setCreating(true)} />;
+  }
+  // Tahap 17 (v18): rebirth ditampilkan penuh sebelum layar pembuatan karakter penerus.
+  if (state.phase === 'rebirth') {
+    return (
+      <Suspense fallback={<LoadingPanel />}>
+        <RebirthScreen />
+      </Suspense>
+    );
   }
   // Tahap 8: warisan — setelah epilog, fase 'create' membuka layar pembuatan karakter penerus.
   if (state.phase === 'create') {

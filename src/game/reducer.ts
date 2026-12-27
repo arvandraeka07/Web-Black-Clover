@@ -5,7 +5,10 @@ import {
   getAttribute,
   getBabyEvent,
   getChildhoodEvent,
+  getClan,
+  getRace,
   getSquad,
+  getTrait,
   getTraining,
 } from '../data';
 import type {
@@ -25,6 +28,7 @@ import type {
 } from '../types/game';
 import { createActionState, doActivity, doMission, endYear, redeemCode, resolveMonthlyEvent } from './actions';
 import { canInherit, emptyLegacy, retireLife } from './legacy';
+import { applyRebirth } from './rebirth';
 import { finishLethalEncounter } from './lethal';
 import { grimoireJenisInfo, rollGrimoireJenis } from './grimoire';
 import { buyEquipment, equipItem, sellEquipment, unequipSlot } from './equipment';
@@ -89,6 +93,12 @@ export type GameAction =
   | { type: 'HEAL_CLINIC' }
   | { type: 'RETIRE_LIFE'; reason?: 'pensiun' | 'usia tua' }
   | { type: 'INHERIT_LIFE' }
+  /** v18: jalani rebirth dengan klan & ras pilihan; trait diundi dari state RNG. */
+  | { type: 'REBIRTH_APPLY'; clanId: string; raceId: string }
+  /** v18: lewati rebirth dan langsung ke pembuatan karakter. */
+  | { type: 'REBIRTH_SKIP' }
+  /** v18: lanjut ke pembuatan karakter setelah rebirth diterapkan. */
+  | { type: 'REBIRTH_CONFIRM' }
   | { type: 'CANON_RESPOND'; characterId: string; nodeId: string; choiceIndex: number }
   | { type: 'TRAVEL'; locationId: string }
   | { type: 'BUY_EQUIPMENT'; itemId: string }
@@ -298,8 +308,34 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return retireLife(state, action.reason ?? 'pensiun');
     }
     case 'INHERIT_LIFE': {
+      // v18: sebelum membuat penerus, pemain memilih klan, ras, dan trait lewat Rebirth.
       if (state.phase !== 'epilogue') return state;
-      return { ...state, phase: 'create', epilogue: null };
+      return { ...state, phase: 'rebirth', epilogue: null };
+    }
+    case 'REBIRTH_APPLY': {
+      if (state.phase !== 'rebirth') return state;
+      const applied = applyRebirth(state.legacy, { clanId: action.clanId, raceId: action.raceId }, state.rngState);
+      const clan = getClan(applied.legacy.clanId ?? '');
+      const race = getRace(applied.legacy.raceId ?? '');
+      const trait = getTrait(applied.traitId);
+      const next: GameState = {
+        ...state,
+        legacy: applied.legacy,
+        rngState: applied.rngState,
+      };
+      return addJournal(next, {
+        yang: 'Rebirth',
+        judul: `Rebirth ke-${applied.legacy.rebirths ?? 1}`,
+        teks: `Keluarga bersiap untuk generasi baru: ${clan?.name ?? 'klan tak dikenal'}, ras ${race?.name ?? 'tak dikenal'}, dan trait ${trait?.name ?? 'tak dikenal'}. Bonusnya menumpuk di atas warisan yang sudah ada.`,
+      });
+    }
+    case 'REBIRTH_SKIP': {
+      if (state.phase !== 'rebirth') return state;
+      return { ...state, phase: 'create' };
+    }
+    case 'REBIRTH_CONFIRM': {
+      if (state.phase !== 'rebirth') return state;
+      return { ...state, phase: 'create' };
     }
 
     // -----------------------------------------------------------------------

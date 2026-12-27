@@ -1226,7 +1226,9 @@ export type Phase =
   | 'battle'
   | 'squad'
   | 'dashboard'
-  | 'epilogue';
+  | 'epilogue'
+  /** v18: pemilihan klan, ras, dan undian trait sebelum generasi baru dibuat. */
+  | 'rebirth';
 
 /** Warisan lintas kehidupan: ringkasan generasi yang sudah selesai. */
 export interface LegacyState {
@@ -1254,6 +1256,65 @@ export interface LegacyState {
   partnerName?: string;
   /** Tahap 16 (v17): anak-anak yang diteruskan ke generasi berikutnya. */
   children?: LegacyChild[];
+  /** Tahap 17 (v18): jumlah rebirth yang sudah dijalani (maks. REBIRTH_MAX). */
+  rebirths?: number;
+  /** Tahap 17 (v18): klan keluarga yang dipilih saat rebirth terakhir. */
+  clanId?: string | null;
+  /** Tahap 17 (v18): ras keluarga yang dipilih saat rebirth terakhir. */
+  raceId?: string | null;
+  /** Tahap 17 (v18): trait yang menumpuk dari setiap rebirth (id traits.json). */
+  traits?: string[];
+}
+
+/**
+ * Tahap 17 (v18): klan keluarga. Dipilih pemain saat rebirth dan menumpuk
+ * bersama bonus warisan lama sebagai bonus permanen generasi berikutnya.
+ */
+export interface ClanDef {
+  id: string;
+  name: string;
+  /** Julukan singkat klan untuk chip. */
+  gelar: string;
+  description: string;
+  warna: string;
+  /** Nama ikon Lucide. */
+  ikon: string;
+  effects: EffectMap;
+}
+
+/** Tahap 17 (v18): ras generasi. Memberi bonus besar sekaligus penalti. */
+export interface RaceDef {
+  id: string;
+  name: string;
+  description: string;
+  warna: string;
+  ikon: string;
+  effects: EffectMap;
+  /** Penalti ras (diterapkan setelah bonus). */
+  penalti?: EffectMap;
+}
+
+/** Tahap 17 (v18): trait yang diundi saat rebirth. */
+export interface TraitDef {
+  id: string;
+  name: string;
+  description: string;
+  rarity: Rarity;
+  /** Bobot undian trait. */
+  weight: number;
+  effects: EffectMap;
+}
+
+/** Tahap 17 (v18): hasil rebirth yang disimpan pada warisan. */
+export interface RebirthRecord {
+  /** Klan yang dipilih. */
+  clanId: string;
+  /** Ras yang dipilih. */
+  raceId: string;
+  /** Trait yang terundi pada rebirth ini. */
+  traitId: string;
+  /** Kehidupan ke berapa rebirth ini terjadi. */
+  lives: number;
 }
 
 /** Tahap 16 (v17): catatan anak yang diwariskan ke generasi berikutnya. */

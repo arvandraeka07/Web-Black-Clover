@@ -135,7 +135,12 @@ export function getHint(state: GameState): HintInfo {
     case 'epilogue':
       return {
         title: 'Epilog Kehidupan',
-        text: 'Kehidupan ini sudah berakhir. Periksa ringkasan warisan, lalu tekan "Mulai Kehidupan Berikutnya" untuk membuat karakter baru dengan bonus warisan.',
+        text: 'Kehidupan ini sudah berakhir. Periksa ringkasan warisan, lalu tekan "Mulai Kehidupan Berikutnya" untuk memilih klan, ras, dan trait lewat Rebirth.',
+      };
+    case 'rebirth':
+      return {
+        title: 'Rebirth Keluarga',
+        text: 'Pilih klan dan ras untuk generasi berikutnya, lalu undi trait permanen. Bonus klan/ras/trait menumpuk di atas bonus warisan yang sudah ada, tanpa batas jumlah rebirth.',
       };
     default:
       return { title: 'Petunjuk', text: 'Lanjutkan petualanganmu.' };
@@ -169,6 +174,8 @@ export function phaseLabel(state: GameState): string {
       return 'Dasbor Karakter';
     case 'epilogue':
       return 'Epilog Kehidupan';
+    case 'rebirth':
+      return `Rebirth ke-${(state.legacy.rebirths ?? 0) + 1}`;
   }
 }
 

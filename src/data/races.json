@@ -1,0 +1,46 @@
+[
+  {
+    "id": "manusia",
+    "name": "Manusia",
+    "description": "Tidak punya kelebihan khusus, tapi juga tidak punya kelemahan. Tumbuh seimbang di mana pun.",
+    "warna": "#8aa06a",
+    "ikon": "user",
+    "effects": { "maxHp": 4, "hp": 4, "maxMana": 4, "mana": 4, "luck": 2 }
+  },
+  {
+    "id": "elf",
+    "name": "Elf",
+    "description": "Cadangan mana melimpah dan ingatan panjang. Tubuh mereka ringan, rapuh bila tanpa sihir.",
+    "warna": "#4a9d7f",
+    "ikon": "leaf",
+    "effects": { "maxMana": 12, "mana": 12, "magicPower": 3, "speed": 2 },
+    "penalti": { "maxHp": -4, "hp": -4 }
+  },
+  {
+    "id": "kur-nel",
+    "name": "Kur Nel",
+    "description": "Ras penempa bawah tanah. Tangan mereka tak pernah lelah memukul besi, dan dompet mereka jarang kosong.",
+    "warna": "#a87b4a",
+    "ikon": "anvil",
+    "effects": { "defense": 4, "strength": 3, "yul": 40 },
+    "penalti": { "magicPower": -1 }
+  },
+  {
+    "id": "half-elf",
+    "name": "Setengah Elf",
+    "description": "Darah campuran yang memberi mana besar dengan tubuh tetap kokoh. Sering dipandang curiga oleh kedua belah pihak.",
+    "warna": "#6fa8c4",
+    "ikon": "sparkles",
+    "effects": { "maxMana": 7, "mana": 7, "magicPower": 2, "maxHp": 6, "hp": 6 },
+    "penalti": { "reputation": -1 }
+  },
+  {
+    "id": "raksasa",
+    "name": "Raksasa",
+    "description": "Keturunan pejuang dari utara. Kekuatan mereka terlihat jelas, tetapi sihir bukan jalan mereka.",
+    "warna": "#9a5a3a",
+    "ikon": "mountain",
+    "effects": { "maxHp": 16, "hp": 16, "strength": 5 },
+    "penalti": { "maxMana": -6, "mana": -6 }
+  }
+]

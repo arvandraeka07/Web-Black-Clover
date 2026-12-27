@@ -97,9 +97,15 @@ disengaja: satu pasangan per kehidupan, maksimal 5 anak, satu kunjungan per kand
 `LegacyState.children`), dan save naik ke **v17** dengan migrasi yang memberi `romance` kosong plus catatan jurnal
 "Catatan Keluarga Baru" pada simpan lama.
 
+Tahap 17 menambah **Rebirth** (`src/game/rebirth.ts`, `src/screens/RebirthScreen.tsx`, fase `rebirth`): setelah epilog
+pemain memilih 1 klan (`clans.json`, 6), 1 ras (`races.json`, 5 — bonus + penalti), dan mengundi 1 trait permanen
+(`traits.json`, 8, bobot kelangkaan). Semua bonus digabung **aditif** dengan warisan lama lewat `legacyTotalEffects()`
+(tidak ada kunci stat yang saling menimpa), menumpuk lintas rebirth tanpa batas, dan diterapkan ke statistik awal generasi
+baru. Klan/ras mengikuti pilihan terakhir; trait menumpuk. Rebirth dapat dilewati.
+
 ## 4. Kontrak data & save
 
-- `SAVE_VERSION = 17` (Tahap 16). Sejak Tahap 9 kalender bersifat **tahunan**: `month` selalu 1, `apMax` 12, satu
+- `SAVE_VERSION = 18` (Tahap 17). Sejak Tahap 9 kalender bersifat **tahunan**: `month` selalu 1, `apMax` 12, satu
   giliran = satu tahun (`Akhiri Tahun`), dan `Actions` memakai 12 AP per tahun.
   ```ts
   interface ActionState {
@@ -120,12 +126,20 @@ disengaja: satu pasangan per kehidupan, maksimal 5 anak, satu kunjungan per kand
     courtship: Record<string, { affinity: number; trust: number; met: boolean; lastYear: number | null }>;
     children: { id: string; name: string; bornYear: number; bonus: { maxHp: number; maxMana: number; magicPower: number; luck: number }; warisan: string; latihan: number; latihanTahun: number | null; sifat: string }[];
   }
+
+  interface LegacyState {            // field v18 (Tahap 17)
+    rebirths?: number;               // jumlah rebirth yang sudah dijalani
+    clanId?: string | null;          // klan terpilih terakhir
+    raceId?: string | null;          // ras terpilih terakhir
+    traits?: string[];               // trait permanen yang menumpuk
+  }
   ```
 - `src/game/actions.ts`: logika murni `createActionState()`, `doActivity()`, `endYear()` (reset AP tahunan, naikkan usia,
   gaji karier, pemulihan vitalitas, peristiwa tahunan), validasi id.
-- `migrateState(raw, fromVersion)`: setiap versi lama 1–16 dinormalkan ke v17 tanpa menghapus data lama. v13→v14 memaksa
+- `migrateState(raw, fromVersion)`: setiap versi lama 1–17 dinormalkan ke v18 tanpa menghapus data lama. v13→v14 memaksa
   kalender tahunan; v14→v16 menambah perlengkapan/karier/pasar; **v16→v17** memberi `romance` kosong dan menambah jurnal
-  "Catatan Keluarga Baru". `parseSave` menerima v1–v16 (dimigrasi) dan v17; versi > 17 ditolak.
+  "Catatan Keluarga Baru"; **v17→v18** mengisi field rebirth default dan menambah jurnal "Rebirth Keluarga Tersedia".
+  `parseSave` menerima v1–v17 (dimigrasi) dan v18; versi > 18 ditolak.
 - Semua key localStorage dipertahankan: `bcktk:autosave`, `bcktk:slot:1..3`, `bcktk:settings`.
 - Save `kitab-takdirku-Aria (1).json` (v1) wajib bisa diimpor, tampil normal, dan langsung bisa dipakai Actions.
 

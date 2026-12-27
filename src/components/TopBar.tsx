@@ -40,6 +40,8 @@ export function currentLocation(state: GameState): string {
       return currentLocationDef(state).name;
     case 'epilogue':
       return 'Kronik Warisan';
+    case 'rebirth':
+      return 'Ruang Rebirth';
   }
 }
 

@@ -11,7 +11,8 @@ import {
   getNature,
   getOrigin,
 } from '../data';
-import { legacyBonus, legacyBonusLabel } from '../game/legacy';
+import { legacyBonusLabel } from '../game/legacy';
+import { legacyTotalEffects, rebirthLabel } from '../game/rebirth';
 import { buildInitialStats, validateCharacterInput } from '../game/progression';
 import { useGame } from '../state/GameContext';
 import type { Appearance, AttributeId, CharacterInput, Gender, NatureId, OriginId, Rarity } from '../types/game';
@@ -123,7 +124,7 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
   const error = validateCharacterInput(input);
   const attr = getAttribute(attribute);
   const legacyEffects = useMemo(
-    () => (inheritBonus && legacy.lives > 0 ? legacyBonus(legacy) : undefined),
+    () => (inheritBonus && legacy.lives > 0 ? legacyTotalEffects(legacy) : undefined),
     [inheritBonus, legacy],
   );
   const previewStats = useMemo(
@@ -614,6 +615,11 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
               <section className="panel-gold p-4" aria-labelledby="sec-warisan">
                 <h2 id="sec-warisan" className="section-label !text-gold">Warisan · {legacy.lives} Kehidupan</h2>
                 <p className="mt-1 text-[11px] leading-relaxed text-steel">{legacyBonusLabel(legacy)}</p>
+                {(legacy.rebirths ?? 0) > 0 && (
+                  <p className="mt-1 flex items-start gap-1 text-[11px] leading-relaxed text-gold">
+                    <Icon name="sparkles" size={12} className="mt-0.5 shrink-0" /> {rebirthLabel(legacy)}
+                  </p>
+                )}
                 {legacy.names.length > 0 && (
                   <p className="mt-1 truncate text-[10px] text-steel/80">Jejak: {legacy.names.join(' · ')}</p>
                 )}

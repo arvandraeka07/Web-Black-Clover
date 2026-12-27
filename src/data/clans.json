@@ -1,0 +1,56 @@
+[
+  {
+    "id": "ashford",
+    "name": "Klan Ashford",
+    "gelar": "Penopang Desa",
+    "description": "Klan petani dan penjaga desa yang tak pernah meninggalkan rumah saat badai datang. Tubuh mereka tumbuh besar dari kerja keras, bukan dari mantra.",
+    "warna": "#5c8a3a",
+    "ikon": "shield",
+    "effects": { "maxHp": 10, "hp": 10, "defense": 2, "reputation": 2 }
+  },
+  {
+    "id": "verlaine",
+    "name": "Klan Verlaine",
+    "gelar": "Penyihir Badai",
+    "description": "Klan penyihir yang tinggal di menara tepi laut. Setiap anak lahir dengan telinga yang bisa mendengar gemuruh mana dari jauh.",
+    "warna": "#3d7ec9",
+    "ikon": "bolt",
+    "effects": { "maxMana": 8, "mana": 8, "magicPower": 2, "speed": 1 }
+  },
+  {
+    "id": "draven",
+    "name": "Klan Draven",
+    "gelar": "Pendekar Jalanan",
+    "description": "Klan pengawal kafilah yang mengandalkan insting dan keberanian. Keberuntungan mereka dibeli dengan luka.",
+    "warna": "#b8622a",
+    "ikon": "swords",
+    "effects": { "strength": 3, "speed": 2, "luck": 2 }
+  },
+  {
+    "id": "orsini",
+    "name": "Klan Orsini",
+    "gelar": "Saudagar Pantai",
+    "description": "Klan pedagang yang hafal harga setiap barang sebelum pasar dibuka. Uang mereka selalu berputar, tidak pernah mengendap.",
+    "warna": "#c9a227",
+    "ikon": "coin",
+    "effects": { "yul": 80, "luck": 4, "reputation": 1 }
+  },
+  {
+    "id": "lux",
+    "name": "Klan Lux",
+    "gelar": "Cendekia Kuno",
+    "description": "Klan penjaga arsip mantra sebelum kerajaan berdiri. Mereka menulis lebih banyak daripada bertarung, dan itu yang membuat mereka bertahan.",
+    "warna": "#8a6fc4",
+    "ikon": "bookOpen",
+    "effects": { "intelligence": 3, "maxMana": 6, "mana": 6, "magicPower": 1 }
+  },
+  {
+    "id": "varga",
+    "name": "Klan Varga",
+    "gelar": "Bangsawan Bayangan",
+    "description": "Klan tua yang namanya dibisikkan, bukan diucapkan. Kekuatan besar datang bersama kecurigaan orang lain.",
+    "warna": "#7a2f4a",
+    "ikon": "moon",
+    "effects": { "magicPower": 4, "defense": 2, "reputation": -2 }
+  }
+]

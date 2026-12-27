@@ -8,7 +8,7 @@ import { STAT_KEYS } from './progression';
 import { emptyWorldState } from './world';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 17;
+export const SAVE_VERSION = 18;
 
 const VALID_GRIMOIRE_JENIS = ['biasa', 'kegelapan', 'kosong', 'kuno', 'roh', 'suci'];
 const EQUIPMENT_SLOTS = ['weapon', 'zirah', 'sepatu', 'jimat'] as const;
@@ -23,6 +23,7 @@ const VALID_PHASES: Phase[] = [
   'squad',
   'dashboard',
   'epilogue',
+  'rebirth',
 ];
 const VALID_ATTRIBUTES: string[] = ATTRIBUTES.map((a) => a.id);
 const VALID_ORIGINS: string[] = ORIGINS.map((o) => o.id);
@@ -196,6 +197,19 @@ function validateLegacy(l: unknown): string | null {
         if (!isNum(n) || n < 0) return `Warisan statistik anak (${key}) tidak valid.`;
       }
     }
+  }
+  // v18: rebirth — jumlah rebirth, klan, ras, dan daftar trait permanen (opsional untuk simpan lama).
+  if (l.rebirths !== undefined && (!isNum(l.rebirths) || !Number.isInteger(l.rebirths) || l.rebirths < 0)) {
+    return 'Data warisan (rebirths) tidak valid.';
+  }
+  if (l.clanId !== undefined && l.clanId !== null && typeof l.clanId !== 'string') {
+    return 'Data warisan (clanId) tidak valid.';
+  }
+  if (l.raceId !== undefined && l.raceId !== null && typeof l.raceId !== 'string') {
+    return 'Data warisan (raceId) tidak valid.';
+  }
+  if (l.traits !== undefined && !isValidStringList(l.traits)) {
+    return 'Data warisan (traits) tidak valid.';
   }
   return null;
 }
@@ -457,6 +471,9 @@ type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string }
  *   `actions.equipment` (semua slot null), dan `grimoire.jenis` (default 'biasa').
  * - v15 → v16: karier & pasar (Tahap 15) — `actions.careerId` (default null),
  *   `actions.careerOvertimeYear` (default null), dan `actions.marketBought` (default kosong).
+ * - v16 → v17: keluarga (Tahap 16) — `romance` kosong dan catatan jurnal.
+ * - v17 → v18: rebirth (Tahap 17) — `legacy.rebirths` (0), `clanId`/`raceId` (null), `traits` (kosong),
+ *   dan catatan jurnal pemberitahuan.
  */
 function migrateState(state: unknown, fromVersion: number): MigrateResult {
   if (fromVersion === SAVE_VERSION) return { ok: true, state };
@@ -478,6 +495,11 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
     causeOfDeath: typeof legacyRaw.causeOfDeath === 'string' ? legacyRaw.causeOfDeath : '',
     ageAtDeath: isNum(legacyRaw.ageAtDeath) && legacyRaw.ageAtDeath >= 0 ? legacyRaw.ageAtDeath : 0,
     chronicleHighlights: isValidStringList(legacyRaw.chronicleHighlights) ? legacyRaw.chronicleHighlights : [],
+    // v18: rebirth (default kosong untuk simpan lama).
+    rebirths: isNum(legacyRaw.rebirths) && Number.isInteger(legacyRaw.rebirths) && legacyRaw.rebirths >= 0 ? legacyRaw.rebirths : 0,
+    clanId: typeof legacyRaw.clanId === 'string' && legacyRaw.clanId ? legacyRaw.clanId : null,
+    raceId: typeof legacyRaw.raceId === 'string' && legacyRaw.raceId ? legacyRaw.raceId : null,
+    traits: isValidStringList(legacyRaw.traits) ? legacyRaw.traits : [],
   };
   // v6: daftar misi yang sudah diselesaikan pada kehidupan ini (bonus pertama Clover).
   const clearedMissions = Array.isArray(actions.clearedMissions) ? actions.clearedMissions : [];
@@ -534,21 +556,32 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
           ...rawGrimoire,
           jenis: typeof rawJenis === 'string' && VALID_GRIMOIRE_JENIS.includes(rawJenis) ? rawJenis : 'biasa',
         };
-  // v17: catat di jurnal bahwa data keluarga dimulai dari nol (simpan lama belum punya romansa).
+  // v17/v18: catat di jurnal fitur baru yang mulai dari nol pada simpan lama.
   const migratedJournal = Array.isArray(state.journal) ? state.journal : [];
-  const migratedCounter = isNum(state.journalCounter) ? state.journalCounter : migratedJournal.length;
+  let journalCounter = isNum(state.journalCounter) ? state.journalCounter : migratedJournal.length;
   const rawCharacter = isRecord(state.character) ? state.character : {};
-  const journal = [
-    ...migratedJournal,
-    {
-      id: `j${migratedCounter + 1}`,
+  const journalAge = isNum(rawCharacter.age) ? rawCharacter.age : 0;
+  const journal = [...migratedJournal];
+  if (fromVersion < 17) {
+    journal.push({
+      id: `j${journalCounter + 1}`,
       yang: 'Keluarga',
       judul: 'Catatan Keluarga Baru',
       teks: 'Sistem keluarga (pasangan, pernikahan, anak) kini tersedia. Kehidupan ini dimulai tanpa pasangan; dekatilah seseorang di lokasi yang sama untuk membangun keluarga.',
-      usia: isNum(rawCharacter.age) ? rawCharacter.age : 0,
-    },
-  ];
-  const journalCounter = migratedCounter + 1;
+      usia: journalAge,
+    });
+    journalCounter += 1;
+  }
+  if (fromVersion < 18) {
+    journal.push({
+      id: `j${journalCounter + 1}`,
+      yang: 'Rebirth',
+      judul: 'Rebirth Keluarga Tersedia',
+      teks: 'Setelah kehidupan ini berakhir, pilih klan, ras, dan undi satu trait permanen untuk generasi berikutnya. Bonusnya menumpuk di atas warisan yang sudah ada, tanpa batas jumlah rebirth.',
+      usia: journalAge,
+    });
+    journalCounter += 1;
+  }
   const base = {
     ...state,
     version: SAVE_VERSION,

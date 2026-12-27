@@ -23,6 +23,9 @@ import worldLocationsJson from './worldLocations.json';
 import worldEventsJson from './worldEvents.json';
 import canonCharactersJson from './canonCharacters.json';
 import partnersJson from './partners.json';
+import clansJson from './clans.json';
+import racesJson from './races.json';
+import traitsJson from './traits.json';
 import type {
   ActivityDef,
   AttributeDef,
@@ -30,6 +33,7 @@ import type {
   CanonCharacterDef,
   CareerDef,
   ChapterDef,
+  ClanDef,
   CodeDef,
   ElementChart,
   EnemyDef,
@@ -43,10 +47,12 @@ import type {
   NatureDef,
   OriginDef,
   PartnerDef,
+  RaceDef,
   Rarity,
   ShopItemDef,
   SquadDef,
   SquadId,
+  TraitDef,
   TrainingDef,
   WorldBranchEventDef,
   WorldEventDef,
@@ -81,6 +87,13 @@ export const WORLD_BRANCH_EVENTS = worldEventsJson as unknown as WorldBranchEven
 export const CANON_CHARACTERS = canonCharactersJson as unknown as CanonCharacterDef[];
 /** Kandidat pasangan (Tahap 16 / v17): 8 karakter dengan warisan anak masing-masing. */
 export const PARTNERS = partnersJson as unknown as PartnerDef[];
+/** Tahap 17 (v18): klan keluarga yang dipilih saat rebirth. */
+export const CLANS = clansJson as unknown as ClanDef[];
+/** Tahap 17 (v18): ras generasi yang dipilih saat rebirth. */
+export const RACES = racesJson as unknown as RaceDef[];
+/** Tahap 17 (v18): trait permanen yang diundi saat rebirth. */
+export const TRAITS = traitsJson as unknown as TraitDef[];
+export const TRAIT_WEIGHT_TOTAL = TRAITS.reduce((sum, t) => sum + t.weight, 0);
 
 const worldMapData = worldLocationsJson as unknown as WorldMapData;
 /** Peta dunia: 4 kerajaan + seluruh lokasi beserta gerbang dan biaya perjalanan (v11). */
@@ -229,6 +242,18 @@ export function getMarketGood(id: string): MarketGoodDef | undefined {
 
 export function getPartner(id: string): PartnerDef | undefined {
   return PARTNERS.find((p) => p.id === id);
+}
+
+export function getClan(id: string): ClanDef | undefined {
+  return CLANS.find((c) => c.id === id);
+}
+
+export function getRace(id: string): RaceDef | undefined {
+  return RACES.find((r) => r.id === id);
+}
+
+export function getTrait(id: string): TraitDef | undefined {
+  return TRAITS.find((t) => t.id === id);
 }
 
 export function getCanonCharacter(id: string): CanonCharacterDef | undefined {

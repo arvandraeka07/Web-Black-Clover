@@ -156,7 +156,7 @@ describe('format simpan', () => {
     if (res.ok) {
       expect(res.migratedFrom).toBe(8);
       expect(res.state.version).toBe(SAVE_VERSION);
-      expect(SAVE_VERSION).toBe(17);
+      expect(SAVE_VERSION).toBe(18);
       expect(res.state.romance).toEqual({
         partnerId: null,
         partnerSince: null,
@@ -164,7 +164,11 @@ describe('format simpan', () => {
         courtship: {},
         children: [],
       });
-      expect(res.state.journal[res.state.journal.length - 1]?.judul).toBe('Catatan Keluarga Baru');
+      expect(res.state.journal[res.state.journal.length - 1]?.judul).toBe('Rebirth Keluarga Tersedia');
+      expect(res.state.legacy.rebirths).toBe(0);
+      expect(res.state.legacy.clanId).toBeNull();
+      expect(res.state.legacy.raceId).toBeNull();
+      expect(res.state.legacy.traits).toEqual([]);
       expect(res.state.actions.ownedEquipment).toEqual([]);
       expect(res.state.actions.equipment).toEqual({ weapon: null, zirah: null, sepatu: null, jimat: null });
       expect(res.state.actions.careerId).toBeNull();
@@ -252,9 +256,11 @@ describe('format simpan', () => {
         children: [],
       });
       const journal = res.state.journal;
-      expect(journal).toHaveLength(journalBefore + 1);
-      expect(journal[journal.length - 1]?.judul).toBe('Catatan Keluarga Baru');
-      expect(journal[journal.length - 1]?.yang).toBe('Keluarga');
+      expect(journal).toHaveLength(journalBefore + 2);
+      expect(journal[journal.length - 2]?.judul).toBe('Catatan Keluarga Baru');
+      expect(journal[journal.length - 2]?.yang).toBe('Keluarga');
+      expect(journal[journal.length - 1]?.judul).toBe('Rebirth Keluarga Tersedia');
+      expect(journal[journal.length - 1]?.yang).toBe('Rebirth');
     }
 
     const child = {
@@ -297,6 +303,62 @@ describe('format simpan', () => {
     expect(bad({ ...okRomance, children: [{ ...child, latihan: 9 }] }).ok).toBe(false);
     expect(bad({ ...okRomance, children: [{ ...child, bonus: { maxHp: -1, maxMana: 0, magicPower: 0, luck: 0 } }] }).ok).toBe(false);
     expect(bad({ ...okRomance, children: Array.from({ length: 6 }, (_, i) => ({ ...child, id: `anak-${i}` })) }).ok).toBe(false);
+  });
+
+  it('simpan v17 dimigrasi ke v18: warisan rebirth default + catatan jurnal, data rebirth rusak ditolak', () => {
+    const base = newState();
+    const v17 = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
+    v17.version = 17;
+    const legacy = v17.legacy as Record<string, unknown>;
+    delete legacy.rebirths;
+    delete legacy.clanId;
+    delete legacy.raceId;
+    delete legacy.traits;
+    const journalBefore = (v17.journal as unknown[]).length;
+    const res = parseSave({ version: 17, savedAt: '2026-01-13T00:00:00.000Z', state: v17 });
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.migratedFrom).toBe(17);
+      expect(res.state.version).toBe(SAVE_VERSION);
+      expect(res.state.legacy.rebirths).toBe(0);
+      expect(res.state.legacy.clanId).toBeNull();
+      expect(res.state.legacy.raceId).toBeNull();
+      expect(res.state.legacy.traits).toEqual([]);
+      const journal = res.state.journal;
+      expect(journal).toHaveLength(journalBefore + 1);
+      expect(journal[journal.length - 1]?.judul).toBe('Rebirth Keluarga Tersedia');
+      expect(journal[journal.length - 1]?.yang).toBe('Rebirth');
+    }
+
+    const withRebirth: GameState = {
+      ...base,
+      legacy: {
+        ...base.legacy,
+        lives: 2,
+        rebirths: 2,
+        clanId: 'verlaine',
+        raceId: 'elf',
+        traits: ['mata-mana', 'tubuh-baja'],
+      },
+    };
+    const kept = parseSave(serializeState(withRebirth, 'x'));
+    expect(kept.ok).toBe(true);
+    if (kept.ok) {
+      expect(kept.state.legacy.rebirths).toBe(2);
+      expect(kept.state.legacy.clanId).toBe('verlaine');
+      expect(kept.state.legacy.raceId).toBe('elf');
+      expect(kept.state.legacy.traits).toEqual(['mata-mana', 'tubuh-baja']);
+    }
+
+    const bad = (patch: Record<string, unknown>) =>
+      parseSave({ version: SAVE_VERSION, savedAt: 'x', state: { ...base, legacy: { ...base.legacy, ...patch } } });
+    expect(bad({ rebirths: -1 }).ok).toBe(false);
+    expect(bad({ rebirths: 1.5 }).ok).toBe(false);
+    expect(bad({ rebirths: 'dua' }).ok).toBe(false);
+    expect(bad({ clanId: 5 }).ok).toBe(false);
+    expect(bad({ raceId: 7 }).ok).toBe(false);
+    expect(bad({ traits: [1] }).ok).toBe(false);
+    expect(bad({ traits: 'mata-mana' }).ok).toBe(false);
   });
 
   it('simpan v9 tanpa canonRelations dimigrasi ke versi terbaru dengan relasi kosong', () => {
@@ -633,6 +695,10 @@ describe('format simpan', () => {
         causeOfDeath: '',
         ageAtDeath: 0,
         chronicleHighlights: [],
+        rebirths: 0,
+        clanId: null,
+        raceId: null,
+        traits: [],
       });
     }
   });

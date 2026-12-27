@@ -1,0 +1,66 @@
+[
+  {
+    "id": "mata-mana",
+    "name": "Mata Mana",
+    "description": "Bisa membaca aliran mana orang lain sejak lahir.",
+    "rarity": "tidak-biasa",
+    "weight": 26,
+    "effects": { "intelligence": 2, "maxMana": 4, "mana": 4 }
+  },
+  {
+    "id": "tubuh-baja",
+    "name": "Tubuh Baja",
+    "description": "Kulit dan tulang lebih padat dari manusia biasa.",
+    "rarity": "tidak-biasa",
+    "weight": 26,
+    "effects": { "maxHp": 10, "hp": 10, "defense": 2 }
+  },
+  {
+    "id": "tangan-cepat",
+    "name": "Tangan Cepat",
+    "description": "Bergerak sebelum orang lain selesai berpikir.",
+    "rarity": "tidak-biasa",
+    "weight": 22,
+    "effects": { "speed": 3, "luck": 1 }
+  },
+  {
+    "id": "cahaya-keberuntungan",
+    "name": "Cahaya Keberuntungan",
+    "description": "Dunia seolah berpihak sedikit lebih sering.",
+    "rarity": "langka",
+    "weight": 14,
+    "effects": { "luck": 6, "yul": 30 }
+  },
+  {
+    "id": "perut-mana",
+    "name": "Perut Mana",
+    "description": "Cadangan mana yang tumbuh lebih cepat dari seharusnya.",
+    "rarity": "langka",
+    "weight": 8,
+    "effects": { "maxMana": 12, "mana": 12, "magicPower": 2 }
+  },
+  {
+    "id": "hati-singa",
+    "name": "Hati Singa",
+    "description": "Tidak mengenal mundur saat berdiri di depan lawan.",
+    "rarity": "epik",
+    "weight": 3,
+    "effects": { "strength": 4, "magicPower": 3 }
+  },
+  {
+    "id": "darah-kuno",
+    "name": "Darah Kuno",
+    "description": "Sihir lama yang tertidur di dalam darah, bangun sedikit setiap generasi.",
+    "rarity": "legendaris",
+    "weight": 0.9,
+    "effects": { "magicPower": 6, "maxMana": 10, "mana": 10, "intelligence": 2 }
+  },
+  {
+    "id": "takdir-ganda",
+    "name": "Takdir Ganda",
+    "description": "Dua garis takdir berjalan bersamaan: kuat di sihir dan di tubuh.",
+    "rarity": "mitos",
+    "weight": 0.1,
+    "effects": { "magicPower": 5, "strength": 5, "maxHp": 10, "hp": 10, "luck": 4 }
+  }
+]

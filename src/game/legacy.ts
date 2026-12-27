@@ -31,6 +31,10 @@ export function emptyLegacy(): LegacyState {
     causeOfDeath: '',
     ageAtDeath: 0,
     chronicleHighlights: [],
+    rebirths: 0,
+    clanId: null,
+    raceId: null,
+    traits: [],
   };
 }
 

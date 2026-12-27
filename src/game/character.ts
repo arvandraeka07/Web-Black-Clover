@@ -3,14 +3,15 @@ import type {
   AttributeId,
   Character,
   CharacterInput,
+  EffectMap,
   Flags,
   Grimoire,
   LegacyState,
   LineageRoll,
   SkillDef,
 } from '../types/game';
-import { legacyBonus } from './legacy';
 import { buildInitialStats } from './progression';
+import { legacyTotalEffects } from './rebirth';
 import { nextFloat, weightedIndex } from './rng';
 
 /** Roll garis keturunan berbobot. Keturunan Elf tersembunyi (hidden). */
@@ -50,7 +51,9 @@ export function createCharacter(input: CharacterInput, rngState: number, legacy?
   const lineageStep = rollLineage(rngState);
   const grimoireStep = rollGrimoire(lineageStep.rngState);
   const lineageDef = getLineage(lineageStep.lineage.id);
-  const stats = buildInitialStats(input.origin, input.nature, lineageDef?.effects ?? {}, legacyBonus(legacy));
+  // v18: bonus warisan lama + efek penuh klan/ras/trait rebirth digabung secara aditif.
+  const legacyEffects: EffectMap = legacyTotalEffects(legacy);
+  const stats = buildInitialStats(input.origin, input.nature, lineageDef?.effects ?? {}, legacyEffects);
   const attr = getAttribute(input.attribute);
   const origin = getOrigin(input.origin);
   const nature = getNature(input.nature);
