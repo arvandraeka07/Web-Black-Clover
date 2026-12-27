@@ -3,11 +3,12 @@ import type { GameState, Phase, SaveEnvelope } from '../types/game';
 import { AP_MAX, createActionState } from './actions';
 import { CANON_AFFINITY_MAX, CANON_AFFINITY_MIN, emptyCanonRelations } from './canon';
 import { buildEpilogueSummary, emptyLegacy } from './legacy';
+import { emptyRomance } from './romance';
 import { STAT_KEYS } from './progression';
 import { emptyWorldState } from './world';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 16;
+export const SAVE_VERSION = 17;
 
 const VALID_GRIMOIRE_JENIS = ['biasa', 'kegelapan', 'kosong', 'kuno', 'roh', 'suci'];
 const EQUIPMENT_SLOTS = ['weapon', 'zirah', 'sepatu', 'jimat'] as const;
@@ -178,6 +179,24 @@ function validateLegacy(l: unknown): string | null {
   if (l.chronicleHighlights !== undefined && !isValidStringList(l.chronicleHighlights)) {
     return 'Data warisan (chronicleHighlights) tidak valid.';
   }
+  // v17: pasangan & anak mendiang (opsional untuk simpan lama).
+  if (l.partnerName !== undefined && typeof l.partnerName !== 'string') {
+    return 'Data warisan (partnerName) tidak valid.';
+  }
+  if (l.children !== undefined) {
+    if (!Array.isArray(l.children)) return 'Data warisan (children) tidak valid.';
+    for (const child of l.children) {
+      if (!isRecord(child)) return 'Data warisan anak rusak.';
+      if (typeof child.id !== 'string' || typeof child.name !== 'string') return 'Identitas warisan anak tidak valid.';
+      if (!isNum(child.bornYear) || child.bornYear < 1) return 'Tahun lahir warisan anak tidak valid.';
+      if (typeof child.warisan !== 'string') return 'Warisan anak (warisan) tidak valid.';
+      if (!isRecord(child.bonus)) return 'Warisan statistik anak tidak valid.';
+      for (const key of ['maxHp', 'maxMana', 'magicPower', 'luck'] as const) {
+        const n = (child.bonus as Record<string, unknown>)[key];
+        if (!isNum(n) || n < 0) return `Warisan statistik anak (${key}) tidak valid.`;
+      }
+    }
+  }
   return null;
 }
 
@@ -277,6 +296,55 @@ function validateCanonRelations(c: unknown): string | null {
   return null;
 }
 
+const ROMANCE_MAX_VALUE = 100;
+const MAX_CHILDREN_SAVE = 5;
+const MAX_CHILD_TRAINING_SAVE = 5;
+
+// v17: romansa, pernikahan, dan anak (Tahap 16).
+function validateRomance(r: unknown): string | null {
+  if (!isRecord(r)) return 'Data keluarga tidak valid.';
+  if (r.partnerId !== null && typeof r.partnerId !== 'string') return 'Data pasangan tidak valid.';
+  for (const key of ['partnerSince', 'marriedYear'] as const) {
+    const v = r[key];
+    if (v !== null && (!isNum(v) || !Number.isInteger(v) || v < 1)) return `Data keluarga (${key}) tidak valid.`;
+  }
+  if (!isRecord(r.courtship)) return 'Data pendekatan tidak valid.';
+  for (const value of Object.values(r.courtship)) {
+    if (!isRecord(value)) return 'Data pendekatan rusak.';
+    for (const key of ['affinity', 'trust'] as const) {
+      const n = value[key];
+      if (!isNum(n) || n < 0 || n > ROMANCE_MAX_VALUE) return `Nilai ${key} pendekatan tidak valid.`;
+    }
+    if (typeof value.met !== 'boolean') return 'Status pendekatan tidak valid.';
+    if (value.lastYear !== null && (!isNum(value.lastYear) || !Number.isInteger(value.lastYear) || value.lastYear < 1)) {
+      return 'Tahun pendekatan terakhir tidak valid.';
+    }
+  }
+  if (!Array.isArray(r.children) || r.children.length > MAX_CHILDREN_SAVE) return 'Daftar anak tidak valid.';
+  for (const child of r.children) {
+    if (!isRecord(child)) return 'Data anak rusak.';
+    if (typeof child.id !== 'string' || typeof child.name !== 'string' || child.name.trim().length === 0) {
+      return 'Identitas anak tidak valid.';
+    }
+    if (typeof child.warisan !== 'string' || typeof child.sifat !== 'string') return 'Warisan anak tidak valid.';
+    for (const key of ['bornYear'] as const) {
+      if (!isNum(child[key]) || !Number.isInteger(child[key]) || child[key] < 1) return 'Tahun lahir anak tidak valid.';
+    }
+    if (!isNum(child.latihan) || !Number.isInteger(child.latihan) || child.latihan < 0 || child.latihan > MAX_CHILD_TRAINING_SAVE) {
+      return 'Jumlah latihan anak tidak valid.';
+    }
+    if (child.latihanTahun !== null && (!isNum(child.latihanTahun) || !Number.isInteger(child.latihanTahun))) {
+      return 'Tahun latihan anak tidak valid.';
+    }
+    if (!isRecord(child.bonus)) return `Warisan statistik anak tidak valid.`;
+    for (const key of ['maxHp', 'maxMana', 'magicPower', 'luck'] as const) {
+      const n = (child.bonus as Record<string, unknown>)[key];
+      if (!isNum(n) || n < 0) return `Warisan statistik anak (${key}) tidak valid.`;
+    }
+  }
+  return null;
+}
+
 /** Validasi bentuk GameState. Mengembalikan pesan error atau null bila valid. */
 export function validateGameState(input: unknown): string | null {
   if (!isRecord(input)) return 'State game tidak valid.';
@@ -324,6 +392,10 @@ export function validateGameState(input: unknown): string | null {
   // v10: relasi karakter kanon.
   const canonErr = validateCanonRelations(s.canonRelations);
   if (canonErr) return canonErr;
+
+  // v17: romansa, pernikahan, dan anak (Tahap 16).
+  const romanceErr = validateRomance(s.romance);
+  if (romanceErr) return romanceErr;
 
   // v13: ringkasan hidup mendiang (null selama masih hidup).
   if (s.epilogue === undefined) return 'Data epilog tidak ditemukan.';
@@ -462,6 +534,21 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
           ...rawGrimoire,
           jenis: typeof rawJenis === 'string' && VALID_GRIMOIRE_JENIS.includes(rawJenis) ? rawJenis : 'biasa',
         };
+  // v17: catat di jurnal bahwa data keluarga dimulai dari nol (simpan lama belum punya romansa).
+  const migratedJournal = Array.isArray(state.journal) ? state.journal : [];
+  const migratedCounter = isNum(state.journalCounter) ? state.journalCounter : migratedJournal.length;
+  const rawCharacter = isRecord(state.character) ? state.character : {};
+  const journal = [
+    ...migratedJournal,
+    {
+      id: `j${migratedCounter + 1}`,
+      yang: 'Keluarga',
+      judul: 'Catatan Keluarga Baru',
+      teks: 'Sistem keluarga (pasangan, pernikahan, anak) kini tersedia. Kehidupan ini dimulai tanpa pasangan; dekatilah seseorang di lokasi yang sama untuk membangun keluarga.',
+      usia: isNum(rawCharacter.age) ? rawCharacter.age : 0,
+    },
+  ];
+  const journalCounter = migratedCounter + 1;
   const base = {
     ...state,
     version: SAVE_VERSION,
@@ -484,6 +571,10 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
     legacy,
     world,
     canonRelations,
+    // v17: keluarga (pasangan & anak) mulai bersih untuk simpan lama; pemain diberi tahu lewat jurnal.
+    romance: emptyRomance(),
+    journal,
+    journalCounter,
   };
   // v13: ringkasan epilog (simpan lama yang sudah di fase epilog disusun dari datanya sendiri).
   let epilogue: unknown = state.epilogue === undefined ? null : state.epilogue;

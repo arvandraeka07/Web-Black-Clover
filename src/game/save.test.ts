@@ -156,7 +156,15 @@ describe('format simpan', () => {
     if (res.ok) {
       expect(res.migratedFrom).toBe(8);
       expect(res.state.version).toBe(SAVE_VERSION);
-      expect(SAVE_VERSION).toBe(16);
+      expect(SAVE_VERSION).toBe(17);
+      expect(res.state.romance).toEqual({
+        partnerId: null,
+        partnerSince: null,
+        marriedYear: null,
+        courtship: {},
+        children: [],
+      });
+      expect(res.state.journal[res.state.journal.length - 1]?.judul).toBe('Catatan Keluarga Baru');
       expect(res.state.actions.ownedEquipment).toEqual([]);
       expect(res.state.actions.equipment).toEqual({ weapon: null, zirah: null, sepatu: null, jimat: null });
       expect(res.state.actions.careerId).toBeNull();
@@ -223,6 +231,72 @@ describe('format simpan', () => {
     expect(bad({ careerOvertimeYear: 0 }).ok).toBe(false);
     expect(bad({ marketBought: [] }).ok).toBe(false);
     expect(bad({ marketBought: { 'roti-hangat': -1 } }).ok).toBe(false);
+  });
+
+  it('simpan v16 dimigrasi ke v17: keluarga kosong + catatan jurnal, data keluarga rusak ditolak', () => {
+    const base = newState();
+    const v16 = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
+    v16.version = 16;
+    delete v16.romance;
+    const journalBefore = (v16.journal as unknown[]).length;
+    const res = parseSave({ version: 16, savedAt: '2026-01-12T00:00:00.000Z', state: v16 });
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.migratedFrom).toBe(16);
+      expect(res.state.version).toBe(SAVE_VERSION);
+      expect(res.state.romance).toEqual({
+        partnerId: null,
+        partnerSince: null,
+        marriedYear: null,
+        courtship: {},
+        children: [],
+      });
+      const journal = res.state.journal;
+      expect(journal).toHaveLength(journalBefore + 1);
+      expect(journal[journal.length - 1]?.judul).toBe('Catatan Keluarga Baru');
+      expect(journal[journal.length - 1]?.yang).toBe('Keluarga');
+    }
+
+    const child = {
+      id: 'noelle-anak-1',
+      name: 'Sena',
+      bornYear: 3,
+      bonus: { maxHp: 2, maxMana: 1, magicPower: 1, luck: 1 },
+      warisan: 'Darah Silva',
+      latihan: 1,
+      latihanTahun: 3,
+      sifat: 'Sifat brave dari Noelle',
+    };
+    const withFamily: GameState = {
+      ...base,
+      phase: 'dashboard',
+      romance: {
+        partnerId: 'noelle',
+        partnerSince: 2,
+        marriedYear: 2,
+        courtship: { noelle: { affinity: 55, trust: 45, met: true, lastYear: 2 } },
+        children: [child],
+      },
+    };
+    const kept = parseSave(serializeState(withFamily, 'x'));
+    expect(kept.ok).toBe(true);
+    if (kept.ok) {
+      expect(kept.state.romance).toEqual(withFamily.romance);
+    }
+
+    const bad = (romance: unknown) =>
+      parseSave({ version: SAVE_VERSION, savedAt: 'x', state: { ...base, romance } });
+    const okRomance = { partnerId: null, partnerSince: null, marriedYear: null, courtship: {}, children: [] };
+    expect(bad(undefined).ok).toBe(false);
+    expect(bad({ ...okRomance, partnerId: 5 }).ok).toBe(false);
+    expect(bad({ ...okRomance, marriedYear: 0 }).ok).toBe(false);
+    expect(bad({ ...okRomance, courtship: { x: { affinity: 101, trust: 0, met: true, lastYear: null } } }).ok).toBe(false);
+    expect(bad({ ...okRomance, courtship: { x: { affinity: 10, trust: 0, met: 'ya', lastYear: null } } }).ok).toBe(false);
+    expect(bad({ ...okRomance, children: 'anak' }).ok).toBe(false);
+    expect(bad({ ...okRomance, children: [{ ...child, name: '   ' }] }).ok).toBe(false);
+    expect(bad({ ...okRomance, children: [{ ...child, latihan: 9 }] }).ok).toBe(false);
+    expect(bad({ ...okRomance, children: [{ ...child, bonus: { maxHp: -1, maxMana: 0, magicPower: 0, luck: 0 } }] }).ok).toBe(false);
+    expect(bad({ ...okRomance, children: Array.from({ length: 6 }, (_, i) => ({ ...child, id: `anak-${i}` })) }).ok).toBe(false);
   });
 
   it('simpan v9 tanpa canonRelations dimigrasi ke versi terbaru dengan relasi kosong', () => {
@@ -845,3 +919,4 @@ describe('pengaturan', () => {
     expect(loadSettings(weird).deathRisk).toBe('legacy');
   });
 });
+

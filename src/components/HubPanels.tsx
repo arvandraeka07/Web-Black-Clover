@@ -27,6 +27,7 @@ import { ShopPanel } from './ShopPanel';
 import { EquipmentPanel } from './EquipmentPanel';
 import { CareerPanel } from './CareerPanel';
 import { MarketPanel } from './MarketPanel';
+import { FamilySection } from './RomanceSection';
 import { RadarStats } from './RadarStats';
 import type { PanelKey } from './Sidebar';
 import { rankIndex } from '../game/ranks';
@@ -335,11 +336,7 @@ export function HubPanelModal({ panel, onClose, inline = false, onNavigate }: Hu
             <p className="mt-0.5 text-[11px] leading-relaxed text-steel">Pewaris garis keturunan generasi ini.</p>
           </div>
         </div>
-        <p className="mt-3 flex items-start gap-2 rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-[11px] leading-relaxed text-steel">
-          <Icon name="lock" size={13} className="mt-0.5 shrink-0" />
-          Pohon keluarga, pasangan, anak, pusaka keluarga, dan sejarah generasi adalah fitur sistem kehidupan lanjutan
-          yang belum tersedia.
-        </p>
+        <FamilySection />
       </Modal>
       {codexTab && <CodexModal initialTab={codexTab} onClose={() => setCodexTab(null)} />}
       </>

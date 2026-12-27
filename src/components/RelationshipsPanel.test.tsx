@@ -49,7 +49,7 @@ describe('RelationshipsPanel', () => {
       expect(screen.getAllByText(def.name).length).toBeGreaterThan(0);
       expect(screen.getByLabelText(`Temui ${def.name}`)).toBeTruthy();
     }
-    expect(screen.getByText(/12\/12 AP/)).toBeTruthy();
+    expect(screen.getAllByText(/12\/12 AP/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Setiap tahun · Desa Hage/).length).toBeGreaterThan(0);
   });
 

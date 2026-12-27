@@ -22,6 +22,7 @@ import worldTimelineJson from './worldTimeline.json';
 import worldLocationsJson from './worldLocations.json';
 import worldEventsJson from './worldEvents.json';
 import canonCharactersJson from './canonCharacters.json';
+import partnersJson from './partners.json';
 import type {
   ActivityDef,
   AttributeDef,
@@ -41,6 +42,7 @@ import type {
   MonthlyEventDef,
   NatureDef,
   OriginDef,
+  PartnerDef,
   Rarity,
   ShopItemDef,
   SquadDef,
@@ -77,6 +79,8 @@ export const MARKET_GOODS = marketGoodsJson as unknown as MarketGoodDef[];
 export const WORLD_TIMELINE = worldTimelineJson as unknown as WorldEventDef[];
 export const WORLD_BRANCH_EVENTS = worldEventsJson as unknown as WorldBranchEventDef[];
 export const CANON_CHARACTERS = canonCharactersJson as unknown as CanonCharacterDef[];
+/** Kandidat pasangan (Tahap 16 / v17): 8 karakter dengan warisan anak masing-masing. */
+export const PARTNERS = partnersJson as unknown as PartnerDef[];
 
 const worldMapData = worldLocationsJson as unknown as WorldMapData;
 /** Peta dunia: 4 kerajaan + seluruh lokasi beserta gerbang dan biaya perjalanan (v11). */
@@ -221,6 +225,10 @@ export function getCareer(id: string): CareerDef | undefined {
 
 export function getMarketGood(id: string): MarketGoodDef | undefined {
   return MARKET_GOODS.find((g) => g.id === id);
+}
+
+export function getPartner(id: string): PartnerDef | undefined {
+  return PARTNERS.find((p) => p.id === id);
 }
 
 export function getCanonCharacter(id: string): CanonCharacterDef | undefined {

@@ -46,6 +46,7 @@ import { computeExamTotal, computeSquadOffers, makeDuelResult, resolveExamTest }
 import { drainVitality, healAtClinic } from './vitality';
 import { emptyWorldState } from './world';
 import { emptyCanonRelations, resolveCanonChoice } from './canon';
+import { choosePartner, courtPartner, emptyRomance, haveChild, marryPartner, trainChild } from './romance';
 import { travel } from './travel';
 import { resolveWorldBranchEvent } from './worldEvents';
 import {
@@ -97,7 +98,12 @@ export type GameAction =
   | { type: 'MEET_WARGA'; role: string }
   | { type: 'CHOOSE_CAREER'; careerId: string }
   | { type: 'CAREER_OVERTIME' }
-  | { type: 'BUY_MARKET_GOOD'; goodId: string };
+  | { type: 'BUY_MARKET_GOOD'; goodId: string }
+  | { type: 'COURT_PARTNER'; partnerId: string }
+  | { type: 'CHOOSE_PARTNER'; partnerId: string }
+  | { type: 'MARRY_PARTNER' }
+  | { type: 'HAVE_CHILD'; name?: string }
+  | { type: 'TRAIN_CHILD'; childIndex: number };
 
 export const DUEL_ENEMY_ID = ENEMIES[0]?.id ?? 'kael';
 export const CHILDHOOD_START_AGE = 0;
@@ -176,6 +182,7 @@ export function createPlaceholderState(): GameState {
     world: emptyWorldState(),
     canonRelations: emptyCanonRelations(),
     epilogue: null,
+    romance: emptyRomance(),
   };
 }
 
@@ -261,6 +268,7 @@ export function createNewGame(
     world: emptyWorldState(),
     canonRelations: emptyCanonRelations(),
     epilogue: null,
+    romance: emptyRomance(),
   };
   return addJournal(state, {
     yang: 'Awal',
@@ -714,6 +722,16 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return doOvertime(state);
     case 'BUY_MARKET_GOOD':
       return buyMarketGood(state, action.goodId);
+    case 'COURT_PARTNER':
+      return courtPartner(state, action.partnerId);
+    case 'CHOOSE_PARTNER':
+      return choosePartner(state, action.partnerId);
+    case 'MARRY_PARTNER':
+      return marryPartner(state);
+    case 'HAVE_CHILD':
+      return haveChild(state, action.name);
+    case 'TRAIN_CHILD':
+      return trainChild(state, action.childIndex);
     default:
       return state;
   }

@@ -1250,6 +1250,84 @@ export interface LegacyState {
   ageAtDeath?: number;
   /** v13: catatan sejarah penting yang dikenang keluarga. */
   chronicleHighlights?: string[];
+  /** Tahap 16 (v17): nama pasangan mendiang (bila pernah menikah). */
+  partnerName?: string;
+  /** Tahap 16 (v17): anak-anak yang diteruskan ke generasi berikutnya. */
+  children?: LegacyChild[];
+}
+
+/** Tahap 16 (v17): catatan anak yang diwariskan ke generasi berikutnya. */
+export interface LegacyChild {
+  id: string;
+  name: string;
+  bornYear: number;
+  /** Warisan yang dibawa anak ini ke generasi berikutnya. */
+  bonus: { maxHp: number; maxMana: number; magicPower: number; luck: number };
+  /** Ringkasan sifat/warisan anak untuk teks. */
+  warisan: string;
+}
+
+/** Tahap 16 (v17): kemajuan pendekatan dengan satu kandidat pasangan. */
+export interface CourtshipEntry {
+  /** Kedekatan 0..100. */
+  affinity: number;
+  /** Kepercayaan 0..100. */
+  trust: number;
+  /** Sudah pernah didekati. */
+  met: boolean;
+  /** Tahun terakhir kali mendekati (sekali per tahun per kandidat). */
+  lastYear: number | null;
+}
+
+/** Tahap 16 (v17): anak yang lahir dalam kehidupan ini. */
+export interface ChildRecord extends LegacyChild {
+  /** Tahun lahir pada kalender tahunan. */
+  bornYear: number;
+  /** Jumlah latihan yang sudah diterima (menambah warisan). */
+  latihan: number;
+  /** Tahun latihan terakhir (sekali per tahun per anak). */
+  latihanTahun: number | null;
+  /** Sifat turunan dari pasangan (teks). */
+  sifat: string;
+}
+
+/** Tahap 16 (v17): keadaan romansa, pernikahan, dan anak pada satu kehidupan. */
+export interface RomanceState {
+  /** Id pasangan yang sedang dekat/resmi, atau null. */
+  partnerId: string | null;
+  /** Tahun saat hubungan resmi menjadi sepasang kekasih. */
+  partnerSince: number | null;
+  /** Tahun saat menikah, atau null bila belum. */
+  marriedYear: number | null;
+  /** Kemajuan pendekatan per kandidat pasangan. */
+  courtship: Record<string, CourtshipEntry>;
+  /** Anak yang sudah lahir pada kehidupan ini. */
+  children: ChildRecord[];
+}
+
+/** Tahap 16 (v17): definisi kandidat pasangan. */
+export interface PartnerDef {
+  id: string;
+  name: string;
+  peran: string;
+  deskripsi: string;
+  kutipan: string;
+  /** Nama ikon Lucide untuk kartu. */
+  icon: string;
+  /** Lokasi tempat kandidat bisa didekati. */
+  lokasi: string[];
+  /** Tag pemain yang disukai. */
+  suka: string[];
+  /** Tag pemain yang tidak disukai. */
+  tidakSuka: string[];
+  /** Syarat resmi menjadi kekasih. */
+  syarat: { minAge: number; minAffinity: number; minTrust: number };
+  /** Warisan anak: bonus stat untuk generasi berikutnya. */
+  warisanAnak: { maxHp: number; maxMana: number; magicPower: number; luck: number };
+  /** Ringkasan warisan anak untuk teks. */
+  warisanNama: string;
+  /** Warna chip kartu. */
+  warna: string;
 }
 
 /** Tahap 8 (v13): jenis akhir kehidupan. */
@@ -1310,6 +1388,8 @@ export interface GameState {
   canonRelations: Record<string, CanonRelation>;
   /** Ringkasan hidup mendiang saat fase epilog (v13); null selama masih hidup. */
   epilogue: EpilogueSummary | null;
+  /** Romansa, pernikahan, dan anak (Tahap 16 / v17). */
+  romance: RomanceState;
 }
 
 export interface SaveEnvelope {

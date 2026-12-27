@@ -379,3 +379,41 @@
 - `npx vitest run --poolOptions.forks.maxForks=1 --poolOptions.forks.minForks=1` -> **423/423 hijau (34 berkas)**
 - `npm run build` exit 0
 - Save v16; manifest aset tetap 678 kunci.
+
+## Tahap 16 - Romansa, pernikahan, anak & pohon keluarga (save v17)
+
+- **Data**: `src/data/partners.json` (8 kandidat: noelle, magna, lily, tabib-sari, penjaga-kern, penyair-lys,
+  pedagang-mira, kapten-vela; tiap kandidat punya `peran`, `deskripsi`, `kutipan`, `icon`, `lokasi`, `suka`/`tidakSuka`
+  (tag sifat/asal), `syarat` {minAge, minAffinity, minTrust}, `warisanAnak` {maxHp, maxMana, magicPower, luck},
+  `warisanNama`); diekspor sebagai `PARTNERS` + `getPartner(id)` di `src/data/index.ts`.
+- **Tipe** (`src/types/game.ts`): `RomanceState` (partnerId, partnerSince, marriedYear, courtship, children),
+  `CourtshipEntry` (affinity, trust, met, lastYear), `ChildRecord` (id, name, bornYear, bonus, warisan, latihan,
+  latihanTahun, sifat), `LegacyChild`, `PartnerDef`; `GameState.romance`, `LegacyState.partnerName`/`children`.
+- **Logika murni** (`src/game/romance.ts`): `emptyRomance`, `courtshipOf`, `romancePartner`, `isMarried`,
+  `partnerAttitude`, `courtshipLockReason` (1 AP, sekali per tahun per kandidat, harus di lokasi kandidat),
+  `partnerLockReason` (usia/kedekatan/kepercayaan), `marriageLockReason`, `childLockReason`, `childTrainLockReason`,
+  `courtPartner`, `choosePartner`, `marryPartner` (+2 reputasi, +10 kebahagiaan), `haveChild` (nama pemain,
+  maks 16 huruf, maks 5 anak), `trainChild` (1 AP, sekali per tahun, maks 5 kali), `childBonus`/`childBonusLabel`,
+  `sanitizeChildName`/`childNameError`, `romanceYearlyEffects` (+6 EXP), `romanceYearlyHappiness`, `summarizeRomance`.
+- **Warisan**: `src/game/legacy.ts` menambah `legacyChildBonus` dan `legacyFromState` menyimpan `partnerName` +
+  `children`; `legacyBonus` menjumlahkan bonus stat anak ke generasi berikutnya.
+- **Tahunan**: `endYear` memberi kebahagiaan/EXP dari keluarga dan mereset `latihanTahun` anak.
+- **Reducer**: aksi baru `COURT_PARTNER`, `CHOOSE_PARTNER`, `MARRY_PARTNER`, `HAVE_CHILD`, `TRAIN_CHILD`;
+  `createNewGame`/`createPlaceholderState` menyertakan `romance: emptyRomance()`.
+- **Save v17** (`src/game/save.ts`): `validateRomance` + validasi `legacy.children`/`partnerName`; migrasi v1-v16
+  memberi `romance` kosong dan menambah jurnal "Catatan Keluarga Baru".
+- **UI**: `src/components/RomanceSection.tsx` (`RomanceSection` untuk panel Relationships: 8 kandidat, meter
+  Kedekatan/Kepercayaan, tombol Dekati/Resmikan/Menikah; `FamilySection` untuk panel Lineage: input nama anak,
+  tombol lahirkan/latih, pohon keluarga kamu -> pasangan -> anak, total warisan anak); copy "Pohon keluarga ...
+  belum tersedia" diganti `FamilySection`; copy "Chemistry, Romance, dan Squad Members belum tersedia" dihapus.
+- **Tes**: `src/game/romance.test.ts` (20 tes: data kandidat, pendekatan, lamaran, pernikahan, anak, latihan,
+  efek tahunan, warisan); `src/game/save.test.ts` (+1 tes migrasi v16 -> v17, termasuk penolakan data rusak).
+
+### Verifikasi Tahap 16
+
+- `npx tsc -b` exit 0
+- `npx vitest run --poolOptions.forks.maxForks=1 --poolOptions.forks.minForks=1` -> hijau (lihat ringkasan akhir)
+- `npm run build` exit 0
+- QA preview 360 px: Relationships menampilkan kandidat + kedekatan, Lineage menampilkan keluarga/pohon, 0 error konsol.
+- Save v17; manifest aset tetap 678 kunci.
+

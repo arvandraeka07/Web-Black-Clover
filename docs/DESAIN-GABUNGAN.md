@@ -86,26 +86,46 @@ Semua kelas aksesibilitas lama dipertahankan (kontras AA, fokus terlihat, `aria-
 
 ### 3.4 Tetap terkunci (tidak dianggap fitur)
 
-`Equipment`, `Career`, `Kingdom`, `Market`, dan Chapter 2–11 tetap tampil terkunci dengan label
-"Tahap berikutnya". Tidak ada tombol mati atau data palsu.
+`Kingdom` dan Chapter 2–11 tetap tampil terkunci dengan label "Tahap berikutnya". `Equipment` (Tahap 13), `Career` dan
+`Market` (Tahap 15), serta `Romansa`/keluarga (Tahap 16) sudah aktif. Tidak ada tombol mati atau data palsu.
+
+Tahap 16 menambahkan keluarga pada dua panel yang sudah ada: bagian **Romansa** di panel `Relationships` (8 kandidat
+pasangan `src/data/partners.json`, meter Kedekatan/Kepercayaan, tombol Dekati/Resmikan/Menikah) dan bagian **Keluarga**
+di panel `Lineage` (input nama anak, tombol lahirkan/latih, pohon keluarga dan total warisan anak). Batasan yang
+disengaja: satu pasangan per kehidupan, maksimal 5 anak, satu kunjungan per kandidat per tahun, latihan anak maksimal
+5 kali (sekali per tahun). Pasangan dan anak ikut diwariskan ke generasi berikutnya (`LegacyState.partnerName` dan
+`LegacyState.children`), dan save naik ke **v17** dengan migrasi yang memberi `romance` kosong plus catatan jurnal
+"Catatan Keluarga Baru" pada simpan lama.
 
 ## 4. Kontrak data & save
 
-- `SAVE_VERSION = 2`. Bentuk v2 = v1 + `actions`:
+- `SAVE_VERSION = 17` (Tahap 16). Sejak Tahap 9 kalender bersifat **tahunan**: `month` selalu 1, `apMax` 12, satu
+  giliran = satu tahun (`Akhiri Tahun`), dan `Actions` memakai 12 AP per tahun.
   ```ts
   interface ActionState {
     year: number;        // mulai 1
-    month: number;       // 1..12
-    ap: number;          // 0..3
-    apMax: number;       // 3
-    recent: { activityId: string; year: number; month: number }[]; // maks 6
-    // Fase 2 menambah: pendingEventId: string | null; happiness: number;
+    month: number;       // selalu 1 (kalender tahunan)
+    ap: number;          // 0..apMax
+    apMax: number;       // 12
+    careerId: string | null;          // v16
+    careerOvertimeYear: number | null; // v16
+    marketBought: Record<string, number>; // v16
+    // + luka, misi, kode, takdir, perlengkapan, dsb. dari tahap sebelumnya
+  }
+
+  interface RomanceState {           // v17 (Tahap 16)
+    partnerId: string | null;
+    partnerSince: number | null;
+    marriedYear: number | null;
+    courtship: Record<string, { affinity: number; trust: number; met: boolean; lastYear: number | null }>;
+    children: { id: string; name: string; bornYear: number; bonus: { maxHp: number; maxMana: number; magicPower: number; luck: number }; warisan: string; latihan: number; latihanTahun: number | null; sifat: string }[];
   }
   ```
-- `src/game/actions.ts`: logika murni `createActionState()`, `canDoActivity()`, `doActivity(state, id)`,
-  `endMonth(state)` (reset AP, majukan bulan/tahun, naikkan usia di bulan ke-12), validasi id.
-- `migrateState(raw)`: v1 valid → v2 dengan `actions = createActionState()` dan `character.age` tetap.
-  `parseSave` menerima v1 (dimigrasi) dan v2; versi > 2 ditolak.
+- `src/game/actions.ts`: logika murni `createActionState()`, `doActivity()`, `endYear()` (reset AP tahunan, naikkan usia,
+  gaji karier, pemulihan vitalitas, peristiwa tahunan), validasi id.
+- `migrateState(raw, fromVersion)`: setiap versi lama 1–16 dinormalkan ke v17 tanpa menghapus data lama. v13→v14 memaksa
+  kalender tahunan; v14→v16 menambah perlengkapan/karier/pasar; **v16→v17** memberi `romance` kosong dan menambah jurnal
+  "Catatan Keluarga Baru". `parseSave` menerima v1–v16 (dimigrasi) dan v17; versi > 17 ditolak.
 - Semua key localStorage dipertahankan: `bcktk:autosave`, `bcktk:slot:1..3`, `bcktk:settings`.
 - Save `kitab-takdirku-Aria (1).json` (v1) wajib bisa diimpor, tampil normal, dan langsung bisa dipakai Actions.
 

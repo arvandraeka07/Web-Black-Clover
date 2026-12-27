@@ -28,6 +28,7 @@ import { emptyEquipment } from './equipment';
 import { createFateLocks, isNoManaSifat, sifatRarityBonus } from './fate';
 import { grimoireExpMult } from './grimoire';
 import { OLD_AGE_LIMIT, retireLife } from './legacy';
+import { romanceYearlyEffects, romanceYearlyHappiness } from './romance';
 import { raceActivityBonus, raceMissionExpMultiplier, raceTrainingExpMultiplier, raceYulMultiplier } from './race';
 import { formatEffectSummary } from './progression';
 import { earnedRankIndex, rankIndex, rankName } from './ranks';
@@ -263,12 +264,19 @@ export function endYear(state: GameState): GameState {
   const age = state.character.age + 1;
   const career = state.actions.careerId ? getCareer(state.actions.careerId) : undefined;
   const salary = career ? careerSalary(career, state.character.level) : 0;
+  // Tahap 16 (v17): pasangan & anak memberi kebahagiaan dan sedikit EXP tiap tahun.
+  const partnerHappiness = romanceYearlyHappiness(state);
+  const partnerExp = romanceYearlyEffects(state).exp ?? 0;
+  const withFamily =
+    partnerHappiness > 0 || partnerExp > 0
+      ? applyEffects(state.character, partnerExp > 0 ? { exp: partnerExp } : {})
+      : null;
   let next: GameState = {
     ...state,
     character: {
-      ...state.character,
+      ...(withFamily?.levelResult.character ?? state.character),
       age,
-      ...(salary > 0 ? { stats: { ...state.character.stats, yul: state.character.stats.yul + salary } } : {}),
+      ...(salary > 0 ? { stats: { ...(withFamily?.levelResult.character ?? state.character).stats, yul: (withFamily?.levelResult.character ?? state.character).stats.yul + salary } } : {}),
     },
     actions: {
       ...state.actions,
@@ -278,8 +286,19 @@ export function endYear(state: GameState): GameState {
       apPurchases: 0,
       careerOvertimeYear: null,
       marketBought: {},
+      happiness: clampHappiness(state.actions.happiness + partnerHappiness),
     },
   };
+  // Anak yang dilatih tahun ini boleh dilatih lagi tahun depan.
+  if (state.romance?.children.length) {
+    next = {
+      ...next,
+      romance: {
+        ...next.romance,
+        children: next.romance.children.map((c) => ({ ...c, latihanTahun: c.latihanTahun === completedYear ? null : c.latihanTahun })),
+      },
+    };
+  }
   next = appendJournal(next, {
     yang: 'Tonggak',
     judul: `Usia ${age} Tahun`,

@@ -91,6 +91,19 @@ pasukan: nama, peran, kutipan) yang tampil di panel Squad; 8 misi di `missions.j
 diambil anggota pasukan tersebut. Save v1–v15 dimigrasi otomatis ke **v16** (`actions.careerId: null`,
 `actions.careerOvertimeYear: null`, `actions.marketBought: {}`). Tes naik menjadi **423 tes, 34 berkas**.
 
+**Tahap 16 (Romansa, pernikahan, anak & pohon keluarga — save v17):** panel **Relationships** kini punya bagian
+**Romansa** berisi 8 kandidat pasangan (`src/data/partners.json`: Noelle, Magna, Sister Lily, Sari, Kern, Lys, Mira,
+Vela). Mendekati kandidat memakai 1 AP (sekali per tahun per kandidat, hanya di lokasi kandidat) dan menaikkan
+**Kedekatan** serta **Kepercayaan** — tambahannya lebih besar bila sifat/asalmu cocok dengan kesukaannya. Setelah
+kedekatan/kepercayaan/usia memenuhi syarat, hubungan bisa diresmikan (1 pasangan), lalu **menikah** (1 AP, +2 reputasi,
++kebahagiaan). Pasangan memberi kebahagiaan dan sedikit EXP tiap `Akhiri Tahun`. Setelah menikah, panel **Lineage**
+membuka bagian **Keluarga**: anak bisa lahir dengan **nama pilihanmu** (maks 16 huruf, maksimal 5 anak), masing-masing
+membawa **warisan stat** dari pasangan yang bisa diperbesar lewat **latihan** (1 AP, sekali per tahun, maksimal 5 kali).
+Pohon keluarga (kamu → pasangan → anak) dan total warisan anak tampil di panel itu, dan pasangan + anak ikut terbawa ke
+generasi berikutnya lewat `legacyBonus`. Save v1–v16 dimigrasi otomatis ke **v17**: simpan lama mendapat
+`romance` kosong (tanpa pasangan/anak) plus catatan jurnal "Catatan Keluarga Baru" agar pemain tahu fitur ini ada.
+Tes naik menjadi **444 tes, 35 berkas**.
+
 Konten pilihan karakter: **95 atribut grimoire** (35 dari daftar referensi + 60 atribut kanon anime/manga), **27 sifat
 (Nature)**, dan **34 garis keturunan** (29 keluarga + 5 garis generik). Semua bisa dilihat di **Ensiklopedia Takdir**
 (peluang, kelangkaan, efek) dari layar pembuatan karakter, layar Grimoire, atau dasbor.
@@ -152,13 +165,14 @@ Petunjuk kontekstual tersedia lewat tombol **“Langkah Berikutnya”** (ikon �
 ## Penyimpanan
 
 - LocalStorage key: `bcktk:autosave` (otomatis), `bcktk:slot:1`…`bcktk:slot:3` (manual), `bcktk:settings` (pengaturan), `bcktk:legacy` (warisan).
-- Format simpan ber-versi. Versi saat ini **v16** (`src/game/save.ts`): simpanan **v1–v15 tetap bisa diimpor** dan otomatis dimigrasi
-  ke v16; v8 mendapat `world` default (lokasi `hage`, kronik kosong, flags, pengaruh faksi, peristiwa dunia terpicu kosong),
+- Format simpan ber-versi. Versi saat ini **v17** (`src/game/save.ts`): simpanan **v1–v16 tetap bisa diimpor** dan otomatis dimigrasi
+  ke v17; v8 mendapat `world` default (lokasi `hage`, kronik kosong, flags, pengaruh faksi, peristiwa dunia terpicu kosong),
   v9 mendapat `canonRelations` kosong, v10 mendapat `world.visitedLocations`, v11 mendapat `actions.pendingWorldEventId: null`,
   v12 mendapat `epilogue: null` dan field warisan baru (`titles`, `heirlooms`, `inheritedYul`, `causeOfDeath`, `ageAtDeath`,
   `chronicleHighlights`), v13 dinormalkan ke kalender tahunan (`month: 1`, `apMax` 12, sisa AP dijepit), v14 mendapat
   `actions.ownedEquipment: []`, `actions.equipment` (4 slot `null`), dan `grimoire.jenis: 'biasa'`, v15 mendapat
-  `actions.careerId: null`, `actions.careerOvertimeYear: null`, dan `actions.marketBought: {}`.
+  `actions.careerId: null`, `actions.careerOvertimeYear: null`, dan `actions.marketBought: {}`, serta v16 mendapat
+  `romance` kosong (tanpa pasangan/anak) plus catatan jurnal "Catatan Keluarga Baru".
   Data rusak/versi tak dikenal ditolak dengan pesan, bukan crash (`src/game/save.ts`, diuji di `save.test.ts` dan `world.test.ts`).
 - Ekspor/impor JSON tersedia di dialog **Simpan & Muat Game**.
 - Pengaturan: efek suara Web Audio (mute), kurangi animasi (`data-reduce` di `<html>`), tampilkan tombol petunjuk,

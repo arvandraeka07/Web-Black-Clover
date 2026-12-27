@@ -4,8 +4,9 @@
 // sebab kematian, dan catatan sejarah; kematian bisa datang dari encounter mematikan.
 
 import { getCanonCharacter, getShopItem, getSquad } from '../data';
-import type { DeathCause, EpilogueSummary, GameState, JournalEntry, LegacyState } from '../types/game';
+import type { DeathCause, EpilogueSummary, GameState, JournalEntry, LegacyChild, LegacyState } from '../types/game';
 import { rankIndex } from './ranks';
+import { summarizeRomance } from './romance';
 
 /** Jumlah generasi maksimum yang dihitung untuk bonus (biar tidak membengkak tanpa batas). */
 export const LEGACY_MAX_LIVES = 10;
@@ -84,6 +85,15 @@ export function legacyFromState(state: GameState, causeLabel?: string): LegacySt
   const highlights = [
     ...new Set([...(prev.chronicleHighlights ?? []), ...chronicleHighlightsFrom(state)]),
   ].slice(-LEGACY_MAX_HIGHLIGHTS);
+  // Tahap 16 (v17): pasangan & anak ikut diwariskan.
+  const romance = summarizeRomance(state);
+  const children: LegacyChild[] = romance.children.map((c) => ({
+    id: c.id,
+    name: c.name,
+    bornYear: c.bornYear,
+    bonus: c.bonus,
+    warisan: c.warisan,
+  }));
   return {
     lives: prev.lives + 1,
     bestRank: state.character.rank,
@@ -95,6 +105,8 @@ export function legacyFromState(state: GameState, causeLabel?: string): LegacySt
     causeOfDeath: causeLabel ?? prev.causeOfDeath ?? '',
     ageAtDeath: state.character.age,
     chronicleHighlights: highlights,
+    partnerName: romance.partnerName ?? prev.partnerName,
+    children: children.length > 0 ? children : prev.children,
   };
 }
 
@@ -120,16 +132,35 @@ export function legacyRankBonus(legacy: LegacyState | undefined): LegacyBonus {
   };
 }
 
+/** Bonus warisan dari anak-anak mendiang (Tahap 16 / v17): total bonus warisan anak. */
+export function legacyChildBonus(legacy: LegacyState | undefined): LegacyBonus {
+  const empty: LegacyBonus = { maxHp: 0, maxMana: 0, magicPower: 0, luck: 0, yul: 0 };
+  const children = legacy?.children ?? [];
+  if (children.length === 0) return empty;
+  return children.reduce<LegacyBonus>(
+    (acc, c) => ({
+      maxHp: acc.maxHp + Math.max(0, c.bonus.maxHp),
+      maxMana: acc.maxMana + Math.max(0, c.bonus.maxMana),
+      magicPower: acc.magicPower + Math.max(0, c.bonus.magicPower),
+      luck: acc.luck + Math.max(0, c.bonus.luck),
+      yul: acc.yul,
+    }),
+    { ...empty },
+  );
+}
+
 /** Bonus statistik warisan: +6 HP, +3 Mana, +1 Magic Power, +1 Luck per generasi (maks. 10),
- *  ditambah bonus pangkat terbaik (warisan bertingkat) dan porsi Yul mendiang (v13). */
+ *  ditambah bonus pangkat terbaik (warisan bertingkat), porsi Yul mendiang (v13), dan
+ *  warisan anak-anak (v17). */
 export function legacyBonus(legacy: LegacyState | undefined): LegacyBonus {
   const lives = Math.max(0, Math.min(LEGACY_MAX_LIVES, legacy?.lives ?? 0));
   const rank = legacyRankBonus(legacy);
+  const child = legacyChildBonus(legacy);
   return {
-    maxHp: lives * 6 + rank.maxHp,
-    maxMana: lives * 3 + rank.maxMana,
-    magicPower: lives + rank.magicPower,
-    luck: lives + rank.luck,
+    maxHp: lives * 6 + rank.maxHp + child.maxHp,
+    maxMana: lives * 3 + rank.maxMana + child.maxMana,
+    magicPower: lives + rank.magicPower + child.magicPower,
+    luck: lives + rank.luck + child.luck,
     yul: rank.yul + Math.max(0, Math.round(legacy?.inheritedYul ?? 0)),
   };
 }
