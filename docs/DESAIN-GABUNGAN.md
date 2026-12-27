@@ -103,6 +103,13 @@ pemain memilih 1 klan (`clans.json`, 6), 1 ras (`races.json`, 5 — bonus + pena
 (tidak ada kunci stat yang saling menimpa), menumpuk lintas rebirth tanpa batas, dan diterapkan ke statistik awal generasi
 baru. Klan/ras mengikuti pilihan terakhir; trait menumpuk. Rebirth dapat dilewati.
 
+Tahap 18 menambah **Upacara Takdir** (save tetap v18, murni UI + logika lokal): layar penuh spin sebelum formulir Buat
+Karakter mengundi **Grimoire** (atribut berbobot), **Sifat** (nature berbobot), dan **Asal Keluarga** (seragam) dengan
+**5 putaran + 1 per rebirth**, kunci per slot, animasi putar, dan reveal kelangkaan. Setelah putaran, hasil diterapkan ke
+formulir; pemain bisa Terima Takdir, Pilih Manual, atau membuka Upacara lagi dari panel samping selama putaran tersisa.
+Logika murni di `src/game/destiny.ts` (`destinySpins`, `canSpin`, `rollDestinyPiece`, `rollDestiny`, `destinySummary`,
+`destinyRarity`).
+
 ## 4. Kontrak data & save
 
 - `SAVE_VERSION = 18` (Tahap 17). Sejak Tahap 9 kalender bersifat **tahunan**: `month` selalu 1, `apMax` 12, satu

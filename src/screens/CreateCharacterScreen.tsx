@@ -12,11 +12,13 @@ import {
   getOrigin,
 } from '../data';
 import { legacyBonusLabel } from '../game/legacy';
+import { destinySpins, type DestinyRolls } from '../game/destiny';
 import { legacyTotalEffects, rebirthLabel } from '../game/rebirth';
 import { buildInitialStats, validateCharacterInput } from '../game/progression';
 import { useGame } from '../state/GameContext';
 import type { Appearance, AttributeId, CharacterInput, Gender, NatureId, OriginId, Rarity } from '../types/game';
 import { CodexModal, type CodexTab } from '../components/CodexModal';
+import { DestinyCeremony } from '../components/DestinyCeremony';
 import { Icon, attributeGradientStyle } from '../components/Icon';
 import { AttributeIcon } from '../components/PixelIcon';
 import { Logo } from '../components/Logo';
@@ -114,8 +116,9 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
   const [attrRarity, setAttrRarity] = useState<Rarity | 'semua'>('umum');
   const [attrSource, setAttrSource] = useState<'semua' | 'referensi' | 'kanon'>('semua');
   const [codexTab, setCodexTab] = useState<CodexTab | null>(null);
-  const [spinsLeft, setSpinsLeft] = useState(3);
-  const [spinResult, setSpinResult] = useState<string | null>(null);
+  // Tahap 18: Upacara Takdir — putaran lokal pembuatan karakter (5 + 1 per rebirth).
+  const [ceremonyOpen, setCeremonyOpen] = useState(true);
+  const [ceremonySpins, setCeremonySpins] = useState(() => destinySpins(legacy.rebirths ?? 0));
 
   const input: CharacterInput = useMemo(
     () => ({ name: name.trim(), gender, appearance, nature, origin, attribute }),
@@ -165,21 +168,14 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
     play('click');
   };
 
-  /** Putaran Takdir: mengacak Asal, Sifat, dan Atribut sekaligus (maks. 3 putaran per pembuatan). */
-  const spinDestiny = () => {
-    if (spinsLeft <= 0) return;
-    const pickedOrigin = pickOne(ORIGINS);
-    const pickedNature = pickWeighted(NATURES);
-    const pickedAttribute = pickWeighted(ATTRIBUTES);
-    setOrigin(pickedOrigin.id);
-    setNature(pickedNature.id);
-    setAttribute(pickedAttribute.id);
+  /** Terapkan hasil Upacara Takdir ke formulir (filter dikembalikan ke "semua" agar pilihan terlihat). */
+  const applyDestiny = (rolls: DestinyRolls) => {
+    setAttribute(rolls.attribute);
+    setNature(rolls.nature);
+    setOrigin(rolls.origin);
     setNatureRarity('semua');
     setAttrRarity('semua');
     setAttrSource('semua');
-    setSpinsLeft((n) => n - 1);
-    setSpinResult(`${pickedOrigin.name} · ${pickedNature.name} · ${pickedAttribute.name} (${RARITY_LABELS[pickedAttribute.rarity]})`);
-    play('magic');
   };
 
   const onSubmit = () => {
@@ -191,6 +187,17 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
 
   return (
     <div className="relative min-h-screen">
+      {ceremonyOpen && (
+        <DestinyCeremony
+          key="upacara-takdir"
+          initial={{ attribute, nature, origin }}
+          spinsLeft={ceremonySpins}
+          onSpend={() => setCeremonySpins((n) => Math.max(0, n - 1))}
+          onRolled={applyDestiny}
+          onAccept={() => setCeremonyOpen(false)}
+          onManual={() => setCeremonyOpen(false)}
+        />
+      )}
       <main className="relative z-10 mx-auto w-full max-w-5xl px-4 pb-32 pt-4 sm:px-6">
         <header className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -651,18 +658,23 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
             )}
 
             <section className="panel-gold p-4" aria-labelledby="sec-putaran">
-              <h2 id="sec-putaran" className="section-label !text-gold">Putaran Takdir · sisa {spinsLeft}</h2>
-              <p className="mt-1 text-[11px] leading-relaxed text-steel">Acak Asal Keluarga, Sifat, dan Atribut Grimoire sekaligus.</p>
+              <h2 id="sec-putaran" className="section-label !text-gold">Upacara Takdir · sisa {ceremonySpins} putaran</h2>
+              <p className="mt-1 text-[11px] leading-relaxed text-steel">
+                Undi Grimoire, Sifat, dan Asal Keluarga ala spin BitGrimoire: kunci hasil bagus, putar sisanya.
+                Putaran = 5 + jumlah rebirth.
+              </p>
               <button
                 type="button"
                 className="btn-gold mt-2 w-full !py-2.5 !text-sm"
-                disabled={spinsLeft <= 0}
-                onClick={spinDestiny}
-                title="Acak Asal, Sifat, dan Atribut sekaligus"
+                disabled={ceremonySpins <= 0}
+                onClick={() => {
+                  play('click');
+                  setCeremonyOpen(true);
+                }}
+                title="Buka layar Upacara Takdir"
               >
-                <Icon name="refresh" size={15} /> {spinsLeft > 0 ? 'Putar Takdir' : 'Putaran habis'}
+                <Icon name="sparkles" size={15} /> {ceremonySpins > 0 ? 'Buka Upacara Takdir' : 'Putaran habis'}
               </button>
-              {spinResult && <p className="mt-2 text-[11px] leading-snug text-rose">{spinResult}</p>}
             </section>
 
             <section className="panel p-4" aria-labelledby="sec-statistik">
