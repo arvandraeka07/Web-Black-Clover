@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { ACTIVITIES, getActivity, getAttribute, getLineage, getNature, getOrigin, getSquad } from '../data';
-import { ACTIVITY_CATEGORY_LABELS, calendarLabel } from '../game/actions';
+import { getAttribute, getLineage, getNature, getOrigin, getSquad } from '../data';
 import { ALLOCATABLE_STATS, STAT_LABELS, expToNext } from '../game/progression';
 import { toRoman } from '../game/roman';
 import { useGame } from '../state/GameContext';
@@ -18,6 +17,8 @@ import { MonthlyEventCard } from '../components/MonthlyEventCard';
 import { WorldEventCard } from '../components/WorldEventCard';
 import { LegacyCard } from '../components/LegacyCard';
 import { VitalityPanel } from '../components/VitalityPanel';
+import { ComingUpCard } from '../components/ComingUpPanel';
+import { QuickActions } from '../components/QuickActions';
 import { raceName } from '../game/race';
 
 const ALLOC_ICON: Record<string, IconName> = {
@@ -56,7 +57,10 @@ const LOCKED_CHAPTERS: { n: number; title: string; core: string }[] = [
 ];
 
 /** Dasbor karakter setelah bergabung dengan pasukan: ringkasan Tahap 1, alokasi poin, roadmap chapter. */
-export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void } = {}) {
+export function DashboardScreen({
+  onOpenActions,
+  onOpenComingUp,
+}: { onOpenActions?: () => void; onOpenComingUp?: () => void } = {}) {
   const { state, dispatch, play } = useGame();
   const [codexTab, setCodexTab] = useState<CodexTab | null>(null);
   if (!state) return null;
@@ -118,51 +122,8 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start">
         <div className="min-w-0 space-y-4">
-          {/* Aksi tahun ini */}
-          <section className="panel p-4" aria-labelledby="aksi-title">
-            <div className="flex flex-wrap items-start justify-between gap-2">
-              <div>
-                <p className="section-label">Actions · Kalender Tahunan</p>
-                <h2 id="aksi-title" className="font-display text-2xl leading-tight text-gold">Aksi Tahun Ini</h2>
-                <p className="mt-0.5 text-xs text-steel">
-                  {calendarLabel(state.actions)} · Usia {c.age}
-                </p>
-              </div>
-              <div className="flex flex-col items-end gap-1">
-                <span className={`chip ${state.actions.ap > 0 ? '!border-magenta/60 !bg-magenta/10 !text-rose' : ''}`}>
-                  <Icon name="bolt" size={12} /> AP {state.actions.ap}/{state.actions.apMax}
-                </span>
-                <button type="button" className="btn-primary !px-3 !py-1.5 !text-xs" onClick={onOpenActions}>
-                  <Icon name="bolt" size={13} /> Buka Aksi
-                </button>
-              </div>
-            </div>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2">
-              {state.actions.recent.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-amethyst/50 bg-night/40 px-3 py-2 text-xs leading-relaxed text-steel sm:col-span-2">
-                  Belum ada aktivitas tahun ini. Ada {ACTIVITIES.length} aktivitas lintas Latihan, Pekerjaan, Istirahat, dan Belajar —
-                  hadiahnya tetap dan terlihat sebelum dipilih.
-                </p>
-              ) : (
-                state.actions.recent.slice(0, 4).map((entry, i) => {
-                  const def = getActivity(entry.activityId);
-                  return (
-                    <div key={`${entry.activityId}-${i}`} className="stat-tile flex items-center gap-2.5">
-                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-magenta/35 bg-magenta/10 text-magenta">
-                        <Icon name={(def?.icon as IconName) ?? 'bolt'} size={15} />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block truncate text-xs font-bold text-silver">{def?.name ?? entry.activityId}</span>
-                        <span className="block text-[10px] text-steel">
-                          {def ? ACTIVITY_CATEGORY_LABELS[def.category] : 'Aktivitas'} · Tahun {entry.year}
-                        </span>
-                      </span>
-                    </div>
-                  );
-                })
-              )}
-            </div>
-          </section>
+          {/* Tindakan tahun ini (Tahap 22): tab kategori + aktivitas langsung ala BitGrimoire */}
+          <QuickActions onOpenActions={onOpenActions} />
 
           {/* Alokasi poin atribut */}
           <section className="panel p-4" aria-labelledby="alloc-title">
@@ -307,6 +268,7 @@ export function DashboardScreen({ onOpenActions }: { onOpenActions?: () => void 
 
         {/* Kolom samping dasbor */}
         <aside className="space-y-4">
+          <ComingUpCard onOpen={onOpenComingUp} />
           <section className="panel p-4">
             <p className="section-label mb-2">Statistik Lengkap</p>
             <StatsPanel stats={c.stats} compact />

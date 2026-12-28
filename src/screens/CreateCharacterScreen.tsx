@@ -18,6 +18,7 @@ import { buildInitialStats, validateCharacterInput } from '../game/progression';
 import { useGame } from '../state/GameContext';
 import type { Appearance, AttributeId, CharacterInput, Gender, NatureId, OriginId, Rarity } from '../types/game';
 import { CodexModal, type CodexTab } from '../components/CodexModal';
+import { OddsScreen } from '../components/OddsScreen';
 import { DestinyCeremony } from '../components/DestinyCeremony';
 import { Icon, attributeGradientStyle } from '../components/Icon';
 import { AttributeIcon } from '../components/PixelIcon';
@@ -116,6 +117,7 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
   const [attrRarity, setAttrRarity] = useState<Rarity | 'semua'>('umum');
   const [attrSource, setAttrSource] = useState<'semua' | 'referensi' | 'kanon'>('semua');
   const [codexTab, setCodexTab] = useState<CodexTab | null>(null);
+  const [oddsOpen, setOddsOpen] = useState(false);
   // Tahap 18: Upacara Takdir — putaran lokal pembuatan karakter (5 + 1 per rebirth).
   const [ceremonyOpen, setCeremonyOpen] = useState(true);
   const [ceremonySpins, setCeremonySpins] = useState(() => destinySpins(legacy.rebirths ?? 0));
@@ -214,16 +216,28 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
               <span className="font-display text-xl leading-none text-gold">Kitab Takdirku</span>
             </div>
           </div>
-          <button
-            type="button"
-            className="btn-soft !px-3 !py-2 !text-xs"
-            onClick={() => {
-              play('click');
-              setCodexTab('grimoire');
-            }}
-          >
-            <Icon name="bookOpen" size={15} /> Ensiklopedia Takdir
-          </button>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              className="btn-soft !px-3 !py-2 !text-xs"
+              onClick={() => {
+                play('click');
+                setOddsOpen(true);
+              }}
+            >
+              <Icon name="orbit" size={15} /> Peluang Takdir
+            </button>
+            <button
+              type="button"
+              className="btn-soft !px-3 !py-2 !text-xs"
+              onClick={() => {
+                play('click');
+                setCodexTab('grimoire');
+              }}
+            >
+              <Icon name="bookOpen" size={15} /> Ensiklopedia Takdir
+            </button>
+          </div>
         </header>
 
         {/* Panel utama: nama, potret chibi besar, dan pemilih penampilan ringkas */}
@@ -715,6 +729,7 @@ export function CreateCharacterScreen({ onCancel }: CreateCharacterScreenProps) 
       </div>
 
       {codexTab && <CodexModal initialTab={codexTab} onClose={() => setCodexTab(null)} />}
+      {oddsOpen && <OddsScreen onClose={() => setOddsOpen(false)} />}
     </div>
   );
 }

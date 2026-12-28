@@ -11,6 +11,7 @@ import {
 } from '../game/destiny';
 import { useGame } from '../state/GameContext';
 import { Icon } from './Icon';
+import { OddsScreen } from './OddsScreen';
 import { RarityChip } from './RarityChip';
 
 export interface DestinyCeremonyProps {
@@ -81,6 +82,7 @@ export function DestinyCeremony({
   const [phase, setPhase] = useState<'idle' | 'rolling' | 'done'>('idle');
   const [seed, setSeed] = useState(() => ((Date.now() ^ 0x9e3779b9) >>> 0) || 7);
   const [lastRolled, setLastRolled] = useState<DestinyKey[]>([]);
+  const [oddsOpen, setOddsOpen] = useState(false);
   const finalRef = useRef<DestinyRolls>(initial);
   const rolledRef = useRef<DestinyKey[]>([]);
 
@@ -241,6 +243,17 @@ export function DestinyCeremony({
             >
               <Icon name="parchment" size={15} /> Pilih Manual
             </button>
+            <button
+              type="button"
+              className="btn-soft !px-4 !py-2.5 !text-sm"
+              disabled={rolling}
+              onClick={() => {
+                play('click');
+                setOddsOpen(true);
+              }}
+            >
+              <Icon name="orbit" size={15} /> Lihat Peluang
+            </button>
           </div>
 
           <p className="relative mt-3 text-center text-[10px] leading-relaxed text-steel" role="status">
@@ -256,6 +269,7 @@ export function DestinyCeremony({
           </p>
         </section>
       </div>
+      {oddsOpen && <OddsScreen onClose={() => setOddsOpen(false)} />}
     </div>
   );
 }

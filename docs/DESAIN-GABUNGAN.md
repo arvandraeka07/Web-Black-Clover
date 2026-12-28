@@ -116,6 +116,16 @@ dan menampilkannya lewat `src/components/YearRecapModal.tsx` (usia lama → baru
 `+N Poin Skill` per level-up, promosi pangkat, chip perubahan statistik naik/turun, catatan jurnal baru, tombol Buka Jurnal
 dan Lanjutkan Perjalanan; Esc menutup).
 
+Tahap 20 menambah **COMING UP** (`src/game/comingUp.ts`, `src/components/ComingUpPanel.tsx`): milestone terdekat (pangkat,
+level, keluarga, karier, warisan usia 60) dengan bilah progres dan pintasan panel; tampil sebagai panel menu samping dan
+kartu ringkas di dasbor.
+
+Tahap 21 menambah **Peluang Takdir** (`src/game/odds.ts`, `src/components/OddsScreen.tsx`): layar penuh tabel peluang
+Grimoire/Sifat/Asal Keluarga dengan tab slot, tab kelangkaan + total persen, dibuka dari Upacara Takdir dan Buat Karakter.
+
+Tahap 22 menjadikan **Tindakan Tahun Ini** di dasbor bertab (`src/components/QuickActions.tsx`): tab kategori aktivitas dan
+kartu aktivitas yang langsung menjalankan alur Timing + `DO_ACTIVITY` dari dasbor.
+
 ## 4. Kontrak data & save
 
 - `SAVE_VERSION = 18` (Tahap 17). Sejak Tahap 9 kalender bersifat **tahunan**: `month` selalu 1, `apMax` 12, satu

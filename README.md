@@ -132,6 +132,23 @@ daftar catatan jurnal baru (maks 6 + hitungan sisanya), serta tombol **Buka Jurn
 menutup). Logika murni ada di `src/game/recap.ts` (`buildYearRecap`, `isYearRollover`, `recapChangeLabel`,
 `recapChangeTone`; 5 tes di `recap.test.ts`). Tidak mengubah struktur simpan. Tes naik menjadi **483 tes, 38 berkas**.
 
+**Tahap 20 (COMING UP — milestone terdekat, save tetap v18):** panel **Coming Up** di menu samping (dan kartu ringkas di
+dasbor) menampilkan milestone terdekat — naik pangkat, level berikutnya, keluarga (menemukan pasangan → menikah → anak →
+latihan), karier tahunan, dan warisan di usia 60 — lengkap dengan bilah progres, persen, dan tombol pintasan ke panel
+terkait. Logika murni di `src/game/comingUp.ts` (`comingUpList`, `featuredMilestone`, `yearsUntilOldAge`; 6 tes di
+`comingUp.test.ts`).
+
+**Tahap 21 (Peluang Takdir — layar daftar peluang, save tetap v18):** layar penuh **Peluang Takdir**
+(`src/components/OddsScreen.tsx`) menampilkan tabel peluang undian untuk Grimoire (95 atribut), Sifat (27), dan Asal
+Keluarga (4), dengan tab slot, tab kelangkaan berisi total persen (Umum sampai Legendaris/Mitos), bilah peluang per baris,
+dan angka desimal koma. Dibuka dari tombol "Lihat Peluang" di Upacara Takdir dan "Peluang Takdir" di layar Buat Karakter.
+Logika murni di `src/game/odds.ts` (`oddsTable`, `oddsTables`, `filterOdds`, `formatOddsChance`; 6 tes di `odds.test.ts`).
+
+**Tahap 22 (Tindakan Tahun Ini bertab di dasbor, save tetap v18):** bagian "Tindakan Tahun Ini" di dasbor kini bertab
+**Semua / Latihan / Pekerjaan / Istirahat / Belajar** dan kartu aktivitasnya langsung bisa dijalankan dari dasbor (mini-game
+Timing seperti di panel Actions, `DO_ACTIVITY`, toast hasil, sisa AP). Tombol "Misi & Aksi Lain" tetap membuka panel Actions.
+Komponen `src/components/QuickActions.tsx`. Tes tetap **495 tes, 40 berkas**.
+
 Konten pilihan karakter: **95 atribut grimoire** (35 dari daftar referensi + 60 atribut kanon anime/manga), **27 sifat
 (Nature)**, dan **34 garis keturunan** (29 keluarga + 5 garis generik). Semua bisa dilihat di **Ensiklopedia Takdir**
 (peluang, kelangkaan, efek) dari layar pembuatan karakter, layar Grimoire, atau dasbor.

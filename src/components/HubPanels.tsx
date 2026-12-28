@@ -27,6 +27,7 @@ import { ShopPanel } from './ShopPanel';
 import { EquipmentPanel } from './EquipmentPanel';
 import { CareerPanel } from './CareerPanel';
 import { MarketPanel } from './MarketPanel';
+import { ComingUpPanel } from './ComingUpPanel';
 import { FamilySection } from './RomanceSection';
 import { RadarStats } from './RadarStats';
 import type { PanelKey } from './Sidebar';
@@ -377,6 +378,10 @@ export function HubPanelModal({ panel, onClose, inline = false, onNavigate }: Hu
 
   if (panel === 'codes') {
     return <CodesPanel inline={inline} onClose={onClose} />;
+  }
+
+  if (panel === 'comingUp') {
+    return <ComingUpPanel inline={inline} onClose={onClose} onNavigate={onNavigate} />;
   }
 
   // goals

@@ -25,8 +25,13 @@ rebirth, animasi putar & reveal kelangkaan, Terima Takdir / Pilih Manual, logika
 tes 478/37 berkas) selesai;
 Tahap 19 (Ringkasan "Tahun telah berlalu" + reveal Naik Level ala BitGrimoire: modal tahunan setelah Akhiri Tahun berisi
 usia lama → baru, Lv lama → baru, chip +Poin Atribut/+Poin Skill, promosi pangkat, chip perubahan statistik, catatan
-jurnal baru, tombol Buka Jurnal / Lanjutkan Perjalanan; logika murni recap.ts; save tetap v18; tes 483/38 berkas) selesai. Ukuran
-tes 5 di `recap.test.ts`; total 483/38 berkas.
+jurnal baru, tombol Buka Jurnal / Lanjutkan Perjalanan; logika murni recap.ts; save tetap v18; tes 483/38 berkas) selesai;
+Tahap 20 (COMING UP: panel milestone terdekat — pangkat, level, keluarga, karier, warisan usia 60 — dengan bilah progres,
+pintasan ke panel terkait, dan kartu ringkas di dasbor; logika murni comingUp.ts; tes 489/39 berkas) selesai;
+Tahap 21 (Peluang Takdir: layar penuh daftar peluang undian dengan tab slot Grimoire/Sifat/Asal Keluarga, tab kelangkaan
++ total persen, 95/27/4 baris peluang, dibuka dari Upacara Takdir & Buat Karakter; logika murni odds.ts; tes 495/40 berkas) selesai;
+Tahap 22 (Tindakan Tahun Ini bertab di dasbor: tab Semua/Latihan/Pekerjaan/Istirahat/Belajar dengan kartu aktivitas yang
+langsung menjalankan mini-game Timing dan dispatch DO_ACTIVITY; save tetap v18; tes tetap 495/40 berkas) selesai.
 Sumber: `BitGrimoire_Web_v0.3_Design_and_OpenCode_Prompt.md` (isi: Pembaruan Rancangan v0.4) + keputusan pengguna di sesi ini.
 
 ## 1. Maksud dan alasan
@@ -196,7 +201,7 @@ Susunan yang dipertahankan (sudah sesuai dokumen v0.4):
 
 ### 7.8 Konten yang mengikuti (di luar lima tahap pilar)
 
-- `Equipment` (Tahap 13), `Career`, `Market`, event kehidupan, encounter perjalanan, dan misi khusus pasukan (Tahap 15) sudah masuk. Tahap 16 menambah **Romansa** (8 kandidat pasangan, kedekatan/kepercayaan, lamaran, pernikahan), **anak** (nama bebas, maks 5, latihan tahunan, warisan stat), dan **pohon keluarga** di panel Lineage. Tahap 17 menambah **Rebirth**: pilih klan (6), ras (5, dengan bonus & penalti), undi trait permanen (8, berbobot), bonus menumpuk aditif dengan warisan lama tanpa batas jumlah rebirth; fase `rebirth` tampil sebelum pembuatan karakter. Tahap 18 menambah **Upacara Takdir** (`src/components/DestinyCeremony.tsx`, `src/game/destiny.ts`): sesi spin pembuka untuk Grimoire, Sifat, dan Asal Keluarga dengan kunci slot, 5 putaran + 1 per rebirth, animasi putar, reveal kelangkaan, serta opsi Terima Takdir / Pilih Manual. Tahap 19 menambah **ringkasan "Tahun telah berlalu" + reveal Naik Level** (`src/components/YearRecapModal.tsx`, `src/game/recap.ts`). Yang belum: property, Chapter 2–11, Sandbox, Relationships Chemistry/Squad Members penuh (di luar romansa), Kronik alternatif lanjutan, ekonomi lanjutan lain, panel milestone COMING UP, dan layar roll peluang ala BitGrimoire.
+- `Equipment` (Tahap 13), `Career`, `Market`, event kehidupan, encounter perjalanan, dan misi khusus pasukan (Tahap 15) sudah masuk. Tahap 16 menambah **Romansa** (8 kandidat pasangan, kedekatan/kepercayaan, lamaran, pernikahan), **anak** (nama bebas, maks 5, latihan tahunan, warisan stat), dan **pohon keluarga** di panel Lineage. Tahap 17 menambah **Rebirth**: pilih klan (6), ras (5, dengan bonus & penalti), undi trait permanen (8, berbobot), bonus menumpuk aditif dengan warisan lama tanpa batas jumlah rebirth; fase `rebirth` tampil sebelum pembuatan karakter. Tahap 18 menambah **Upacara Takdir** (`src/components/DestinyCeremony.tsx`, `src/game/destiny.ts`): sesi spin pembuka untuk Grimoire, Sifat, dan Asal Keluarga dengan kunci slot, 5 putaran + 1 per rebirth, animasi putar, reveal kelangkaan, serta opsi Terima Takdir / Pilih Manual. Tahap 19 menambah **ringkasan "Tahun telah berlalu" + reveal Naik Level** (`src/components/YearRecapModal.tsx`, `src/game/recap.ts`). Tahap 20 menambah panel **COMING UP** (`src/game/comingUp.ts`, `src/components/ComingUpPanel.tsx`, menu samping + kartu dasbor) untuk milestone pangkat, level, keluarga, karier, dan warisan usia 60 dengan bilah progres. Tahap 21 menambah layar penuh **Peluang Takdir** (`src/game/odds.ts`, `src/components/OddsScreen.tsx`) berisi tabel peluang Grimoire/Sifat/Asal Keluarga dengan tab kelangkaan, dibuka dari Upacara Takdir dan layar Buat Karakter. Tahap 22 menjadikan **Tindakan Tahun Ini** di dasbor bertab (Semua/Latihan/Pekerjaan/Istirahat/Belajar) dengan aktivitas yang bisa dijalankan langsung (`src/components/QuickActions.tsx`). Yang belum: property, Chapter 2–11, Sandbox, Relationships Chemistry/Squad Members penuh (di luar romansa), Kronik alternatif lanjutan, ekonomi lanjutan lain, dan musik/BGM.
 
 ## 8. Kontrak data dan save
 

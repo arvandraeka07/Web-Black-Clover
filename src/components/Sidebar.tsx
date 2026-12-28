@@ -13,6 +13,7 @@ export type PanelKey =
   | 'chronicle'
   | 'settings'
   | 'goals'
+  | 'comingUp'
   | 'save'
   | 'equipment'
   | 'status'
@@ -38,6 +39,7 @@ const SECTIONS: { title: string; items: NavEntry[] }[] = [
       { key: 'life', label: 'Life', icon: 'home', stage: 1 },
       { key: 'actions', label: 'Actions', icon: 'bolt', stage: 1 },
       { key: 'fate', label: 'Takdir', icon: 'orbit', stage: 1 },
+      { key: 'comingUp', label: 'Coming Up', icon: 'flag', stage: 1 },
     ],
   },
   {

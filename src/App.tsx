@@ -52,6 +52,7 @@ type HubKey =
   | 'kingdom'
   | 'chronicle'
   | 'goals'
+  | 'comingUp'
   | 'codes'
   | 'fate'
   | 'shop'
@@ -70,6 +71,7 @@ const HUB_KEYS: HubKey[] = [
   'kingdom',
   'chronicle',
   'goals',
+  'comingUp',
   'codes',
   'fate',
   'shop',
@@ -186,7 +188,7 @@ export default function App() {
     ) : state.phase === 'epilogue' ? (
       <EpilogueScreen />
     ) : (
-      <DashboardScreen onOpenActions={() => setPanel('actions')} />
+      <DashboardScreen onOpenActions={() => setPanel('actions')} onOpenComingUp={() => setPanel('comingUp')} />
     );
 
   const hint = getHint(state);
