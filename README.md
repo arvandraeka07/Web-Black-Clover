@@ -124,6 +124,14 @@ tombol "Buka Upacara Takdir" di panel samping membuka layar itu lagi selama puta
 `rngState` ada di `src/game/destiny.ts` (9 tes di `destiny.test.ts`). Tidak mengubah struktur simpan. Tes naik menjadi
 **478 tes, 37 berkas**.
 
+**Tahap 19 (Ringkasan "Tahun telah berlalu" + reveal Naik Level, save tetap v18):** setiap kali `Akhiri Tahun` menaikkan
+tahun di dashboard, `GameContext` mendeteksi pergantian tahun dan menampilkan modal **Tahun {lama} telah berlalu**
+(`src/components/YearRecapModal.tsx`): usia lama → baru, blok **Naik Level!** (`Lv lama → Lv baru`, chip `+N Poin Atribut`
+dan `+N Poin Skill`) atau pesan belum naik level, chip promosi pangkat, chip perubahan statistik (hijau naik / merah turun),
+daftar catatan jurnal baru (maks 6 + hitungan sisanya), serta tombol **Buka Jurnal** dan **Lanjutkan Perjalanan** (Esc ikut
+menutup). Logika murni ada di `src/game/recap.ts` (`buildYearRecap`, `isYearRollover`, `recapChangeLabel`,
+`recapChangeTone`; 5 tes di `recap.test.ts`). Tidak mengubah struktur simpan. Tes naik menjadi **483 tes, 38 berkas**.
+
 Konten pilihan karakter: **95 atribut grimoire** (35 dari daftar referensi + 60 atribut kanon anime/manga), **27 sifat
 (Nature)**, dan **34 garis keturunan** (29 keluarga + 5 garis generik). Semua bisa dilihat di **Ensiklopedia Takdir**
 (peluang, kelangkaan, efek) dari layar pembuatan karakter, layar Grimoire, atau dasbor.

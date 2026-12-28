@@ -5,6 +5,7 @@ import {
   useEffect,
   useMemo,
   useReducer,
+  useRef,
   useState,
   type Dispatch,
   type ReactNode,
@@ -24,6 +25,7 @@ import {
   saveSettings,
   type StorageLike,
 } from '../game/storage';
+import { buildYearRecap, isYearRollover, type YearRecap } from '../game/recap';
 import { emptyLegacy } from '../game/legacy';
 import type { CharacterInput, GameState, LegacyState, Settings, SlotInfo } from '../types/game';
 
@@ -57,6 +59,9 @@ export interface GameContextValue {
   updateSettings: (patch: Partial<Settings>) => void;
   play: (name: SfxName) => void;
   storage: StorageLike | null;
+  /** Tahap 19: ringkasan tahun yang baru selesai (tampil sebagai modal di dashboard). */
+  yearRecap: YearRecap | null;
+  dismissYearRecap: () => void;
 }
 
 const GameContext = createContext<GameContextValue | null>(null);
@@ -67,8 +72,25 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState<Settings>(() => loadSettings(storage));
   const [autosaveInfo, setAutosaveInfo] = useState<SlotInfo | null>(() => peekAutosave(storage));
   const [legacy, setLegacy] = useState<LegacyState>(() => loadLegacy(storage));
+  const [yearRecap, setYearRecap] = useState<YearRecap | null>(null);
+  const prevStateRef = useRef<GameState | null>(null);
 
   const dispatch = useCallback<Dispatch<GameAction>>((action) => rawDispatch(action), []);
+
+  // Tahap 19: deteksi pergantian tahun di dashboard → susun ringkasan "Tahun telah berlalu".
+  useEffect(() => {
+    const before = prevStateRef.current;
+    prevStateRef.current = state;
+    if (!state || state.phase !== 'dashboard') {
+      if (state !== before) setYearRecap(null);
+      return;
+    }
+    if (before && before !== state && isYearRollover(before, state)) {
+      setYearRecap(buildYearRecap(before, state));
+    }
+  }, [state]);
+
+  const dismissYearRecap = useCallback(() => setYearRecap(null), []);
 
   // Simpanan otomatis setiap state berubah (kecuali fase 'create' yang tidak pernah disimpan).
   // Arsip warisan ditulis bersamaan agar tetap ada meski simpanan dihapus.
@@ -154,6 +176,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
       updateSettings,
       play,
       storage,
+      yearRecap,
+      dismissYearRecap,
     }),
     [
       state,
@@ -169,6 +193,8 @@ export function GameProvider({ children }: { children: ReactNode }) {
       updateSettings,
       play,
       storage,
+      yearRecap,
+      dismissYearRecap,
     ],
   );
 

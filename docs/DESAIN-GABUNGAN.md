@@ -110,6 +110,12 @@ formulir; pemain bisa Terima Takdir, Pilih Manual, atau membuka Upacara lagi dar
 Logika murni di `src/game/destiny.ts` (`destinySpins`, `canSpin`, `rollDestinyPiece`, `rollDestiny`, `destinySummary`,
 `destinyRarity`).
 
+Tahap 19 menambah **Ringkasan "Tahun telah berlalu" + reveal Naik Level** (save tetap v18): `GameContext` mendeteksi
+pergantian tahun di fase dashboard (`isYearRollover`) lalu menyusun `buildYearRecap(before, after)` dari `src/game/recap.ts`
+dan menampilkannya lewat `src/components/YearRecapModal.tsx` (usia lama → baru, Lv lama → baru, chip `+N Poin Atribut` /
+`+N Poin Skill` per level-up, promosi pangkat, chip perubahan statistik naik/turun, catatan jurnal baru, tombol Buka Jurnal
+dan Lanjutkan Perjalanan; Esc menutup).
+
 ## 4. Kontrak data & save
 
 - `SAVE_VERSION = 18` (Tahap 17). Sejak Tahap 9 kalender bersifat **tahunan**: `month` selalu 1, `apMax` 12, satu

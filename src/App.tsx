@@ -28,6 +28,7 @@ const JournalModal = lazy(() => import('./components/JournalModal').then((m) => 
 const SettingsModal = lazy(() => import('./components/SettingsModal').then((m) => ({ default: m.SettingsModal })));
 const SaveModal = lazy(() => import('./components/SaveModal').then((m) => ({ default: m.SaveModal })));
 const HintModal = lazy(() => import('./components/HintModal').then((m) => ({ default: m.HintModal })));
+const YearRecapModal = lazy(() => import('./components/YearRecapModal').then((m) => ({ default: m.YearRecapModal })));
 
 /** Fallback ringan saat potongan layar/modal sedang dimuat. */
 function LoadingPanel() {
@@ -82,7 +83,7 @@ function isHubKey(key: NavKey): key is HubKey {
 
 /** Akar aplikasi: beranda, pembuatan karakter, atau kerangka permainan (rail kiri + panel tengah + kisah kanan). */
 export default function App() {
-  const { state, settings, exitToHome } = useGame();
+  const { state, settings, exitToHome, yearRecap, dismissYearRecap, play } = useGame();
   const [creating, setCreating] = useState(false);
   const [modal, setModal] = useState<GameModal>(null);
   const [panel, setPanel] = useState<HubKey | null>(null);
@@ -326,6 +327,20 @@ export default function App() {
         {modal === 'settings' && <SettingsModal onClose={() => setModal(null)} />}
         {modal === 'save' && <SaveModal mode="save" onClose={() => setModal(null)} />}
         {modal === 'hint' && <HintModal title={hint.title} text={hint.text} onClose={() => setModal(null)} />}
+        {yearRecap && state.phase === 'dashboard' && (
+          <YearRecapModal
+            recap={yearRecap}
+            onClose={() => {
+              play('confirm');
+              dismissYearRecap();
+            }}
+            onOpenJournal={() => {
+              play('click');
+              dismissYearRecap();
+              setModal('journal');
+            }}
+          />
+        )}
       </Suspense>
     </div>
   );
