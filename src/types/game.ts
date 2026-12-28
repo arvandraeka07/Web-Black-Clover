@@ -1461,6 +1461,8 @@ export interface SaveEnvelope {
 
 export interface Settings {
   sound: boolean;
+  /** Tahap 24: musik latar ambient sintetis (butuh `sound` aktif). */
+  music: boolean;
   reduceAnimations: boolean;
   showHints: boolean;
   /** Tahap 8 (v13): `legacy` (bawaan) = kematian di encounter mematikan; `safe` = kalah hanya pingsan. */

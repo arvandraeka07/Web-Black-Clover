@@ -319,8 +319,9 @@ export function DashboardScreen({
           <LegacyCard />
           <p className="rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-[11px] leading-relaxed text-steel">
             <Icon name="info" size={12} className="me-1 inline text-gold" />
-            Masih ada ruang untuk berkembang: Chapter 2–11, Sandbox, dan Chemistry/Squad Members penuh belum tersedia.
-            Romansa, pernikahan, anak &amp; pohon keluarga, karier, pasar lokal, dan misi khusus pasukan sudah aktif.
+            Masih ada ruang untuk berkembang: Chapter 2–11 dan Chemistry/Squad Members penuh belum tersedia.
+            Romansa, pernikahan, anak &amp; pohon keluarga, karier, pasar lokal, misi khusus pasukan, dan Mode Sandbox
+            (dari beranda) sudah aktif.
           </p>
         </aside>
       </div>

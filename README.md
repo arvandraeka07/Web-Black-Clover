@@ -149,6 +149,20 @@ Logika murni di `src/game/odds.ts` (`oddsTable`, `oddsTables`, `filterOdds`, `fo
 Timing seperti di panel Actions, `DO_ACTIVITY`, toast hasil, sisa AP). Tombol "Misi & Aksi Lain" tetap membuka panel Actions.
 Komponen `src/components/QuickActions.tsx`. Tes tetap **495 tes, 40 berkas**.
 
+**Tahap 23 (Mode Sandbox — main bebas dari beranda, save tetap v18):** tombol **Sandbox** di beranda membuka dialog
+pengaturan karakter (nama, atribut Grimoire, sifat, asal keluarga, pangkat, usia 6–59, level 1–60, Yul 0–999.999) lalu
+langsung memulai permainan di dasbor dengan AP penuh. State Sandbox ditandai `flags.sandbox` dan disimpan otomatis di kunci
+terpisah **`bcktk:sandbox`**, sehingga simpanan utama (`bcktk:autosave`) dan arsip warisan (`bcktk:legacy`) tidak tersentuh;
+beranda menampilkan tombol **Lanjutkan Sandbox** bila ada, dan bilah atas memberi lencana SANDBOX di layar lebar. Logika
+murni di `src/game/sandbox.ts` (`createSandboxState`, `sanitizeSandboxConfig`, `defaultSandboxConfig`, `isSandbox`,
+`sandboxSummary`; 6 tes di `sandbox.test.ts`). Tes naik menjadi **501 tes, 41 berkas**.
+
+**Tahap 24 (Musik latar sintetis Web Audio, save tetap v18):** musik latar ambient dibuat langsung di browser tanpa berkas
+audio (`src/game/bgm.ts`): pola deterministik 16 detik berisi pad akor (Dm–Bb–F–C) dan melodi pentatonik D, volume pelan,
+dijadwalkan berulang dan ditutup rapi saat dimatikan. Sakelar baru **"Musik latar (Web Audio)"** di Pengaturan
+(`Settings.music`, bawaan aktif) mengikuti sakelar Efek suara; pengaturan lama dimigrasi otomatis dengan `music: true`.
+3 tes di `bgm.test.ts` (pola, rentang nada, keamanan tanpa Web Audio). Tes naik menjadi **504 tes, 42 berkas**.
+
 Konten pilihan karakter: **95 atribut grimoire** (35 dari daftar referensi + 60 atribut kanon anime/manga), **27 sifat
 (Nature)**, dan **34 garis keturunan** (29 keluarga + 5 garis generik). Semua bisa dilihat di **Ensiklopedia Takdir**
 (peluang, kelangkaan, efek) dari layar pembuatan karakter, layar Grimoire, atau dasbor.

@@ -971,15 +971,15 @@ describe('penyimpanan lokal & slot', () => {
 describe('pengaturan', () => {
   it('default, roundtrip, dan data rusak', () => {
     const storage = createMemoryStorage();
-    expect(loadSettings(storage)).toEqual({ sound: true, reduceAnimations: false, showHints: true, deathRisk: 'legacy' });
-    const custom = { sound: false, reduceAnimations: true, showHints: false, deathRisk: 'safe' as const };
+    expect(loadSettings(storage)).toEqual({ sound: true, music: true, reduceAnimations: false, showHints: true, deathRisk: 'legacy' });
+    const custom = { sound: false, music: false, reduceAnimations: true, showHints: false, deathRisk: 'safe' as const };
     expect(saveSettings(storage, custom)).toBe(true);
     expect(loadSettings(storage)).toEqual(custom);
 
     const corrupt = createMemoryStorage({ 'bcktk:settings': '{rusak' });
     expect(loadSettings(corrupt)).toEqual(DEFAULT_SETTINGS);
     const partial = createMemoryStorage({ 'bcktk:settings': JSON.stringify({ sound: false }) });
-    expect(loadSettings(partial)).toEqual({ sound: false, reduceAnimations: false, showHints: true, deathRisk: 'legacy' });
+    expect(loadSettings(partial)).toEqual({ sound: false, music: true, reduceAnimations: false, showHints: true, deathRisk: 'legacy' });
     // v13: nilai deathRisk asing jatuh ke 'legacy' (bawaan).
     const weird = createMemoryStorage({ 'bcktk:settings': JSON.stringify({ deathRisk: 'nekat' }) });
     expect(loadSettings(weird).deathRisk).toBe('legacy');

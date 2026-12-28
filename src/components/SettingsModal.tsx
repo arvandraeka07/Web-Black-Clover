@@ -52,6 +52,13 @@ export function SettingsModal({ onClose }: SettingsModalProps) {
           icon={<Icon name={settings.sound ? 'volume' : 'volumeOff'} size={18} />}
         />
         <Toggle
+          checked={settings.music}
+          onChange={(music) => updateSettings({ music })}
+          label="Musik latar (Web Audio)"
+          description="Alunan ambient pelan yang disintesis langsung di browser: pad akor dan melodi pentatonik 16 detik. Ikut berhenti bila Efek suara dimatikan."
+          icon={<Icon name={settings.music ? 'volume' : 'volumeOff'} size={18} />}
+        />
+        <Toggle
           checked={settings.reduceAnimations}
           onChange={(reduceAnimations) => updateSettings({ reduceAnimations })}
           label="Kurangi animasi"

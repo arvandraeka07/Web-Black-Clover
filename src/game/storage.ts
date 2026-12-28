@@ -10,6 +10,8 @@ export interface StorageLike {
 }
 
 export const AUTOSAVE_KEY = 'bcktk:autosave';
+/** Tahap 23: simpanan otomatis Mode Sandbox (terpisah agar simpanan utama tidak tertimpa). */
+export const SANDBOX_KEY = 'bcktk:sandbox';
 /** Arsip warisan lintas kehidupan (terpisah dari simpanan). */
 export const LEGACY_KEY = 'bcktk:legacy';
 export const SETTINGS_KEY = 'bcktk:settings';
@@ -21,6 +23,7 @@ export function slotKey(index: number): string {
 
 export const DEFAULT_SETTINGS: Settings = {
   sound: true,
+  music: true,
   reduceAnimations: false,
   showHints: true,
   deathRisk: 'legacy',
@@ -103,6 +106,33 @@ export function clearAutosave(storage: StorageLike | null): void {
 export function peekAutosave(storage: StorageLike | null): SlotInfo | null {
   if (!storage) return null;
   const raw = safeGet(storage, AUTOSAVE_KEY);
+  if (raw === null) return null;
+  const parsed = parseSave(raw);
+  if (!parsed.ok) return null;
+  return toSlotInfo(0, parsed.state, parsed.savedAt);
+}
+
+export function loadSandbox(storage: StorageLike | null): ParseResult {
+  if (!storage) return storageUnavailable();
+  const raw = safeGet(storage, SANDBOX_KEY);
+  if (raw === null) return { ok: false, error: 'Belum ada simpanan Sandbox.' };
+  return parseSave(raw);
+}
+
+export function saveSandbox(storage: StorageLike | null, state: GameState, savedAt?: string): boolean {
+  if (!storage) return false;
+  return safeSet(storage, SANDBOX_KEY, serializeState(state, savedAt));
+}
+
+export function clearSandbox(storage: StorageLike | null): void {
+  if (!storage) return;
+  safeRemove(storage, SANDBOX_KEY);
+}
+
+/** Info ringkas simpanan Sandbox yang valid, atau null bila tidak ada/rusak. */
+export function peekSandbox(storage: StorageLike | null): SlotInfo | null {
+  if (!storage) return null;
+  const raw = safeGet(storage, SANDBOX_KEY);
   if (raw === null) return null;
   const parsed = parseSave(raw);
   if (!parsed.ok) return null;
@@ -211,6 +241,7 @@ export function loadSettings(storage: StorageLike | null): Settings {
     const p = parsed as Partial<Settings>;
     return {
       sound: typeof p.sound === 'boolean' ? p.sound : DEFAULT_SETTINGS.sound,
+      music: typeof p.music === 'boolean' ? p.music : DEFAULT_SETTINGS.music,
       reduceAnimations: typeof p.reduceAnimations === 'boolean' ? p.reduceAnimations : DEFAULT_SETTINGS.reduceAnimations,
       showHints: typeof p.showHints === 'boolean' ? p.showHints : DEFAULT_SETTINGS.showHints,
       // v13: risiko kematian (nilai asing/absen = 'legacy').

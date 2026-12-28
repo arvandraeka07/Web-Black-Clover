@@ -126,6 +126,14 @@ Grimoire/Sifat/Asal Keluarga dengan tab slot, tab kelangkaan + total persen, dib
 Tahap 22 menjadikan **Tindakan Tahun Ini** di dasbor bertab (`src/components/QuickActions.tsx`): tab kategori aktivitas dan
 kartu aktivitas yang langsung menjalankan alur Timing + `DO_ACTIVITY` dari dasbor.
 
+Tahap 23 menambah **Mode Sandbox** (`src/game/sandbox.ts`, `src/components/SandboxModal.tsx`): dari beranda, atur nama,
+atribut, sifat, asal, usia, level, pangkat, Yul lalu langsung mulai di dasbor. Simpanan otomatis Sandbox memakai kunci
+terpisah `bcktk:sandbox` (tidak menimpa `bcktk:autosave` maupun `bcktk:legacy`), dengan tombol "Lanjutkan Sandbox" di beranda.
+
+Tahap 24 menambah **musik latar** sintetis Web Audio API (`src/game/bgm.ts`): pola ambient 16 detik (pad akor + melodi
+pentatonik), sakelar "Musik latar" di Pengaturan (`Settings.music`, bawaan aktif, mengikuti sakelar Efek suara). Save tetap
+v18; pengaturan lama dimigrasi dengan `music: true`.
+
 ## 4. Kontrak data & save
 
 - `SAVE_VERSION = 18` (Tahap 17). Sejak Tahap 9 kalender bersifat **tahunan**: `month` selalu 1, `apMax` 12, satu

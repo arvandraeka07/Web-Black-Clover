@@ -12,19 +12,24 @@ import {
 } from 'react';
 import type { SfxName } from '../game/audio';
 import { playSfx, setAudioMuted } from '../game/audio';
+import { startBgm, stopBgm } from '../game/bgm';
 import { validateCharacterInput } from '../game/progression';
 import { createNewGame, gameReducer, type GameAction } from '../game/reducer';
 import {
   getBrowserStorage,
   loadAutosave,
   loadLegacy,
+  loadSandbox,
   loadSettings,
   peekAutosave,
+  peekSandbox,
   saveAutosave,
   saveLegacy,
+  saveSandbox,
   saveSettings,
   type StorageLike,
 } from '../game/storage';
+import { createSandboxState, isSandbox, type SandboxConfig } from '../game/sandbox';
 import { buildYearRecap, isYearRollover, type YearRecap } from '../game/recap';
 import { emptyLegacy } from '../game/legacy';
 import type { CharacterInput, GameState, LegacyState, Settings, SlotInfo } from '../types/game';
@@ -62,6 +67,10 @@ export interface GameContextValue {
   /** Tahap 19: ringkasan tahun yang baru selesai (tampil sebagai modal di dashboard). */
   yearRecap: YearRecap | null;
   dismissYearRecap: () => void;
+  /** Tahap 23: Mode Sandbox — info simpanan terpisah, mulai, dan lanjutkan. */
+  sandboxInfo: SlotInfo | null;
+  startSandbox: (config: Partial<SandboxConfig>) => void;
+  continueSandbox: () => { ok: boolean; error?: string };
 }
 
 const GameContext = createContext<GameContextValue | null>(null);
@@ -73,6 +82,7 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [autosaveInfo, setAutosaveInfo] = useState<SlotInfo | null>(() => peekAutosave(storage));
   const [legacy, setLegacy] = useState<LegacyState>(() => loadLegacy(storage));
   const [yearRecap, setYearRecap] = useState<YearRecap | null>(null);
+  const [sandboxInfo, setSandboxInfo] = useState<SlotInfo | null>(() => peekSandbox(storage));
   const prevStateRef = useRef<GameState | null>(null);
 
   const dispatch = useCallback<Dispatch<GameAction>>((action) => rawDispatch(action), []);
@@ -93,9 +103,14 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const dismissYearRecap = useCallback(() => setYearRecap(null), []);
 
   // Simpanan otomatis setiap state berubah (kecuali fase 'create' yang tidak pernah disimpan).
-  // Arsip warisan ditulis bersamaan agar tetap ada meski simpanan dihapus.
+  // Mode Sandbox (Tahap 23) memakai kunci terpisah dan tidak menyentuh simpanan utama maupun warisan.
   useEffect(() => {
     if (!state || state.phase === 'create') return;
+    if (isSandbox(state)) {
+      saveSandbox(storage, state);
+      setSandboxInfo(peekSandbox(storage));
+      return;
+    }
     saveAutosave(storage, state);
     setAutosaveInfo(peekAutosave(storage));
     if (state.legacy.lives > 0) {
@@ -110,6 +125,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     saveSettings(storage, settings);
     setAudioMuted(!settings.sound);
+    // Tahap 24: musik latar mengikuti sakelar Musik & Efek suara.
+    if (settings.sound && settings.music) startBgm();
+    else stopBgm();
     if (typeof document !== 'undefined') {
       document.documentElement.dataset.reduce = String(settings.reduceAnimations);
     }
@@ -145,9 +163,21 @@ export function GameProvider({ children }: { children: ReactNode }) {
     rawDispatch({ type: 'LOAD_STATE', state: next });
   }, []);
 
+  const startSandbox = useCallback((config: Partial<SandboxConfig>) => {
+    rawDispatch({ type: 'LOAD_STATE', state: createSandboxState(config) });
+  }, []);
+
+  const continueSandbox = useCallback((): { ok: boolean; error?: string } => {
+    const res = loadSandbox(storage);
+    if (!res.ok) return { ok: false, error: res.error };
+    rawDispatch({ type: 'LOAD_STATE', state: res.state });
+    return { ok: true };
+  }, [storage]);
+
   const exitToHome = useCallback(() => {
     rawDispatch({ type: 'CLEAR_GAME' });
     setAutosaveInfo(peekAutosave(storage));
+    setSandboxInfo(peekSandbox(storage));
   }, [storage]);
 
   const updateSettings = useCallback((patch: Partial<Settings>) => {
@@ -178,6 +208,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
       storage,
       yearRecap,
       dismissYearRecap,
+      sandboxInfo,
+      startSandbox,
+      continueSandbox,
     }),
     [
       state,
@@ -195,6 +228,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
       storage,
       yearRecap,
       dismissYearRecap,
+      sandboxInfo,
+      startSandbox,
+      continueSandbox,
     ],
   );
 

@@ -10,6 +10,7 @@ import { Modal } from '../components/Modal';
 import { SaveModal } from '../components/SaveModal';
 import { SettingsModal } from '../components/SettingsModal';
 import { HintModal } from '../components/HintModal';
+import { SandboxModal } from '../components/SandboxModal';
 import { PixelAvatar } from '../components/PixelAvatar';
 import { pixelAssetUrl, titleArtKey } from '../art/assets';
 
@@ -17,7 +18,7 @@ export interface HomeScreenProps {
   onNewGame: () => void;
 }
 
-type HomeModal = null | 'load' | 'settings' | 'credits' | 'hint' | 'confirm-new';
+type HomeModal = null | 'load' | 'settings' | 'credits' | 'hint' | 'confirm-new' | 'sandbox';
 
 const SHOWCASE: { appearance: Appearance; gender: 'male' | 'female' }[] = [
   {
@@ -32,7 +33,7 @@ const SHOWCASE: { appearance: Appearance; gender: 'male' | 'female' }[] = [
 
 /** Halaman judul: menu utama di kiri dan panggung chibi "Main Sendiri" di kanan. */
 export function HomeScreen({ onNewGame }: HomeScreenProps) {
-  const { continueGame, autosaveInfo, settings, refreshAutosaveInfo, play, legacy } = useGame();
+  const { continueGame, autosaveInfo, settings, refreshAutosaveInfo, play, legacy, sandboxInfo, continueSandbox } = useGame();
   const [modal, setModal] = useState<HomeModal>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -148,17 +149,36 @@ export function HomeScreen({ onNewGame }: HomeScreenProps) {
                 <Icon name="chevronRight" size={15} className="opacity-60" />
               </button>
 
-              <div
-                className="flex w-full items-center gap-3 rounded-[10px] border border-dashed border-amethyst/50 bg-night/40 px-3.5 py-3 opacity-70"
-                aria-disabled="true"
-                title="Sandbox belum tersedia"
+              <button
+                type="button"
+                className="btn-soft w-full !justify-start !px-3.5 !py-2.5"
+                onClick={() => setModal('sandbox')}
               >
-                <Icon name="lock" size={16} className="shrink-0 text-steel" />
+                <Icon name="flag" size={16} className="text-gold" />
                 <span className="min-w-0 flex-1 text-left leading-tight">
-                  <span className="block text-sm font-bold text-steel">Sandbox</span>
-                  <span className="block text-[10px] font-medium text-steel/80">Belum tersedia — moda bebas untuk eksperimen</span>
+                  <span className="block text-sm font-bold">Sandbox</span>
+                  <span className="block text-[10px] font-medium text-steel">Mode bebas: atur karakter lalu mulai di dasbor</span>
                 </span>
-              </div>
+                <Icon name="chevronRight" size={15} className="opacity-60" />
+              </button>
+
+              {sandboxInfo && (
+                <button
+                  type="button"
+                  className="btn-soft w-full !justify-start !px-3.5 !py-2.5"
+                  onClick={() => {
+                    const res = continueSandbox();
+                    if (res.ok) play('confirm');
+                  }}
+                >
+                  <Icon name="play" size={15} filled className="text-gold" />
+                  <span className="min-w-0 flex-1 text-left leading-tight">
+                    <span className="block text-sm font-bold">Lanjutkan Sandbox</span>
+                    <span className="block truncate text-[10px] font-medium text-steel">{slotSummary(sandboxInfo)}</span>
+                  </span>
+                  <Icon name="arrowRight" size={15} className="opacity-60" />
+                </button>
+              )}
             </div>
 
             {error && (
@@ -217,6 +237,7 @@ export function HomeScreen({ onNewGame }: HomeScreenProps) {
       {modal === 'load' && <SaveModal mode="load" onClose={() => setModal(null)} />}
       {modal === 'settings' && <SettingsModal onClose={() => setModal(null)} />}
       {modal === 'hint' && <HintModal title={HOME_HINT.title} text={HOME_HINT.text} onClose={() => setModal(null)} />}
+      {modal === 'sandbox' && <SandboxModal onClose={() => setModal(null)} />}
       {modal === 'credits' && (
         <Modal title="Kredit" subtitle="Tentang game fan-made ini" icon="star" onClose={() => setModal(null)} size="md">
           <div className="space-y-3 text-sm leading-relaxed text-silver">

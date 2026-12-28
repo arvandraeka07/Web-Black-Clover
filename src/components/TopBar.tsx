@@ -1,5 +1,6 @@
 import { CHAPTER1 } from '../data';
 import { toRoman } from '../game/roman';
+import { isSandbox } from '../game/sandbox';
 import { currentLocationDef, kingdomOf } from '../game/travel';
 import type { GameState } from '../types/game';
 import { Icon } from './Icon';
@@ -106,6 +107,14 @@ export function TopBar({
         </div>
 
         <div className="ms-auto flex min-w-0 items-center gap-1 sm:gap-1.5">
+          {isSandbox(state) && (
+            <span
+              className="pixel-pill hidden border-gold/80 bg-gold/15 px-2 py-1 text-[11px] text-gold sm:inline-flex"
+              title="Mode Sandbox — simpanan terpisah dari permainan utama"
+            >
+              <Icon name="flag" size={12} /> SANDBOX
+            </span>
+          )}
           {inLife ? (
             <button
               type="button"
