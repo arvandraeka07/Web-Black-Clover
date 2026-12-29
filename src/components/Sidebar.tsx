@@ -23,7 +23,8 @@ export type PanelKey =
   | 'actions'
   | 'codes'
   | 'fate'
-  | 'shop';
+  | 'shop'
+  | 'property';
 
 interface NavEntry {
   key: PanelKey | 'life';
@@ -61,6 +62,7 @@ const SECTIONS: { title: string; items: NavEntry[] }[] = [
       { key: 'lineage', label: 'Lineage', icon: 'clover', stage: 1 },
       { key: 'kingdom', label: 'Kingdom', icon: 'compass', stage: 1 },
       { key: 'market', label: 'Market', icon: 'coin', stage: 1 },
+      { key: 'property', label: 'Property', icon: 'home', stage: 1 },
     ],
   },
   {

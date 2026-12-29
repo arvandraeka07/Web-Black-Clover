@@ -1,4 +1,4 @@
-import { ATTRIBUTES, FATE_CARDS, NATURES, ORIGINS } from '../data';
+import { ATTRIBUTES, FATE_CARDS, NATURES, ORIGINS, PROPERTIES } from '../data';
 import type { GameState, Phase, SaveEnvelope } from '../types/game';
 import { AP_MAX, createActionState } from './actions';
 import { CANON_AFFINITY_MAX, CANON_AFFINITY_MIN, emptyCanonRelations } from './canon';
@@ -8,7 +8,7 @@ import { STAT_KEYS } from './progression';
 import { emptyWorldState } from './world';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 18;
+export const SAVE_VERSION = 19;
 
 const VALID_GRIMOIRE_JENIS = ['biasa', 'kegelapan', 'kosong', 'kuno', 'roh', 'suci'];
 const EQUIPMENT_SLOTS = ['weapon', 'zirah', 'sepatu', 'jimat'] as const;
@@ -157,6 +157,13 @@ function validateActions(a: unknown): string | null {
   if (!isRecord(a.marketBought)) return 'Data pembelian pasar tidak valid.';
   for (const v of Object.values(a.marketBought)) {
     if (!isNum(v) || !Number.isInteger(v) || v < 0) return 'Data pembelian pasar tidak valid.';
+  }
+  // v19: properti yang dimiliki (Tahap 25).
+  if (
+    !Array.isArray(a.properties) ||
+    a.properties.some((id) => typeof id !== 'string' || !PROPERTIES.some((p) => p.id === id))
+  ) {
+    return 'Daftar properti tidak valid.';
   }
   return null;
 }
@@ -474,6 +481,7 @@ type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string }
  * - v16 → v17: keluarga (Tahap 16) — `romance` kosong dan catatan jurnal.
  * - v17 → v18: rebirth (Tahap 17) — `legacy.rebirths` (0), `clanId`/`raceId` (null), `traits` (kosong),
  *   dan catatan jurnal pemberitahuan.
+ * - v18 → v19: properti (Tahap 25) — `actions.properties` (default kosong) dan catatan jurnal pemberitahuan.
  */
 function migrateState(state: unknown, fromVersion: number): MigrateResult {
   if (fromVersion === SAVE_VERSION) return { ok: true, state };
@@ -547,6 +555,10 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
   for (const [key, value] of Object.entries(marketBoughtRaw)) {
     if (isNum(value) && Number.isInteger(value) && value >= 0) marketBought[key] = value;
   }
+  // v19: properti (default kosong untuk simpan lama; id asing dibuang).
+  const properties = isValidStringList(actions.properties)
+    ? actions.properties.filter((id) => PROPERTIES.some((p) => p.id === id))
+    : [];
   const rawGrimoire = isRecord(state.grimoire) ? state.grimoire : {};
   const rawJenis = rawGrimoire.jenis;
   const grimoire =
@@ -582,6 +594,16 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
     });
     journalCounter += 1;
   }
+  if (fromVersion < 19) {
+    journal.push({
+      id: `j${journalCounter + 1}`,
+      yang: 'Properti',
+      judul: 'Properti Tersedia',
+      teks: 'Sistem properti kini tersedia: beli rumah dengan Yul di panel Property dan terima pendapatan sewa serta kebahagiaan setiap Akhiri Tahun.',
+      usia: journalAge,
+    });
+    journalCounter += 1;
+  }
   const base = {
     ...state,
     version: SAVE_VERSION,
@@ -599,6 +621,7 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
       careerId,
       careerOvertimeYear,
       marketBought,
+      properties,
     },
     ...(grimoire === undefined ? {} : { grimoire }),
     legacy,

@@ -33,6 +33,7 @@ import { finishLethalEncounter } from './lethal';
 import { grimoireJenisInfo, rollGrimoireJenis } from './grimoire';
 import { buyEquipment, equipItem, sellEquipment, unequipSlot } from './equipment';
 import { buyMarketGood } from './market';
+import { buyProperty, sellProperty } from './property';
 import { chooseCareer, doOvertime } from './career';
 import { meetWarga } from './warga';
 import { fateBlessedSpin, fateSpin, toggleFateLock } from './fate';
@@ -109,6 +110,8 @@ export type GameAction =
   | { type: 'CHOOSE_CAREER'; careerId: string }
   | { type: 'CAREER_OVERTIME' }
   | { type: 'BUY_MARKET_GOOD'; goodId: string }
+  | { type: 'BUY_PROPERTY'; propertyId: string }
+  | { type: 'SELL_PROPERTY'; propertyId: string }
   | { type: 'COURT_PARTNER'; partnerId: string }
   | { type: 'CHOOSE_PARTNER'; partnerId: string }
   | { type: 'MARRY_PARTNER' }
@@ -758,6 +761,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return doOvertime(state);
     case 'BUY_MARKET_GOOD':
       return buyMarketGood(state, action.goodId);
+    case 'BUY_PROPERTY':
+      return buyProperty(state, action.propertyId);
+    case 'SELL_PROPERTY':
+      return sellProperty(state, action.propertyId);
     case 'COURT_PARTNER':
       return courtPartner(state, action.partnerId);
     case 'CHOOSE_PARTNER':

@@ -132,11 +132,16 @@ terpisah `bcktk:sandbox` (tidak menimpa `bcktk:autosave` maupun `bcktk:legacy`),
 
 Tahap 24 menambah **musik latar** sintetis Web Audio API (`src/game/bgm.ts`): pola ambient 16 detik (pad akor + melodi
 pentatonik), sakelar "Musik latar" di Pengaturan (`Settings.music`, bawaan aktif, mengikuti sakelar Efek suara). Save tetap
-v18; pengaturan lama dimigrasi dengan `music: true`.
+v18 saat itu; pengaturan lama dimigrasi dengan `music: true`.
+
+Tahap 25 menambah **Property** (`src/game/property.ts`, `src/components/PropertyPanel.tsx`, `src/data/properties.json`,
+save **v19**): 5 properti dibeli dengan Yul lewat `BUY_PROPERTY`, memberi reputasi sekali dan (setiap `Akhiri Tahun`)
+pendapatan sewa + kebahagiaan; `SELL_PROPERTY` menjual kembali seharga 70% harga beli. Save v1–v18 dimigrasi otomatis ke
+v19 dengan `actions.properties: []`.
 
 ## 4. Kontrak data & save
 
-- `SAVE_VERSION = 18` (Tahap 17). Sejak Tahap 9 kalender bersifat **tahunan**: `month` selalu 1, `apMax` 12, satu
+- `SAVE_VERSION = 19` (Tahap 25). Sejak Tahap 9 kalender bersifat **tahunan**: `month` selalu 1, `apMax` 12, satu
   giliran = satu tahun (`Akhiri Tahun`), dan `Actions` memakai 12 AP per tahun.
   ```ts
   interface ActionState {
@@ -147,6 +152,7 @@ v18; pengaturan lama dimigrasi dengan `music: true`.
     careerId: string | null;          // v16
     careerOvertimeYear: number | null; // v16
     marketBought: Record<string, number>; // v16
+    properties: string[]; // v19 (Tahap 25): id properti yang dimiliki
     // + luka, misi, kode, takdir, perlengkapan, dsb. dari tahap sebelumnya
   }
 
@@ -167,10 +173,11 @@ v18; pengaturan lama dimigrasi dengan `music: true`.
   ```
 - `src/game/actions.ts`: logika murni `createActionState()`, `doActivity()`, `endYear()` (reset AP tahunan, naikkan usia,
   gaji karier, pemulihan vitalitas, peristiwa tahunan), validasi id.
-- `migrateState(raw, fromVersion)`: setiap versi lama 1–17 dinormalkan ke v18 tanpa menghapus data lama. v13→v14 memaksa
+- `migrateState(raw, fromVersion)`: setiap versi lama 1–18 dinormalkan ke v19 tanpa menghapus data lama. v13→v14 memaksa
   kalender tahunan; v14→v16 menambah perlengkapan/karier/pasar; **v16→v17** memberi `romance` kosong dan menambah jurnal
-  "Catatan Keluarga Baru"; **v17→v18** mengisi field rebirth default dan menambah jurnal "Rebirth Keluarga Tersedia".
-  `parseSave` menerima v1–v17 (dimigrasi) dan v18; versi > 18 ditolak.
+  "Catatan Keluarga Baru"; **v17→v18** mengisi field rebirth default dan menambah jurnal "Rebirth Keluarga Tersedia";
+  **v18→v19** mengisi `actions.properties: []` (id asing dibuang) dan menambah jurnal "Properti Tersedia".
+  `parseSave` menerima v1–v18 (dimigrasi) dan v19; versi > 19 ditolak.
 - Semua key localStorage dipertahankan: `bcktk:autosave`, `bcktk:slot:1..3`, `bcktk:settings`.
 - Save `kitab-takdirku-Aria (1).json` (v1) wajib bisa diimpor, tampil normal, dan langsung bisa dipakai Actions.
 

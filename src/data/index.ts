@@ -18,6 +18,7 @@ import fateCardsJson from './fateCards.json';
 import shopJson from './shop.json';
 import careersJson from './careers.json';
 import marketGoodsJson from './marketGoods.json';
+import propertiesJson from './properties.json';
 import worldTimelineJson from './worldTimeline.json';
 import worldLocationsJson from './worldLocations.json';
 import worldEventsJson from './worldEvents.json';
@@ -47,6 +48,7 @@ import type {
   NatureDef,
   OriginDef,
   PartnerDef,
+  PropertyDef,
   RaceDef,
   Rarity,
   ShopItemDef,
@@ -82,6 +84,8 @@ export const FATE_CARDS = fateCardsJson as unknown as FateCategoryDef[];
 export const SHOP_ITEMS = shopJson as unknown as ShopItemDef[];
 export const CAREERS = careersJson as unknown as CareerDef[];
 export const MARKET_GOODS = marketGoodsJson as unknown as MarketGoodDef[];
+/** Tahap 25 (v19): properti yang bisa dibeli dengan Yul. */
+export const PROPERTIES = propertiesJson as unknown as PropertyDef[];
 export const WORLD_TIMELINE = worldTimelineJson as unknown as WorldEventDef[];
 export const WORLD_BRANCH_EVENTS = worldEventsJson as unknown as WorldBranchEventDef[];
 export const CANON_CHARACTERS = canonCharactersJson as unknown as CanonCharacterDef[];
@@ -238,6 +242,10 @@ export function getCareer(id: string): CareerDef | undefined {
 
 export function getMarketGood(id: string): MarketGoodDef | undefined {
   return MARKET_GOODS.find((g) => g.id === id);
+}
+
+export function getProperty(id: string): PropertyDef | undefined {
+  return PROPERTIES.find((p) => p.id === id);
 }
 
 export function getPartner(id: string): PartnerDef | undefined {

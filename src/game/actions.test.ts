@@ -62,6 +62,7 @@ describe('Actions tahunan (Tahap 9)', () => {
       careerId: null,
       careerOvertimeYear: null,
       marketBought: {},
+      properties: [],
     });
     expect(AP_MAX).toBe(12);
     expect(calendarLabel(createActionState())).toBe('Tahun 1');

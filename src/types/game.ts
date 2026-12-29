@@ -773,6 +773,23 @@ export interface MarketGoodDef {
   sembuhLuka?: number;
 }
 
+/** Tahap 25 (v19): properti yang dapat dibeli dengan Yul dan memberi pendapatan tiap tahun. */
+export interface PropertyDef {
+  id: string;
+  name: string;
+  /** Label kelas properti untuk UI, mis. "Sederhana" atau "Megah". */
+  tier: string;
+  deskripsi: string;
+  icon: string;
+  harga: number;
+  /** Pendapatan Yul yang dibayarkan setiap Akhiri Tahun. */
+  pendapatanTahunan: number;
+  /** Tambahan kebahagiaan setiap Akhiri Tahun. */
+  kebahagiaanTahunan: number;
+  /** Reputasi sekali saat properti dibeli. */
+  reputasi: number;
+}
+
 /** Hadiah kode (mirip fitur Codes di BitGrimoire). */
 export interface CodeReward {
   spins?: number;
@@ -870,6 +887,8 @@ export interface ActionState {
   careerOvertimeYear: number | null;
   /** Tahap 15 (v16): jumlah pembelian tiap barang pasar pada tahun berjalan (direset tiap Akhiri Tahun). */
   marketBought: Record<string, number>;
+  /** Tahap 25 (v19): properti yang dimiliki (id properties.json); memberi pendapatan sewa tiap Akhiri Tahun. */
+  properties: string[];
 }
 
 export type EquipmentSlot = 'weapon' | 'zirah' | 'sepatu' | 'jimat';

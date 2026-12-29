@@ -1,0 +1,57 @@
+[
+  {
+    "id": "kamar-sewa-hage",
+    "name": "Kamar Sewa Hage",
+    "tier": "Sederhana",
+    "icon": "home",
+    "deskripsi": "Kamar kecil di atas rumah warga Desa Hage. Sempit, tetapi cukup untuk memulai dan menyimpan buku-buku pertamamu.",
+    "harga": 500,
+    "pendapatanTahunan": 55,
+    "kebahagiaanTahunan": 0,
+    "reputasi": 0
+  },
+  {
+    "id": "rumah-kayu-hage",
+    "name": "Rumah Kayu Hage",
+    "tier": "Layak",
+    "icon": "leaf",
+    "deskripsi": "Rumah papan kayu di ujung desa dengan halaman kecil. Hangat di musim hujan dan tenang untuk berlatih.",
+    "harga": 2400,
+    "pendapatanTahunan": 240,
+    "kebahagiaanTahunan": 2,
+    "reputasi": 3
+  },
+  {
+    "id": "pondok-perbukitan",
+    "name": "Pondok Perbukitan",
+    "tier": "Nyaman",
+    "icon": "mountain",
+    "deskripsi": "Pondok batu di lereng bukit dengan pemandangan lembah. Kabut pagi menyelinap lewat jendela kayu.",
+    "harga": 6500,
+    "pendapatanTahunan": 650,
+    "kebahagiaanTahunan": 3,
+    "reputasi": 8
+  },
+  {
+    "id": "rumah-kota-kekuasaan",
+    "name": "Rumah Kota Kekuasaan",
+    "tier": "Megah",
+    "icon": "flag",
+    "deskripsi": "Rumah dua lantai di kawasan ramai Kekuasaan Umum. Dekat ke akademi, pasar, dan gerbang menuju ibu kota.",
+    "harga": 16000,
+    "pendapatanTahunan": 1700,
+    "kebahagiaanTahunan": 4,
+    "reputasi": 15
+  },
+  {
+    "id": "vila-bangsawan",
+    "name": "Vila Bangsawan",
+    "tier": "Bangsawan",
+    "icon": "crown",
+    "deskripsi": "Vila berpagar besi dengan taman dan air mancur. Hanya segelintir penyihir yang mampu memilikinya.",
+    "harga": 28000,
+    "pendapatanTahunan": 3000,
+    "kebahagiaanTahunan": 6,
+    "reputasi": 25
+  }
+]

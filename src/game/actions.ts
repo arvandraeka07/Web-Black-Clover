@@ -34,6 +34,7 @@ import { formatEffectSummary } from './progression';
 import { earnedRankIndex, rankIndex, rankName } from './ranks';
 import { weightedIndex } from './rng';
 import { normalizeTimingMultiplier } from './timing';
+import { ownedProperties, propertyYearlyHappiness, propertyYearlyIncome } from './property';
 import { locationBonus } from './travel';
 import { drainVitality, yearlyRecovery } from './vitality';
 import { advanceWorldYear, contentRequirementMet, locationAllowed } from './world';
@@ -99,6 +100,7 @@ export function createActionState(): ActionState {
     careerId: null,
     careerOvertimeYear: null,
     marketBought: {},
+    properties: [],
   };
 }
 
@@ -271,12 +273,18 @@ export function endYear(state: GameState): GameState {
     partnerHappiness > 0 || partnerExp > 0
       ? applyEffects(state.character, partnerExp > 0 ? { exp: partnerExp } : {})
       : null;
+  // Tahap 25 (v19): properti memberi pendapatan sewa + kebahagiaan tiap tahun.
+  const propertyIncome = propertyYearlyIncome(state);
+  const propertyHappiness = propertyYearlyHappiness(state);
+  const ownedPropertyCount = ownedProperties(state).length;
+  const afterFamily = withFamily?.levelResult.character ?? state.character;
+  const totalIncome = salary + propertyIncome;
   let next: GameState = {
     ...state,
     character: {
-      ...(withFamily?.levelResult.character ?? state.character),
+      ...afterFamily,
       age,
-      ...(salary > 0 ? { stats: { ...(withFamily?.levelResult.character ?? state.character).stats, yul: (withFamily?.levelResult.character ?? state.character).stats.yul + salary } } : {}),
+      ...(totalIncome > 0 ? { stats: { ...afterFamily.stats, yul: afterFamily.stats.yul + totalIncome } } : {}),
     },
     actions: {
       ...state.actions,
@@ -286,7 +294,7 @@ export function endYear(state: GameState): GameState {
       apPurchases: 0,
       careerOvertimeYear: null,
       marketBought: {},
-      happiness: clampHappiness(state.actions.happiness + partnerHappiness),
+      happiness: clampHappiness(state.actions.happiness + partnerHappiness + propertyHappiness),
     },
   };
   // Anak yang dilatih tahun ini boleh dilatih lagi tahun depan.
@@ -309,6 +317,13 @@ export function endYear(state: GameState): GameState {
       yang: 'Karier',
       judul: `Gaji Tahunan: ${career.name}`,
       teks: `Gaji tahunan sebagai ${career.name} dibayarkan: +${salary} Yul.`,
+    });
+  }
+  if (ownedPropertyCount > 0) {
+    next = appendJournal(next, {
+      yang: 'Properti',
+      judul: `Pendapatan Properti: ${ownedPropertyCount} properti`,
+      teks: `Properti memberi +${propertyIncome} Yul${propertyHappiness > 0 ? ` dan +${propertyHappiness} kebahagiaan` : ''} pada tahun ini.`,
     });
   }
   // Timeline paralel: seluruh peristiwa dunia bertanggal pada tahun yang baru selesai.

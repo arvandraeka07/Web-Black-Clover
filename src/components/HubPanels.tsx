@@ -27,6 +27,7 @@ import { ShopPanel } from './ShopPanel';
 import { EquipmentPanel } from './EquipmentPanel';
 import { CareerPanel } from './CareerPanel';
 import { MarketPanel } from './MarketPanel';
+import { PropertyPanel } from './PropertyPanel';
 import { ComingUpPanel } from './ComingUpPanel';
 import { FamilySection } from './RomanceSection';
 import { RadarStats } from './RadarStats';
@@ -52,6 +53,7 @@ function goalList(state: GameState): { label: string; done: boolean; locked?: bo
     { label: 'Menginjak usia 16 tahun', done: c.age >= 16 },
     { label: 'Menjaga kebahagiaan di atas 80', done: a.happiness >= 80 },
     { label: 'Mengumpulkan 500 Clover', done: a.clovers >= 500 },
+    { label: 'Membeli properti pertama', done: a.properties.length >= 1 },
     { label: 'Chapter 2 — Misi Cerita Utama', done: false, locked: true },
     { label: 'Chapter 3–11', done: false, locked: true },
   ];
@@ -374,6 +376,10 @@ export function HubPanelModal({ panel, onClose, inline = false, onNavigate }: Hu
 
   if (panel === 'market') {
     return <MarketPanel inline={inline} onClose={onClose} />;
+  }
+
+  if (panel === 'property') {
+    return <PropertyPanel inline={inline} onClose={onClose} />;
   }
 
   if (panel === 'codes') {

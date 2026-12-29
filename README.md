@@ -163,6 +163,16 @@ dijadwalkan berulang dan ditutup rapi saat dimatikan. Sakelar baru **"Musik lata
 (`Settings.music`, bawaan aktif) mengikuti sakelar Efek suara; pengaturan lama dimigrasi otomatis dengan `music: true`.
 3 tes di `bgm.test.ts` (pola, rentang nada, keamanan tanpa Web Audio). Tes naik menjadi **504 tes, 42 berkas**.
 
+**Tahap 25 (Property — properti & tempat tinggal, save v19):** panel **Property** di menu samping (grup Orang & Tempat)
+menampilkan 5 properti Clover Kingdom dari `src/data/properties.json` (Kamar Sewa Hage hingga Vila Bangsawan). Beli dengan
+Yul lewat aksi `BUY_PROPERTY`; pembelian memberi reputasi sekali dan mencatat jurnal. Setiap `Akhiri Tahun` semua properti
+milikmu membayar **pendapatan sewa** dan **tambahan kebahagiaan** (tercatat di jurnal dan ringkasan tahun). Properti bisa
+dijual kembali lewat `SELL_PROPERTY` seharga 70% harga beli (reputasi tidak ditarik). Goals mendapat sasaran "Membeli
+properti pertama". Logika murni di `src/game/property.ts` (`ownedProperties`, `propertyLockReason`, `buyProperty`,
+`sellProperty`, `propertyYearlyIncome`, `propertyYearlyHappiness`, `propertySellValue`; 8 tes di `property.test.ts`).
+Save v1–v18 dimigrasi otomatis ke **v19** (`actions.properties: []` + jurnal "Properti Tersedia"). Tes naik menjadi
+**512 tes, 43 berkas**.
+
 Konten pilihan karakter: **95 atribut grimoire** (35 dari daftar referensi + 60 atribut kanon anime/manga), **27 sifat
 (Nature)**, dan **34 garis keturunan** (29 keluarga + 5 garis generik). Semua bisa dilihat di **Ensiklopedia Takdir**
 (peluang, kelangkaan, efek) dari layar pembuatan karakter, layar Grimoire, atau dasbor.
@@ -223,16 +233,17 @@ Petunjuk kontekstual tersedia lewat tombol **“Langkah Berikutnya”** (ikon �
 
 ## Penyimpanan
 
-- LocalStorage key: `bcktk:autosave` (otomatis), `bcktk:slot:1`…`bcktk:slot:3` (manual), `bcktk:settings` (pengaturan), `bcktk:legacy` (warisan).
-- Format simpan ber-versi. Versi saat ini **v18** (`src/game/save.ts`): simpanan **v1–v17 tetap bisa diimpor** dan otomatis dimigrasi
-  ke v18; v8 mendapat `world` default (lokasi `hage`, kronik kosong, flags, pengaruh faksi, peristiwa dunia terpicu kosong),
+- LocalStorage key: `bcktk:autosave` (otomatis), `bcktk:slot:1`…`bcktk:slot:3` (manual), `bcktk:settings` (pengaturan), `bcktk:legacy` (warisan), `bcktk:sandbox` (simpanan Mode Sandbox terpisah).
+- Format simpan ber-versi. Versi saat ini **v19** (`src/game/save.ts`): simpanan **v1–v18 tetap bisa diimpor** dan otomatis dimigrasi
+  ke v19; v8 mendapat `world` default (lokasi `hage`, kronik kosong, flags, pengaruh faksi, peristiwa dunia terpicu kosong),
   v9 mendapat `canonRelations` kosong, v10 mendapat `world.visitedLocations`, v11 mendapat `actions.pendingWorldEventId: null`,
   v12 mendapat `epilogue: null` dan field warisan baru (`titles`, `heirlooms`, `inheritedYul`, `causeOfDeath`, `ageAtDeath`,
   `chronicleHighlights`), v13 dinormalkan ke kalender tahunan (`month: 1`, `apMax` 12, sisa AP dijepit), v14 mendapat
   `actions.ownedEquipment: []`, `actions.equipment` (4 slot `null`), dan `grimoire.jenis: 'biasa'`, v15 mendapat
   `actions.careerId: null`, `actions.careerOvertimeYear: null`, dan `actions.marketBought: {}`, v16 mendapat
   `romance` kosong (tanpa pasangan/anak) plus catatan jurnal "Catatan Keluarga Baru", serta v17 mendapat field rebirth
-  (`legacy.rebirths: 0`, `clanId: null`, `raceId: null`, `traits: []`) plus catatan jurnal "Rebirth Keluarga Tersedia".
+  (`legacy.rebirths: 0`, `clanId: null`, `raceId: null`, `traits: []`) plus catatan jurnal "Rebirth Keluarga Tersedia", serta
+  v18 mendapat `actions.properties: []` plus catatan jurnal "Properti Tersedia".
   Data rusak/versi tak dikenal ditolak dengan pesan, bukan crash (`src/game/save.ts`, diuji di `save.test.ts` dan `world.test.ts`).
 - Ekspor/impor JSON tersedia di dialog **Simpan & Muat Game**.
 - Pengaturan: efek suara Web Audio (mute), kurangi animasi (`data-reduce` di `<html>`), tampilkan tombol petunjuk,
@@ -319,10 +330,11 @@ dan belum diuji ada di **[DOKUMENTASI-TAHAP-1.md](./DOKUMENTASI-TAHAP-1.md)**.
 
 ## Batasan
 
-- Fitur yang belum ada: perluasan Chapter 2–11, party/roh iblis, Sandbox, Relationships Chemistry/Romance/Squad Members
-  penuh, dan Lineage pohon keluarga/pasangan/anak/pusaka. Career, Market, karier tahunan, pasar lokal, rekan satu pasukan,
-  dan misi khusus pasukan sudah aktif di Tahap 15; tidak ada lagi menu sidebar yang terkunci. Grimoire
-  bentuk iblis/“True Magic” dan Anti-Sihir hanya tampil sebagai catatan ensiklopedia (tidak dapat dimainkan).
+- Fitur yang belum ada: perluasan Chapter 2–11, party/roh iblis, Relationships Chemistry/Squad Members penuh (di luar
+  romansa), dan Kronik alternatif lanjutan. Career, Market, karier tahunan, pasar lokal, rekan satu pasukan, misi khusus
+  pasukan (Tahap 15), romansa/keluarga (Tahap 16), Rebirth (Tahap 17), Mode Sandbox (Tahap 23), musik latar (Tahap 24),
+  dan Property (Tahap 25) sudah aktif; tidak ada lagi menu sidebar yang terkunci. Grimoire bentuk iblis/“True Magic” dan
+  Anti-Sihir hanya tampil sebagai catatan ensiklopedia (tidak dapat dimainkan).
 - Tidak ada backend, akun, iklan, atau transaksi uang nyata. Semua ekonomi memakai Yul dalam game.
 - Font judul Pixelify Sans dan font isi Inter dimuat dari Google Fonts; tanpa internet game tetap berjalan memakai font cadangan.
 - Ikon piksel memakai set open-source **Pixelarticons** (MIT, © Gerrit Halfmann) lewat paket npm `pixelarticons`.
