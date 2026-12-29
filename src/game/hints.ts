@@ -1,8 +1,11 @@
-import { CHAPTER1, CHAPTER2, CHAPTER3, EXAM_DATA, getAttribute, getChildhoodEvent, getSquad } from '../data';
+import { CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, EXAM_DATA, getAttribute, getChildhoodEvent, getSquad } from '../data';
 import type { ChapterDef } from '../types/game';
 
-function chapterById(id: 1 | 2 | 3): ChapterDef {
-  return id === 3 ? CHAPTER3 : id === 2 ? CHAPTER2 : CHAPTER1;
+function chapterById(id: 1 | 2 | 3 | 4): ChapterDef {
+  if (id === 4) return CHAPTER4;
+  if (id === 3) return CHAPTER3;
+  if (id === 2) return CHAPTER2;
+  return CHAPTER1;
 }
 import type { GameState } from '../types/game';
 import { CHILDHOOD_END_AGE } from './reducer';
@@ -81,9 +84,11 @@ export function getHint(state: GameState): HintInfo {
       else if (scene.onComplete === 'squad') text = 'Tekan "Lanjut" untuk melihat tawaran pasukan.';
       else if (scene.onComplete === 'dashboard') {
         text =
-          chapter.id === 3
-            ? 'Tekan "Kembali ke Dasbor" untuk menyelesaikan eksplorasi Dungeon dan menerima hadiah.'
-            : 'Tekan "Kembali ke Dasbor" untuk menyelesaikan Misi Pertama dan menerima hadiah.';
+          chapter.id === 4
+            ? 'Tekan "Kembali ke Dasbor" untuk menyelesaikan Serangan Ibu Kota dan menerima hadiah.'
+            : chapter.id === 3
+              ? 'Tekan "Kembali ke Dasbor" untuk menyelesaikan eksplorasi Dungeon dan menerima hadiah.'
+              : 'Tekan "Kembali ke Dasbor" untuk menyelesaikan Misi Pertama dan menerima hadiah.';
       } else text = 'Tekan "Lanjut" untuk melanjutkan ke adegan berikutnya.';
       return { title: 'Lanjutkan Cerita', text };
     }
@@ -135,13 +140,16 @@ export function getHint(state: GameState): HintInfo {
       };
     }
     case 'dashboard': {
+      const chapter4Done = Boolean(state.flags.chapter4Done);
       const chapter3Done = Boolean(state.flags.chapter3Done);
       const chapter2Done = Boolean(state.flags.chapter2Done);
-      const nextChapterText = chapter3Done
+      const nextChapterText = chapter4Done
         ? 'Kamu juga bisa membagikan poin atribut, merencanakan tahun di Actions, menjalankan misi, atau menekan "Akhiri Tahun". Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" — warisannya dibawa ke kehidupan berikutnya.'
-        : chapter2Done
-          ? 'Chapter 3 — Dungeon tersedia di kartu "Dungeon" pada dasbor. Kamu juga bisa membagikan poin atribut, merencanakan tahun di Actions, menjalankan misi, atau menekan "Akhiri Tahun". Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" — warisannya dibawa ke kehidupan berikutnya.'
-          : 'Chapter 2 — Misi Pertama tersedia di kartu "Misi Pertama" pada dasbor. Kamu juga bisa membagikan poin atribut, merencanakan tahun di Actions, menjalankan misi, atau menekan "Akhiri Tahun". Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" — warisannya dibawa ke kehidupan berikutnya.';
+        : chapter3Done
+          ? 'Chapter 4 — Serangan Ibu Kota tersedia di kartu "Serangan Ibu Kota" pada dasbor. Kamu juga bisa membagikan poin atribut, merencanakan tahun di Actions, menjalankan misi, atau menekan "Akhiri Tahun". Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" — warisannya dibawa ke kehidupan berikutnya.'
+          : chapter2Done
+            ? 'Chapter 3 — Dungeon tersedia di kartu "Dungeon" pada dasbor. Kamu juga bisa membagikan poin atribut, merencanakan tahun di Actions, menjalankan misi, atau menekan "Akhiri Tahun". Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" — warisannya dibawa ke kehidupan berikutnya.'
+            : 'Chapter 2 — Misi Pertama tersedia di kartu "Misi Pertama" pada dasbor. Kamu juga bisa membagikan poin atribut, merencanakan tahun di Actions, menjalankan misi, atau menekan "Akhiri Tahun". Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" — warisannya dibawa ke kehidupan berikutnya.';
       return {
         title: 'Dasbor Karakter',
         text: `Kamu bisa membaca Jurnal Takdir dan menyimpan ke 3 slot manual atau mengekspor simpanan. ${nextChapterText}`,

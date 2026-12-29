@@ -1,0 +1,262 @@
+{
+  "_note": "Chapter 4 orisinal untuk game fan-made: upacara penghargaan di ibu kota diserang Eye of the Midnight Sun. Nama penyihir bertopeng dan detail adegan adalah tambahan; arc mengikuti roadmap Chapter 4.",
+  "id": 4,
+  "title": "Serangan Ibu Kota",
+  "subtitle": "Upacara penghargaan diserang Eye of the Midnight Sun",
+  "scenes": [
+    {
+      "id": "c4s1",
+      "title": "Undangan Penghargaan",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Surat bersegel emas tiba di markas. Ibu kota mengundang para Magic Knights untuk upacara penghargaan atas jasa mereka menjaga kerajaan."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kapten Pasukan",
+          "text": "Upacara ini dihadiri semua kapten. Pakailah seragam terbaikmu dan tunjukkan bahwa pasukan kita layak berdiri di antara yang terbaik."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Aku belum pernah melihat aula ibu kota. Katanya lampu-lampunya terbuat dari kristal sihir."
+        },
+        {
+          "type": "thought",
+          "text": "Upacara penghargaan... Ini kesempatan menunjukkan siapa diriku di depan seluruh kerajaan."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c4s1-a",
+          "teks": "Latih jurus baru untuk pameran di upacara",
+          "efekStat": { "magicPower": 2, "exp": 20 },
+          "flag": "c4_practice",
+          "journal": "Melatih jurus baru menjelang upacara penghargaan.",
+          "hasil": "Kau menghabiskan malam di lapangan latihan. Jurus barumu berkilau stabil di ujung tongkat."
+        },
+        {
+          "id": "c4s1-b",
+          "teks": "Pelajari protokol dan tamu kehormatan",
+          "efekStat": { "intelligence": 2, "exp": 20 },
+          "flag": "c4_protocol",
+          "journal": "Mempelajari protokol upacara dan daftar tamu kehormatan.",
+          "hasil": "Kau menghafal urutan upacara dan nama para kapten. Setidaknya kau tidak akan salah memberi hormat."
+        },
+        {
+          "id": "c4s1-c",
+          "teks": "Bantu rekan pasukan menyiapkan barisan",
+          "efekStat": { "defense": 1, "reputation": 1, "exp": 20 },
+          "flag": "c4_help",
+          "journal": "Membantu rekan pasukan bersiap untuk upacara.",
+          "hasil": "Seragam dirapikan, sepatu disemir, barisan lurus. Rekan pasukan berterima kasih sambil tertawa."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c4s2",
+      "title": "Aula Penghargaan",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Aula ibu kota penuh cahaya kristal. Para kapten duduk di balkon, sementara warga dan bangsawan memenuhi kursi penonton."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kapten Pasukan",
+          "text": "Namamu disebut untuk penghargaan tahun ini. Naiklah ke panggung, semua mata tertuju padamu."
+        },
+        {
+          "type": "narration",
+          "text": "Sorakan bergemuruh saat kau menerima pita penghargaan. Namun di sudut mata, kau melihat beberapa tamu saling bertukar pandang cemas."
+        },
+        {
+          "type": "thought",
+          "text": "Semua sorakan ini terasa hangat... tapi kenapa ada ketegangan di udara?"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c4s2-a",
+          "teks": "Sambut sorakan dengan percaya diri",
+          "efekStat": { "reputation": 2, "exp": 22 },
+          "flag": "c4_confident",
+          "journal": "Menerima penghargaan dengan percaya diri di depan ibu kota.",
+          "hasil": "Kau mengangkat pita penghargaan tinggi-tinggi. Sorakan penonton bergemuruh memenuhi aula."
+        },
+        {
+          "id": "c4s2-b",
+          "teks": "Berbagi pujian dengan rekan pasukan",
+          "efekStat": { "reputation": 1, "luck": 1, "exp": 22 },
+          "flag": "c4_share",
+          "journal": "Berbagi penghargaan dengan rekan pasukan di panggung.",
+          "hasil": "Kau menarik rekan pasukan ke sampingmu. Aula bersorak untuk pasukanmu, bukan hanya dirimu."
+        },
+        {
+          "id": "c4s2-c",
+          "teks": "Amati wajah para tamu dari panggung",
+          "efekStat": { "intelligence": 1, "luck": 1, "exp": 22 },
+          "flag": "c4_observe",
+          "journal": "Mengamati wajah para tamu dari panggung upacara.",
+          "hasil": "Kau menangkap pandangan gelisah dari beberapa tamu. Ada sesuatu yang mereka tahu dan tidak mereka ucapkan."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c4s3",
+      "title": "Ledakan di Gerbang",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Belum sempat upacara selesai, ledakan mengguncang gerbang aula. Kaca berderai, dan cahaya ungu membara di ambang pintu."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Penyihir Bertopeng",
+          "text": "Malam ini upacara kalian berakhir. Serahkan semua grimoire dan peti upacara kepada Eye of the Midnight Sun!"
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Mereka menyerbu ibu kota! Para tamu panik, dan kapten masih melindungi balkon!"
+        },
+        {
+          "type": "thought",
+          "text": "Aku harus bertindak sekarang. Setiap detik berarti nyawa orang lain."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c4s3-a",
+          "teks": "Hadang ledakan dengan benteng mana",
+          "efekStat": { "defense": 2, "exp": 24 },
+          "flag": "c4_shield",
+          "journal": "Menahan gelombang serangan di gerbang aula dengan benteng mana.",
+          "hasil": "Dinding mana tebal berdiri di depan pintu. Serangan berikutnya pecah sia-sia di permukaannya."
+        },
+        {
+          "id": "c4s3-b",
+          "teks": "Evakuasi tamu ke ruang bawah tanah",
+          "efekStat": { "reputation": 1, "speed": 1, "exp": 24 },
+          "flag": "c4_evacuate",
+          "journal": "Mengevakuasi tamu upacara ke ruang bawah tanah.",
+          "hasil": "Kau membuka jalur aman dan memandu warga turun satu per satu. Tidak ada yang tertinggal."
+        },
+        {
+          "id": "c4s3-c",
+          "teks": "Kejar penyihir yang membawa peti upacara",
+          "efekStat": { "speed": 2, "exp": 24 },
+          "flag": "c4_chase",
+          "journal": "Mengejar penyihir bertopeng yang membawa peti upacara.",
+          "hasil": "Kau melesat melewati puing-puing. Penyihir itu nyaris saja lolos ke atap."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c4s4",
+      "title": "Pertarungan di Aula",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Asap mengepul di tengah aula. Penyihir bertopeng itu berdiri di atas panggung yang runtuh separuh, dikelilingi api ungu."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Penyihir Bertopeng",
+          "text": "Kau berani melawanku sendirian? Lihatlah sekelilingmu — ibu kota kalian rapuh."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Kapten terluka di balkon! Kita harus menghentikannya di sini sebelum dia mencapai tangga balkon!"
+        },
+        {
+          "type": "narration",
+          "text": "Api ungu menyempit membentuk lingkaran di lantai. Satu langkah salah bisa menjatuhkan seluruh panggung."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c4s4-a",
+          "teks": "Serang dengan jurus terkuatmu",
+          "efekStat": { "magicPower": 2, "strength": 1, "exp": 28 },
+          "flag": "c4_strike",
+          "journal": "Menyerang penyihir bertopeng dengan jurus terkuat di aula.",
+          "hasil": "Ledakan mana melemparkan penyihir itu menabrak tiang. Topengnya retak, dan api ungu meredup."
+        },
+        {
+          "id": "c4s4-b",
+          "teks": "Bertahan dan cari kelemahan mantranya",
+          "efekStat": { "defense": 2, "intelligence": 1, "exp": 28 },
+          "flag": "c4_counter",
+          "journal": "Menahan serangan untuk menemukan kelemahan mantra penyihir bertopeng.",
+          "hasil": "Kau menunggu celah di antara embusan api. Setiap mantra butuh jeda napas — dan kau menemukannya."
+        },
+        {
+          "id": "c4s4-c",
+          "teks": "Lindungi kapten yang terluka di panggung",
+          "efekStat": { "defense": 1, "reputation": 1, "exp": 28 },
+          "flag": "c4_guard",
+          "journal": "Melindungi kapten yang terluka di panggung upacara.",
+          "hasil": "Kau berdiri di depan kapten, menahan serangan yang seharusnya mengenainya. Dia mengangguk singkat."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c4s5",
+      "title": "Setelah Matahari Terbit",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Penyihir bertopeng menarik diri lewat celah cahaya ungu, meninggalkan aula yang rusak. Fajar mulai menyusup lewat jendela pecah."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kapten Pasukan",
+          "text": "Ibu kota selamat berkat kalian. Upacara penghargaan akan diulang, tetapi malam ini tidak akan dilupakan."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Eye of the Midnight Sun... Mereka berani menyerang tepat di depan para kapten. Apa yang sebenarnya mereka cari?"
+        },
+        {
+          "type": "thought",
+          "text": "Mereka menyebut grimoire dan peti upacara. Ancaman ini belum selesai."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c4s5-a",
+          "teks": "Serahkan pecahan topeng ke markas untuk diteliti",
+          "efekStat": { "intelligence": 2, "exp": 24 },
+          "flag": "c4_mask",
+          "journal": "Menyerahkan pecahan topeng penyihir untuk diteliti markas.",
+          "hasil": "Pecahan topeng itu menyimpan sisa mana ungu. Para periset markas akan mempelajarinya."
+        },
+        {
+          "id": "c4s5-b",
+          "teks": "Bantu warga membersihkan aula",
+          "efekStat": { "reputation": 2, "exp": 24 },
+          "flag": "c4_cleanup",
+          "journal": "Membantu warga membersihkan aula setelah serangan.",
+          "hasil": "Kau mengangkat puing bersama warga hingga aula kembali bisa dipakai. Kabar kebaikanmu menyebar cepat."
+        },
+        {
+          "id": "c4s5-c",
+          "teks": "Jaga aula sampai fajar",
+          "efekStat": { "defense": 1, "luck": 1, "exp": 24 },
+          "flag": "c4_watch",
+          "journal": "Berjaga di aula ibu kota sampai fajar.",
+          "hasil": "Kau berdiri di ambang pintu sepanjang malam. Tidak ada penyihir yang berani kembali saat kau berjaga."
+        }
+      ],
+      "onComplete": "dashboard"
+    }
+  ]
+}

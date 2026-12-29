@@ -651,8 +651,8 @@ export interface ChildhoodState {
 }
 
 export interface StoryState {
-  /** Tahap 26 (v20): chapter aktif — 1 untuk alur awal, 2 Misi Pertama, 3 Dungeon. */
-  chapter: 1 | 2 | 3;
+  /** Tahap 26–28 (v20–v22): chapter aktif — 1 alur awal, 2 Misi Pertama, 3 Dungeon, 4 Serangan Ibu Kota. */
+  chapter: 1 | 2 | 3 | 4;
   sceneIndex: number;
   revealed: number;
   chosenIndex: number | null;

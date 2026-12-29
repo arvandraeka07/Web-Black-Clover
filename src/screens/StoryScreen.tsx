@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CHAPTER1, CHAPTER2, CHAPTER3, getAttribute } from '../data';
+import { CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, getAttribute } from '../data';
 import { formatEffectSummary } from '../game/progression';
 import { toRoman } from '../game/roman';
 import { useGame } from '../state/GameContext';
@@ -26,10 +26,18 @@ const SCENE_VARIANT: Record<string, SceneVariant> = {
   c3s3: 'home',
   c3s4: 'arena',
   c3s5: 'hub',
+  c4s1: 'hub',
+  c4s2: 'squad',
+  c4s3: 'exam',
+  c4s4: 'arena',
+  c4s5: 'hub',
 };
 
-function chapterById(id: 1 | 2 | 3) {
-  return id === 3 ? CHAPTER3 : id === 2 ? CHAPTER2 : CHAPTER1;
+function chapterById(id: 1 | 2 | 3 | 4) {
+  if (id === 4) return CHAPTER4;
+  if (id === 3) return CHAPTER3;
+  if (id === 2) return CHAPTER2;
+  return CHAPTER1;
 }
 
 function blockSpeaker(block: StoryBlock, characterName: string): string {
@@ -65,7 +73,7 @@ function Typewriter({ text, instant, skipSignal }: { text: string; instant: bool
   );
 }
 
-/** Tampilan visual novel untuk Chapter 1–3: latar, potret pembicara, kotak dialog, pilihan. */
+/** Tampilan visual novel untuk Chapter 1–4: latar, potret pembicara, kotak dialog, pilihan. */
 export function StoryScreen() {
   const { state, dispatch, settings, play } = useGame();
   const [showHistory, setShowHistory] = useState(false);
@@ -270,7 +278,9 @@ export function StoryScreen() {
               ? 'Setiap pilihan punya konsekuensi statistik, hubungan, atau flag cerita yang memengaruhi ujian dan tawaran pasukan.'
               : chapter.id === 2
                 ? 'Setiap pilihan punya konsekuensi statistik dan catatan cerita yang memengaruhi takdirmu.'
-                : 'Setiap pilihan punya konsekuensi statistik dan catatan cerita yang memengaruhi harta serta nama pasukanmu.'}
+                : chapter.id === 3
+                  ? 'Setiap pilihan punya konsekuensi statistik dan catatan cerita yang memengaruhi harta serta nama pasukanmu.'
+                  : 'Setiap pilihan punya konsekuensi statistik dan catatan cerita yang memengaruhi nama pasukanmu di ibu kota.'}
           </p>
         </section>
       )}
@@ -298,7 +308,9 @@ export function StoryScreen() {
                 ? 'Misi Pertama telah tuntas. Tekan tombol di bawah untuk kembali ke dasbor dan menerima hadiah.'
                 : chapter.id === 3
                   ? 'Eksplorasi Dungeon telah tuntas. Tekan tombol di bawah untuk kembali ke dasbor dan menerima hadiah.'
-                  : 'Adegan ini selesai.'}
+                  : chapter.id === 4
+                    ? 'Serangan Ibu Kota telah digagalkan. Tekan tombol di bawah untuk kembali ke dasbor dan menerima hadiah.'
+                    : 'Adegan ini selesai.'}
             </p>
           )}
           <div className="mt-4 flex justify-end">

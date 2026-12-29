@@ -10,6 +10,7 @@ import trainingJson from './training.json';
 import chapter1Json from './chapter1.json';
 import chapter2Json from './chapter2.json';
 import chapter3Json from './chapter3.json';
+import chapter4Json from './chapter4.json';
 import examJson from './exam.json';
 import enemiesJson from './enemies.json';
 import activitiesJson from './activities.json';
@@ -80,6 +81,8 @@ export const CHAPTER1 = chapter1Json as unknown as ChapterDef;
 export const CHAPTER2 = chapter2Json as unknown as ChapterDef;
 /** Tahap 27: Chapter 3 — Dungeon. */
 export const CHAPTER3 = chapter3Json as unknown as ChapterDef;
+/** Tahap 28: Chapter 4 — Serangan Ibu Kota. */
+export const CHAPTER4 = chapter4Json as unknown as ChapterDef;
 export const EXAM_DATA = examJson as unknown as ExamData;
 export const ENEMIES = enemiesJson as unknown as EnemyDef[];
 export const ACTIVITIES = activitiesJson as unknown as ActivityDef[];
@@ -206,11 +209,12 @@ export function getEnemy(id: string): EnemyDef | undefined {
   return ENEMIES.find((e) => e.id === id);
 }
 
-/** Chapter cerita berdasarkan id (1, 2, atau 3). */
+/** Chapter cerita berdasarkan id (1–4). */
 export function getChapter(id: number): ChapterDef | undefined {
   if (id === CHAPTER1.id) return CHAPTER1;
   if (id === CHAPTER2.id) return CHAPTER2;
   if (id === CHAPTER3.id) return CHAPTER3;
+  if (id === CHAPTER4.id) return CHAPTER4;
   return undefined;
 }
 

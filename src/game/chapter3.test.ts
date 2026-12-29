@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CHAPTER1, CHAPTER2, CHAPTER3, getChapter } from '../data';
+import { CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, getChapter } from '../data';
 import type { CharacterInput, GameState } from '../types/game';
 import { CHAPTER2_DONE_FLAG } from './chapter2';
 import { CHAPTER3_CLOVERS, CHAPTER3_DONE_FLAG, CHAPTER3_REWARD } from './chapter3';
@@ -54,7 +54,8 @@ describe('Tahap 27 — Chapter 3: Dungeon (v21)', () => {
     expect(getChapter(1)).toBe(CHAPTER1);
     expect(getChapter(2)).toBe(CHAPTER2);
     expect(getChapter(3)).toBe(CHAPTER3);
-    expect(getChapter(4)).toBeUndefined();
+    expect(getChapter(4)).toBe(CHAPTER4);
+    expect(getChapter(5)).toBeUndefined();
     const sceneIds = new Set<string>();
     const choiceIds = new Set<string>();
     for (const scene of CHAPTER3.scenes) {
@@ -214,7 +215,7 @@ describe('Tahap 27 — Chapter 3: Dungeon (v21)', () => {
     expect(c2.flags[CHAPTER3_DONE_FLAG]).toBeUndefined();
   });
 
-  it('simpan v20 dimigrasi ke v21: story dipertahankan + catatan Chapter 3 Tersedia, chapter 3 valid', () => {
+  it('simpan v20 dimigrasi ke versi terbaru: story dipertahankan + catatan Chapter 3 & 4 Tersedia, chapter 3 valid', () => {
     const base = dashAfterChapter2();
     const v20 = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
     v20.version = 20;
@@ -226,9 +227,12 @@ describe('Tahap 27 — Chapter 3: Dungeon (v21)', () => {
       expect(res.migratedFrom).toBe(20);
       expect(res.state.version).toBe(SAVE_VERSION);
       expect(res.state.story.chapter).toBe(2);
-      expect(res.state.journal).toHaveLength(journalBefore + 1);
+      expect(res.state.journal).toHaveLength(journalBefore + 2);
+      const secondLast = res.state.journal[res.state.journal.length - 2]!;
+      expect(secondLast.judul).toBe('Chapter 3 Tersedia');
+      expect(secondLast.yang).toBe('Cerita');
       const last = res.state.journal[res.state.journal.length - 1]!;
-      expect(last.judul).toBe('Chapter 3 Tersedia');
+      expect(last.judul).toBe('Chapter 4 Tersedia');
       expect(last.yang).toBe('Cerita');
     }
 
@@ -245,14 +249,15 @@ describe('Tahap 27 — Chapter 3: Dungeon (v21)', () => {
     expect(parsedDone.ok).toBe(true);
     if (parsedDone.ok) expect(parsedDone.state.flags[CHAPTER3_DONE_FLAG]).toBe(true);
 
-    // Data chapter rusak ditolak; chapter 1–3 valid.
+    // Data chapter rusak ditolak; chapter 1–4 valid.
     const bad = (storyPatch: unknown) =>
       parseSave({ version: SAVE_VERSION, savedAt: 'x', state: { ...base, story: storyPatch } });
     const goodStory = { chapter: 3, sceneIndex: 0, revealed: 0, chosenIndex: null };
     expect(bad(goodStory).ok).toBe(true);
     expect(bad({ ...goodStory, chapter: 1 }).ok).toBe(true);
     expect(bad({ ...goodStory, chapter: 2 }).ok).toBe(true);
-    expect(bad({ ...goodStory, chapter: 4 }).ok).toBe(false);
+    expect(bad({ ...goodStory, chapter: 4 }).ok).toBe(true);
+    expect(bad({ ...goodStory, chapter: 5 }).ok).toBe(false);
     expect(bad({ ...goodStory, chapter: 0 }).ok).toBe(false);
     expect(bad({ ...goodStory, chapter: '3' }).ok).toBe(false);
   });

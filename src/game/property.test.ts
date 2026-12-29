@@ -167,12 +167,14 @@ describe('Tahap 25 — Properti (v19)', () => {
       expect(res.migratedFrom).toBe(18);
       expect(res.state.version).toBe(SAVE_VERSION);
       expect(res.state.actions.properties).toEqual([]);
-      expect(res.state.journal).toHaveLength(journalBefore + 3);
-      expect(res.state.journal[res.state.journal.length - 3]!.judul).toBe('Properti Tersedia');
-      expect(res.state.journal[res.state.journal.length - 3]!.yang).toBe('Properti');
-      expect(res.state.journal[res.state.journal.length - 2]!.judul).toBe('Chapter 2 Tersedia');
+      expect(res.state.journal).toHaveLength(journalBefore + 4);
+      expect(res.state.journal[res.state.journal.length - 4]!.judul).toBe('Properti Tersedia');
+      expect(res.state.journal[res.state.journal.length - 4]!.yang).toBe('Properti');
+      expect(res.state.journal[res.state.journal.length - 3]!.judul).toBe('Chapter 2 Tersedia');
+      expect(res.state.journal[res.state.journal.length - 3]!.yang).toBe('Cerita');
+      expect(res.state.journal[res.state.journal.length - 2]!.judul).toBe('Chapter 3 Tersedia');
       expect(res.state.journal[res.state.journal.length - 2]!.yang).toBe('Cerita');
-      expect(res.state.journal[res.state.journal.length - 1]!.judul).toBe('Chapter 3 Tersedia');
+      expect(res.state.journal[res.state.journal.length - 1]!.judul).toBe('Chapter 4 Tersedia');
       expect(res.state.journal[res.state.journal.length - 1]!.yang).toBe('Cerita');
     }
 

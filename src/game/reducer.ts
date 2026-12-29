@@ -2,6 +2,7 @@ import {
   CHAPTER1,
   CHAPTER2,
   CHAPTER3,
+  CHAPTER4,
   ENEMIES,
   EXAM_DATA,
   getAttribute,
@@ -65,8 +66,9 @@ import {
 import { SAVE_VERSION } from './save';
 import { CHAPTER2_CLOVERS, CHAPTER2_DONE_FLAG, CHAPTER2_REWARD } from './chapter2';
 import { CHAPTER3_CLOVERS, CHAPTER3_DONE_FLAG, CHAPTER3_REWARD } from './chapter3';
+import { CHAPTER4_CLOVERS, CHAPTER4_DONE_FLAG, CHAPTER4_REWARD } from './chapter4';
 
-type BonusChapterId = 2 | 3;
+type BonusChapterId = 2 | 3 | 4;
 
 interface BonusChapterConfig {
   flag: string;
@@ -78,7 +80,7 @@ interface BonusChapterConfig {
   doneText: (name: string, rewardText: string) => string;
 }
 
-/** Chapter sampingan (2 & 3) yang dimulai dari dasbor setelah Chapter 1 selesai. */
+/** Chapter sampingan (2–4) yang dimulai dari dasbor setelah Chapter 1 selesai. Pilihan bebas selama urutannya terjaga. */
 const BONUS_CHAPTERS: Record<BonusChapterId, BonusChapterConfig> = {
   2: {
     flag: CHAPTER2_DONE_FLAG,
@@ -102,18 +104,39 @@ const BONUS_CHAPTERS: Record<BonusChapterId, BonusChapterConfig> = {
     doneText: (name, rewardText) =>
       `${name} menuntaskan eksplorasi dungeon kuno dan menghadang Mars dari Diamond Kingdom. Hadiah: ${rewardText}, ${CHAPTER3_CLOVERS} Clover, dan 1 misi pasukan tercatat.`,
   },
+  4: {
+    flag: CHAPTER4_DONE_FLAG,
+    reward: CHAPTER4_REWARD,
+    clovers: CHAPTER4_CLOVERS,
+    startTitle: 'Upacara Penghargaan Dimulai',
+    startText: (name) =>
+      `${name} berangkat ke ibu kota bersama pasukan untuk menghadiri upacara penghargaan Magic Knights.`,
+    doneTitle: 'Serangan Ibu Kota Digagalkan',
+    doneText: (name, rewardText) =>
+      `${name} berhasil melindungi ibu kota dari serangan Eye of the Midnight Sun saat upacara penghargaan. Hadiah: ${rewardText}, ${CHAPTER4_CLOVERS} Clover, dan 1 misi pasukan tercatat.`,
+  },
 };
 
-function storyChapterDef(id: 1 | 2 | 3) {
-  return id === 3 ? CHAPTER3 : id === 2 ? CHAPTER2 : CHAPTER1;
+function storyChapterDef(id: 1 | 2 | 3 | 4) {
+  if (id === 4) return CHAPTER4;
+  if (id === 3) return CHAPTER3;
+  if (id === 2) return CHAPTER2;
+  return CHAPTER1;
 }
+
+/** Chapter prasyarat yang harus selesai sebelum chapter sampingan tertentu terbuka. */
+const BONUS_CHAPTER_PREREQ: Partial<Record<BonusChapterId, BonusChapterId>> = {
+  3: 2,
+  4: 3,
+};
 
 /** Mulai chapter sampingan dari dasbor; butuh pasukan, urutan chapter terjaga, dan hadiah sekali saja. */
 function startBonusChapter(state: GameState, id: BonusChapterId): GameState {
   const config = BONUS_CHAPTERS[id];
   if (state.phase !== 'dashboard' || !state.character.squad) return state;
   if (state.flags[config.flag]) return state;
-  if (id === 3 && !state.flags[CHAPTER2_DONE_FLAG]) return state;
+  const prereq = BONUS_CHAPTER_PREREQ[id];
+  if (prereq && !state.flags[BONUS_CHAPTERS[prereq].flag]) return state;
   const next: GameState = {
     ...state,
     phase: 'story',
@@ -142,6 +165,8 @@ export type GameAction =
   | { type: 'START_CHAPTER2' }
   /** Tahap 27: mulai Chapter 3 — Dungeon dari dasbor (butuh Chapter 2 selesai & belum selesai). */
   | { type: 'START_CHAPTER3' }
+  /** Tahap 28: mulai Chapter 4 — Serangan Ibu Kota dari dasbor (butuh Chapter 3 selesai & belum selesai). */
+  | { type: 'START_CHAPTER4' }
   | { type: 'EXAM_CHOOSE'; optionId: string }
   | { type: 'EXAM_CONTINUE' }
   | { type: 'BATTLE_ACTION'; action: BattleAction }
@@ -564,12 +589,14 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
 
     // -----------------------------------------------------------------------
-    // Cerita (Chapter 1, Chapter 2, Chapter 3)
+    // Cerita (Chapter 1–4)
     // -----------------------------------------------------------------------
     case 'START_CHAPTER2':
       return startBonusChapter(state, 2);
     case 'START_CHAPTER3':
       return startBonusChapter(state, 3);
+    case 'START_CHAPTER4':
+      return startBonusChapter(state, 4);
     case 'STORY_NEXT': {
       if (state.phase !== 'story' && state.phase !== 'squad') return state;
       const chapter = state.phase === 'squad' ? CHAPTER1 : storyChapterDef(state.story.chapter);
@@ -607,7 +634,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       // Adegan dengan pilihan wajib dipilih dulu; adegan tanpa pilihan boleh langsung lanjut.
       if (state.story.chosenIndex === null && scene.choices.length > 0) return state;
 
-      if (chapterId === 2 || chapterId === 3) {
+      if (chapterId !== 1) {
         const config = BONUS_CHAPTERS[chapterId];
         if (scene.onComplete === 'next') {
           const nextIndex = state.story.sceneIndex + 1;
