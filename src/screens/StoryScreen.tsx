@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CHAPTER1, CHAPTER2, getAttribute } from '../data';
+import { CHAPTER1, CHAPTER2, CHAPTER3, getAttribute } from '../data';
 import { formatEffectSummary } from '../game/progression';
 import { toRoman } from '../game/roman';
 import { useGame } from '../state/GameContext';
@@ -21,7 +21,16 @@ const SCENE_VARIANT: Record<string, SceneVariant> = {
   c2s3: 'village',
   c2s4: 'arena',
   c2s5: 'hub',
+  c3s1: 'hub',
+  c3s2: 'tower',
+  c3s3: 'home',
+  c3s4: 'arena',
+  c3s5: 'hub',
 };
+
+function chapterById(id: 1 | 2 | 3) {
+  return id === 3 ? CHAPTER3 : id === 2 ? CHAPTER2 : CHAPTER1;
+}
 
 function blockSpeaker(block: StoryBlock, characterName: string): string {
   if (block.type === 'dialog') return block.speaker ?? '???';
@@ -56,7 +65,7 @@ function Typewriter({ text, instant, skipSignal }: { text: string; instant: bool
   );
 }
 
-/** Tampilan visual novel untuk Chapter 1 & Chapter 2: latar, potret pembicara, kotak dialog, pilihan. */
+/** Tampilan visual novel untuk Chapter 1–3: latar, potret pembicara, kotak dialog, pilihan. */
 export function StoryScreen() {
   const { state, dispatch, settings, play } = useGame();
   const [showHistory, setShowHistory] = useState(false);
@@ -70,7 +79,7 @@ export function StoryScreen() {
   }, [revealed, sceneIndex]);
 
   if (!state || state.phase !== 'story') return null;
-  const chapter = state.story.chapter === 2 ? CHAPTER2 : CHAPTER1;
+  const chapter = chapterById(state.story.chapter);
   const scene = chapter.scenes[state.story.sceneIndex];
   if (!scene) {
     return (
@@ -91,7 +100,7 @@ export function StoryScreen() {
   const variant = SCENE_VARIANT[scene.id] ?? 'hub';
 
   const continueLabel =
-    chapter.id === 2
+    chapter.id !== 1
       ? scene.onComplete === 'dashboard'
         ? 'Kembali ke Dasbor'
         : 'Lanjut'
@@ -259,7 +268,9 @@ export function StoryScreen() {
           <p className="mt-3 text-[11px] text-steel">
             {chapter.id === 1
               ? 'Setiap pilihan punya konsekuensi statistik, hubungan, atau flag cerita yang memengaruhi ujian dan tawaran pasukan.'
-              : 'Setiap pilihan punya konsekuensi statistik dan catatan cerita yang memengaruhi takdirmu.'}
+              : chapter.id === 2
+                ? 'Setiap pilihan punya konsekuensi statistik dan catatan cerita yang memengaruhi takdirmu.'
+                : 'Setiap pilihan punya konsekuensi statistik dan catatan cerita yang memengaruhi harta serta nama pasukanmu.'}
           </p>
         </section>
       )}
@@ -285,7 +296,9 @@ export function StoryScreen() {
             <p className="parchment px-4 py-3 text-[15px] leading-relaxed text-[#e8f2ec]">
               {chapter.id === 2
                 ? 'Misi Pertama telah tuntas. Tekan tombol di bawah untuk kembali ke dasbor dan menerima hadiah.'
-                : 'Adegan ini selesai.'}
+                : chapter.id === 3
+                  ? 'Eksplorasi Dungeon telah tuntas. Tekan tombol di bawah untuk kembali ke dasbor dan menerima hadiah.'
+                  : 'Adegan ini selesai.'}
             </p>
           )}
           <div className="mt-4 flex justify-end">

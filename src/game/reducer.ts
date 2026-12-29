@@ -1,6 +1,7 @@
 import {
   CHAPTER1,
   CHAPTER2,
+  CHAPTER3,
   ENEMIES,
   EXAM_DATA,
   getAttribute,
@@ -63,6 +64,67 @@ import {
 } from './progression';
 import { SAVE_VERSION } from './save';
 import { CHAPTER2_CLOVERS, CHAPTER2_DONE_FLAG, CHAPTER2_REWARD } from './chapter2';
+import { CHAPTER3_CLOVERS, CHAPTER3_DONE_FLAG, CHAPTER3_REWARD } from './chapter3';
+
+type BonusChapterId = 2 | 3;
+
+interface BonusChapterConfig {
+  flag: string;
+  reward: EffectMap;
+  clovers: number;
+  startTitle: string;
+  startText: (name: string) => string;
+  doneTitle: string;
+  doneText: (name: string, rewardText: string) => string;
+}
+
+/** Chapter sampingan (2 & 3) yang dimulai dari dasbor setelah Chapter 1 selesai. */
+const BONUS_CHAPTERS: Record<BonusChapterId, BonusChapterConfig> = {
+  2: {
+    flag: CHAPTER2_DONE_FLAG,
+    reward: CHAPTER2_REWARD,
+    clovers: CHAPTER2_CLOVERS,
+    startTitle: 'Misi Pertama Dimulai',
+    startText: (name) =>
+      `${name} menerima misi pasukan pertama: menanggapi serangan penyihir Diamond Kingdom di desa perbatasan.`,
+    doneTitle: 'Misi Pertama Selesai',
+    doneText: (name, rewardText) =>
+      `${name} berhasil mempertahankan desa perbatasan dari penyihir Diamond Kingdom. Hadiah: ${rewardText}, ${CHAPTER2_CLOVERS} Clover, dan 1 misi pasukan tercatat.`,
+  },
+  3: {
+    flag: CHAPTER3_DONE_FLAG,
+    reward: CHAPTER3_REWARD,
+    clovers: CHAPTER3_CLOVERS,
+    startTitle: 'Eksplorasi Dungeon Dimulai',
+    startText: (name) =>
+      `${name} berangkat bersama regu kecil untuk menjelajahi dungeon kuno di perbatasan Clover dan Diamond Kingdom.`,
+    doneTitle: 'Eksplorasi Dungeon Selesai',
+    doneText: (name, rewardText) =>
+      `${name} menuntaskan eksplorasi dungeon kuno dan menghadang Mars dari Diamond Kingdom. Hadiah: ${rewardText}, ${CHAPTER3_CLOVERS} Clover, dan 1 misi pasukan tercatat.`,
+  },
+};
+
+function storyChapterDef(id: 1 | 2 | 3) {
+  return id === 3 ? CHAPTER3 : id === 2 ? CHAPTER2 : CHAPTER1;
+}
+
+/** Mulai chapter sampingan dari dasbor; butuh pasukan, urutan chapter terjaga, dan hadiah sekali saja. */
+function startBonusChapter(state: GameState, id: BonusChapterId): GameState {
+  const config = BONUS_CHAPTERS[id];
+  if (state.phase !== 'dashboard' || !state.character.squad) return state;
+  if (state.flags[config.flag]) return state;
+  if (id === 3 && !state.flags[CHAPTER2_DONE_FLAG]) return state;
+  const next: GameState = {
+    ...state,
+    phase: 'story',
+    story: { chapter: id, sceneIndex: 0, revealed: 1, chosenIndex: null },
+  };
+  return addJournal(next, {
+    yang: 'Misi',
+    judul: config.startTitle,
+    teks: config.startText(state.character.name),
+  });
+}
 
 export type GameAction =
   | { type: 'NEW_GAME'; input: CharacterInput; seed: number; createdAt?: string; legacy?: LegacyState; inheritBonus?: boolean }
@@ -78,6 +140,8 @@ export type GameAction =
   | { type: 'STORY_CONTINUE' }
   /** Tahap 26: mulai Chapter 2 — Misi Pertama dari dasbor (butuh pasukan & belum selesai). */
   | { type: 'START_CHAPTER2' }
+  /** Tahap 27: mulai Chapter 3 — Dungeon dari dasbor (butuh Chapter 2 selesai & belum selesai). */
+  | { type: 'START_CHAPTER3' }
   | { type: 'EXAM_CHOOSE'; optionId: string }
   | { type: 'EXAM_CONTINUE' }
   | { type: 'BATTLE_ACTION'; action: BattleAction }
@@ -500,25 +564,15 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
 
     // -----------------------------------------------------------------------
-    // Cerita (Chapter 1 & Chapter 2)
+    // Cerita (Chapter 1, Chapter 2, Chapter 3)
     // -----------------------------------------------------------------------
-    case 'START_CHAPTER2': {
-      if (state.phase !== 'dashboard' || !state.character.squad) return state;
-      if (state.flags[CHAPTER2_DONE_FLAG]) return state;
-      const next: GameState = {
-        ...state,
-        phase: 'story',
-        story: { chapter: 2, sceneIndex: 0, revealed: 1, chosenIndex: null },
-      };
-      return addJournal(next, {
-        yang: 'Misi',
-        judul: 'Misi Pertama Dimulai',
-        teks: `${state.character.name} menerima misi pasukan pertama: menanggapi serangan penyihir Diamond Kingdom di desa perbatasan.`,
-      });
-    }
+    case 'START_CHAPTER2':
+      return startBonusChapter(state, 2);
+    case 'START_CHAPTER3':
+      return startBonusChapter(state, 3);
     case 'STORY_NEXT': {
       if (state.phase !== 'story' && state.phase !== 'squad') return state;
-      const chapter = state.phase === 'squad' || state.story.chapter !== 2 ? CHAPTER1 : CHAPTER2;
+      const chapter = state.phase === 'squad' ? CHAPTER1 : storyChapterDef(state.story.chapter);
       const scene = chapter.scenes[state.story.sceneIndex];
       if (!scene) return state;
       if (state.story.revealed >= scene.blocks.length) return state;
@@ -526,7 +580,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
     case 'STORY_CHOOSE': {
       if (state.phase !== 'story') return state;
-      const chapter = state.story.chapter === 2 ? CHAPTER2 : CHAPTER1;
+      const chapter = storyChapterDef(state.story.chapter);
       const scene = chapter.scenes[state.story.sceneIndex];
       if (!scene || state.story.chosenIndex !== null) return state;
       if (state.story.revealed < scene.blocks.length) return state;
@@ -546,39 +600,40 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
     case 'STORY_CONTINUE': {
       if (state.phase !== 'story') return state;
-      const chapterId = state.story.chapter === 2 ? 2 : 1;
-      const chapter = chapterId === 2 ? CHAPTER2 : CHAPTER1;
+      const chapterId = state.story.chapter;
+      const chapter = storyChapterDef(chapterId);
       const scene = chapter.scenes[state.story.sceneIndex];
       if (!scene) return state;
       // Adegan dengan pilihan wajib dipilih dulu; adegan tanpa pilihan boleh langsung lanjut.
       if (state.story.chosenIndex === null && scene.choices.length > 0) return state;
 
-      if (chapterId === 2) {
+      if (chapterId === 2 || chapterId === 3) {
+        const config = BONUS_CHAPTERS[chapterId];
         if (scene.onComplete === 'next') {
           const nextIndex = state.story.sceneIndex + 1;
-          if (!CHAPTER2.scenes[nextIndex]) return state;
+          if (!chapter.scenes[nextIndex]) return state;
           return {
             ...state,
-            story: { chapter: 2, sceneIndex: nextIndex, revealed: 1, chosenIndex: null },
+            story: { chapter: chapterId, sceneIndex: nextIndex, revealed: 1, chosenIndex: null },
           };
         }
         if (scene.onComplete !== 'dashboard') return state;
-        const out = applyOutcome(state, { effects: CHAPTER2_REWARD });
-        const rewardText = formatEffectSummary(CHAPTER2_REWARD).join(', ');
+        const out = applyOutcome(state, { effects: config.reward });
+        const rewardText = formatEffectSummary(config.reward).join(', ');
         const completed: GameState = {
           ...out.state,
           phase: 'dashboard',
-          flags: { ...out.state.flags, [CHAPTER2_DONE_FLAG]: true },
+          flags: { ...out.state.flags, [config.flag]: true },
           actions: {
             ...out.state.actions,
             missionsDone: out.state.actions.missionsDone + 1,
-            clovers: out.state.actions.clovers + CHAPTER2_CLOVERS,
+            clovers: out.state.actions.clovers + config.clovers,
           },
         };
         return addJournal(completed, {
           yang: 'Pencapaian',
-          judul: 'Misi Pertama Selesai',
-          teks: `${state.character.name} berhasil mempertahankan desa perbatasan dari penyihir Diamond Kingdom. Hadiah: ${rewardText}, ${CHAPTER2_CLOVERS} Clover, dan 1 misi pasukan tercatat.`,
+          judul: config.doneTitle,
+          teks: config.doneText(state.character.name, rewardText),
         });
       }
 

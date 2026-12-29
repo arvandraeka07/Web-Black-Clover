@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CHAPTER1, CHAPTER2, getChapter } from '../data';
+import { CHAPTER1, CHAPTER2, CHAPTER3, getChapter } from '../data';
 import type { CharacterInput, GameState } from '../types/game';
 import { CHAPTER2_CLOVERS, CHAPTER2_DONE_FLAG, CHAPTER2_REWARD } from './chapter2';
 import { createNewGame, gameReducer } from './reducer';
@@ -51,7 +51,8 @@ describe('Tahap 26 — Chapter 2: Misi Pertama (v20)', () => {
     expect(CHAPTER2.scenes).toHaveLength(5);
     expect(getChapter(1)).toBe(CHAPTER1);
     expect(getChapter(2)).toBe(CHAPTER2);
-    expect(getChapter(3)).toBeUndefined();
+    expect(getChapter(3)).toBe(CHAPTER3);
+    expect(getChapter(4)).toBeUndefined();
     const sceneIds = new Set<string>();
     const choiceIds = new Set<string>();
     for (const scene of CHAPTER2.scenes) {
@@ -178,7 +179,7 @@ describe('Tahap 26 — Chapter 2: Misi Pertama (v20)', () => {
     expect(s.story.sceneIndex).toBe(1);
   });
 
-  it('simpan v19 dimigrasi ke v20: story.chapter = 1 + catatan jurnal, state v20 chapter 2 valid', () => {
+  it('simpan v19 dimigrasi ke versi terbaru: story.chapter = 1 + catatan jurnal, state chapter 2 valid', () => {
     const base = dashWithSquad();
     const v19 = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
     v19.version = 19;
@@ -191,9 +192,12 @@ describe('Tahap 26 — Chapter 2: Misi Pertama (v20)', () => {
       expect(res.migratedFrom).toBe(19);
       expect(res.state.version).toBe(SAVE_VERSION);
       expect(res.state.story.chapter).toBe(1);
-      expect(res.state.journal).toHaveLength(journalBefore + 1);
+      expect(res.state.journal).toHaveLength(journalBefore + 2);
+      const secondLast = res.state.journal[res.state.journal.length - 2]!;
+      expect(secondLast.judul).toBe('Chapter 2 Tersedia');
+      expect(secondLast.yang).toBe('Cerita');
       const last = res.state.journal[res.state.journal.length - 1]!;
-      expect(last.judul).toBe('Chapter 2 Tersedia');
+      expect(last.judul).toBe('Chapter 3 Tersedia');
       expect(last.yang).toBe('Cerita');
     }
 
@@ -218,7 +222,7 @@ describe('Tahap 26 — Chapter 2: Misi Pertama (v20)', () => {
         state: { ...base, story: storyPatch },
       });
     const goodStory = { chapter: 1, sceneIndex: 0, revealed: 0, chosenIndex: null };
-    expect(bad({ ...goodStory, chapter: 3 }).ok).toBe(false);
+    expect(bad({ ...goodStory, chapter: 4 }).ok).toBe(false);
     expect(bad({ ...goodStory, chapter: '2' }).ok).toBe(false);
     expect(bad({ sceneIndex: 0, revealed: 0, chosenIndex: null }).ok).toBe(false);
     expect(bad(goodStory).ok).toBe(true);

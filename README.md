@@ -2,7 +2,7 @@
 
 Prototipe game web fan-made non-komersial berbahasa Indonesia: RPG kehidupan fantasi dengan pembuatan karakter,
 masa bayi 0–5 lalu masa kecil 6–14, upacara grimoire, Chapter 1 (5 adegan), ujian masuk Magic Knights 5 bagian, duel 1v1 bergiliran,
-Chapter 2 "Misi Pertama" (5 adegan, bisa dimulai dari dasbor setelah punya pasukan),
+Chapter 2 "Misi Pertama" dan Chapter 3 "Dungeon" (masing-masing 5 adegan, bisa dimulai dari dasbor setelah punya pasukan; Chapter 3 terbuka setelah Chapter 2 selesai),
 tawaran 9 pasukan, **Actions tahunan** (kalender Tahun 1, 12 AP/tahun, 8 aktivitas, **Akhiri Tahun** — satu giliran = satu tahun),
 **shell teal/emas ala BitGrimoire** (rail profil kiri, bilah atas dengan jam dunia/AP, kolom kanan "Kisah Anda", bottom nav di layar kecil),
 Jurnal Takdir, dan simpanan otomatis.
@@ -184,6 +184,16 @@ tuntas, dan tidak bisa diulang. `StoryState` mendapat `chapter: 1 | 2`; `START_C
 pasukan dan belum selesai. Save v1–v19 dimigrasi otomatis ke **v20** (`story.chapter: 1` + jurnal "Chapter 2 Tersedia").
 Tes naik menjadi **518 tes, 44 berkas**.
 
+**Tahap 27 (Chapter 3 — Dungeon, save v21):** setelah Chapter 2 selesai, kartu **Chapter 3 · Dungeon** di dasbor membuka
+cerita 5 adegan (`src/data/chapter3.json`): undangan ke reruntuhan, gerbang jebakan, aula harta, pertarungan melawan
+penyihir kristal Diamond Kingdom (Mars), dan harta yang dibawa pulang. Tiap adegan punya 3 pilihan dengan efek stat, flag
+cerita (`c3_*`), dan catatan jurnal Keputusan. Menyelesaikan adegan terakhir lewat aksi `STORY_CONTINUE` mengembalikan ke
+dasbor dengan hadiah sekali saja (Reputasi +8, EXP +90, Yul +250, 4 Clover, 1 misi pasukan tercatat), flag `chapter3Done`,
+jurnal Pencapaian "Eksplorasi Dungeon Selesai", goal dan roadmap Chapter 3 selesai, dan tidak bisa diulang. `StoryState`
+mendapat `chapter: 1 | 2 | 3`; `START_CHAPTER3` hanya berlaku di dasbor dengan pasukan, Chapter 2 selesai, dan belum
+menyelesaikan Chapter 3. Save v1–v20 dimigrasi otomatis ke **v21** (chapter 2/3 dipertahankan, simpan lama tetap Chapter 1,
+plus jurnal "Chapter 3 Tersedia"). Tes naik menjadi **524 tes, 45 berkas**.
+
 Konten pilihan karakter: **95 atribut grimoire** (35 dari daftar referensi + 60 atribut kanon anime/manga), **27 sifat
 (Nature)**, dan **34 garis keturunan** (29 keluarga + 5 garis generik). Semua bisa dilihat di **Ensiklopedia Takdir**
 (peluang, kelangkaan, efek) dari layar pembuatan karakter, layar Grimoire, atau dasbor.
@@ -213,7 +223,7 @@ Perintah lain:
 | `npm run dev` | Server pengembangan dengan hot reload. |
 | `npm run build` | Cek tipe TypeScript (`tsc -b`) lalu build produksi ke `dist/`. |
 | `npm run preview` | Menyajikan hasil build `dist/` secara lokal. |
-| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (518 tes, 44 berkas). |
+| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (524 tes, 45 berkas). |
 | `npm run test:watch` | Tes Vitest mode watch. |
 | `node scripts/generate-content.mjs` | Membangkitkan ulang `src/data/attributes.json`, `elements.json`, `natures.json`, `lineages.json` dari tabel konten di skrip. |
 
@@ -235,7 +245,9 @@ Perintah lain:
    dan naik pangkat (Junior Kelas 5 → Knight Senior → Kandidat Wizard King → **Wizard King**). Kartu ringkas "Aksi Bulan Ini" juga tampil di dasbor.
 7b. **Chapter 2 — Misi Pertama**: mulai dari kartu di dasbor setelah punya pasukan; 5 adegan visual novel, tiap adegan
   3 pilihan berefek stat/flag/jurnal, lalu kembali ke dasbor dengan hadiah (sekali saja) dan roadmap Chapter 2 berstatus selesai.
-8. **Dasbor karakter**: alokasi poin atribut, grimoire & jurus, rapor ujian, roadmap Chapter 2 (aktif/selesai) dan Chapter 3–11 (terkunci), Jurnal Takdir,
+7c. **Chapter 3 — Dungeon**: terbuka setelah Chapter 2 selesai; 5 adegan visual novel di reruntuhan kuno menghadapi Mars,
+  tiap adegan 3 pilihan berefek stat/flag/jurnal, lalu kembali ke dasbor dengan hadiah (sekali saja) dan roadmap Chapter 3 selesai.
+8. **Dasbor karakter**: alokasi poin atribut, grimoire & jurus, rapor ujian, roadmap Chapter 2–3 (aktif/selesai) dan Chapter 4–11 (terkunci), Jurnal Takdir,
    simpan/muat 3 slot, ekspor/impor JSON. Rail kanan menampilkan Health, **Kebahagiaan**, EXP, daun grimoire, Clover, dan Yul,
    serta tombol **Kode** untuk menukar kode hadiah (Yul, Clover, Putaran Takdir, Putaran Diberkati).
 8b. **Putaran Takdir** di layar pembuatan karakter: mengacak Asal, Sifat, dan Atribut sekaligus (maks. 3 putaran per karakter).
@@ -247,8 +259,8 @@ Petunjuk kontekstual tersedia lewat tombol **“Langkah Berikutnya”** (ikon �
 ## Penyimpanan
 
 - LocalStorage key: `bcktk:autosave` (otomatis), `bcktk:slot:1`…`bcktk:slot:3` (manual), `bcktk:settings` (pengaturan), `bcktk:legacy` (warisan), `bcktk:sandbox` (simpanan Mode Sandbox terpisah).
-- Format simpan ber-versi. Versi saat ini **v20** (`src/game/save.ts`): simpanan **v1–v19 tetap bisa diimpor** dan otomatis dimigrasi
-  ke v20; v8 mendapat `world` default (lokasi `hage`, kronik kosong, flags, pengaruh faksi, peristiwa dunia terpicu kosong),
+- Format simpan ber-versi. Versi saat ini **v21** (`src/game/save.ts`): simpanan **v1–v20 tetap bisa diimpor** dan otomatis dimigrasi
+  ke v21; v8 mendapat `world` default (lokasi `hage`, kronik kosong, flags, pengaruh faksi, peristiwa dunia terpicu kosong),
   v9 mendapat `canonRelations` kosong, v10 mendapat `world.visitedLocations`, v11 mendapat `actions.pendingWorldEventId: null`,
   v12 mendapat `epilogue: null` dan field warisan baru (`titles`, `heirlooms`, `inheritedYul`, `causeOfDeath`, `ageAtDeath`,
   `chronicleHighlights`), v13 dinormalkan ke kalender tahunan (`month: 1`, `apMax` 12, sisa AP dijepit), v14 mendapat
@@ -256,8 +268,9 @@ Petunjuk kontekstual tersedia lewat tombol **“Langkah Berikutnya”** (ikon �
   `actions.careerId: null`, `actions.careerOvertimeYear: null`, dan `actions.marketBought: {}`, v16 mendapat
   `romance` kosong (tanpa pasangan/anak) plus catatan jurnal "Catatan Keluarga Baru", serta v17 mendapat field rebirth
   (`legacy.rebirths: 0`, `clanId: null`, `raceId: null`, `traits: []`) plus catatan jurnal "Rebirth Keluarga Tersedia", serta
-  v18 mendapat `actions.properties: []` plus catatan jurnal "Properti Tersedia", serta v19 mendapat `story.chapter: 1`
-  plus catatan jurnal "Chapter 2 Tersedia".
+  v18 mendapat `actions.properties: []` plus catatan jurnal "Properti Tersedia", v19 mendapat `story.chapter: 1`
+  plus catatan jurnal "Chapter 2 Tersedia", serta v20 mendapat `story.chapter` bernilai 1–3 (chapter 2/3 dipertahankan)
+  plus catatan jurnal "Chapter 3 Tersedia"; `story.chapter` divalidasi hanya 1, 2, atau 3.
   Data rusak/versi tak dikenal ditolak dengan pesan, bukan crash (`src/game/save.ts`, diuji di `save.test.ts` dan `world.test.ts`).
 - Ekspor/impor JSON tersedia di dialog **Simpan & Muat Game**.
 - Pengaturan: efek suara Web Audio (mute), kurangi animasi (`data-reduce` di `<html>`), tampilkan tombol petunjuk,
@@ -344,10 +357,10 @@ dan belum diuji ada di **[DOKUMENTASI-TAHAP-1.md](./DOKUMENTASI-TAHAP-1.md)**.
 
 ## Batasan
 
-- Fitur yang belum ada: Chapter 3–11, party/roh iblis, Relationships Chemistry/Squad Members penuh (di luar
+- Fitur yang belum ada: Chapter 4–11, party/roh iblis, Relationships Chemistry/Squad Members penuh (di luar
   romansa), dan Kronik alternatif lanjutan. Career, Market, karier tahunan, pasar lokal, rekan satu pasukan, misi khusus
   pasukan (Tahap 15), romansa/keluarga (Tahap 16), Rebirth (Tahap 17), Mode Sandbox (Tahap 23), musik latar (Tahap 24),
-  Property (Tahap 25), dan Chapter 2 — Misi Pertama (Tahap 26) sudah aktif; tidak ada lagi menu sidebar yang terkunci. Grimoire bentuk iblis/“True Magic” dan
+  Property (Tahap 25), Chapter 2 — Misi Pertama (Tahap 26), dan Chapter 3 — Dungeon (Tahap 27) sudah aktif; tidak ada lagi menu sidebar yang terkunci. Grimoire bentuk iblis/“True Magic” dan
   Anti-Sihir hanya tampil sebagai catatan ensiklopedia (tidak dapat dimainkan).
 - Tidak ada backend, akun, iklan, atau transaksi uang nyata. Semua ekonomi memakai Yul dalam game.
 - Font judul Pixelify Sans dan font isi Inter dimuat dari Google Fonts; tanpa internet game tetap berjalan memakai font cadangan.

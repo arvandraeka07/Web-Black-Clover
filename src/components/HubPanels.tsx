@@ -34,6 +34,7 @@ import { RadarStats } from './RadarStats';
 import type { PanelKey } from './Sidebar';
 import { rankIndex } from '../game/ranks';
 import { CHAPTER2_DONE_FLAG } from '../game/chapter2';
+import { CHAPTER3_DONE_FLAG } from '../game/chapter3';
 
 function goalList(state: GameState): { label: string; done: boolean; locked?: boolean }[] {
   const c = state.character;
@@ -56,7 +57,8 @@ function goalList(state: GameState): { label: string; done: boolean; locked?: bo
     { label: 'Mengumpulkan 500 Clover', done: a.clovers >= 500 },
     { label: 'Membeli properti pertama', done: a.properties.length >= 1 },
     { label: 'Chapter 2 — Misi Pertama', done: Boolean(state.flags[CHAPTER2_DONE_FLAG]) },
-    { label: 'Chapter 3–11', done: false, locked: true },
+    { label: 'Chapter 3 — Dungeon', done: Boolean(state.flags[CHAPTER3_DONE_FLAG]) },
+    { label: 'Chapter 4–11', done: false, locked: true },
   ];
 }
 

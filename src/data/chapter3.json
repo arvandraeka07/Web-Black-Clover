@@ -1,0 +1,257 @@
+{
+  "_note": "Chapter 3 orisinal untuk game fan-made: eksplorasi dungeon kuno di perbukitan Clover–Diamond, harta, dan persaingan dengan penyihir Diamond Kingdom. Mars (kanon) muncul sebagai rival; nama regu dan detail dungeon adalah tambahan.",
+  "id": 3,
+  "title": "Dungeon",
+  "subtitle": "Eksplorasi harta dan persaingan antar-kerajaan; Mars",
+  "scenes": [
+    {
+      "id": "c3s1",
+      "title": "Undangan ke Reruntuhan",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Sepucuk surat bersegel kerajaan tiba di markas. Sebuah dungeon kuno terbuka di perbukitan antara Clover dan Diamond Kingdom."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kapten Pasukan",
+          "text": "Dungeon itu penuh harta, tetapi penyihir Diamond Kingdom sudah bergerak ke sana. Kamu berangkat bersama regu kecil hari ini."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Katanya penjaga dungeon itu penyihir bermata merah dengan sihir kristal. Kita harus cepat sebelum dia menguasai ruang harta."
+        },
+        {
+          "type": "thought",
+          "text": "Dungeon kuno, harta, dan persaingan antar-kerajaan. Aku harus siap menghadapi apa pun."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c3s1-a",
+          "teks": "Pelajari peta dungeon dan catatan lama",
+          "efekStat": { "intelligence": 2, "exp": 16 },
+          "flag": "c3_study",
+          "journal": "Mempelajari peta dungeon kuno sebelum berangkat.",
+          "hasil": "Kamu menemukan catatan tentang ruang inti yang dijaga kristal. Setidaknya kau tahu ke mana harus melangkah."
+        },
+        {
+          "id": "c3s1-b",
+          "teks": "Siapkan perlengkapan dan ramuan cadangan",
+          "efekStat": { "luck": 1, "defense": 1, "exp": 16 },
+          "flag": "c3_prepare",
+          "hasil": "Kau mengisi tas dengan ramuan dan tali. Rekan pasukan tertawa, tetapi kau merasa lebih tenang."
+        },
+        {
+          "id": "c3s1-c",
+          "teks": "Langsung berangkat lebih dulu",
+          "efekStat": { "speed": 2, "exp": 16 },
+          "flag": "c3_early",
+          "journal": "Berangkat lebih dulu menuju dungeon kuno.",
+          "hasil": "Kau melesat di depan regu. Debu di jalan belum sempat mengendap saat gerbang reruntuhan mulai terlihat."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c3s2",
+      "title": "Gerbang Reruntuhan",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Dinding batu setinggi menara menjulang di depan. Ukiran aneh berkilau setiap kali kau melangkah mendekat."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Jebakan runtuh di lorong kiri. Ada jalur sempit di kanan, tapi langit-langitnya rendah."
+        },
+        {
+          "type": "narration",
+          "text": "Batu di lantai mulai bergetar. Dari kegelapan lorong, suara mesin kuno berputar pelan."
+        },
+        {
+          "type": "thought",
+          "text": "Jebakan atau jalan sempit. Mana yang lebih cepat sekaligus aman?"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c3s2-a",
+          "teks": "Telusuri ukiran untuk menemukan jalur aman",
+          "efekStat": { "intelligence": 1, "luck": 1, "exp": 16 },
+          "flag": "c3_engraving",
+          "journal": "Membaca ukiran kuno untuk melewati jebakan dungeon.",
+          "hasil": "Pola cahaya di ukiran menunjukkan langkah yang benar. Kau melewati lantai jebakan tanpa satu pun batu terpicu."
+        },
+        {
+          "id": "c3s2-b",
+          "teks": "Terjang lorong sempit dengan kecepatan penuh",
+          "efekStat": { "speed": 2, "exp": 16 },
+          "flag": "c3_dash",
+          "hasil": "Kau berlari membungkuk melewati lorong sempit. Blok batu jatuh tepat di belakang tumitmu."
+        },
+        {
+          "id": "c3s2-c",
+          "teks": "Tahan langit-langit yang runtuh untuk regu",
+          "efekStat": { "strength": 1, "defense": 1, "exp": 16 },
+          "flag": "c3_brace",
+          "journal": "Menahan runtuhan langit-langit agar regu bisa lewat.",
+          "hasil": "Bahu dan manamu menahan batu yang runtuh. Satu per satu anggota regu melewati celah di sampingmu."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c3s3",
+      "title": "Aula Harta",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Pintu batu terbuka ke aula luas yang penuh tumpukan koin, pedang antik, dan kristal bercahaya."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Semua ini nyata... Harta sebanyak ini bisa mengubah hidup seluruh desa."
+        },
+        {
+          "type": "narration",
+          "text": "Di sudut aula, sebuah peti berukir emas dikelilingi garis cahaya tipis. Jauh di ujung lain, lorong menuju ruang inti masih gelap."
+        },
+        {
+          "type": "thought",
+          "text": "Rebut harta sekarang, atau pastikan jalan pulang tetap aman?"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c3s3-a",
+          "teks": "Ambil peti berukir emas dengan hati-hati",
+          "efekStat": { "yul": 45, "luck": 2, "exp": 18 },
+          "flag": "c3_treasure",
+          "journal": "Membawa peti berukir emas dari aula harta.",
+          "hasil": "Kunci peti terbuka tanpa jebakan. Di dalamnya ada koin-koin tua yang masih berkilau."
+        },
+        {
+          "id": "c3s3-b",
+          "teks": "Cari jalan rahasia di balik dinding bintang",
+          "efekStat": { "intelligence": 2, "exp": 18 },
+          "flag": "c3_secret",
+          "journal": "Menemukan jalan rahasia di aula harta.",
+          "hasil": "Kau menekan bintang ukiran dan dinding bergeser. Lorong rahasia itu mengarah langsung ke ruang inti."
+        },
+        {
+          "id": "c3s3-c",
+          "teks": "Amankan lorong pulang untuk regu",
+          "efekStat": { "defense": 2, "reputation": 1, "exp": 18 },
+          "flag": "c3_secure",
+          "hasil": "Kau menandai jalur yang aman dan menutup celah jebakan. Regu punya jalan pulang yang jelas."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c3s4",
+      "title": "Mars, Penyihir Kristal",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Di ruang inti, seorang penyihir berambut merah berdiri di antara kristal-kristal yang melayang. Matanya tajam seperti bilah."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Mars",
+          "text": "Aku sudah menduga Clover akan mengirim regu. Harta dungeon ini milik Diamond Kingdom."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Dia mengendalikan kristal di seluruh ruangan! Kalau kita menyerang asal-asalan, ruangan ini bisa runtuh."
+        },
+        {
+          "type": "narration",
+          "text": "Kristal di lantai mulai menjulang membentuk tombak. Pertarungan tidak bisa dihindari."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c3s4-a",
+          "teks": "Serang Mars langsung dengan kekuatan penuh",
+          "efekStat": { "strength": 2, "magicPower": 1, "exp": 22 },
+          "flag": "c3_assault",
+          "journal": "Menyerang Mars langsung di ruang inti dungeon.",
+          "hasil": "Pukulan pertamamu memecahkan perisai kristalnya. Mars terpaksa mundur beberapa langkah."
+        },
+        {
+          "id": "c3s4-b",
+          "teks": "Tahan serangan kristal dan cari celahnya",
+          "efekStat": { "defense": 2, "intelligence": 1, "exp": 22 },
+          "flag": "c3_patience",
+          "journal": "Menahan serangan kristal Mars untuk mencari celah.",
+          "hasil": "Setiap tombak kristal pecah di benteng manamu. Kau melihat Mars selalu menarik napas sebelum mengangkat tangan."
+        },
+        {
+          "id": "c3s4-c",
+          "teks": "Sinkronkan sihir dengan rekan pasukan",
+          "efekStat": { "magicPower": 2, "reputation": 1, "exp": 22 },
+          "flag": "c3_sync",
+          "journal": "Bekerja sama dengan rekan pasukan melawan Mars.",
+          "hasil": "Mana kalian menyatu menjadi satu serangan. Mars terlempar ke dinding, dan kristal-kristalnya meredup."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c3s5",
+      "title": "Harta yang Dibawa Pulang",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Mars menarik diri lewat celah cahaya, meninggalkan ruang inti yang mulai tenang. Harta dungeon kini di depan mata."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Kita menang! Laporan tentang Mars dan harta ini akan mengguncang markas."
+        },
+        {
+          "type": "narration",
+          "text": "Sebelum pulang, regu harus memutuskan apa yang dilakukan dengan harta dan informasi tentang dungeon."
+        },
+        {
+          "type": "thought",
+          "text": "Apa yang paling berharga untuk dibawa kembali ke markas?"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c3s5-a",
+          "teks": "Serahkan peta dungeon ke markas untuk dipelajari",
+          "efekStat": { "intelligence": 2, "exp": 20 },
+          "flag": "c3_report",
+          "journal": "Menyerahkan peta dan catatan dungeon ke markas.",
+          "hasil": "Kapten menerima peta itu dengan serius. Dungeon akan dijaga, dan namamu tercatat di laporan."
+        },
+        {
+          "id": "c3s5-b",
+          "teks": "Bagikan harta dungeon kepada warga sekitar",
+          "efekStat": { "reputation": 2, "luck": 1, "exp": 20 },
+          "flag": "c3_share",
+          "journal": "Membagikan sebagian harta dungeon kepada warga.",
+          "hasil": "Warga perbukitan tak percaya melihat koin-koin tua itu. Kabar tentang regumu menyebar cepat."
+        },
+        {
+          "id": "c3s5-c",
+          "teks": "Simpan pecahan kristal Mars sebagai barang bukti",
+          "efekStat": { "magicPower": 1, "intelligence": 1, "exp": 20 },
+          "flag": "c3_relic",
+          "journal": "Menyimpan pecahan kristal Mars sebagai bukti.",
+          "hasil": "Pecahan kristal itu berdenyut pelan di kotak kain. Para periset markas pasti tertarik."
+        }
+      ],
+      "onComplete": "dashboard"
+    }
+  ]
+}

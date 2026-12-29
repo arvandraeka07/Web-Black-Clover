@@ -1,4 +1,9 @@
-import { CHAPTER1, CHAPTER2, EXAM_DATA, getAttribute, getChildhoodEvent, getSquad } from '../data';
+import { CHAPTER1, CHAPTER2, CHAPTER3, EXAM_DATA, getAttribute, getChildhoodEvent, getSquad } from '../data';
+import type { ChapterDef } from '../types/game';
+
+function chapterById(id: 1 | 2 | 3): ChapterDef {
+  return id === 3 ? CHAPTER3 : id === 2 ? CHAPTER2 : CHAPTER1;
+}
 import type { GameState } from '../types/game';
 import { CHILDHOOD_END_AGE } from './reducer';
 
@@ -54,7 +59,7 @@ export function getHint(state: GameState): HintInfo {
             text: 'Tekan "Buka Grimoire" untuk melihat kitab sihirmu. Jumlah daun (3 atau 4) sudah ditentukan saat takdir dimulai.',
           };
     case 'story': {
-      const chapter = state.story.chapter === 2 ? CHAPTER2 : CHAPTER1;
+      const chapter = chapterById(state.story.chapter);
       const scene = chapter.scenes[state.story.sceneIndex];
       if (!scene) return { title: 'Cerita', text: 'Lanjutkan petualanganmu.' };
       if (state.story.revealed < scene.blocks.length) {
@@ -75,7 +80,10 @@ export function getHint(state: GameState): HintInfo {
       else if (scene.onComplete === 'battle') text = 'Tekan "Lanjut" untuk memulai duel ujian melawan Kael.';
       else if (scene.onComplete === 'squad') text = 'Tekan "Lanjut" untuk melihat tawaran pasukan.';
       else if (scene.onComplete === 'dashboard') {
-        text = 'Tekan "Kembali ke Dasbor" untuk menyelesaikan Misi Pertama dan menerima hadiah.';
+        text =
+          chapter.id === 3
+            ? 'Tekan "Kembali ke Dasbor" untuk menyelesaikan eksplorasi Dungeon dan menerima hadiah.'
+            : 'Tekan "Kembali ke Dasbor" untuk menyelesaikan Misi Pertama dan menerima hadiah.';
       } else text = 'Tekan "Lanjut" untuk melanjutkan ke adegan berikutnya.';
       return { title: 'Lanjutkan Cerita', text };
     }
@@ -126,13 +134,19 @@ export function getHint(state: GameState): HintInfo {
         text: `Kamu resmi menjadi anggota ${squad?.name ?? 'pasukan'}. Tekan "Lanjut ke Dasbor" untuk melihat ringkasan karakter.`,
       };
     }
-    case 'dashboard':
+    case 'dashboard': {
+      const chapter3Done = Boolean(state.flags.chapter3Done);
+      const chapter2Done = Boolean(state.flags.chapter2Done);
+      const nextChapterText = chapter3Done
+        ? 'Kamu juga bisa membagikan poin atribut, merencanakan tahun di Actions, menjalankan misi, atau menekan "Akhiri Tahun". Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" — warisannya dibawa ke kehidupan berikutnya.'
+        : chapter2Done
+          ? 'Chapter 3 — Dungeon tersedia di kartu "Dungeon" pada dasbor. Kamu juga bisa membagikan poin atribut, merencanakan tahun di Actions, menjalankan misi, atau menekan "Akhiri Tahun". Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" — warisannya dibawa ke kehidupan berikutnya.'
+          : 'Chapter 2 — Misi Pertama tersedia di kartu "Misi Pertama" pada dasbor. Kamu juga bisa membagikan poin atribut, merencanakan tahun di Actions, menjalankan misi, atau menekan "Akhiri Tahun". Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" — warisannya dibawa ke kehidupan berikutnya.';
       return {
         title: 'Dasbor Karakter',
-        text: state.flags.chapter2Done
-          ? 'Kamu bisa membagikan poin atribut, membaca Jurnal Takdir, menyimpan ke 3 slot manual, atau mengekspor simpanan. Buka Actions untuk merencanakan tahun ini, jalankan misi pasukan, atau tekan "Akhiri Tahun". Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" di dasbor — warisannya dibawa ke kehidupan berikutnya.'
-          : 'Chapter 2 — Misi Pertama tersedia di kartu "Misi Pertama" pada dasbor. Kamu juga bisa membagikan poin atribut, merencanakan tahun di Actions, menjalankan misi, atau menekan "Akhiri Tahun". Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" — warisannya dibawa ke kehidupan berikutnya.',
+        text: `Kamu bisa membaca Jurnal Takdir dan menyimpan ke 3 slot manual atau mengekspor simpanan. ${nextChapterText}`,
       };
+    }
     case 'epilogue':
       return {
         title: 'Epilog Kehidupan',
@@ -164,7 +178,7 @@ export function phaseLabel(state: GameState): string {
     case 'grimoire':
       return 'Upacara Grimoire';
     case 'story': {
-      const chapter = state.story.chapter === 2 ? CHAPTER2 : CHAPTER1;
+      const chapter = chapterById(state.story.chapter);
       return `Chapter ${chapter.id} — ${chapter.scenes[state.story.sceneIndex]?.title ?? 'Cerita'}`;
     }
     case 'exam':
