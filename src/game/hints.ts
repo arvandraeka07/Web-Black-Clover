@@ -1,4 +1,4 @@
-import { CHAPTER1, EXAM_DATA, getAttribute, getChildhoodEvent, getSquad } from '../data';
+import { CHAPTER1, CHAPTER2, EXAM_DATA, getAttribute, getChildhoodEvent, getSquad } from '../data';
 import type { GameState } from '../types/game';
 import { CHILDHOOD_END_AGE } from './reducer';
 
@@ -54,31 +54,30 @@ export function getHint(state: GameState): HintInfo {
             text: 'Tekan "Buka Grimoire" untuk melihat kitab sihirmu. Jumlah daun (3 atau 4) sudah ditentukan saat takdir dimulai.',
           };
     case 'story': {
-      const scene = CHAPTER1.scenes[state.story.sceneIndex];
+      const chapter = state.story.chapter === 2 ? CHAPTER2 : CHAPTER1;
+      const scene = chapter.scenes[state.story.sceneIndex];
       if (!scene) return { title: 'Cerita', text: 'Lanjutkan petualanganmu.' };
       if (state.story.revealed < scene.blocks.length) {
         return {
-          title: `Chapter 1 — ${scene.title}`,
+          title: `Chapter ${chapter.id} — ${scene.title}`,
           text: 'Tekan "Lanjut" untuk membaca narasi dan dialog berikutnya.',
         };
       }
       if (state.story.chosenIndex === null && scene.choices.length > 0) {
         return {
           title: 'Buat Pilihan',
-          text: 'Pilih salah satu opsi. Setiap pilihan punya konsekuensi statistik, hubungan, atau flag cerita.',
+          text: 'Pilih salah satu opsi. Setiap pilihan punya konsekuensi statistik atau catatan cerita.',
         };
       }
-      return {
-        title: 'Lanjutkan Cerita',
-        text:
-          scene.onComplete === 'grimoire'
-            ? 'Tekan "Lanjut" untuk menuju upacara grimoire.'
-            : scene.onComplete === 'exam'
-              ? 'Tekan "Lanjut" untuk memulai ujian masuk.'
-              : scene.onComplete === 'battle'
-                ? 'Tekan "Lanjut" untuk memulai duel ujian melawan Kael.'
-                : 'Tekan "Lanjut" untuk melihat tawaran pasukan.',
-      };
+      let text: string;
+      if (scene.onComplete === 'grimoire') text = 'Tekan "Lanjut" untuk menuju upacara grimoire.';
+      else if (scene.onComplete === 'exam') text = 'Tekan "Lanjut" untuk memulai ujian masuk.';
+      else if (scene.onComplete === 'battle') text = 'Tekan "Lanjut" untuk memulai duel ujian melawan Kael.';
+      else if (scene.onComplete === 'squad') text = 'Tekan "Lanjut" untuk melihat tawaran pasukan.';
+      else if (scene.onComplete === 'dashboard') {
+        text = 'Tekan "Kembali ke Dasbor" untuk menyelesaikan Misi Pertama dan menerima hadiah.';
+      } else text = 'Tekan "Lanjut" untuk melanjutkan ke adegan berikutnya.';
+      return { title: 'Lanjutkan Cerita', text };
     }
     case 'exam': {
       const exam = state.exam;
@@ -130,7 +129,9 @@ export function getHint(state: GameState): HintInfo {
     case 'dashboard':
       return {
         title: 'Dasbor Karakter',
-        text: 'Kamu bisa membagikan poin atribut, membaca Jurnal Takdir, menyimpan ke 3 slot manual, atau mengekspor simpanan. Buka Actions untuk merencanakan tahun ini, jalankan misi pasukan, atau tekan "Akhiri Tahun". Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" di dasbor — warisannya dibawa ke kehidupan berikutnya.',
+        text: state.flags.chapter2Done
+          ? 'Kamu bisa membagikan poin atribut, membaca Jurnal Takdir, menyimpan ke 3 slot manual, atau mengekspor simpanan. Buka Actions untuk merencanakan tahun ini, jalankan misi pasukan, atau tekan "Akhiri Tahun". Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" di dasbor — warisannya dibawa ke kehidupan berikutnya.'
+          : 'Chapter 2 — Misi Pertama tersedia di kartu "Misi Pertama" pada dasbor. Kamu juga bisa membagikan poin atribut, merencanakan tahun di Actions, menjalankan misi, atau menekan "Akhiri Tahun". Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" — warisannya dibawa ke kehidupan berikutnya.',
       };
     case 'epilogue':
       return {
@@ -162,8 +163,10 @@ export function phaseLabel(state: GameState): string {
       return `Masa kecil (usia ${state.character.age})`;
     case 'grimoire':
       return 'Upacara Grimoire';
-    case 'story':
-      return `Chapter 1 — ${CHAPTER1.scenes[state.story.sceneIndex]?.title ?? 'Cerita'}`;
+    case 'story': {
+      const chapter = state.story.chapter === 2 ? CHAPTER2 : CHAPTER1;
+      return `Chapter ${chapter.id} — ${chapter.scenes[state.story.sceneIndex]?.title ?? 'Cerita'}`;
+    }
     case 'exam':
       return 'Ujian Masuk';
     case 'battle':

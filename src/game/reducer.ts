@@ -1,5 +1,6 @@
 import {
   CHAPTER1,
+  CHAPTER2,
   ENEMIES,
   EXAM_DATA,
   getAttribute,
@@ -61,6 +62,7 @@ import {
   validateCharacterInput,
 } from './progression';
 import { SAVE_VERSION } from './save';
+import { CHAPTER2_CLOVERS, CHAPTER2_DONE_FLAG, CHAPTER2_REWARD } from './chapter2';
 
 export type GameAction =
   | { type: 'NEW_GAME'; input: CharacterInput; seed: number; createdAt?: string; legacy?: LegacyState; inheritBonus?: boolean }
@@ -74,6 +76,8 @@ export type GameAction =
   | { type: 'STORY_NEXT' }
   | { type: 'STORY_CHOOSE'; index: number }
   | { type: 'STORY_CONTINUE' }
+  /** Tahap 26: mulai Chapter 2 — Misi Pertama dari dasbor (butuh pasukan & belum selesai). */
+  | { type: 'START_CHAPTER2' }
   | { type: 'EXAM_CHOOSE'; optionId: string }
   | { type: 'EXAM_CONTINUE' }
   | { type: 'BATTLE_ACTION'; action: BattleAction }
@@ -172,7 +176,7 @@ export function createPlaceholderState(): GameState {
       trainingPicks: [],
       yearSummary: [],
     },
-    story: { sceneIndex: 0, revealed: 0, chosenIndex: null },
+    story: { chapter: 1, sceneIndex: 0, revealed: 0, chosenIndex: null },
     grimoire: {
       id: 'placeholder',
       leafCount: 3,
@@ -266,7 +270,7 @@ export function createNewGame(
       trainingPicks: [],
       yearSummary: [],
     },
-    story: { sceneIndex: 0, revealed: 0, chosenIndex: null },
+    story: { chapter: 1, sceneIndex: 0, revealed: 0, chosenIndex: null },
     grimoire: created.grimoire,
     exam: null,
     battle: null,
@@ -449,7 +453,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         ...state,
         character,
         phase: 'story',
-        story: { sceneIndex: 0, revealed: 1, chosenIndex: null },
+        story: { chapter: 1, sceneIndex: 0, revealed: 1, chosenIndex: null },
       };
       return addJournal(next, {
         yang: 'Tonggak',
@@ -492,22 +496,38 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
     case 'GRIMOIRE_CONTINUE': {
       if (state.phase !== 'grimoire' || !state.flags.grimoireOpened) return state;
-      return { ...state, phase: 'story', story: { sceneIndex: 1, revealed: 1, chosenIndex: null } };
+      return { ...state, phase: 'story', story: { chapter: 1, sceneIndex: 1, revealed: 1, chosenIndex: null } };
     }
 
     // -----------------------------------------------------------------------
-    // Cerita (Chapter 1)
+    // Cerita (Chapter 1 & Chapter 2)
     // -----------------------------------------------------------------------
+    case 'START_CHAPTER2': {
+      if (state.phase !== 'dashboard' || !state.character.squad) return state;
+      if (state.flags[CHAPTER2_DONE_FLAG]) return state;
+      const next: GameState = {
+        ...state,
+        phase: 'story',
+        story: { chapter: 2, sceneIndex: 0, revealed: 1, chosenIndex: null },
+      };
+      return addJournal(next, {
+        yang: 'Misi',
+        judul: 'Misi Pertama Dimulai',
+        teks: `${state.character.name} menerima misi pasukan pertama: menanggapi serangan penyihir Diamond Kingdom di desa perbatasan.`,
+      });
+    }
     case 'STORY_NEXT': {
       if (state.phase !== 'story' && state.phase !== 'squad') return state;
-      const scene = CHAPTER1.scenes[state.story.sceneIndex];
+      const chapter = state.phase === 'squad' || state.story.chapter !== 2 ? CHAPTER1 : CHAPTER2;
+      const scene = chapter.scenes[state.story.sceneIndex];
       if (!scene) return state;
       if (state.story.revealed >= scene.blocks.length) return state;
       return { ...state, story: { ...state.story, revealed: state.story.revealed + 1 } };
     }
     case 'STORY_CHOOSE': {
       if (state.phase !== 'story') return state;
-      const scene = CHAPTER1.scenes[state.story.sceneIndex];
+      const chapter = state.story.chapter === 2 ? CHAPTER2 : CHAPTER1;
+      const scene = chapter.scenes[state.story.sceneIndex];
       if (!scene || state.story.chosenIndex !== null) return state;
       if (state.story.revealed < scene.blocks.length) return state;
       const choice = scene.choices[action.index];
@@ -525,26 +545,60 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return { ...out.state, story: { ...state.story, chosenIndex: action.index } };
     }
     case 'STORY_CONTINUE': {
-      if (state.phase !== 'story' || state.story.chosenIndex === null) return state;
-      const scene = CHAPTER1.scenes[state.story.sceneIndex];
+      if (state.phase !== 'story') return state;
+      const chapterId = state.story.chapter === 2 ? 2 : 1;
+      const chapter = chapterId === 2 ? CHAPTER2 : CHAPTER1;
+      const scene = chapter.scenes[state.story.sceneIndex];
       if (!scene) return state;
+      // Adegan dengan pilihan wajib dipilih dulu; adegan tanpa pilihan boleh langsung lanjut.
+      if (state.story.chosenIndex === null && scene.choices.length > 0) return state;
+
+      if (chapterId === 2) {
+        if (scene.onComplete === 'next') {
+          const nextIndex = state.story.sceneIndex + 1;
+          if (!CHAPTER2.scenes[nextIndex]) return state;
+          return {
+            ...state,
+            story: { chapter: 2, sceneIndex: nextIndex, revealed: 1, chosenIndex: null },
+          };
+        }
+        if (scene.onComplete !== 'dashboard') return state;
+        const out = applyOutcome(state, { effects: CHAPTER2_REWARD });
+        const rewardText = formatEffectSummary(CHAPTER2_REWARD).join(', ');
+        const completed: GameState = {
+          ...out.state,
+          phase: 'dashboard',
+          flags: { ...out.state.flags, [CHAPTER2_DONE_FLAG]: true },
+          actions: {
+            ...out.state.actions,
+            missionsDone: out.state.actions.missionsDone + 1,
+            clovers: out.state.actions.clovers + CHAPTER2_CLOVERS,
+          },
+        };
+        return addJournal(completed, {
+          yang: 'Pencapaian',
+          judul: 'Misi Pertama Selesai',
+          teks: `${state.character.name} berhasil mempertahankan desa perbatasan dari penyihir Diamond Kingdom. Hadiah: ${rewardText}, ${CHAPTER2_CLOVERS} Clover, dan 1 misi pasukan tercatat.`,
+        });
+      }
+
       switch (scene.onComplete) {
         case 'grimoire':
           return {
             ...state,
             phase: 'grimoire',
-            story: { sceneIndex: state.story.sceneIndex + 1, revealed: 0, chosenIndex: null },
+            story: { chapter: 1, sceneIndex: state.story.sceneIndex + 1, revealed: 0, chosenIndex: null },
           };
         case 'next':
           return {
             ...state,
-            story: { sceneIndex: state.story.sceneIndex + 1, revealed: 1, chosenIndex: null },
+            story: { chapter: 1, sceneIndex: state.story.sceneIndex + 1, revealed: 1, chosenIndex: null },
           };
         case 'exam':
           return {
             ...state,
             phase: 'exam',
-            story: { sceneIndex: state.story.sceneIndex + 1, revealed: 0, chosenIndex: null },
+            story: { chapter: 1, sceneIndex: state.story.sceneIndex + 1, revealed: 0, chosenIndex: null },
             exam: { step: 0, pending: null, results: [], duel: null, total: null },
           };
         case 'battle': {
@@ -658,7 +712,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         battle: null,
         exam: { ...exam, duel, total, pending: null },
         offers,
-        story: { sceneIndex: CHAPTER1.scenes.length - 1, revealed: 1, chosenIndex: null },
+        story: { chapter: 1, sceneIndex: CHAPTER1.scenes.length - 1, revealed: 1, chosenIndex: null },
         character: { ...state.character, skillMastery: mastery },
       };
       const duelText = duel.won ? 'memenangkan' : duel.fled ? 'mundur dari' : 'kalah dalam';

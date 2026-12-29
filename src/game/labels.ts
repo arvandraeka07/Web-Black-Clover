@@ -4,7 +4,7 @@ export const PHASE_NAMES: Record<Phase, string> = {
   create: 'Membuat karakter',
   childhood: 'Masa Kecil',
   grimoire: 'Upacara Grimoire',
-  story: 'Chapter 1 — Awal Takdir',
+  story: 'Chapter Cerita',
   exam: 'Ujian Masuk',
   battle: 'Duel Ujian',
   squad: 'Tawaran Pasukan',

@@ -33,6 +33,7 @@ import { FamilySection } from './RomanceSection';
 import { RadarStats } from './RadarStats';
 import type { PanelKey } from './Sidebar';
 import { rankIndex } from '../game/ranks';
+import { CHAPTER2_DONE_FLAG } from '../game/chapter2';
 
 function goalList(state: GameState): { label: string; done: boolean; locked?: boolean }[] {
   const c = state.character;
@@ -54,7 +55,7 @@ function goalList(state: GameState): { label: string; done: boolean; locked?: bo
     { label: 'Menjaga kebahagiaan di atas 80', done: a.happiness >= 80 },
     { label: 'Mengumpulkan 500 Clover', done: a.clovers >= 500 },
     { label: 'Membeli properti pertama', done: a.properties.length >= 1 },
-    { label: 'Chapter 2 — Misi Cerita Utama', done: false, locked: true },
+    { label: 'Chapter 2 — Misi Pertama', done: Boolean(state.flags[CHAPTER2_DONE_FLAG]) },
     { label: 'Chapter 3–11', done: false, locked: true },
   ];
 }

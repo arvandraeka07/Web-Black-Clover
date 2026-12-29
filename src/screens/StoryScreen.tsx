@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CHAPTER1, getAttribute } from '../data';
+import { CHAPTER1, CHAPTER2, getAttribute } from '../data';
 import { formatEffectSummary } from '../game/progression';
 import { toRoman } from '../game/roman';
 import { useGame } from '../state/GameContext';
@@ -16,6 +16,11 @@ const SCENE_VARIANT: Record<string, SceneVariant> = {
   c1s3: 'exam',
   c1s4: 'arena',
   c1s5: 'squad',
+  c2s1: 'hub',
+  c2s2: 'village',
+  c2s3: 'village',
+  c2s4: 'arena',
+  c2s5: 'hub',
 };
 
 function blockSpeaker(block: StoryBlock, characterName: string): string {
@@ -51,7 +56,7 @@ function Typewriter({ text, instant, skipSignal }: { text: string; instant: bool
   );
 }
 
-/** Tampilan visual novel untuk Chapter 1: latar, potret pembicara, kotak dialog, pilihan. */
+/** Tampilan visual novel untuk Chapter 1 & Chapter 2: latar, potret pembicara, kotak dialog, pilihan. */
 export function StoryScreen() {
   const { state, dispatch, settings, play } = useGame();
   const [showHistory, setShowHistory] = useState(false);
@@ -65,7 +70,8 @@ export function StoryScreen() {
   }, [revealed, sceneIndex]);
 
   if (!state || state.phase !== 'story') return null;
-  const scene = CHAPTER1.scenes[state.story.sceneIndex];
+  const chapter = state.story.chapter === 2 ? CHAPTER2 : CHAPTER1;
+  const scene = chapter.scenes[state.story.sceneIndex];
   if (!scene) {
     return (
       <section className="panel p-4">
@@ -85,13 +91,17 @@ export function StoryScreen() {
   const variant = SCENE_VARIANT[scene.id] ?? 'hub';
 
   const continueLabel =
-    scene.onComplete === 'grimoire'
-      ? 'Menuju Upacara Grimoire'
-      : scene.onComplete === 'exam'
-        ? 'Menuju Ujian Masuk'
-        : scene.onComplete === 'battle'
-          ? 'Menuju Arena Duel'
-          : 'Lanjut';
+    chapter.id === 2
+      ? scene.onComplete === 'dashboard'
+        ? 'Kembali ke Dasbor'
+        : 'Lanjut'
+      : scene.onComplete === 'grimoire'
+        ? 'Menuju Upacara Grimoire'
+        : scene.onComplete === 'exam'
+          ? 'Menuju Ujian Masuk'
+          : scene.onComplete === 'battle'
+            ? 'Menuju Arena Duel'
+            : 'Lanjut';
 
   const next = () => {
     play('click');
@@ -112,9 +122,9 @@ export function StoryScreen() {
             {/* Bilah judul adegan */}
             <div className="flex flex-wrap items-center gap-2 px-4 pt-3">
               <span className="chip !border-gold/50 !bg-night/70 !text-gold">
-                <Icon name="clover" size={12} /> Adegan {sceneIndex + 1} dari {CHAPTER1.scenes.length}
+                <Icon name="clover" size={12} /> Adegan {sceneIndex + 1} dari {chapter.scenes.length}
               </span>
-              <span className="chip !bg-night/70">Chapter 1 · {scene.title}</span>
+              <span className="chip !bg-night/70">Chapter {chapter.id} · {scene.title}</span>
               <span className="chip !bg-night/70">Tahun {toRoman(character.age)}</span>
               <span className="ms-auto flex gap-1.5">
                 <button
@@ -246,23 +256,37 @@ export function StoryScreen() {
               );
             })}
           </div>
-          <p className="mt-3 text-[11px] text-steel">Setiap pilihan punya konsekuensi statistik, hubungan, atau flag cerita yang memengaruhi ujian dan tawaran pasukan.</p>
+          <p className="mt-3 text-[11px] text-steel">
+            {chapter.id === 1
+              ? 'Setiap pilihan punya konsekuensi statistik, hubungan, atau flag cerita yang memengaruhi ujian dan tawaran pasukan.'
+              : 'Setiap pilihan punya konsekuensi statistik dan catatan cerita yang memengaruhi takdirmu.'}
+          </p>
         </section>
       )}
 
-      {current && allRevealed && chosen && (
+      {current && allRevealed && (chosen || scene.choices.length === 0) && (
         <section className="panel anim-rise p-4" aria-labelledby="result-title">
-          <p id="result-title" className="section-label mb-2">Konsekuensi</p>
-          <p className="rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-xs italic text-steel">“{chosen.teks}”</p>
-          <p className="parchment mt-3 px-4 py-3 text-[15px] leading-relaxed text-[#e8f2ec]">{chosen.hasil}</p>
-          {formatEffectSummary(chosen.efekStat).length > 0 && (
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {formatEffectSummary(chosen.efekStat).map((line) => (
-                <span key={line} className="chip !border-[#7ff0bd]/40 !bg-[#7ff0bd]/10 !text-[#c5f0dc]">
-                  <Icon name="sparkles" size={11} /> {line}
-                </span>
-              ))}
-            </div>
+          <p id="result-title" className="section-label mb-2">{chosen ? 'Konsekuensi' : 'Penutup'}</p>
+          {chosen ? (
+            <>
+              <p className="rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-xs italic text-steel">“{chosen.teks}”</p>
+              <p className="parchment mt-3 px-4 py-3 text-[15px] leading-relaxed text-[#e8f2ec]">{chosen.hasil}</p>
+              {formatEffectSummary(chosen.efekStat).length > 0 && (
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {formatEffectSummary(chosen.efekStat).map((line) => (
+                    <span key={line} className="chip !border-[#7ff0bd]/40 !bg-[#7ff0bd]/10 !text-[#c5f0dc]">
+                      <Icon name="sparkles" size={11} /> {line}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </>
+          ) : (
+            <p className="parchment px-4 py-3 text-[15px] leading-relaxed text-[#e8f2ec]">
+              {chapter.id === 2
+                ? 'Misi Pertama telah tuntas. Tekan tombol di bawah untuk kembali ke dasbor dan menerima hadiah.'
+                : 'Adegan ini selesai.'}
+            </p>
           )}
           <div className="mt-4 flex justify-end">
             <button

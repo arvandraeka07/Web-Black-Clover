@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { getAttribute, getLineage, getNature, getOrigin, getSquad } from '../data';
-import { ALLOCATABLE_STATS, STAT_LABELS, expToNext } from '../game/progression';
+import { ALLOCATABLE_STATS, STAT_LABELS, expToNext, formatEffectSummary } from '../game/progression';
+import { CHAPTER2_CLOVERS, CHAPTER2_DONE_FLAG, CHAPTER2_REWARD } from '../game/chapter2';
 import { toRoman } from '../game/roman';
 import { useGame } from '../state/GameContext';
 import type { StatKey } from '../types/game';
@@ -44,7 +45,6 @@ const ALLOC_PERKS: Record<string, string> = {
 };
 
 const LOCKED_CHAPTERS: { n: number; title: string; core: string }[] = [
-  { n: 2, title: 'Misi Pertama', core: 'Tugas pasukan perdana; desa diserang penyihir Diamond Kingdom.' },
   { n: 3, title: 'Dungeon', core: 'Eksplorasi harta dan persaingan antar-kerajaan; Mars.' },
   { n: 4, title: 'Serangan Ibu Kota', core: 'Upacara penghargaan diserang Eye of the Midnight Sun.' },
   { n: 5, title: 'Kuil Bawah Laut', core: 'Perebutan batu sihir; lengan Asta terkutuk; Vetto.' },
@@ -74,6 +74,8 @@ export function DashboardScreen({
   const nextExp = expToNext(c.level);
   const exam = state.exam;
   const recentJournal = [...state.journal].reverse().slice(0, 4);
+  const chapter2Done = Boolean(state.flags[CHAPTER2_DONE_FLAG]);
+  const chapter2Rewards = formatEffectSummary(CHAPTER2_REWARD);
 
   return (
     <div className="space-y-4">
@@ -119,6 +121,67 @@ export function DashboardScreen({
 
       {/* Peristiwa dunia bercabang (Tahap 7): pilihan mengubah dunia & Kronik alternatif */}
       <WorldEventCard />
+
+      {/* Chapter 2 (Tahap 26): Misi Pertama — mulai dari dasbor, hadiah sekali saja */}
+      <section
+        className={`relative overflow-hidden rounded-2xl border p-4 sm:p-5 ${chapter2Done ? 'border-[#7ff0bd]/40 bg-[#7ff0bd]/[0.06]' : 'border-gold/60 bg-gradient-to-br from-[#1b2a1c] to-night'}`}
+        aria-labelledby="chapter2-home-title"
+      >
+        <div className="flex items-start gap-3">
+          <span
+            className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl border font-display text-xl ${
+              chapter2Done ? 'border-[#7ff0bd]/50 bg-[#7ff0bd]/10 text-[#7ff0bd]' : 'border-gold/60 bg-gold/15 text-gold'
+            }`}
+          >
+            <Icon name={chapter2Done ? 'check' : 'clover'} size={20} />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="section-label">Chapter 2 · Misi Pertama</p>
+            <h2 id="chapter2-home-title" className="font-display text-2xl leading-tight text-gold sm:text-3xl">
+              {chapter2Done ? 'Misi Pertama Selesai' : 'Desa di Ambang Serangan'}
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-steel">
+              {chapter2Done
+                ? 'Pasukanmu berhasil melindungi desa perbatasan dari penyihir Diamond Kingdom. Lanjutkan kehidupan sebagai Magic Knight; Chapter 3–11 belum tersedia.'
+                : 'Tugas pasukan perdana menantimu: desa perbatasan diserang penyihir Diamond Kingdom. Pilihan ceritamu memengaruhi statistik dan catatan takdir.'}
+            </p>
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              {chapter2Rewards.map((line) => (
+                <span key={line} className="chip !px-2 !py-0.5 !text-[10px]">
+                  <Icon name={chapter2Done ? 'check' : 'star'} size={10} className="text-gold" /> {line}
+                </span>
+              ))}
+              <span className="chip !px-2 !py-0.5 !text-[10px]">
+                <Icon name={chapter2Done ? 'check' : 'sparkles'} size={10} className="text-gold" /> {CHAPTER2_CLOVERS} Clover
+              </span>
+              <span className="chip !px-2 !py-0.5 !text-[10px]">
+                <Icon name={chapter2Done ? 'check' : 'flag'} size={10} className="text-gold" /> 1 misi pasukan
+              </span>
+            </div>
+          </div>
+        </div>
+        {!chapter2Done && (
+          <div className="mt-3.5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-[11px] leading-relaxed text-steel">
+              {squad
+                ? `Hadiah misi diberikan sekali setelah laporan ${squad.name} kembali ke markas.`
+                : 'Butuh pasukan Magic Knights untuk memulai Chapter 2.'}
+            </p>
+            {squad && (
+              <button
+                type="button"
+                className="btn-gold w-full shrink-0 !px-5 !py-2.5 sm:w-auto"
+                onClick={() => {
+                  play('confirm');
+                  dispatch({ type: 'START_CHAPTER2' });
+                }}
+              >
+                Mulai Chapter 2 <Icon name="arrowRight" size={16} />
+              </button>
+            )}
+          </div>
+        )}
+      </section>
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start">
         <div className="min-w-0 space-y-4">
@@ -232,8 +295,8 @@ export function DashboardScreen({
             <p className="section-label">Peta Cerita</p>
             <h2 id="roadmap-title" className="font-display text-2xl leading-tight text-gold">Peta Cerita</h2>
             <p className="mt-1 text-xs leading-relaxed text-steel">
-              Chapter 2–11 belum tersedia. Kartu di bawah adalah gambaran arc yang direncanakan untuk pembaruan
-              berikutnya.
+              Chapter 1 dan Chapter 2 sudah dapat dimainkan. Chapter 3–11 belum tersedia; kartu di bawah adalah
+              gambaran arc yang direncanakan untuk pembaruan berikutnya.
             </p>
             <ol className="mt-3 sm:grid sm:grid-cols-2 sm:gap-2">
               <li className="rounded-xl border border-gold/50 bg-gold/10 px-3 py-2.5 sm:col-span-2">
@@ -245,6 +308,28 @@ export function DashboardScreen({
                       <span className="chip !border-[#7ff0bd]/50 !bg-[#7ff0bd]/10 !px-2 !py-0 !text-[10px] !text-[#c5f0dc]"><Icon name="check" size={10} /> Selesai</span>
                     </div>
                     <p className="mt-0.5 text-[11px] leading-relaxed text-steel">Upacara grimoire dan ujian masuk Magic Knights — selesai.</p>
+                  </div>
+                </div>
+              </li>
+              <li
+                className={`mt-2 rounded-xl border px-3 py-2.5 sm:mt-0 sm:col-span-2 ${
+                  chapter2Done ? 'border-gold/50 bg-gold/10' : 'border-gold/40 bg-night/50'
+                }`}
+              >
+                <div className="flex items-start gap-2.5">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-gold/50 bg-gold/15 font-display text-base text-gold">2</span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-sm font-bold text-gold">Misi Pertama</span>
+                      {chapter2Done ? (
+                        <span className="chip !border-[#7ff0bd]/50 !bg-[#7ff0bd]/10 !px-2 !py-0 !text-[10px] !text-[#c5f0dc]"><Icon name="check" size={10} /> Selesai</span>
+                      ) : (
+                        <span className="chip !border-gold/50 !bg-gold/10 !px-2 !py-0 !text-[10px] !text-gold"><Icon name="clover" size={10} /> Tersedia</span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 text-[11px] leading-relaxed text-steel">
+                      Tugas pasukan perdana; desa diserang penyihir Diamond Kingdom — {chapter2Done ? 'selesai.' : 'mulai lewat kartu Misi Pertama di atas.'}
+                    </p>
                   </div>
                 </div>
               </li>
@@ -319,9 +404,9 @@ export function DashboardScreen({
           <LegacyCard />
           <p className="rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-[11px] leading-relaxed text-steel">
             <Icon name="info" size={12} className="me-1 inline text-gold" />
-            Masih ada ruang untuk berkembang: Chapter 2–11 dan Chemistry/Squad Members penuh belum tersedia.
-            Romansa, pernikahan, anak &amp; pohon keluarga, karier, pasar lokal, misi khusus pasukan, dan Mode Sandbox
-            (dari beranda) sudah aktif.
+            Masih ada ruang untuk berkembang: Chapter 3–11 dan Chemistry/Squad Members penuh belum tersedia.
+            Chapter 2 — Misi Pertama, romansa, pernikahan, anak &amp; pohon keluarga, karier, pasar lokal, misi khusus
+            pasukan, dan Mode Sandbox (dari beranda) sudah aktif.
           </p>
         </aside>
       </div>

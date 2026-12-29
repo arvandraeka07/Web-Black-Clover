@@ -86,7 +86,7 @@ Semua kelas aksesibilitas lama dipertahankan (kontras AA, fokus terlihat, `aria-
 
 ### 3.4 Tetap terkunci (tidak dianggap fitur)
 
-`Kingdom` dan Chapter 2–11 tetap tampil terkunci dengan label "Tahap berikutnya". `Equipment` (Tahap 13), `Career` dan
+`Kingdom` dan Chapter 3–11 tetap tampil terkunci dengan label "Tahap berikutnya". `Equipment` (Tahap 13), `Career` dan
 `Market` (Tahap 15), serta `Romansa`/keluarga (Tahap 16) sudah aktif. Tidak ada tombol mati atau data palsu.
 
 Tahap 16 menambahkan keluarga pada dua panel yang sudah ada: bagian **Romansa** di panel `Relationships` (8 kandidat
@@ -139,9 +139,17 @@ save **v19**): 5 properti dibeli dengan Yul lewat `BUY_PROPERTY`, memberi reputa
 pendapatan sewa + kebahagiaan; `SELL_PROPERTY` menjual kembali seharga 70% harga beli. Save v1–v18 dimigrasi otomatis ke
 v19 dengan `actions.properties: []`.
 
+Tahap 26 menambah **Chapter 2 — Misi Pertama** (`src/data/chapter2.json`, `src/game/chapter2.ts`, save **v20**): setelah
+punya pasukan, kartu Chapter 2 di dasbor memulai cerita 5 adegan (`c2s1`–`c2s5`) lewat aksi `START_CHAPTER2`
+(`phase: 'story'`, `story.chapter: 2`). Tiap adegan punya 3 pilihan dengan `efekStat`, `flag`, dan jurnal Keputusan; adegan
+terakhir memakai `onComplete: 'dashboard'` sehingga `STORY_CONTINUE` kembali ke dasbor dengan hadiah sekali saja
+(`CHAPTER2_REWARD`: Reputasi +6, EXP +60, Yul +150; `CHAPTER2_CLOVERS`: 3 Clover; +1 `missionsDone`), flag `chapter2Done`,
+jurnal Pencapaian "Misi Pertama Selesai", goal dan roadmap Chapter 2 selesai, dan tidak bisa diulang. `SceneTrigger`
+mendapat nilai `'dashboard'`. Save v1–v19 dimigrasi otomatis ke v20 dengan `story.chapter: 1` + jurnal "Chapter 2 Tersedia".
+
 ## 4. Kontrak data & save
 
-- `SAVE_VERSION = 19` (Tahap 25). Sejak Tahap 9 kalender bersifat **tahunan**: `month` selalu 1, `apMax` 12, satu
+- `SAVE_VERSION = 20` (Tahap 26). Sejak Tahap 9 kalender bersifat **tahunan**: `month` selalu 1, `apMax` 12, satu
   giliran = satu tahun (`Akhiri Tahun`), dan `Actions` memakai 12 AP per tahun.
   ```ts
   interface ActionState {
@@ -170,14 +178,22 @@ v19 dengan `actions.properties: []`.
     raceId?: string | null;          // ras terpilih terakhir
     traits?: string[];               // trait permanen yang menumpuk
   }
+
+  interface StoryState {             // chapter v20 (Tahap 26)
+    chapter: 1 | 2;                  // 1 = Awal Takdir, 2 = Misi Pertama
+    sceneIndex: number;
+    revealed: number;
+    chosenIndex: number | null;
+  }
   ```
 - `src/game/actions.ts`: logika murni `createActionState()`, `doActivity()`, `endYear()` (reset AP tahunan, naikkan usia,
   gaji karier, pemulihan vitalitas, peristiwa tahunan), validasi id.
-- `migrateState(raw, fromVersion)`: setiap versi lama 1–18 dinormalkan ke v19 tanpa menghapus data lama. v13→v14 memaksa
+- `migrateState(raw, fromVersion)`: setiap versi lama 1–19 dinormalkan ke v20 tanpa menghapus data lama. v13→v14 memaksa
   kalender tahunan; v14→v16 menambah perlengkapan/karier/pasar; **v16→v17** memberi `romance` kosong dan menambah jurnal
   "Catatan Keluarga Baru"; **v17→v18** mengisi field rebirth default dan menambah jurnal "Rebirth Keluarga Tersedia";
-  **v18→v19** mengisi `actions.properties: []` (id asing dibuang) dan menambah jurnal "Properti Tersedia".
-  `parseSave` menerima v1–v18 (dimigrasi) dan v19; versi > 19 ditolak.
+  **v18→v19** mengisi `actions.properties: []` (id asing dibuang) dan menambah jurnal "Properti Tersedia"; **v19→v20**
+  mengisi `story.chapter: 1` dan menambah jurnal "Chapter 2 Tersedia".
+  `parseSave` menerima v1–v19 (dimigrasi) dan v20; versi > 20 ditolak; `story.chapter` selain 1/2 ditolak.
 - Semua key localStorage dipertahankan: `bcktk:autosave`, `bcktk:slot:1..3`, `bcktk:settings`.
 - Save `kitab-takdirku-Aria (1).json` (v1) wajib bisa diimpor, tampil normal, dan langsung bisa dipakai Actions.
 

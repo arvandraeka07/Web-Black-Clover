@@ -8,6 +8,7 @@ import childhoodEventsJson from './childhoodEvents.json';
 import babyEventsJson from './babyEvents.json';
 import trainingJson from './training.json';
 import chapter1Json from './chapter1.json';
+import chapter2Json from './chapter2.json';
 import examJson from './exam.json';
 import enemiesJson from './enemies.json';
 import activitiesJson from './activities.json';
@@ -74,6 +75,8 @@ export const CHILDHOOD_EVENTS = childhoodEventsJson as unknown as GameEvent[];
 export const BABY_EVENTS = babyEventsJson as unknown as GameEvent[];
 export const TRAINING_OPTIONS = trainingJson as unknown as TrainingDef[];
 export const CHAPTER1 = chapter1Json as unknown as ChapterDef;
+/** Tahap 26 (v20): Chapter 2 — Misi Pertama. */
+export const CHAPTER2 = chapter2Json as unknown as ChapterDef;
 export const EXAM_DATA = examJson as unknown as ExamData;
 export const ENEMIES = enemiesJson as unknown as EnemyDef[];
 export const ACTIVITIES = activitiesJson as unknown as ActivityDef[];
@@ -198,6 +201,13 @@ export function getLineage(id: string): LineageDef | undefined {
 
 export function getEnemy(id: string): EnemyDef | undefined {
   return ENEMIES.find((e) => e.id === id);
+}
+
+/** Chapter cerita berdasarkan id (1 atau 2). */
+export function getChapter(id: number): ChapterDef | undefined {
+  if (id === CHAPTER1.id) return CHAPTER1;
+  if (id === CHAPTER2.id) return CHAPTER2;
+  return undefined;
 }
 
 export function getTraining(id: string): TrainingDef | undefined {

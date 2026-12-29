@@ -15,7 +15,7 @@ import {
   sellProperty,
 } from './property';
 import { createNewGame, gameReducer } from './reducer';
-import { parseSave, serializeState } from './save';
+import { SAVE_VERSION, parseSave, serializeState } from './save';
 import type { CharacterInput, GameState } from '../types/game';
 
 const INPUT: CharacterInput = {
@@ -165,11 +165,13 @@ describe('Tahap 25 — Properti (v19)', () => {
     expect(res.ok).toBe(true);
     if (res.ok) {
       expect(res.migratedFrom).toBe(18);
-      expect(res.state.version).toBe(19);
+      expect(res.state.version).toBe(SAVE_VERSION);
       expect(res.state.actions.properties).toEqual([]);
-      expect(res.state.journal).toHaveLength(journalBefore + 1);
-      expect(res.state.journal[res.state.journal.length - 1]!.judul).toBe('Properti Tersedia');
-      expect(res.state.journal[res.state.journal.length - 1]!.yang).toBe('Properti');
+      expect(res.state.journal).toHaveLength(journalBefore + 2);
+      expect(res.state.journal[res.state.journal.length - 2]!.judul).toBe('Properti Tersedia');
+      expect(res.state.journal[res.state.journal.length - 2]!.yang).toBe('Properti');
+      expect(res.state.journal[res.state.journal.length - 1]!.judul).toBe('Chapter 2 Tersedia');
+      expect(res.state.journal[res.state.journal.length - 1]!.yang).toBe('Cerita');
     }
 
     // Id asing pada simpan lama dibuang, id valid dipertahankan.
@@ -189,7 +191,7 @@ describe('Tahap 25 — Properti (v19)', () => {
 
     const bad = (properties: unknown) =>
       parseSave({
-        version: 19,
+        version: SAVE_VERSION,
         savedAt: 'x',
         state: { ...dash(1000), actions: { ...dash(1000).actions, properties } },
       });

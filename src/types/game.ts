@@ -387,7 +387,7 @@ export interface StoryChoice {
   hasil: string;
 }
 
-export type SceneTrigger = 'grimoire' | 'next' | 'exam' | 'battle' | 'squad';
+export type SceneTrigger = 'grimoire' | 'next' | 'exam' | 'battle' | 'squad' | 'dashboard';
 
 export interface StoryScene {
   id: string;
@@ -651,6 +651,8 @@ export interface ChildhoodState {
 }
 
 export interface StoryState {
+  /** Tahap 26 (v20): chapter aktif — 1 untuk alur awal, 2 untuk Misi Pertama. */
+  chapter: 1 | 2;
   sceneIndex: number;
   revealed: number;
   chosenIndex: number | null;

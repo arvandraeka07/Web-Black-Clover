@@ -156,7 +156,7 @@ describe('format simpan', () => {
     if (res.ok) {
       expect(res.migratedFrom).toBe(8);
       expect(res.state.version).toBe(SAVE_VERSION);
-      expect(SAVE_VERSION).toBe(19);
+      expect(SAVE_VERSION).toBe(20);
       expect(res.state.romance).toEqual({
         partnerId: null,
         partnerSince: null,
@@ -164,8 +164,10 @@ describe('format simpan', () => {
         courtship: {},
         children: [],
       });
-      expect(res.state.journal[res.state.journal.length - 2]?.judul).toBe('Rebirth Keluarga Tersedia');
-      expect(res.state.journal[res.state.journal.length - 1]?.judul).toBe('Properti Tersedia');
+      expect(res.state.journal[res.state.journal.length - 3]?.judul).toBe('Rebirth Keluarga Tersedia');
+      expect(res.state.journal[res.state.journal.length - 2]?.judul).toBe('Properti Tersedia');
+      expect(res.state.journal[res.state.journal.length - 1]?.judul).toBe('Chapter 2 Tersedia');
+      expect(res.state.story.chapter).toBe(1);
       expect(res.state.legacy.rebirths).toBe(0);
       expect(res.state.legacy.clanId).toBeNull();
       expect(res.state.legacy.raceId).toBeNull();
@@ -258,13 +260,15 @@ describe('format simpan', () => {
         children: [],
       });
       const journal = res.state.journal;
-      expect(journal).toHaveLength(journalBefore + 3);
-      expect(journal[journal.length - 3]?.judul).toBe('Catatan Keluarga Baru');
-      expect(journal[journal.length - 3]?.yang).toBe('Keluarga');
-      expect(journal[journal.length - 2]?.judul).toBe('Rebirth Keluarga Tersedia');
-      expect(journal[journal.length - 2]?.yang).toBe('Rebirth');
-      expect(journal[journal.length - 1]?.judul).toBe('Properti Tersedia');
-      expect(journal[journal.length - 1]?.yang).toBe('Properti');
+      expect(journal).toHaveLength(journalBefore + 4);
+      expect(journal[journal.length - 4]?.judul).toBe('Catatan Keluarga Baru');
+      expect(journal[journal.length - 4]?.yang).toBe('Keluarga');
+      expect(journal[journal.length - 3]?.judul).toBe('Rebirth Keluarga Tersedia');
+      expect(journal[journal.length - 3]?.yang).toBe('Rebirth');
+      expect(journal[journal.length - 2]?.judul).toBe('Properti Tersedia');
+      expect(journal[journal.length - 2]?.yang).toBe('Properti');
+      expect(journal[journal.length - 1]?.judul).toBe('Chapter 2 Tersedia');
+      expect(journal[journal.length - 1]?.yang).toBe('Cerita');
     }
 
     const child = {
@@ -329,11 +333,13 @@ describe('format simpan', () => {
       expect(res.state.legacy.raceId).toBeNull();
       expect(res.state.legacy.traits).toEqual([]);
       const journal = res.state.journal;
-      expect(journal).toHaveLength(journalBefore + 2);
-      expect(journal[journal.length - 2]?.judul).toBe('Rebirth Keluarga Tersedia');
-      expect(journal[journal.length - 2]?.yang).toBe('Rebirth');
-      expect(journal[journal.length - 1]?.judul).toBe('Properti Tersedia');
-      expect(journal[journal.length - 1]?.yang).toBe('Properti');
+      expect(journal).toHaveLength(journalBefore + 3);
+      expect(journal[journal.length - 3]?.judul).toBe('Rebirth Keluarga Tersedia');
+      expect(journal[journal.length - 3]?.yang).toBe('Rebirth');
+      expect(journal[journal.length - 2]?.judul).toBe('Properti Tersedia');
+      expect(journal[journal.length - 2]?.yang).toBe('Properti');
+      expect(journal[journal.length - 1]?.judul).toBe('Chapter 2 Tersedia');
+      expect(journal[journal.length - 1]?.yang).toBe('Cerita');
     }
 
     const withRebirth: GameState = {

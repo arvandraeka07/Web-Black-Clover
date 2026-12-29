@@ -1,0 +1,257 @@
+{
+  "_note": "Chapter 2 orisinal untuk game fan-made: misi pasukan perdana menghadapi penyihir Diamond Kingdom di desa perbatasan. Nama desa, warga, dan penyihir adalah karakter tambahan, bukan kanon.",
+  "id": 2,
+  "title": "Misi Pertama",
+  "subtitle": "Tugas pasukan perdana; desa diserang penyihir Diamond Kingdom",
+  "scenes": [
+    {
+      "id": "c2s1",
+      "title": "Perintah Misi Pertama",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Baru beberapa hari bergabung dengan pasukan, papan misi di markas sudah bergetar. Sebuah surat bersegel merah tiba dari Desa Perbatasan Timur."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kapten Pasukan",
+          "text": "Penyihir Diamond Kingdom terlihat di perbukitan desa. Mereka menyedot mana dari batu kristal di sana. Ini misi pertamamu."
+        },
+        {
+          "type": "narration",
+          "text": "Kapten membentangkan peta desa di meja. Jalur menuju balai desa, bukit kristal, dan jalan evakuasi ditandai tinta merah."
+        },
+        {
+          "type": "thought",
+          "text": "Misi pertamaku. Aku tidak boleh gegabah. Apa langkah pertamaku?"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c2s1-a",
+          "teks": "Pelajari peta dan susun rencana",
+          "efekStat": { "intelligence": 1, "exp": 12 },
+          "flag": "c2_plan",
+          "journal": "Menyusun rencana sebelum berangkat ke Desa Perbatasan Timur.",
+          "hasil": "Kamu menandai jalur evakuasi dan titik terlemah formasi musuh. Kapten mengangguk puas."
+        },
+        {
+          "id": "c2s1-b",
+          "teks": "Berangkat secepatnya tanpa menunggu",
+          "efekStat": { "speed": 1, "exp": 12 },
+          "flag": "c2_rush",
+          "hasil": "Kamu sudah berada di punggung sapu sebelum kapten selesai berbicara. Setiap detik berarti."
+        },
+        {
+          "id": "c2s1-c",
+          "teks": "Dengarkan cerita warga yang mengungsi",
+          "efekStat": { "reputation": 1, "luck": 1, "exp": 12 },
+          "flag": "c2_listen",
+          "journal": "Mendengarkan cerita warga pengungsi sebelum berangkat.",
+          "hasil": "Seorang ibu bercerita tentang anak-anak yang terjebak di balai desa. Kamu mengingat arah jendela belakangnya."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c2s2",
+      "title": "Desa yang Terbakar",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Asap hitam membubung di ufuk timur. Begitu kamu tiba, kristal-kristal tajam menghujam atap rumah warga."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Penyihir Diamond",
+          "text": "Serahkan grimoire kalian dan tinggalkan desa ini. Kami hanya butuh mana dari bukit itu."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Warga Desa",
+          "text": "Tolong! Anak-anak masih di balai desa, dan jalan ke sana sudah tertutup kristal!"
+        },
+        {
+          "type": "narration",
+          "text": "Seorang penyihir Diamond mengangkat tongkatnya. Kristal baru mulai tumbuh dari tanah di depan gerbang desa."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c2s2-a",
+          "teks": "Lindungi warga yang berlarian",
+          "efekStat": { "defense": 1, "reputation": 1, "exp": 12 },
+          "flag": "c2_protect",
+          "journal": "Melindungi warga Desa Perbatasan Timur saat serangan pertama.",
+          "hasil": "Perisai manamu menahan pecahan kristal. Warga yang panik mulai berlindung di belakangmu."
+        },
+        {
+          "id": "c2s2-b",
+          "teks": "Hadang penyihir di gerbang desa",
+          "efekStat": { "strength": 1, "exp": 12 },
+          "flag": "c2_hold",
+          "hasil": "Kamu melompat ke depan gerbang dan menghadang tongkat penyihir itu dengan grimoire terbuka."
+        },
+        {
+          "id": "c2s2-c",
+          "teks": "Lingkupi jalan warga dengan sihir pelindung",
+          "efekStat": { "magicPower": 1, "maxMana": 1, "exp": 12 },
+          "flag": "c2_barrier",
+          "journal": "Membentangkan penghalang sihir untuk melindungi warga.",
+          "hasil": "Benang-benang mana membentuk kubah tipis di atas jalan desa. Warga bisa berlari tanpa takut kejatuhan kristal."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c2s3",
+      "title": "Balai Desa Terkepung",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Balai desa berdiri di ujung jalan utama. Dindingnya retak, dan pintunya terkunci oleh lapisan kristal setebal lengan."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Warga Desa",
+          "text": "Terima kasih sudah datang! Sejak fajar mereka menyerang. Anak-anak bersembunyi di ruang belakang."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Penyihir Diamond",
+          "text": "Sihir kalian tidak akan cukup cepat, anak-anak Magic Knight."
+        },
+        {
+          "type": "narration",
+          "text": "Mana di sekitar kristal berdenyut makin cepat. Kamu harus memilih: menghancurkan penghalang, mengevakuasi warga, atau menahan musuh."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c2s3-a",
+          "teks": "Hancurkan kristal penghalang pintu",
+          "efekStat": { "strength": 1, "magicPower": 1, "exp": 14 },
+          "flag": "c2_break",
+          "hasil": "Satu pukulan mana menghantam retakan kristal. Pecahannya beterbangan, dan pintu balai desa terbuka."
+        },
+        {
+          "id": "c2s3-b",
+          "teks": "Evakuasi warga lewat jalan belakang",
+          "efekStat": { "speed": 1, "intelligence": 1, "exp": 14 },
+          "flag": "c2_evac",
+          "journal": "Mengevakuasi warga dan anak-anak lewat jalan belakang balai desa.",
+          "hasil": "Kamu membuka jendela belakang dan memandu satu per satu warga keluar. Tidak ada yang tertinggal."
+        },
+        {
+          "id": "c2s3-c",
+          "teks": "Tahan serangan musuh sampai warga aman",
+          "efekStat": { "defense": 2, "exp": 14 },
+          "flag": "c2_stand",
+          "journal": "Menahan serangan penyihir Diamond agar warga sempat mengungsi.",
+          "hasil": "Kaki terpaku di depan pintu. Setiap hantaman kristal kau balas dengan benteng mana yang lebih tebal."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c2s4",
+      "title": "Sihir Intan di Bukit",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Di bukit di atas desa, pemimpin penyihir Diamond berdiri di samping kristal raksasa yang berdenyut seperti jantung."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Penyihir Diamond",
+          "text": "Kalau desa ini menjadi ladang mana, Kerajaan Diamond akan mengingat namaku!"
+        },
+        {
+          "type": "narration",
+          "text": "Kristal raksasa itu menyerap mana dari tanah. Retakan bercahaya menjalar ke arah desa."
+        },
+        {
+          "type": "thought",
+          "text": "Satu serangan yang tepat bisa menghentikannya. Aku hanya perlu memilih sasarannya."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c2s4-a",
+          "teks": "Serang langsung ke inti kristal",
+          "efekStat": { "magicPower": 2, "exp": 18 },
+          "flag": "c2_strike",
+          "hasil": "Kamu memusatkan seluruh mana ke satu titik. Retakan cahaya menjalar dari pukulanmu ke seluruh permukaan kristal."
+        },
+        {
+          "id": "c2s4-b",
+          "teks": "Putus aliran mana dengan serangan presisi",
+          "efekStat": { "intelligence": 2, "exp": 18 },
+          "flag": "c2_precise",
+          "journal": "Memutus aliran mana kristal raksasa dengan serangan presisi.",
+          "hasil": "Kamu membidik celah di antara dua urat kristal. Aliran mana terputus, dan batu raksasa itu meredup."
+        },
+        {
+          "id": "c2s4-c",
+          "teks": "Fokus melindungi desa dari ledakan",
+          "efekStat": { "defense": 2, "reputation": 1, "exp": 18 },
+          "flag": "c2_shield",
+          "journal": "Menahan ledakan kristal agar desa tidak ikut hancur.",
+          "hasil": "Ledakan mana meluas ke segala arah, tetapi kubah pelindungmu menahannya tepat di atas desa."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c2s5",
+      "title": "Fajar di Desa Perbatasan",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Penyihir Diamond mundur ke arah perbukitan. Matahari terbit di balik asap tipis, dan desa masih berdiri."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Warga Desa",
+          "text": "Desa kami masih berdiri berkat kalian. Terima kasih, Magic Knight."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kapten Pasukan",
+          "text": "Misi pertama selesai. Laporanmu akan kucatat di markas."
+        },
+        {
+          "type": "narration",
+          "text": "Sebelum kembali ke markas, apa yang kamu katakan kepada warga?"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c2s5-a",
+          "teks": "Katakan bahwa ini tugas seorang Magic Knight",
+          "efekStat": { "reputation": 2, "exp": 15 },
+          "flag": "c2_duty",
+          "journal": "Menyelesaikan misi pertama dan menegaskan tugas seorang Magic Knight.",
+          "hasil": "Warga tersenyum lega. Kabar tentang pasukan yang melindungi desa perbatasan mulai menyebar."
+        },
+        {
+          "id": "c2s5-b",
+          "teks": "Bantu merapikan balai desa sebelum pulang",
+          "efekStat": { "defense": 1, "luck": 1, "exp": 15 },
+          "flag": "c2_help",
+          "journal": "Membantu warga merapikan balai desa sebelum kembali ke markas.",
+          "hasil": "Kamu mengangkat puing-puing bersama warga. Seorang anak menyerahkan sekuntum bunga liar sebagai tanda terima kasih."
+        },
+        {
+          "id": "c2s5-c",
+          "teks": "Tanyakan asal batu kristal di bukit",
+          "efekStat": { "intelligence": 1, "exp": 15 },
+          "flag": "c2_research",
+          "journal": "Menanyakan asal batu kristal di bukit kepada warga.",
+          "hasil": "Warga bercerita bahwa kristal itu muncul setelah gempa musim lalu. Petunjuk penting untuk misi berikutnya."
+        }
+      ],
+      "onComplete": "dashboard"
+    }
+  ]
+}
