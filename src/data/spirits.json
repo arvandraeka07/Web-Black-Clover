@@ -1,0 +1,140 @@
+[
+  {
+    "id": "salamander",
+    "name": "Salamander",
+    "title": "Roh Api",
+    "jenis": "roh",
+    "deskripsi": "Roh api yang bersemayam di Gunung Berapi Heart Kingdom. Perjanjiannya membakar batas sihir pemiliknya.",
+    "kutipan": "Nyala yang kau bawa sudah cukup terang untuk kunikmati. Mari membakar lebih tinggi.",
+    "ikon": "flame",
+    "warna": "#f0803c",
+    "syarat": {
+      "flag": "chapter6Done"
+    },
+    "bonus": {
+      "magicPower": 4,
+      "maxHp": 15
+    },
+    "bantuan": {
+      "name": "Semburan Salamander",
+      "kind": "strike",
+      "power": 1.15,
+      "deskripsi": "Roh api menyemburkan lidah api raksasa ke musuh (115% Magic Power, sekali per pertarungan)."
+    }
+  },
+  {
+    "id": "undine",
+    "name": "Undine",
+    "title": "Roh Air",
+    "jenis": "roh",
+    "deskripsi": "Roh air penjaga Heart Kingdom yang tenang dan penyayang. Ia memulihkan luka serta memperkuat pertahanan.",
+    "kutipan": "Air tidak perlu terburu-buru. Ia hanya perlu terus mengalir.",
+    "ikon": "droplet",
+    "warna": "#38c6e8",
+    "syarat": {
+      "flag": "chapter9Done"
+    },
+    "bonus": {
+      "maxMana": 25,
+      "defense": 2
+    },
+    "bantuan": {
+      "name": "Restorasi Undine",
+      "kind": "heal",
+      "power": 0.3,
+      "deskripsi": "Arus air penyembuh memulihkan 30% Max HP (sekali per pertarungan)."
+    }
+  },
+  {
+    "id": "sylph",
+    "name": "Sylph",
+    "title": "Roh Angin",
+    "jenis": "roh",
+    "deskripsi": "Roh angin riang yang suka menguji pemiliknya dengan kecepatan. Ia menambah kelincahan dan keberuntungan.",
+    "kutipan": "Cepat sedikit lagi! Kalau kau bisa mengejarku, aku akan menemanimu!",
+    "ikon": "wind",
+    "warna": "#7ff0bd",
+    "syarat": {
+      "flag": "chapter7Done"
+    },
+    "bonus": {
+      "speed": 4,
+      "luck": 2
+    },
+    "bantuan": {
+      "name": "Belaian Angin",
+      "kind": "buff",
+      "power": 0.3,
+      "deskripsi": "Angin mendorong seranganmu: Serang Naik (+15% Magic Power) dan memulihkan 30% Max Mana (sekali per pertarungan)."
+    }
+  },
+  {
+    "id": "gnome",
+    "name": "Gnome",
+    "title": "Roh Tanah",
+    "jenis": "roh",
+    "deskripsi": "Roh tanah yang sabar dan kekar. Kontraknya membuat tubuh pemiliknya sekeras batu gunung.",
+    "kutipan": "Berdirilah dengan kokoh. Tanah tidak goyah oleh angin sekencang apa pun.",
+    "ikon": "mountain",
+    "warna": "#c9a26b",
+    "syarat": {
+      "flag": "chapter3Done"
+    },
+    "bonus": {
+      "defense": 4,
+      "maxHp": 20
+    },
+    "bantuan": {
+      "name": "Dinding Tanah",
+      "kind": "guard",
+      "power": 0.12,
+      "deskripsi": "Dinding batu menahan serangan: Tahan Naik (+25% Defense, 2 giliran) dan memulihkan 12% Max HP (sekali per pertarungan)."
+    }
+  },
+  {
+    "id": "zagred",
+    "name": "Zagred",
+    "title": "Iblis Kata",
+    "jenis": "iblis",
+    "deskripsi": "Iblis bermulut kata-kata yang pernah mengguncang kerajaan. Kontraknya memberi sihir gelap yang tajam.",
+    "kutipan": "Kata-kata adalah kekuatan. Ucapkan keinginanmu, dan aku akan mengukirnya di dunia.",
+    "ikon": "skull",
+    "warna": "#c58cf0",
+    "syarat": {
+      "flag": "chapter8Done"
+    },
+    "bonus": {
+      "magicPower": 5,
+      "maxMana": 15
+    },
+    "bantuan": {
+      "name": "Kata Penghancur",
+      "kind": "strike",
+      "power": 1.2,
+      "deskripsi": "Kata-kata iblis menghantam musuh (120% Magic Power, sekali per pertarungan)."
+    }
+  },
+  {
+    "id": "liebe",
+    "name": "Liebe",
+    "title": "Iblis Anti-Sihir",
+    "jenis": "iblis",
+    "deskripsi": "Iblis kecil bertanduk yang terikat pada grimoire lima daun. Ia membenci sihir dan memberi kekuatan anti-sihir.",
+    "kutipan": "Aku tidak butuh sihir untuk melindungi orang yang kucintai. Itu janjiku.",
+    "ikon": "shieldOff",
+    "warna": "#ef476f",
+    "syarat": {
+      "flag": "chapter10Done"
+    },
+    "bonus": {
+      "magicPower": 5,
+      "luck": 3
+    },
+    "bantuan": {
+      "name": "Tebasan Anti-Sihir Iblis",
+      "kind": "strike",
+      "power": 1.3,
+      "deskripsi": "Bilah anti-sihir iblis membelah musuh (130% Magic Power, sekali per pertarungan)."
+    }
+  }
+]

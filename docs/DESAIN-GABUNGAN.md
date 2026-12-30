@@ -219,9 +219,20 @@ sekali saja (`CHAPTER11_REWARD`: Reputasi +24, EXP +270, Yul +780; `CHAPTER11_CL
 `chapter11Done`, jurnal Pencapaian "Takdir Terakhir Dituntaskan", goal dan roadmap Chapter 11 selesai, dan tidak bisa diulang.
 Save v1–v28 dimigrasi otomatis ke v29 dengan `story.chapter` 1–11 (chapter 2–11 dipertahankan) + jurnal "Chapter 11 Tersedia".
 
+Tahap 36 menambah **Party & Roh Iblis** (`src/data/partyCompanions.json` 14 rekan, `src/data/spirits.json` 6 roh/iblis,
+`src/game/party.ts`, panel `src/components/PartyPanel.tsx`, save **v30**): pemain memilih satu rekan aktif (rekan kanon
+terbuka lewat pertemuan + ambang `minTrust`/`minAffinity` di `canonRelations`; rekan pasukan lewat `squad` + `minRank`) dan
+mengikat kontrak roh/iblis yang flag chapternya aktif (`chapter3Done`–`chapter10Done`). Rekan aktif + roh aktif memberi
+`PartyBonus` (maxHp, maxMana, magicPower, defense, speed, luck) yang diteruskan ke `startBattle` → `makePlayerCombatant`
+(duel ujian & misi mematikan), serta `BattleAssist[]` di `BattleState.assists` (masing-masing sekali pakai per pertarungan:
+`strike` damage berbasis Magic Power, `heal` % Max HP, `buff` Serang Naik + mana, `guard` Tahan Naik + bertahan + heal).
+Aksi `PARTY_SET_COMPANION`, `SPIRIT_CONTRACT`, `SPIRIT_SET_ACTIVE`; tombol bantuan tampil di menu aksi `BattleScreen`.
+Save v1–v29 dimigrasi otomatis ke v30 dengan `party` kosong (`companion: null, spirits: [], activeSpirit: null`) + jurnal
+"Rekan & Roh Iblis Tersedia".
+
 ## 4. Kontrak data & save
 
-- `SAVE_VERSION = 29` (Tahap 35). Sejak Tahap 9 kalender bersifat **tahunan**: `month` selalu 1, `apMax` 12, satu
+- `SAVE_VERSION = 30` (Tahap 36). Sejak Tahap 9 kalender bersifat **tahunan**: `month` selalu 1, `apMax` 12, satu
   giliran = satu tahun (`Akhiri Tahun`), dan `Actions` memakai 12 AP per tahun.
   ```ts
   interface ActionState {
@@ -251,6 +262,21 @@ Save v1–v28 dimigrasi otomatis ke v29 dengan `story.chapter` 1–11 (chapter 2
     traits?: string[];               // trait permanen yang menumpuk
   }
 
+  interface PartyState {                                  // v30 (Tahap 36)
+    companion: string | null;       // id PartyCompanionDef (partyCompanions.json)
+    spirits: string[];              // id SpiritDef yang sudah dikontrak (spirits.json)
+    activeSpirit: string | null;    // id roh/iblis yang menemani bertarung
+  }
+
+  interface BattleAssist {                                // BattleState.assists (opsional)
+    id: string;                     // "companion:<id>" | "spirit:<id>"
+    source: 'companion' | 'spirit';
+    name: string;
+    kind: 'strike' | 'heal' | 'buff' | 'guard';
+    power: number;
+    used: boolean;
+  }
+
   interface StoryState {                                  // chapter v29 (Tahap 35)
     chapter: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11;  // 1 = Awal Takdir, 2 = Misi Pertama, 3 = Dungeon, 4 = Serangan Ibu Kota, 5 = Kuil Bawah Laut, 6 = Hutan Penyihir, 7 = Royal Knights, 8 = Reinkarnasi Elf, 9 = Heart Kingdom, 10 = Spade Kingdom, 11 = Takdir Terakhir
     sceneIndex: number;
@@ -260,7 +286,7 @@ Save v1–v28 dimigrasi otomatis ke v29 dengan `story.chapter` 1–11 (chapter 2
   ```
 - `src/game/actions.ts`: logika murni `createActionState()`, `doActivity()`, `endYear()` (reset AP tahunan, naikkan usia,
   gaji karier, pemulihan vitalitas, peristiwa tahunan), validasi id.
-- `migrateState(raw, fromVersion)`: setiap versi lama 1–28 dinormalkan ke v29 tanpa menghapus data lama. v13→v14 memaksa
+- `migrateState(raw, fromVersion)`: setiap versi lama 1–29 dinormalkan ke v30 tanpa menghapus data lama. v13→v14 memaksa
   kalender tahunan; v14→v16 menambah perlengkapan/karier/pasar; **v16→v17** memberi `romance` kosong dan menambah jurnal
   "Catatan Keluarga Baru"; **v17→v18** mengisi field rebirth default dan menambah jurnal "Rebirth Keluarga Tersedia";
   **v18→v19** mengisi `actions.properties: []` (id asing dibuang) dan menambah jurnal "Properti Tersedia"; **v19→v20**
@@ -271,8 +297,11 @@ Save v1–v28 dimigrasi otomatis ke v29 dengan `story.chapter` 1–11 (chapter 2
   menambah jurnal "Chapter 7 Tersedia"; **v25→v26** mempertahankan `story.chapter` (1–8) dan menambah jurnal
   "Chapter 8 Tersedia"; **v26→v27** mempertahankan `story.chapter` (1–9) dan menambah jurnal "Chapter 9 Tersedia";
   **v27→v28** mempertahankan `story.chapter` (1–10) dan menambah jurnal "Chapter 10 Tersedia"; **v28→v29** mempertahankan
-  `story.chapter` (1–11) dan menambah jurnal "Chapter 11 Tersedia".
-  `parseSave` menerima v1–v28 (dimigrasi) dan v29; versi > 29 ditolak; `story.chapter` selain 1/2/3/4/5/6/7/8/9/10/11 ditolak.
+  `story.chapter` (1–11) dan menambah jurnal "Chapter 11 Tersedia"; **v29→v30** memberi `party` kosong
+  (`companion: null, spirits: [], activeSpirit: null`, id asing dibersihkan) dan menambah jurnal "Rekan & Roh Iblis Tersedia".
+  `parseSave` menerima v1–v29 (dimigrasi) dan v30; versi > 30 ditolak; `party.companion`, `party.spirits`, `party.activeSpirit`
+  divalidasi terhadap data rekan/roh, `battle.assists` opsional tetapi tervalidasi bila ada; `story.chapter` selain
+  1/2/3/4/5/6/7/8/9/10/11 ditolak.
 - Semua key localStorage dipertahankan: `bcktk:autosave`, `bcktk:slot:1..3`, `bcktk:settings`.
 - Save `kitab-takdirku-Aria (1).json` (v1) wajib bisa diimpor, tampil normal, dan langsung bisa dipakai Actions.
 

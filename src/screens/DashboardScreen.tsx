@@ -897,8 +897,8 @@ export function DashboardScreen({
           <LegacyCard />
           <p className="rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-[11px] leading-relaxed text-steel">
             <Icon name="info" size={12} className="me-1 inline text-gold" />
-            Masih ada ruang untuk berkembang: Chemistry/Squad Members penuh belum tersedia.
-            Chapter 2 — Misi Pertama, Chapter 3 — Dungeon, Chapter 4 — Serangan Ibu Kota, Chapter 5 — Kuil Bawah Laut, Chapter 6 — Hutan Penyihir, Chapter 7 — Royal Knights, Chapter 8 — Reinkarnasi Elf, Chapter 9 — Heart Kingdom, Chapter 10 — Spade Kingdom, Chapter 11 — Takdir Terakhir, romansa, pernikahan, anak &amp; pohon keluarga, karier, pasar lokal, misi khusus
+            Masih ada ruang untuk berkembang: Chemistry/Squad Members penuh, kronik alternatif lanjutan, grimoire khusus, dan ekonomi lanjutan belum tersedia.
+            Chapter 2 — Misi Pertama, Chapter 3 — Dungeon, Chapter 4 — Serangan Ibu Kota, Chapter 5 — Kuil Bawah Laut, Chapter 6 — Hutan Penyihir, Chapter 7 — Royal Knights, Chapter 8 — Reinkarnasi Elf, Chapter 9 — Heart Kingdom, Chapter 10 — Spade Kingdom, Chapter 11 — Takdir Terakhir, romansa, pernikahan, anak &amp; pohon keluarga, karier, pasar lokal, properti, party &amp; roh iblis, misi khusus
             pasukan, dan Mode Sandbox (dari beranda) sudah aktif.
           </p>
         </aside>

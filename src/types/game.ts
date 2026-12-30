@@ -590,12 +590,82 @@ export interface Combatant {
   statuses?: BattleStatus[];
 }
 
+/** Tahap 36 (v30): jenis bantuan rekan/roh dalam pertarungan. */
+export type PartyAssistKind = 'strike' | 'heal' | 'buff' | 'guard';
+
+/** Bonus stat pasif dari rekan aktif / roh yang terikat. */
+export interface PartyBonus {
+  maxHp?: number;
+  maxMana?: number;
+  magicPower?: number;
+  defense?: number;
+  speed?: number;
+  luck?: number;
+}
+
+export interface PartyAssistDef {
+  name: string;
+  kind: PartyAssistKind;
+  power: number;
+  deskripsi: string;
+}
+
+/** Rekan seperjuangan yang bisa menemani di medan tempur (data/partyCompanions.json). */
+export interface PartyCompanionDef {
+  id: string;
+  name: string;
+  title: string;
+  kutipan: string;
+  ikon: string;
+  unsur: string;
+  warna: string;
+  syarat: { canonId?: string; minTrust?: number; minAffinity?: number; squad?: SquadId; minRank?: number };
+  bonus: PartyBonus;
+  bantuan: PartyAssistDef;
+}
+
+/** Roh alam atau iblis yang bisa diikat lewat kontrak (data/spirits.json). */
+export interface SpiritDef {
+  id: string;
+  name: string;
+  title: string;
+  jenis: 'roh' | 'iblis';
+  deskripsi: string;
+  kutipan: string;
+  ikon: string;
+  warna: string;
+  syarat: { flag?: string };
+  bonus: PartyBonus;
+  bantuan: PartyAssistDef;
+}
+
+/** Bantuan yang tersedia sekali per pertarungan. */
+export interface BattleAssist {
+  id: string;
+  source: 'companion' | 'spirit';
+  name: string;
+  kind: PartyAssistKind;
+  power: number;
+  used: boolean;
+}
+
+/** Tahap 36 (v30): rekan aktif dan roh/iblis yang terikat kontrak. */
+export interface PartyState {
+  /** Id rekan aktif (data/partyCompanions.json) atau null. */
+  companion: string | null;
+  /** Id roh/iblis yang sudah terikat kontrak. */
+  spirits: string[];
+  /** Id roh/iblis yang menemani bertarung (null bila tidak ada). */
+  activeSpirit: string | null;
+}
+
 export type BattleAction =
   | { type: 'basic' }
   | { type: 'skill'; skillId: string }
   | { type: 'ultimate' }
   | { type: 'defend' }
-  | { type: 'flee' };
+  | { type: 'flee' }
+  | { type: 'assist'; id: string };
 
 export interface BattleLogEntry {
   id: number;
@@ -625,6 +695,8 @@ export interface BattleState {
   logCounter: number;
   startedFirst: Side;
   lastEvent: BattleLogEntry | null;
+  /** Tahap 36 (v30): bantuan rekan & roh yang dibawa ke pertarungan (masing-masing sekali). */
+  assists?: BattleAssist[];
 }
 
 // ---------------------------------------------------------------------------
@@ -1472,6 +1544,8 @@ export interface GameState {
   epilogue: EpilogueSummary | null;
   /** Romansa, pernikahan, dan anak (Tahap 16 / v17). */
   romance: RomanceState;
+  /** Rekan seperjuangan & roh iblis (Tahap 36 / v30). */
+  party: PartyState;
 }
 
 export interface SaveEnvelope {

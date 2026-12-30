@@ -560,6 +560,25 @@ export function BattleScreen() {
                     onClick={() => act({ type: 'ultimate' })}
                   />
                 </div>
+                {(battle.assists ?? []).length > 0 && (
+                  <div className="mt-1.5 grid grid-cols-2 gap-1.5">
+                    {(battle.assists ?? []).map((assist) => (
+                      <button
+                        key={assist.id}
+                        type="button"
+                        className="choice-card !p-2.5 text-left"
+                        disabled={assist.used}
+                        title={assist.used ? 'Bantuan sudah dipakai' : `Bantuan ${assist.source === 'spirit' ? 'roh' : 'rekan'} · sekali per pertarungan`}
+                        onClick={() => act({ type: 'assist', id: assist.id })}
+                      >
+                        <span className="block text-[11px] font-bold leading-tight text-gold">{assist.name}</span>
+                        <span className="mt-0.5 block text-[10px] text-steel">
+                          {assist.used ? 'Sudah dipakai' : assist.source === 'spirit' ? 'Roh · sekali pakai' : 'Rekan · sekali pakai'}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <button type="button" className="btn-danger mt-1.5 w-full !py-1.5 !text-[11px]" onClick={() => act({ type: 'flee' })}>
                   <UiIcon name="flee" size={13} fallbackIcon="flag" /> {lethal ? 'Kabur dari pertarungan' : 'Kabur dari duel'}
                 </button>

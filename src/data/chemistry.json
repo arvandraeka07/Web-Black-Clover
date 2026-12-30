@@ -1,0 +1,82 @@
+[
+  {
+    "id": "asta-yuno",
+    "a": "asta",
+    "b": "yuno",
+    "nama": "Rival Abadi",
+    "deskripsi": "Asta dan Yuno saling memacu sejak kecil; persaingan mereka membakar potensi berdua.",
+    "bonus": { "magicPower": 3, "speed": 2 }
+  },
+  {
+    "id": "asta-noelle",
+    "a": "asta",
+    "b": "noelle",
+    "nama": "Ikatan Black Bulls",
+    "deskripsi": "Noelle belajar berdiri sendiri di samping Asta yang tak pernah meremehkannya.",
+    "bonus": { "maxHp": 15, "defense": 2 }
+  },
+  {
+    "id": "asta-magna",
+    "a": "asta",
+    "b": "magna",
+    "nama": "Kakak dan Adik Seperjuangan",
+    "deskripsi": "Magna menganggap Asta adik seperjuangan yang harus dilindungi dan dilatih.",
+    "bonus": { "maxHp": 10, "magicPower": 2 }
+  },
+  {
+    "id": "magna-luck",
+    "a": "magna",
+    "b": "luck",
+    "nama": "Duo Panas Black Bulls",
+    "deskripsi": "Dua petarung Black Bulls yang tak pernah mundur dari tantangan.",
+    "bonus": { "magicPower": 3, "speed": 2 }
+  },
+  {
+    "id": "magna-leopold",
+    "a": "magna",
+    "b": "leopold",
+    "nama": "Api Membara",
+    "deskripsi": "Api Magna dan Leopold saling mengobarkan semangat bertarung.",
+    "bonus": { "magicPower": 3, "maxHp": 10 }
+  },
+  {
+    "id": "vanessa-noelle",
+    "a": "vanessa",
+    "b": "noelle",
+    "nama": "Kekompakan Black Bulls",
+    "deskripsi": "Vanessa melindungi Noelle seperti kakak sekaligus mengajaknya berani bersinar.",
+    "bonus": { "maxMana": 12, "luck": 2 }
+  },
+  {
+    "id": "yuno-klaus",
+    "a": "yuno",
+    "b": "klaus",
+    "nama": "Rekan Golden Dawn",
+    "deskripsi": "Klaus mengarahkan bakat Yuno tanpa mengurangi kecepatannya.",
+    "bonus": { "maxMana": 10, "defense": 2 }
+  },
+  {
+    "id": "klaus-mimosa",
+    "a": "klaus",
+    "b": "mimosa",
+    "nama": "Satu Pasukan Golden Dawn",
+    "deskripsi": "Kedisiplinan Klaus melindungi kelembutan sihir penyembuh Mimosa.",
+    "bonus": { "maxMana": 12, "defense": 2 }
+  },
+  {
+    "id": "sister-lily-nash",
+    "a": "sister-lily",
+    "b": "nash",
+    "nama": "Keluarga Panti Hage",
+    "deskripsi": "Kasih Sister Lily dan semangat Nash menghangatkan hati siapa pun yang berjuang di dekat mereka.",
+    "bonus": { "maxHp": 15, "luck": 2 }
+  },
+  {
+    "id": "sol-leopold",
+    "a": "sol",
+    "b": "leopold",
+    "nama": "Rekan Ksatria Muda",
+    "deskripsi": "Sol dan Leopold saling menjaga di medan tempur dengan kekuatan dan tanah.",
+    "bonus": { "magicPower": 2, "defense": 2 }
+  }
+]

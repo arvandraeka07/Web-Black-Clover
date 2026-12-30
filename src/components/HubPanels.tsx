@@ -28,6 +28,7 @@ import { EquipmentPanel } from './EquipmentPanel';
 import { CareerPanel } from './CareerPanel';
 import { MarketPanel } from './MarketPanel';
 import { PropertyPanel } from './PropertyPanel';
+import { PartyPanel } from './PartyPanel';
 import { ComingUpPanel } from './ComingUpPanel';
 import { FamilySection } from './RomanceSection';
 import { RadarStats } from './RadarStats';
@@ -398,6 +399,10 @@ export function HubPanelModal({ panel, onClose, inline = false, onNavigate }: Hu
 
   if (panel === 'property') {
     return <PropertyPanel inline={inline} onClose={onClose} />;
+  }
+
+  if (panel === 'party') {
+    return <PartyPanel inline={inline} onClose={onClose} />;
   }
 
   if (panel === 'codes') {

@@ -1,14 +1,15 @@
-import { ATTRIBUTES, FATE_CARDS, NATURES, ORIGINS, PROPERTIES } from '../data';
-import type { GameState, Phase, SaveEnvelope } from '../types/game';
+import { ATTRIBUTES, FATE_CARDS, NATURES, ORIGINS, PARTY_COMPANIONS, PROPERTIES, SPIRITS } from '../data';
+import type { GameState, PartyState, Phase, SaveEnvelope } from '../types/game';
 import { AP_MAX, createActionState } from './actions';
 import { CANON_AFFINITY_MAX, CANON_AFFINITY_MIN, emptyCanonRelations } from './canon';
 import { buildEpilogueSummary, emptyLegacy } from './legacy';
+import { emptyParty } from './party';
 import { emptyRomance } from './romance';
 import { STAT_KEYS } from './progression';
 import { emptyWorldState } from './world';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 29;
+export const SAVE_VERSION = 30;
 
 const VALID_GRIMOIRE_JENIS = ['biasa', 'kegelapan', 'kosong', 'kuno', 'roh', 'suci'];
 const EQUIPMENT_SLOTS = ['weapon', 'zirah', 'sepatu', 'jimat'] as const;
@@ -366,6 +367,42 @@ function validateRomance(r: unknown): string | null {
   return null;
 }
 
+const VALID_ASSIST_KINDS = ['strike', 'heal', 'buff', 'guard'];
+
+/** v30: bersihkan data party lama/rusak menjadi bentuk PartyState yang aman. */
+function sanitizeParty(raw: unknown): PartyState {
+  if (!isRecord(raw)) return emptyParty();
+  const companion =
+    typeof raw.companion === 'string' && PARTY_COMPANIONS.some((c) => c.id === raw.companion) ? raw.companion : null;
+  const spirits = Array.isArray(raw.spirits)
+    ? Array.from(
+        new Set(
+          raw.spirits.filter(
+            (id): id is string => typeof id === 'string' && SPIRITS.some((s) => s.id === id),
+          ),
+        ),
+      )
+    : [];
+  const activeSpirit =
+    typeof raw.activeSpirit === 'string' && spirits.includes(raw.activeSpirit) ? raw.activeSpirit : null;
+  return { companion, spirits, activeSpirit };
+}
+
+function validateParty(p: unknown): string | null {
+  if (!isRecord(p)) return 'Data party tidak valid.';
+  if (p.companion !== null && (typeof p.companion !== 'string' || !PARTY_COMPANIONS.some((c) => c.id === p.companion))) {
+    return 'Rekan party tidak dikenal.';
+  }
+  if (!Array.isArray(p.spirits)) return 'Daftar roh tidak valid.';
+  for (const id of p.spirits) {
+    if (typeof id !== 'string' || !SPIRITS.some((s) => s.id === id)) return 'Roh/iblis terkontrak tidak dikenal.';
+  }
+  if (p.activeSpirit !== null && (typeof p.activeSpirit !== 'string' || !(p.spirits as string[]).includes(p.activeSpirit))) {
+    return 'Roh aktif tidak valid.';
+  }
+  return null;
+}
+
 /** Validasi bentuk GameState. Mengembalikan pesan error atau null bila valid. */
 export function validateGameState(input: unknown): string | null {
   if (!isRecord(input)) return 'State game tidak valid.';
@@ -434,6 +471,10 @@ export function validateGameState(input: unknown): string | null {
   const romanceErr = validateRomance(s.romance);
   if (romanceErr) return romanceErr;
 
+  // v30: party & roh iblis (Tahap 36).
+  const partyErr = validateParty(s.party);
+  if (partyErr) return partyErr;
+
   // v13: ringkasan hidup mendiang (null selama masih hidup).
   if (s.epilogue === undefined) return 'Data epilog tidak ditemukan.';
   const epilogueErr = validateEpilogue(s.epilogue);
@@ -450,6 +491,24 @@ export function validateGameState(input: unknown): string | null {
       return 'Data pertarungan rusak.';
     }
     if (typeof b.status !== 'string' || !VALID_BATTLE_STATUS.includes(b.status)) return 'Status pertarungan tidak dikenal.';
+    // v30: bantuan rekan/roh dalam pertarungan (opsional untuk simpan lama).
+    if (b.assists !== undefined) {
+      if (!Array.isArray(b.assists)) return 'Bantuan pertarungan tidak valid.';
+      for (const a of b.assists) {
+        if (
+          !isRecord(a) ||
+          typeof a.id !== 'string' ||
+          (a.source !== 'companion' && a.source !== 'spirit') ||
+          typeof a.name !== 'string' ||
+          typeof a.kind !== 'string' ||
+          !VALID_ASSIST_KINDS.includes(a.kind) ||
+          !isNum(a.power) ||
+          typeof a.used !== 'boolean'
+        ) {
+          return 'Bantuan pertarungan tidak valid.';
+        }
+      }
+    }
     // v15: status tempur aktif (beku/lumpuh/racun/...) tiap combatant — opsional untuk simpan lama.
     for (const unit of [b.player, b.enemy] as Record<string, unknown>[]) {
       if (unit.statuses === undefined) continue;
@@ -508,6 +567,7 @@ type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string }
  * - v26 → v27: Chapter 9 (Tahap 33) — `story.chapter` menerima nilai 9 dan catatan jurnal pemberitahuan.
  * - v27 → v28: Chapter 10 (Tahap 34) — `story.chapter` menerima nilai 10 dan catatan jurnal pemberitahuan.
  * - v28 → v29: Chapter 11 (Tahap 35) — `story.chapter` menerima nilai 11 dan catatan jurnal pemberitahuan.
+ * - v29 → v30: party & roh iblis (Tahap 36) — `party` kosong (rekan & roh aktif null) dan catatan jurnal.
  */
 function migrateState(state: unknown, fromVersion: number): MigrateResult {
   if (fromVersion === SAVE_VERSION) return { ok: true, state };
@@ -753,6 +813,16 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
     });
     journalCounter += 1;
   }
+  if (fromVersion < 30) {
+    journal.push({
+      id: `j${journalCounter + 1}`,
+      yang: 'Party',
+      judul: 'Rekan & Roh Iblis Tersedia',
+      teks: 'Panel Party kini tersedia: pilih rekan seperjuangan yang sudah dekat denganmu dan ikat kontrak dengan roh atau iblis. Rekan & roh aktif memberi bonus stat serta satu bantuan per pertarungan.',
+      usia: journalAge,
+    });
+    journalCounter += 1;
+  }
   const base = {
     ...state,
     version: SAVE_VERSION,
@@ -779,6 +849,8 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
     canonRelations,
     // v17: keluarga (pasangan & anak) mulai bersih untuk simpan lama; pemain diberi tahu lewat jurnal.
     romance: emptyRomance(),
+    // v30: party & roh iblis (default kosong untuk simpan lama).
+    party: sanitizeParty(state.party),
     journal,
     journalCounter,
   };

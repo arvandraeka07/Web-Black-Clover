@@ -1,0 +1,223 @@
+[
+  {
+    "id": "asta",
+    "name": "Asta",
+    "title": "Ksatria Anti-Sihir · Black Bulls",
+    "kutipan": "Tidak punya mana bukan alasan untuk berhenti mengejar impian.",
+    "ikon": "swords",
+    "unsur": "Anti-Sihir",
+    "warna": "#ef476f",
+    "syarat": { "canonId": "asta", "minTrust": 25, "minAffinity": 20 },
+    "bonus": { "maxHp": 25, "magicPower": 2 },
+    "bantuan": {
+      "name": "Tebasan Anti-Sihir",
+      "kind": "strike",
+      "power": 0.9,
+      "deskripsi": "Menebas musuh dengan pedang anti-sihir (90% Magic Power, sekali per pertarungan)."
+    }
+  },
+  {
+    "id": "yuno",
+    "name": "Yuno",
+    "title": "Jenius Angin · Golden Dawn",
+    "kutipan": "Kalau harus jadi yang terbaik, aku akan melakukannya dengan caraku sendiri.",
+    "ikon": "wind",
+    "unsur": "Angin",
+    "warna": "#7ff0bd",
+    "syarat": { "canonId": "yuno", "minTrust": 25, "minAffinity": 20 },
+    "bonus": { "magicPower": 3, "speed": 2 },
+    "bantuan": {
+      "name": "Sihir Angin Cepat",
+      "kind": "strike",
+      "power": 1.05,
+      "deskripsi": "Menyapu musuh dengan bilah angin (105% Magic Power, sekali per pertarungan)."
+    }
+  },
+  {
+    "id": "noelle",
+    "name": "Noelle Silva",
+    "title": "Penyihir Air · Black Bulls",
+    "kutipan": "Aku bukan lagi gadis yang cuma bisa bersembunyi di balik punggung orang lain.",
+    "ikon": "droplet",
+    "unsur": "Air",
+    "warna": "#38c6e8",
+    "syarat": { "canonId": "noelle-silva", "minTrust": 20, "minAffinity": 15 },
+    "bonus": { "maxMana": 15, "defense": 2 },
+    "bantuan": {
+      "name": "Perisai Air Penyelamat",
+      "kind": "heal",
+      "power": 0.25,
+      "deskripsi": "Membalut luka dengan sihir air dan memulihkan 25% Max HP (sekali per pertarungan)."
+    }
+  },
+  {
+    "id": "magna",
+    "name": "Magna Swing",
+    "title": "Penyihir Api · Black Bulls",
+    "kutipan": "Api yang membara itu bukan cuma soal kekuatan, tapi soal keberanian.",
+    "ikon": "flame",
+    "unsur": "Api",
+    "warna": "#f0803c",
+    "syarat": { "canonId": "magna-swing", "minTrust": 20, "minAffinity": 15 },
+    "bonus": { "magicPower": 2, "maxHp": 10 },
+    "bantuan": {
+      "name": "Bola Api Membara",
+      "kind": "strike",
+      "power": 0.95,
+      "deskripsi": "Melempar bola api ke arah musuh (95% Magic Power, sekali per pertarungan)."
+    }
+  },
+  {
+    "id": "sister-lily",
+    "name": "Sister Lily",
+    "title": "Penjaga Panti Gereja Hage",
+    "kutipan": "Setiap anak berhak tumbuh dengan aman dan penuh harapan.",
+    "ikon": "heart",
+    "unsur": "Doa",
+    "warna": "#f2c96b",
+    "syarat": { "canonId": "sister-lily", "minTrust": 15, "minAffinity": 15 },
+    "bonus": { "maxMana": 10, "luck": 1 },
+    "bantuan": {
+      "name": "Doa Penenang",
+      "kind": "heal",
+      "power": 0.22,
+      "deskripsi": "Menenangkan hati dan memulihkan 22% Max HP (sekali per pertarungan)."
+    }
+  },
+  {
+    "id": "nash",
+    "name": "Nash",
+    "title": "Adik Panti Hage",
+    "kutipan": "Kalau kakak bisa, aku juga pasti bisa suatu hari nanti!",
+    "ikon": "star",
+    "unsur": "Semangat",
+    "warna": "#f2c96b",
+    "syarat": { "canonId": "nash", "minTrust": 15, "minAffinity": 10 },
+    "bonus": { "luck": 2, "speed": 1 },
+    "bantuan": {
+      "name": "Semangat Adik",
+      "kind": "buff",
+      "power": 0.25,
+      "deskripsi": "Menyalakan semangat: Serang Naik (+15% Magic Power) dan memulihkan 25% Max Mana (sekali per pertarungan)."
+    }
+  },
+  {
+    "id": "father-orsi",
+    "name": "Father Orsi",
+    "title": "Kepala Panti Gereja Hage",
+    "kutipan": "Pergilah, Nak. Panti ini akan selalu menjadi rumahmu.",
+    "ikon": "home",
+    "unsur": "Perlindungan",
+    "warna": "#c9a26b",
+    "syarat": { "canonId": "father-orsi", "minTrust": 15, "minAffinity": 10 },
+    "bonus": { "maxHp": 15, "defense": 1 },
+    "bantuan": {
+      "name": "Perlindungan Panti",
+      "kind": "guard",
+      "power": 0.1,
+      "deskripsi": "Memberi Tahan Naik (+25% Defense, 2 giliran) dan menahan sebagian serangan (sekali per pertarungan)."
+    }
+  },
+  {
+    "id": "luck",
+    "name": "Luck Voltia",
+    "title": "Penyihir Petir · Black Bulls",
+    "kutipan": "Ayo bertarung! Yang kuat, yang seru, itu yang paling aku cari!",
+    "ikon": "bolt",
+    "unsur": "Petir",
+    "warna": "#f2e06b",
+    "syarat": { "squad": "black-bulls", "minRank": 1 },
+    "bonus": { "speed": 3, "magicPower": 2 },
+    "bantuan": {
+      "name": "Kilat Gila",
+      "kind": "strike",
+      "power": 1.0,
+      "deskripsi": "Menyambar musuh dengan kilat (100% Magic Power, sekali per pertarungan)."
+    }
+  },
+  {
+    "id": "vanessa",
+    "name": "Vanessa Enoteca",
+    "title": "Penyihir Benang · Black Bulls",
+    "kutipan": "Nasib itu milik orang yang berani memegang benangnya sendiri.",
+    "ikon": "orbit",
+    "unsur": "Benang",
+    "warna": "#c58cf0",
+    "syarat": { "squad": "black-bulls", "minRank": 2 },
+    "bonus": { "luck": 2, "maxMana": 10 },
+    "bantuan": {
+      "name": "Benang Nasib",
+      "kind": "buff",
+      "power": 0.3,
+      "deskripsi": "Menjalin benang keberuntungan: Serang Naik (+15% Magic Power) dan memulihkan 30% Max Mana (sekali per pertarungan)."
+    }
+  },
+  {
+    "id": "klaus",
+    "name": "Klaus Lunettes",
+    "title": "Mentor Disiplin · Golden Dawn",
+    "kutipan": "Aturan ada supaya kita tidak kehilangan arah di medan tempur.",
+    "ikon": "shield",
+    "unsur": "Baja",
+    "warna": "#c9a26b",
+    "syarat": { "squad": "golden-dawn", "minRank": 1 },
+    "bonus": { "defense": 3, "maxMana": 8 },
+    "bantuan": {
+      "name": "Benteng Baja",
+      "kind": "guard",
+      "power": 0.12,
+      "deskripsi": "Merangkai dinding baja: Tahan Naik (+25% Defense, 2 giliran) dan memulihkan 12% Max HP (sekali per pertarungan)."
+    }
+  },
+  {
+    "id": "mimosa",
+    "name": "Mimosa Vermillion",
+    "title": "Penyembuh Pasukan · Golden Dawn",
+    "kutipan": "Luka seberat apa pun masih punya kesempatan selama aku berdiri.",
+    "ikon": "leaf",
+    "unsur": "Tanaman",
+    "warna": "#7ff0bd",
+    "syarat": { "squad": "golden-dawn", "minRank": 2 },
+    "bonus": { "maxMana": 12, "luck": 1 },
+    "bantuan": {
+      "name": "Penyembuh Golden Dawn",
+      "kind": "heal",
+      "power": 0.3,
+      "deskripsi": "Menyembuhkan luka dengan sihir tanaman dan memulihkan 30% Max HP (sekali per pertarungan)."
+    }
+  },
+  {
+    "id": "leopold",
+    "name": "Leopold Vermillion",
+    "title": "Penyihir Api · Crimson Lion Kings",
+    "kutipan": "Aku akan menyalakan api yang tidak akan padam sebelum mencapai puncak!",
+    "ikon": "flame",
+    "unsur": "Api",
+    "warna": "#f0803c",
+    "syarat": { "squad": "crimson-lion-kings", "minRank": 1 },
+    "bonus": { "magicPower": 3, "maxHp": 10 },
+    "bantuan": {
+      "name": "Pukulan Api",
+      "kind": "strike",
+      "power": 1.0,
+      "deskripsi": "Menghantam musuh dengan kepalan api (100% Magic Power, sekali per pertarungan)."
+    }
+  },
+  {
+    "id": "sol",
+    "name": "Sol Marron",
+    "title": "Penyihir Tanah · Blue Rose Knights",
+    "kutipan": "Kalau kau berani melindungi orang lain, aku akan berdiri di sampingmu.",
+    "ikon": "mountain",
+    "unsur": "Tanah",
+    "warna": "#c9a26b",
+    "syarat": { "squad": "blue-rose", "minRank": 1 },
+    "bonus": { "defense": 2, "magicPower": 2 },
+    "bantuan": {
+      "name": "Tameng Mawar Biru",
+      "kind": "guard",
+      "power": 0.12,
+      "deskripsi": "Mengangkat dinding batu: Tahan Naik (+25% Defense, 2 giliran) dan memulihkan 12% Max HP (sekali per pertarungan)."
+    }
+  }
+]

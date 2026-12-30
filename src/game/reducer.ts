@@ -62,6 +62,7 @@ import { drainVitality, healAtClinic } from './vitality';
 import { emptyWorldState } from './world';
 import { emptyCanonRelations, resolveCanonChoice } from './canon';
 import { choosePartner, courtPartner, emptyRomance, haveChild, marryPartner, trainChild } from './romance';
+import { contractSpirit, emptyParty, partyAssists, partyBonus, setActiveSpirit, setCompanion } from './party';
 import { travel } from './travel';
 import { resolveWorldBranchEvent } from './worldEvents';
 import {
@@ -328,7 +329,13 @@ export type GameAction =
   | { type: 'CHOOSE_PARTNER'; partnerId: string }
   | { type: 'MARRY_PARTNER' }
   | { type: 'HAVE_CHILD'; name?: string }
-  | { type: 'TRAIN_CHILD'; childIndex: number };
+  | { type: 'TRAIN_CHILD'; childIndex: number }
+  /** Tahap 36 (v30): pilih/lepas rekan seperjuangan aktif (null = tanpa rekan). */
+  | { type: 'PARTY_SET_COMPANION'; companionId: string | null }
+  /** Tahap 36 (v30): ikat kontrak dengan roh/iblis yang syaratnya terpenuhi. */
+  | { type: 'SPIRIT_CONTRACT'; spiritId: string }
+  /** Tahap 36 (v30): aktifkan/istirahatkan roh/iblis yang sudah terikat kontrak. */
+  | { type: 'SPIRIT_SET_ACTIVE'; spiritId: string | null };
 
 export const DUEL_ENEMY_ID = ENEMIES[0]?.id ?? 'kael';
 export const CHILDHOOD_START_AGE = 0;
@@ -408,6 +415,7 @@ export function createPlaceholderState(): GameState {
     canonRelations: emptyCanonRelations(),
     epilogue: null,
     romance: emptyRomance(),
+    party: emptyParty(),
   };
 }
 
@@ -494,6 +502,7 @@ export function createNewGame(
     canonRelations: emptyCanonRelations(),
     epilogue: null,
     romance: emptyRomance(),
+    party: emptyParty(),
   };
   return addJournal(state, {
     yang: 'Awal',
@@ -817,7 +826,16 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
             exam: { step: 0, pending: null, results: [], duel: null, total: null },
           };
         case 'battle': {
-          const started = startBattle(state.character, DUEL_ENEMY_ID, state.rngState, 'exam-duel', undefined, state.grimoire.jenis);
+          const started = startBattle(
+            state.character,
+            DUEL_ENEMY_ID,
+            state.rngState,
+            'exam-duel',
+            undefined,
+            state.grimoire.jenis,
+            partyBonus(state),
+            partyAssists(state),
+          );
           return {
             ...state,
             phase: 'battle',
@@ -1032,6 +1050,12 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return buyMarketGood(state, action.goodId);
     case 'BUY_PROPERTY':
       return buyProperty(state, action.propertyId);
+    case 'PARTY_SET_COMPANION':
+      return setCompanion(state, action.companionId);
+    case 'SPIRIT_CONTRACT':
+      return contractSpirit(state, action.spiritId);
+    case 'SPIRIT_SET_ACTIVE':
+      return setActiveSpirit(state, action.spiritId);
     case 'SELL_PROPERTY':
       return sellProperty(state, action.propertyId);
     case 'COURT_PARTNER':

@@ -6,6 +6,7 @@ export type PanelKey =
   | 'character'
   | 'grimoire'
   | 'squad'
+  | 'party'
   | 'relationships'
   | 'lineage'
   | 'local'
@@ -57,6 +58,7 @@ const SECTIONS: { title: string; items: NavEntry[] }[] = [
     title: 'Orang & Tempat',
     items: [
       { key: 'squad', label: 'Squad', icon: 'flag', stage: 1 },
+      { key: 'party', label: 'Party & Roh', icon: 'user', stage: 1 },
       { key: 'relationships', label: 'Relationships', icon: 'heart', stage: 1 },
       { key: 'local', label: 'Local', icon: 'footprints', stage: 1 },
       { key: 'lineage', label: 'Lineage', icon: 'clover', stage: 1 },

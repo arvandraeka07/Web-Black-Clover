@@ -34,6 +34,7 @@ import { formatEffectSummary } from './progression';
 import { earnedRankIndex, rankIndex, rankName } from './ranks';
 import { weightedIndex } from './rng';
 import { normalizeTimingMultiplier } from './timing';
+import { partyAssists, partyBonus } from './party';
 import { ownedProperties, propertyYearlyHappiness, propertyYearlyIncome } from './property';
 import { locationBonus } from './travel';
 import { drainVitality, yearlyRecovery } from './vitality';
@@ -487,7 +488,16 @@ export function doMission(state: GameState, missionId: string): GameState {
   const def: MissionDef | undefined = getMission(missionId);
   if (!def || missionLockReason(state, missionId)) return state;
   if (def.lethal && def.enemyId) {
-    const started = startBattle(state.character, def.enemyId, state.rngState, 'lethal-encounter', def.id, state.grimoire.jenis);
+    const started = startBattle(
+      state.character,
+      def.enemyId,
+      state.rngState,
+      'lethal-encounter',
+      def.id,
+      state.grimoire.jenis,
+      partyBonus(state),
+      partyAssists(state),
+    );
     let next: GameState = {
       ...state,
       phase: 'battle',

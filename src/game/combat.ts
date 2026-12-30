@@ -1,6 +1,7 @@
 import { findSkillDef, getAttribute, getEnemy } from '../data';
 import type {
   BattleAction,
+  BattleAssist,
   BattleLogEntry,
   BattleState,
   BattleStatus,
@@ -9,6 +10,7 @@ import type {
   Combatant,
   EnemyDef,
   GrimoireJenis,
+  PartyBonus,
   Side,
   SkillLookup,
 } from '../types/game';
@@ -217,10 +219,15 @@ export function buildQueue(player: Combatant, enemy: Combatant, rngState: number
   return { queue: roll.value === 0 ? ['player', 'enemy'] : ['enemy', 'player'], rngState: roll.state };
 }
 
-export function makePlayerCombatant(character: Character, grimoireJenis?: GrimoireJenis): Combatant {
+export function makePlayerCombatant(
+  character: Character,
+  grimoireJenis?: GrimoireJenis,
+  partyBonus?: PartyBonus,
+): Combatant {
   const attr = getAttribute(character.attribute);
   const level = character.level;
   const skills = attr.skills.filter((s) => s.unlockLevel <= level);
+  const p = partyBonus ?? {};
   const bonus = applyGrimoireCombatBonus(
     {
       magicPower: character.stats.magicPower,
@@ -231,21 +238,23 @@ export function makePlayerCombatant(character: Character, grimoireJenis?: Grimoi
     },
     grimoireJenis,
   );
+  const maxHp = character.stats.maxHp + (p.maxHp ?? 0);
+  const maxMana = bonus.maxMana + (p.maxMana ?? 0);
   return {
     id: 'player',
     name: character.name,
     side: 'player',
     attribute: character.attribute,
     level,
-    hp: character.stats.maxHp,
-    maxHp: character.stats.maxHp,
-    mana: bonus.mana,
-    maxMana: bonus.maxMana,
-    magicPower: bonus.magicPower,
+    hp: maxHp,
+    maxHp,
+    mana: Math.min(maxMana, bonus.mana + (p.maxMana ?? 0)),
+    maxMana,
+    magicPower: Math.max(0, bonus.magicPower + (p.magicPower ?? 0)),
     strength: character.stats.strength,
-    defense: bonus.defense,
-    speed: character.stats.speed,
-    luck: bonus.luck,
+    defense: Math.max(0, bonus.defense + (p.defense ?? 0)),
+    speed: Math.max(1, character.stats.speed + (p.speed ?? 0)),
+    luck: Math.max(0, bonus.luck + (p.luck ?? 0)),
     skillIds: skills.map((s) => s.id),
     ultimateId: attr.ultimate.unlockLevel <= level ? attr.ultimate.id : null,
     ultimateUsed: false,
@@ -523,10 +532,13 @@ export function startBattle(
   context: BattleState['context'] = 'exam-duel',
   missionId?: string,
   grimoireJenis?: GrimoireJenis,
+  partyBonus?: PartyBonus,
+  assists?: BattleAssist[],
 ): StartBattleResult {
   const def = getEnemy(enemyDefId);
   if (!def) throw new Error(`Musuh tidak dikenal: ${enemyDefId}`);
-  const player = makePlayerCombatant(character, grimoireJenis);
+  const player = makePlayerCombatant(character, grimoireJenis, partyBonus);
+  const battleAssists = (assists ?? []).map((a) => ({ ...a, used: false }));
   const attrStep = pickEnemyAttribute(rngState, def.attributes);
   let rng = attrStep.rngState;
   const enemy = makeEnemyCombatant(def, character.level, attrStep.attribute);
@@ -546,12 +558,20 @@ export function startBattle(
     logCounter: 0,
     startedFirst: order.queue[0] ?? 'player',
     lastEvent: null,
+    ...(battleAssists.length > 0 ? { assists: battleAssists } : {}),
   };
   battle = pushLog(battle, {
     round: 1,
     kind: 'info',
     text: `${context === 'lethal-encounter' ? 'Pertarungan mematikan dimulai!' : 'Duel dimulai!'} ${player.name} (${getAttribute(player.attribute).name}) melawan ${enemy.name} (${getAttribute(enemy.attribute).name}).`,
   });
+  if (battleAssists.length > 0) {
+    battle = pushLog(battle, {
+      round: 1,
+      kind: 'info',
+      text: `Bantuan siap: ${battleAssists.map((a) => a.name).join(', ')} (sekali pakai per pertarungan).`,
+    });
+  }
   battle = pushLog(battle, {
     round: 1,
     kind: 'info',
@@ -623,7 +643,60 @@ export function performPlayerAction(battle: BattleState, action: BattleAction, r
     return { battle: advanced.battle, rngState: advanced.rngState, usedSkillId: null };
   }
 
-  if (action.type === 'flee') {
+  if (action.type === 'assist') {
+    const assists = state.assists ?? [];
+    const assist = assists.find((a) => a.id === action.id && !a.used);
+    if (!assist) return { battle, rngState, usedSkillId: null };
+    state = { ...state, assists: assists.map((a) => (a.id === assist.id ? { ...a, used: true } : a)) };
+    const who = assist.source === 'spirit' ? 'Roh' : 'Rekan';
+    if (assist.kind === 'strike') {
+      const dmg = computeDamage(playerAtStart, state.enemy, assist.power, rng);
+      rng = dmg.rngState;
+      const hp = Math.max(0, state.enemy.hp - dmg.damage);
+      state = { ...state, enemy: { ...state.enemy, hp } };
+      state = pushLog(state, {
+        round: state.round,
+        actor: 'player',
+        kind: 'skill',
+        text: `${who} memakai ${assist.name}! ${state.enemy.name} menerima ${dmg.damage} damage.${dmg.crit ? ' Serangan kritis!' : ''}`,
+        damage: dmg.damage,
+        crit: dmg.crit,
+        effectiveness: dmg.effectiveness,
+        target: 'enemy',
+      });
+    } else if (assist.kind === 'heal') {
+      const heal = Math.max(1, Math.round(state.player.maxHp * assist.power));
+      const before = state.player.hp;
+      const hp = Math.min(state.player.maxHp, before + heal);
+      state = { ...state, player: { ...state.player, hp } };
+      state = pushLog(state, {
+        round: state.round,
+        actor: 'player',
+        kind: 'skill',
+        text: `${who} memakai ${assist.name}! ${state.player.name} pulih ${hp - before} HP.`,
+      });
+    } else if (assist.kind === 'buff') {
+      const manaGain = Math.max(0, Math.round(state.player.maxMana * assist.power));
+      const mana = Math.min(state.player.maxMana, state.player.mana + manaGain);
+      state = { ...state, player: addStatus({ ...state.player, mana }, 'serang-naik') };
+      state = pushLog(state, {
+        round: state.round,
+        actor: 'player',
+        kind: 'skill',
+        text: `${who} memakai ${assist.name}! Serangan Naik (+15% Magic Power) aktif dan mana pulih ${manaGain}.`,
+      });
+    } else {
+      const heal = Math.max(0, Math.round(state.player.maxHp * assist.power));
+      const hp = Math.min(state.player.maxHp, state.player.hp + heal);
+      state = { ...state, player: addStatus({ ...state.player, hp, defending: true }, 'tahan-naik') };
+      state = pushLog(state, {
+        round: state.round,
+        actor: 'player',
+        kind: 'skill',
+        text: `${who} memakai ${assist.name}! Tahan Naik (+25% Defense) aktif, bertahan, dan ${state.player.name} pulih ${Math.max(0, hp - playerAtStart.hp)} HP.`,
+      });
+    }
+  } else if (action.type === 'flee') {
     if (hasStatus(playerAtStart, 'terikat')) {
       state = pushLog(state, {
         round: state.round,
@@ -691,7 +764,7 @@ export function performPlayerAction(battle: BattleState, action: BattleAction, r
     state = res.state;
     rng = res.rngState;
     usedSkillId = def.id;
-  } else {
+  } else if (action.type !== 'assist') {
     return { battle, rngState, usedSkillId: null };
   }
 

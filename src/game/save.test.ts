@@ -156,7 +156,7 @@ describe('format simpan', () => {
     if (res.ok) {
       expect(res.migratedFrom).toBe(8);
       expect(res.state.version).toBe(SAVE_VERSION);
-      expect(SAVE_VERSION).toBe(29);
+      expect(SAVE_VERSION).toBe(30);
       expect(res.state.romance).toEqual({
         partnerId: null,
         partnerSince: null,
@@ -164,18 +164,20 @@ describe('format simpan', () => {
         courtship: {},
         children: [],
       });
-      expect(res.state.journal[res.state.journal.length - 12]?.judul).toBe('Rebirth Keluarga Tersedia');
-      expect(res.state.journal[res.state.journal.length - 11]?.judul).toBe('Properti Tersedia');
-      expect(res.state.journal[res.state.journal.length - 10]?.judul).toBe('Chapter 2 Tersedia');
-      expect(res.state.journal[res.state.journal.length - 9]?.judul).toBe('Chapter 3 Tersedia');
-      expect(res.state.journal[res.state.journal.length - 8]?.judul).toBe('Chapter 4 Tersedia');
-      expect(res.state.journal[res.state.journal.length - 7]?.judul).toBe('Chapter 5 Tersedia');
-      expect(res.state.journal[res.state.journal.length - 6]?.judul).toBe('Chapter 6 Tersedia');
-      expect(res.state.journal[res.state.journal.length - 5]?.judul).toBe('Chapter 7 Tersedia');
-      expect(res.state.journal[res.state.journal.length - 4]?.judul).toBe('Chapter 8 Tersedia');
-      expect(res.state.journal[res.state.journal.length - 3]?.judul).toBe('Chapter 9 Tersedia');
-      expect(res.state.journal[res.state.journal.length - 2]?.judul).toBe('Chapter 10 Tersedia');
-      expect(res.state.journal[res.state.journal.length - 1]?.judul).toBe('Chapter 11 Tersedia');
+      expect(res.state.journal[res.state.journal.length - 13]?.judul).toBe('Rebirth Keluarga Tersedia');
+      expect(res.state.journal[res.state.journal.length - 12]?.judul).toBe('Properti Tersedia');
+      expect(res.state.journal[res.state.journal.length - 11]?.judul).toBe('Chapter 2 Tersedia');
+      expect(res.state.journal[res.state.journal.length - 10]?.judul).toBe('Chapter 3 Tersedia');
+      expect(res.state.journal[res.state.journal.length - 9]?.judul).toBe('Chapter 4 Tersedia');
+      expect(res.state.journal[res.state.journal.length - 8]?.judul).toBe('Chapter 5 Tersedia');
+      expect(res.state.journal[res.state.journal.length - 7]?.judul).toBe('Chapter 6 Tersedia');
+      expect(res.state.journal[res.state.journal.length - 6]?.judul).toBe('Chapter 7 Tersedia');
+      expect(res.state.journal[res.state.journal.length - 5]?.judul).toBe('Chapter 8 Tersedia');
+      expect(res.state.journal[res.state.journal.length - 4]?.judul).toBe('Chapter 9 Tersedia');
+      expect(res.state.journal[res.state.journal.length - 3]?.judul).toBe('Chapter 10 Tersedia');
+      expect(res.state.journal[res.state.journal.length - 2]?.judul).toBe('Chapter 11 Tersedia');
+      expect(res.state.journal[res.state.journal.length - 1]?.judul).toBe('Rekan & Roh Iblis Tersedia');
+      expect(res.state.journal[res.state.journal.length - 1]?.yang).toBe('Party');
       expect(res.state.story.chapter).toBe(1);
       expect(res.state.legacy.rebirths).toBe(0);
       expect(res.state.legacy.clanId).toBeNull();
@@ -269,34 +271,36 @@ describe('format simpan', () => {
         children: [],
       });
       const journal = res.state.journal;
-      expect(journal).toHaveLength(journalBefore + 13);
-      expect(journal[journal.length - 13]?.judul).toBe('Catatan Keluarga Baru');
-      expect(journal[journal.length - 13]?.yang).toBe('Keluarga');
-      expect(journal[journal.length - 12]?.judul).toBe('Rebirth Keluarga Tersedia');
-      expect(journal[journal.length - 12]?.yang).toBe('Rebirth');
-      expect(journal[journal.length - 11]?.judul).toBe('Properti Tersedia');
-      expect(journal[journal.length - 11]?.yang).toBe('Properti');
-      expect(journal[journal.length - 10]?.judul).toBe('Chapter 2 Tersedia');
+      expect(journal).toHaveLength(journalBefore + 14);
+      expect(journal[journal.length - 14]?.judul).toBe('Catatan Keluarga Baru');
+      expect(journal[journal.length - 14]?.yang).toBe('Keluarga');
+      expect(journal[journal.length - 13]?.judul).toBe('Rebirth Keluarga Tersedia');
+      expect(journal[journal.length - 13]?.yang).toBe('Rebirth');
+      expect(journal[journal.length - 12]?.judul).toBe('Properti Tersedia');
+      expect(journal[journal.length - 12]?.yang).toBe('Properti');
+      expect(journal[journal.length - 11]?.judul).toBe('Chapter 2 Tersedia');
+      expect(journal[journal.length - 11]?.yang).toBe('Cerita');
+      expect(journal[journal.length - 10]?.judul).toBe('Chapter 3 Tersedia');
       expect(journal[journal.length - 10]?.yang).toBe('Cerita');
-      expect(journal[journal.length - 9]?.judul).toBe('Chapter 3 Tersedia');
+      expect(journal[journal.length - 9]?.judul).toBe('Chapter 4 Tersedia');
       expect(journal[journal.length - 9]?.yang).toBe('Cerita');
-      expect(journal[journal.length - 8]?.judul).toBe('Chapter 4 Tersedia');
+      expect(journal[journal.length - 8]?.judul).toBe('Chapter 5 Tersedia');
       expect(journal[journal.length - 8]?.yang).toBe('Cerita');
-      expect(journal[journal.length - 7]?.judul).toBe('Chapter 5 Tersedia');
+      expect(journal[journal.length - 7]?.judul).toBe('Chapter 6 Tersedia');
       expect(journal[journal.length - 7]?.yang).toBe('Cerita');
-      expect(journal[journal.length - 6]?.judul).toBe('Chapter 6 Tersedia');
+      expect(journal[journal.length - 6]?.judul).toBe('Chapter 7 Tersedia');
       expect(journal[journal.length - 6]?.yang).toBe('Cerita');
-      expect(journal[journal.length - 5]?.judul).toBe('Chapter 7 Tersedia');
+      expect(journal[journal.length - 5]?.judul).toBe('Chapter 8 Tersedia');
       expect(journal[journal.length - 5]?.yang).toBe('Cerita');
-      expect(journal[journal.length - 4]?.judul).toBe('Chapter 8 Tersedia');
+      expect(journal[journal.length - 4]?.judul).toBe('Chapter 9 Tersedia');
       expect(journal[journal.length - 4]?.yang).toBe('Cerita');
-      expect(journal[journal.length - 3]?.judul).toBe('Chapter 9 Tersedia');
+      expect(journal[journal.length - 3]?.judul).toBe('Chapter 10 Tersedia');
       expect(journal[journal.length - 3]?.yang).toBe('Cerita');
-      expect(journal[journal.length - 2]?.judul).toBe('Chapter 10 Tersedia');
+      expect(journal[journal.length - 2]?.judul).toBe('Chapter 11 Tersedia');
       expect(journal[journal.length - 2]?.yang).toBe('Cerita');
-      expect(journal[journal.length - 1]?.judul).toBe('Chapter 11 Tersedia');
-      expect(journal[journal.length - 1]?.yang).toBe('Cerita');
-    }
+      expect(journal[journal.length - 1]?.judul).toBe('Rekan & Roh Iblis Tersedia');
+      expect(journal[journal.length - 1]?.yang).toBe('Party');
+        }
 
     const child = {
       id: 'noelle-anak-1',
@@ -360,32 +364,34 @@ describe('format simpan', () => {
       expect(res.state.legacy.raceId).toBeNull();
       expect(res.state.legacy.traits).toEqual([]);
       const journal = res.state.journal;
-      expect(journal).toHaveLength(journalBefore + 12);
-      expect(journal[journal.length - 12]?.judul).toBe('Rebirth Keluarga Tersedia');
-      expect(journal[journal.length - 12]?.yang).toBe('Rebirth');
-      expect(journal[journal.length - 11]?.judul).toBe('Properti Tersedia');
-      expect(journal[journal.length - 11]?.yang).toBe('Properti');
-      expect(journal[journal.length - 10]?.judul).toBe('Chapter 2 Tersedia');
+      expect(journal).toHaveLength(journalBefore + 13);
+      expect(journal[journal.length - 13]?.judul).toBe('Rebirth Keluarga Tersedia');
+      expect(journal[journal.length - 13]?.yang).toBe('Rebirth');
+      expect(journal[journal.length - 12]?.judul).toBe('Properti Tersedia');
+      expect(journal[journal.length - 12]?.yang).toBe('Properti');
+      expect(journal[journal.length - 11]?.judul).toBe('Chapter 2 Tersedia');
+      expect(journal[journal.length - 11]?.yang).toBe('Cerita');
+      expect(journal[journal.length - 10]?.judul).toBe('Chapter 3 Tersedia');
       expect(journal[journal.length - 10]?.yang).toBe('Cerita');
-      expect(journal[journal.length - 9]?.judul).toBe('Chapter 3 Tersedia');
+      expect(journal[journal.length - 9]?.judul).toBe('Chapter 4 Tersedia');
       expect(journal[journal.length - 9]?.yang).toBe('Cerita');
-      expect(journal[journal.length - 8]?.judul).toBe('Chapter 4 Tersedia');
+      expect(journal[journal.length - 8]?.judul).toBe('Chapter 5 Tersedia');
       expect(journal[journal.length - 8]?.yang).toBe('Cerita');
-      expect(journal[journal.length - 7]?.judul).toBe('Chapter 5 Tersedia');
+      expect(journal[journal.length - 7]?.judul).toBe('Chapter 6 Tersedia');
       expect(journal[journal.length - 7]?.yang).toBe('Cerita');
-      expect(journal[journal.length - 6]?.judul).toBe('Chapter 6 Tersedia');
+      expect(journal[journal.length - 6]?.judul).toBe('Chapter 7 Tersedia');
       expect(journal[journal.length - 6]?.yang).toBe('Cerita');
-      expect(journal[journal.length - 5]?.judul).toBe('Chapter 7 Tersedia');
+      expect(journal[journal.length - 5]?.judul).toBe('Chapter 8 Tersedia');
       expect(journal[journal.length - 5]?.yang).toBe('Cerita');
-      expect(journal[journal.length - 4]?.judul).toBe('Chapter 8 Tersedia');
+      expect(journal[journal.length - 4]?.judul).toBe('Chapter 9 Tersedia');
       expect(journal[journal.length - 4]?.yang).toBe('Cerita');
-      expect(journal[journal.length - 3]?.judul).toBe('Chapter 9 Tersedia');
+      expect(journal[journal.length - 3]?.judul).toBe('Chapter 10 Tersedia');
       expect(journal[journal.length - 3]?.yang).toBe('Cerita');
-      expect(journal[journal.length - 2]?.judul).toBe('Chapter 10 Tersedia');
+      expect(journal[journal.length - 2]?.judul).toBe('Chapter 11 Tersedia');
       expect(journal[journal.length - 2]?.yang).toBe('Cerita');
-      expect(journal[journal.length - 1]?.judul).toBe('Chapter 11 Tersedia');
-      expect(journal[journal.length - 1]?.yang).toBe('Cerita');
-    }
+      expect(journal[journal.length - 1]?.judul).toBe('Rekan & Roh Iblis Tersedia');
+      expect(journal[journal.length - 1]?.yang).toBe('Party');
+        }
 
     const withRebirth: GameState = {
       ...base,

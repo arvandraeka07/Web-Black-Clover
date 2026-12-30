@@ -37,6 +37,8 @@ import partnersJson from './partners.json';
 import clansJson from './clans.json';
 import racesJson from './races.json';
 import traitsJson from './traits.json';
+import partyCompanionsJson from './partyCompanions.json';
+import spiritsJson from './spirits.json';
 import type {
   ActivityDef,
   AttributeDef,
@@ -58,8 +60,10 @@ import type {
   NatureDef,
   OriginDef,
   PartnerDef,
+  PartyCompanionDef,
   PropertyDef,
   RaceDef,
+  SpiritDef,
   Rarity,
   ShopItemDef,
   SquadDef,
@@ -128,6 +132,18 @@ export const RACES = racesJson as unknown as RaceDef[];
 /** Tahap 17 (v18): trait permanen yang diundi saat rebirth. */
 export const TRAITS = traitsJson as unknown as TraitDef[];
 export const TRAIT_WEIGHT_TOTAL = TRAITS.reduce((sum, t) => sum + t.weight, 0);
+/** Tahap 36 (v30): rekan seperjuangan yang dapat menemani bertarung. */
+export const PARTY_COMPANIONS = partyCompanionsJson as unknown as PartyCompanionDef[];
+/** Tahap 36 (v30): roh alam & iblis yang dapat diikat kontrak. */
+export const SPIRITS = spiritsJson as unknown as SpiritDef[];
+
+export function getPartyCompanion(id: string): PartyCompanionDef | undefined {
+  return PARTY_COMPANIONS.find((c) => c.id === id);
+}
+
+export function getSpirit(id: string): SpiritDef | undefined {
+  return SPIRITS.find((s) => s.id === id);
+}
 
 const worldMapData = worldLocationsJson as unknown as WorldMapData;
 /** Peta dunia: 4 kerajaan + seluruh lokasi beserta gerbang dan biaya perjalanan (v11). */

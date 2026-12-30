@@ -46,6 +46,7 @@ type HubKey =
   | 'status'
   | 'grimoire'
   | 'squad'
+  | 'party'
   | 'relationships'
   | 'lineage'
   | 'local'
@@ -66,6 +67,7 @@ const HUB_KEYS: HubKey[] = [
   'status',
   'grimoire',
   'squad',
+  'party',
   'relationships',
   'lineage',
   'local',
