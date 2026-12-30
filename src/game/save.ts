@@ -8,7 +8,7 @@ import { STAT_KEYS } from './progression';
 import { emptyWorldState } from './world';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 24;
+export const SAVE_VERSION = 25;
 
 const VALID_GRIMOIRE_JENIS = ['biasa', 'kegelapan', 'kosong', 'kuno', 'roh', 'suci'];
 const EQUIPMENT_SLOTS = ['weapon', 'zirah', 'sepatu', 'jimat'] as const;
@@ -390,7 +390,8 @@ export function validateGameState(input: unknown): string | null {
     story.chapter !== 3 &&
     story.chapter !== 4 &&
     story.chapter !== 5 &&
-    story.chapter !== 6
+    story.chapter !== 6 &&
+    story.chapter !== 7
   ) {
     return 'Chapter cerita tidak dikenal.';
   }
@@ -498,6 +499,7 @@ type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string }
  * - v21 → v22: Chapter 4 (Tahap 28) — `story.chapter` menerima nilai 4 dan catatan jurnal pemberitahuan.
  * - v22 → v23: Chapter 5 (Tahap 29) — `story.chapter` menerima nilai 5 dan catatan jurnal pemberitahuan.
  * - v23 → v24: Chapter 6 (Tahap 30) — `story.chapter` menerima nilai 6 dan catatan jurnal pemberitahuan.
+ * - v24 → v25: Chapter 7 (Tahap 31) — `story.chapter` menerima nilai 7 dan catatan jurnal pemberitahuan.
  */
 function migrateState(state: unknown, fromVersion: number): MigrateResult {
   if (fromVersion === SAVE_VERSION) return { ok: true, state };
@@ -575,7 +577,7 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
   const properties = isValidStringList(actions.properties)
     ? actions.properties.filter((id) => PROPERTIES.some((p) => p.id === id))
     : [];
-  // v20–v24: chapter cerita (simpan lama selalu berada di Chapter 1; chapter 2–6 dipertahankan).
+  // v20–v25: chapter cerita (simpan lama selalu berada di Chapter 1; chapter 2–7 dipertahankan).
   const rawStory = state.story;
   const story =
     rawStory === undefined
@@ -588,7 +590,8 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
               rawStory.chapter === 3 ||
               rawStory.chapter === 4 ||
               rawStory.chapter === 5 ||
-              rawStory.chapter === 6
+              rawStory.chapter === 6 ||
+              rawStory.chapter === 7
                 ? rawStory.chapter
                 : 1,
           }
@@ -684,6 +687,16 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
       yang: 'Cerita',
       judul: 'Chapter 6 Tersedia',
       teks: 'Chapter 6 — Hutan Penyihir kini tersedia. Setelah menyegel kuil bawah laut, cari penawar kutukan di Hutan Penyihir dan hadapi invasi Diamond Kingdom bersama Fana di kartu Chapter 6 pada dasbor.',
+      usia: journalAge,
+    });
+    journalCounter += 1;
+  }
+  if (fromVersion < 25) {
+    journal.push({
+      id: `j${journalCounter + 1}`,
+      yang: 'Cerita',
+      judul: 'Chapter 7 Tersedia',
+      teks: 'Chapter 7 — Royal Knights kini tersedia. Setelah ekspedisi Hutan Penyihir, ikuti turnamen seleksi Royal Knights dan serbu markas Eye of the Midnight Sun di kartu Chapter 7 pada dasbor.',
       usia: journalAge,
     });
     journalCounter += 1;

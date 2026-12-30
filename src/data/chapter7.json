@@ -1,0 +1,263 @@
+{
+  "_note": "Chapter 7 orisinal untuk game fan-made: seleksi pasukan Royal Knights, penyerbuan markas Eye of the Midnight Sun, dan pertarungan melawan Patry. Detail adegan dan nama rekan adalah tambahan; arc mengikuti roadmap Chapter 7.",
+  "id": 7,
+  "title": "Royal Knights",
+  "subtitle": "Turnamen seleksi dan penyerbuan markas musuh; Patry",
+  "scenes": [
+    {
+      "id": "c7s1",
+      "title": "Seleksi Royal Knights",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Ibu kota mengumumkan pembentukan pasukan khusus Royal Knights. Penyihir terbaik dari seluruh Kerajaan Clover diundang untuk mengikuti turnamen seleksi di arena besar."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kapten Pasukan",
+          "text": "Royal Knights bukan sekadar pasukan elit. Mereka yang terpilih akan menyerbu markas Eye of the Midnight Sun yang selama ini tersembunyi."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Semua kandidat di sini kuat-kuat. Kalau kita mau lolos, persiapan kita harus lebih matang dari mereka."
+        },
+        {
+          "type": "thought",
+          "text": "Turnamen ini bukan hanya soal kekuatan. Para kapten akan menilai cara aku berpikir dan bertarung."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c7s1-a",
+          "teks": "Latih jurus baru sepanjang malam",
+          "efekStat": { "magicPower": 2, "exp": 36 },
+          "flag": "c7_train",
+          "journal": "Melatih jurus baru menjelang seleksi Royal Knights.",
+          "hasil": "Kau mengulang gerakan yang sama sampai mana di telapak tanganmu terasa panas. Paginya, jurus baru itu sudah mengalir tanpa perlu dipikirkan."
+        },
+        {
+          "id": "c7s1-b",
+          "teks": "Pelajari catatan pertarungan para kandidat",
+          "efekStat": { "intelligence": 2, "exp": 36 },
+          "flag": "c7_study",
+          "journal": "Mempelajari catatan pertarungan para kandidat Royal Knights.",
+          "hasil": "Kau menghabiskan malam membaca laporan pertarungan. Kebiasaan dan kelemahan tiap kandidat kini tersusun rapi di kepalamu."
+        },
+        {
+          "id": "c7s1-c",
+          "teks": "Jaga kondisi tubuh dengan istirahat cukup",
+          "efekStat": { "defense": 2, "exp": 36 },
+          "flag": "c7_rest",
+          "journal": "Menjaga kondisi tubuh menjelang seleksi Royal Knights.",
+          "hasil": "Kau memilih tidur lebih awal dan meregangkan otot. Keesokan paginya tubuhmu terasa ringan, siap menahan pertarungan panjang."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c7s2",
+      "title": "Turnamen Seleksi",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Arena seleksi bergemuruh. Dari kursi kehormatan, para kapten pasukan mengamati setiap gerakan para kandidat yang saling berhadapan di atas panggung mana."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kandidat Lawan",
+          "text": "Kau penyihir dari pasukan kecil, bukan? Sayang sekali kau harus melawanku di babak ini."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kapten Pasukan",
+          "text": "Tunjukkan bukan hanya kekuatan sihirmu. Tunjukkan bagaimana kau menghadapi lawan yang lebih berpengalaman."
+        },
+        {
+          "type": "narration",
+          "text": "Lonceng berbunyi. Mana di udara bergetar ketika kedua kandidat mulai melancarkan mantra."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c7s2-a",
+          "teks": "Serang cepat sebelum lawan membaca gerakanmu",
+          "efekStat": { "speed": 2, "exp": 40 },
+          "flag": "c7_speed",
+          "journal": "Memenangkan babak seleksi dengan serangan cepat.",
+          "hasil": "Kau menekan lawan sejak detik pertama. Mantra demi mantra melesat lebih cepat dari tanggapannya, sampai panggung arena pecah di kakinya."
+        },
+        {
+          "id": "c7s2-b",
+          "teks": "Bertahan dan baca pola serangan lawan",
+          "efekStat": { "defense": 2, "exp": 40 },
+          "flag": "c7_read",
+          "journal": "Membaca pola serangan lawan di turnamen seleksi.",
+          "hasil": "Kau menahan tiga gelombang serangan tanpa bergeser. Di gelombang keempat kau sudah tahu ke mana mantra berikutnya akan mendarat, dan kau bergerak lebih dulu."
+        },
+        {
+          "id": "c7s2-c",
+          "teks": "Habisi lawan dengan satu serangan penuh",
+          "efekStat": { "strength": 2, "exp": 40 },
+          "flag": "c7_power",
+          "journal": "Mengakhiri babak seleksi dengan satu serangan penuh.",
+          "hasil": "Kau mengumpulkan seluruh tenaga dalam satu ayunan. Benturan itu memadamkan mantra lawan sekaligus melemparnya ke tepi panggung."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c7s3",
+      "title": "Pasukan Royal Knights",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Upacara pengangkatan berlangsung singkat. Di depan aula, para anggota Royal Knights berdiri dalam satu barisan, dipimpin oleh kapten yang telah menunjuk markas Eye of the Midnight Sun."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kapten Royal Knights",
+          "text": "Markas musuh ditemukan di bawah reruntuhan. Kita hanya punya satu kesempatan sebelum mereka memindahkan segel-segel mereka."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Semua kapten dan wakil kapten ikut bergabung. Ini mungkin pasukan terkuat yang pernah dikirim Kerajaan Clover."
+        },
+        {
+          "type": "thought",
+          "text": "Kepercayaan sebesar ini tidak boleh disia-siakan. Satu rencana yang buruk bisa membuat pasukan terkuat sekalipun jatuh."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c7s3-a",
+          "teks": "Susun rencana penyerbuan markas musuh",
+          "efekStat": { "reputation": 2, "intelligence": 1, "exp": 42 },
+          "flag": "c7_plan",
+          "journal": "Menyusun rencana penyerbuan markas Eye of the Midnight Sun.",
+          "hasil": "Kau memetakan jalur masuk, titik penyergapan, dan urutan serangan di atas meja. Para kapten menyetujui rencanamu dengan anggukan singkat."
+        },
+        {
+          "id": "c7s3-b",
+          "teks": "Bangkitkan semangat tim sebelum berangkat",
+          "efekStat": { "reputation": 2, "exp": 42 },
+          "flag": "c7_morale",
+          "journal": "Membangkitkan semangat pasukan Royal Knights sebelum berangkat.",
+          "hasil": "Kau berkeliling menemui setiap anggota dan mengingatkan alasan mereka bertarung. Saat pasukan berangkat, langkah mereka terdengar serempak."
+        },
+        {
+          "id": "c7s3-c",
+          "teks": "Siapkan penyergapan di jalur masuk markas",
+          "efekStat": { "luck": 2, "speed": 1, "exp": 42 },
+          "flag": "c7_ambush",
+          "journal": "Menyiapkan penyergapan di jalur masuk markas musuh.",
+          "hasil": "Kau memasang perangkap mana di celah-celah reruntuhan. Pengintai pertama musuh jatuh sebelum sempat meniupkan tanda bahaya."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c7s4",
+      "title": "Penyerbuan Markas Musuh",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Reruntuhan markas Eye of the Midnight Sun terbuka di depan mata. Mantra pelindung mereka pecah satu per satu, tetapi di ruang terdalam seseorang sudah menunggu di antara lingkaran segel."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Patry",
+          "text": "Kalangan Magic Knights berhasil sampai sejauh ini. Sayang, kalian tidak akan membawa apa pun dari tempat ini."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kapten Royal Knights",
+          "text": "Patry... pemimpin Eye of the Midnight Sun. Semua orang, waspadai rantai sihirnya!"
+        },
+        {
+          "type": "narration",
+          "text": "Rantai cahaya melesat dari ujung jari Patry, mengiris pilar-pilar batu dan memaksa pasukan terbelah."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c7s4-a",
+          "teks": "Hadang Patry di ruang segel",
+          "efekStat": { "magicPower": 2, "exp": 44 },
+          "flag": "c7_patry",
+          "journal": "Menghadang Patry langsung di ruang segel markas musuh.",
+          "hasil": "Kau melompat di depan Patry dan menyambut rantainya dengan mantra balasan. Benturan itu mengguncang ruangan, dan untuk sesaat Patry terpaksa berhenti melangkah."
+        },
+        {
+          "id": "c7s4-b",
+          "teks": "Lindungi rekan dari rantai sihir Patry",
+          "efekStat": { "defense": 2, "reputation": 1, "exp": 44 },
+          "flag": "c7_shield",
+          "journal": "Melindungi rekan dari rantai sihir Patry.",
+          "hasil": "Kau menahan rantai yang membelok ke arah rekanmu. Lenganmu bergetar menahan tekanan, tetapi tidak seorang pun dari mereka jatuh."
+        },
+        {
+          "id": "c7s4-c",
+          "teks": "Tebas barikade sihir untuk membuka jalan",
+          "efekStat": { "strength": 2, "speed": 1, "exp": 44 },
+          "flag": "c7_breach",
+          "journal": "Menebas barikade sihir Patry untuk membuka jalan pasukan.",
+          "hasil": "Kau memusatkan tenaga ke satu tebasan. Barikade yang menutup pintu belakang terbelah, membuka jalan bagi anggota Royal Knights lainnya."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c7s5",
+      "title": "Rahasia Grimoire Patry",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Patry mundur lewat celah segel, meninggalkan ruangan yang runtuh perlahan. Di lantai dekat lingkaran sihir, sebuah grimoire rusak tergeletak dengan satu halaman terbakar."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kapten Royal Knights",
+          "text": "Markas ini kosong sejak lama. Mereka hanya menjaga segel-segel yang sudah disiapkan untuk tujuan yang belum kita pahami."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Grimoire itu... ada nama yang tidak seharusnya ada di dalamnya. Apa Patry bukan manusia biasa?"
+        },
+        {
+          "type": "thought",
+          "text": "Kemenangan ini baru permulaan. Apa yang kami temukan hari ini akan mengubah arah seluruh perang."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c7s5-a",
+          "teks": "Selidiki grimoire rusak milik Patry",
+          "efekStat": { "intelligence": 2, "exp": 38 },
+          "flag": "c7_grimoire",
+          "journal": "Menyelidiki grimoire rusak milik Patry.",
+          "hasil": "Kau membaca halaman yang tersisa dan menyalin lambang di sampulnya. Lambang itu bukan lambang kerajaan mana pun yang kau kenal."
+        },
+        {
+          "id": "c7s5-b",
+          "teks": "Laporkan penemuan markas ke para kapten",
+          "efekStat": { "reputation": 2, "exp": 38 },
+          "flag": "c7_report",
+          "journal": "Melaporkan penemuan markas Eye of the Midnight Sun ke para kapten.",
+          "hasil": "Laporanmu disambut hening. Para kapten saling bertukar pandang, lalu mulai menyusun langkah berikutnya berdasarkan temuanmu."
+        },
+        {
+          "id": "c7s5-c",
+          "teks": "Jaga rekan yang terluka sampai bala bantuan datang",
+          "efekStat": { "luck": 1, "defense": 1, "exp": 38 },
+          "flag": "c7_guard",
+          "journal": "Menjaga rekan yang terluka sampai bala bantuan tiba.",
+          "hasil": "Kau duduk di samping rekanmu sambil menahan reruntuhan dengan sisa mana. Ketika tim penyelamat tiba, keduanya masih bernapas."
+        }
+      ],
+      "onComplete": "dashboard"
+    }
+  ]
+}

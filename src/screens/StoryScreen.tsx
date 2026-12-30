@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, CHAPTER5, CHAPTER6, getAttribute } from '../data';
+import { CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, CHAPTER5, CHAPTER6, CHAPTER7, getAttribute } from '../data';
 import { formatEffectSummary } from '../game/progression';
 import { toRoman } from '../game/roman';
 import { useGame } from '../state/GameContext';
@@ -41,9 +41,15 @@ const SCENE_VARIANT: Record<string, SceneVariant> = {
   c6s3: 'arena',
   c6s4: 'arena',
   c6s5: 'hub',
+  c7s1: 'hub',
+  c7s2: 'arena',
+  c7s3: 'squad',
+  c7s4: 'arena',
+  c7s5: 'hub',
 };
 
-function chapterById(id: 1 | 2 | 3 | 4 | 5 | 6) {
+function chapterById(id: 1 | 2 | 3 | 4 | 5 | 6 | 7) {
+  if (id === 7) return CHAPTER7;
   if (id === 6) return CHAPTER6;
   if (id === 5) return CHAPTER5;
   if (id === 4) return CHAPTER4;
@@ -85,7 +91,7 @@ function Typewriter({ text, instant, skipSignal }: { text: string; instant: bool
   );
 }
 
-/** Tampilan visual novel untuk Chapter 1–6: latar, potret pembicara, kotak dialog, pilihan. */
+/** Tampilan visual novel untuk Chapter 1–7: latar, potret pembicara, kotak dialog, pilihan. */
 export function StoryScreen() {
   const { state, dispatch, settings, play } = useGame();
   const [showHistory, setShowHistory] = useState(false);
