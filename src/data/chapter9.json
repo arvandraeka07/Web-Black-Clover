@@ -1,0 +1,263 @@
+{
+  "_note": "Chapter 9 orisinal untuk game fan-made: pengadilan di Heart Kingdom, latihan bersama para roh penjaga, dan serangan Dark Triad dari Spade Kingdom. Detail adegan dan nama rekan adalah tambahan; arc mengikuti roadmap Chapter 9.",
+  "id": 9,
+  "title": "Heart Kingdom",
+  "subtitle": "Asta diadili, berlatih, lalu diserang Dark Triad",
+  "scenes": [
+    {
+      "id": "c9s1",
+      "title": "Pengadilan di Heart Kingdom",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Setelah iblis Zagred hancur, Magic Parliament memanggil pasukanmu ke hadapan sidang. Tuduhannya berat: grimoire gelap dan kekuatan yang tidak seharusnya dimiliki manusia."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Anggota Parlemen",
+          "text": "Grimoire itu menyimpan kekuatan iblis. Sebelum kita memutuskan, jelaskan dari mana asalnya dan mengapa kami harus mempercayaimu."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Putri Heart Kingdom",
+          "text": "Heart Kingdom bersedia menjadi penengah. Jika kalian mau berlatih di bawah pengawasan roh penjaga kami, sidang ini bisa ditunda sampai kemampuan kalian terbukti."
+        },
+        {
+          "type": "thought",
+          "text": "Aku tidak bisa membuktikan apa pun dengan kata-kata saja. Aku harus memilih cara membela diri di hadapan sidang."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c9s1-a",
+          "teks": "Bela diri di hadapan sidang dengan tegas",
+          "efekStat": { "defense": 2, "reputation": 1, "exp": 38 },
+          "flag": "c9_defend",
+          "journal": "Membela diri dengan tegas di pengadilan Heart Kingdom.",
+          "hasil": "Kau berdiri lurus menghadapi tuduhan itu. Suaramu tidak bergetar, dan beberapa anggota parlemen mulai mendengarkan dengan saksama."
+        },
+        {
+          "id": "c9s1-b",
+          "teks": "Ceritakan seluruh peristiwa dari awal tanpa menyembunyikan apa pun",
+          "efekStat": { "intelligence": 2, "exp": 38 },
+          "flag": "c9_witness",
+          "journal": "Menuturkan seluruh peristiwa di pengadilan Heart Kingdom tanpa menyembunyikan apa pun.",
+          "hasil": "Kau menuturkan semuanya sejak Hutan Penyihir hingga altar Zagred. Catatan sidang menjadi tebal, dan Putri Heart Kingdom mengangguk pelan."
+        },
+        {
+          "id": "c9s1-c",
+          "teks": "Serahkan sisa grimoire Zagred sebagai bukti",
+          "efekStat": { "reputation": 2, "exp": 38 },
+          "flag": "c9_evidence",
+          "journal": "Menyerahkan sisa grimoire Zagred sebagai bukti di pengadilan Heart Kingdom.",
+          "hasil": "Kotak segel dibuka di depan sidang. Pecahan grimoire iblis itu memancarkan sisa mana gelap, dan ruangan langsung sunyi."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c9s2",
+      "title": "Gerbang Latihan",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Di Heart Kingdom, hutan dan air terjun menyatu dengan jalur mana yang mengalir di udara. Para roh penjaga mengawasi setiap gerak pasukanmu."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Roh Penjaga Air",
+          "text": "Kekuatanmu mentah dan arahnya mudah ditebak. Di sini kalian akan belajar membaca arus mana, menyusun rune, dan bergerak tanpa membuang tenaga."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Latihannya jauh lebih berat daripada di markas. Tapi kalau kita berhasil melewatinya, Dark Triad tidak akan bisa menyerang dengan mudah."
+        },
+        {
+          "type": "thought",
+          "text": "Aku punya beberapa minggu untuk berubah. Aku harus memilih latihan yang paling cocok untuk tubuh dan manaku."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c9s2-a",
+          "teks": "Latih kendali mana dan rune setiap hari",
+          "efekStat": { "magicPower": 2, "exp": 44 },
+          "flag": "c9_mana",
+          "journal": "Melatih kendali mana dan rune di Heart Kingdom.",
+          "hasil": "Kau mengulang pola rune ribuan kali sampai mana mengalir tanpa perlu diperintah. Roh penjaga itu akhirnya memberi anggukan kecil."
+        },
+        {
+          "id": "c9s2-b",
+          "teks": "Perkuat tubuh dengan latihan fisik di air terjun",
+          "efekStat": { "strength": 2, "exp": 44 },
+          "flag": "c9_body",
+          "journal": "Memperkuat tubuh dengan latihan fisik di air terjun Heart Kingdom.",
+          "hasil": "Arus air terjun menghantam punggungmu, tetapi kau tetap berdiri sampai matahari terbenam. Otot-ototmu berdenyut panas."
+        },
+        {
+          "id": "c9s2-c",
+          "teks": "Seimbangkan mana dan gerak tubuh dalam sparring",
+          "efekStat": { "maxMana": 2, "speed": 1, "exp": 44 },
+          "flag": "c9_balance",
+          "journal": "Menyeimbangkan mana dan gerak tubuh dalam sparring di Heart Kingdom.",
+          "hasil": "Kau belajar bergerak mengikuti arus mana, bukan melawannya. Setiap langkah terasa lebih ringan dan napasmu lebih panjang."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c9s3",
+      "title": "Serangan Dark Triad",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Belum selesai latihan, langit di atas Heart Kingdom berubah merah. Tiga sosok berjubah gelap melayang di atas perbatasan, diikuti pasukan iblis dari Spade Kingdom."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Dante",
+          "text": "Jadi inilah tempat kalian bersembunyi. Mana yang harum... Sayang sekali kalau harus hancur begitu saja."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Putri Heart Kingdom",
+          "text": "Dark Triad benar-benar datang. Semua prajurit, lindungi warga dan tahan mereka di perbatasan!"
+        },
+        {
+          "type": "thought",
+          "text": "Latihanku baru setengah jalan, tapi aku tidak bisa lari. Aku harus memakai apa yang sudah kupelajari."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c9s3-a",
+          "teks": "Susun rune pertahanan di garis perbatasan",
+          "efekStat": { "magicPower": 2, "exp": 48 },
+          "flag": "c9_rune",
+          "journal": "Menyusun rune pertahanan di garis perbatasan Heart Kingdom.",
+          "hasil": "Rune-rune menyala di udara tepat saat pasukan iblis menerjang. Gelombang pertama pecah di dinding mana yang baru saja kau susun."
+        },
+        {
+          "id": "c9s3-b",
+          "teks": "Hadang pasukan iblis di gerbang kota",
+          "efekStat": { "defense": 2, "exp": 48 },
+          "flag": "c9_shield",
+          "journal": "Menghadang pasukan iblis di gerbang kota Heart Kingdom.",
+          "hasil": "Kau berdiri di depan gerbang bersama para prajurit. Tubuhmu terasa berat menahan hantaman, tetapi tidak ada satu pun iblis yang lolos."
+        },
+        {
+          "id": "c9s3-c",
+          "teks": "Serang balik celah pertahanan pasukan Spade",
+          "efekStat": { "speed": 2, "exp": 48 },
+          "flag": "c9_counter",
+          "journal": "Menyerang balik celah pertahanan pasukan Spade Kingdom.",
+          "hasil": "Kau melesat di antara barisan iblis dan menghantam titik lemah mereka. Garis serangan musuh terpecah sebelum sempat mencapai tembok."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c9s4",
+      "title": "Pertempuran di Perbatasan",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Pertempuran bergeser ke jembatan batu di perbatasan. Vanica tertawa di antara pasukan iblis, sementara Zenon berdiri diam seperti patung di ujung jembatan."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Vanica",
+          "text": "Kalian sungguh menyenangkan! Ayo, tunjukkan padaku seberapa lama kalian bisa bertahan sebelum menyerah."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Roh Penjaga Api",
+          "text": "Jangan biarkan mereka menekan arus mana kalian. Pegang pusat pertempuran dan lindungi yang lemah!"
+        },
+        {
+          "type": "narration",
+          "text": "Sebuah pilar batu runtuh ke arah prajurit yang terdesak. Kau punya satu kesempatan untuk bertindak."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c9s4-a",
+          "teks": "Hantam pusat pertahanan musuh dengan serangan penuh",
+          "efekStat": { "strength": 2, "exp": 50 },
+          "flag": "c9_strike",
+          "journal": "Menghantam pusat pertahanan musuh di jembatan perbatasan.",
+          "hasil": "Kau melepaskan serangan sekuat tenaga ke barisan iblis. Jembatan bergetar, dan tekanan mereka terhadap prajurit Heart Kingdom mengendur."
+        },
+        {
+          "id": "c9s4-b",
+          "teks": "Selamatkan prajurit yang terjebak pilar runtuh",
+          "efekStat": { "defense": 1, "reputation": 2, "exp": 50 },
+          "flag": "c9_rescue",
+          "journal": "Menyelamatkan prajurit yang terjebak runtuhan pilar di perbatasan.",
+          "hasil": "Kau menahan pilar itu dengan mana sampai prajurit di bawahnya merangkak keluar. Mereka langsung kembali ke barisan."
+        },
+        {
+          "id": "c9s4-c",
+          "teks": "Kunci gerak pasukan iblis dengan jebakan rune",
+          "efekStat": { "magicPower": 2, "intelligence": 1, "exp": 50 },
+          "flag": "c9_bind",
+          "journal": "Mengunci gerak pasukan iblis dengan jebakan rune.",
+          "hasil": "Rune yang kau tanam di jembatan menyala serentak. Ratusan iblis terhenti di tempat, dan pasukan Heart Kingdom mendapat waktu untuk menata ulang barisan."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c9s5",
+      "title": "Janji untuk Melindungi",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Saat matahari terbit, Dark Triad menarik pasukannya dari perbatasan. Heart Kingdom masih berdiri, meski banyak tembok retak dan jembatan batu tinggal separuh."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Putri Heart Kingdom",
+          "text": "Kalian bertahan lebih lama dari yang aku perkirakan. Terima kasih telah melindungi rakyatku."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Roh Penjaga Air",
+          "text": "Latihan kalian belum selesai. Kembalilah setelah kalian siap — Spade Kingdom tidak akan berhenti sampai di sini."
+        },
+        {
+          "type": "thought",
+          "text": "Dark Triad akan kembali. Sebelum itu terjadi, aku harus menjadi lebih kuat dan menjaga janji ini."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c9s5-a",
+          "teks": "Berjanji melindungi Heart Kingdom sampai akhir",
+          "efekStat": { "reputation": 2, "luck": 1, "exp": 44 },
+          "flag": "c9_promise",
+          "journal": "Berjanji melindungi Heart Kingdom sampai akhir.",
+          "hasil": "Kau mengucapkan janji itu di depan gerbang kota yang retak. Roh penjaga air mengulurkan tangannya, dan segel perlindungan baru menyala di atas Heart Kingdom."
+        },
+        {
+          "id": "c9s5-b",
+          "teks": "Laporkan pertahanan Heart Kingdom ke Kerajaan Clover",
+          "efekStat": { "reputation": 2, "exp": 44 },
+          "flag": "c9_report",
+          "journal": "Melaporkan pertahanan Heart Kingdom ke Kerajaan Clover.",
+          "hasil": "Laporanmu diterima dengan khawatir sekaligus hormat. Kerajaan Clover mulai bersiap untuk ancaman Dark Triad yang lebih besar."
+        },
+        {
+          "id": "c9s5-c",
+          "teks": "Pelajari catatan pertempuran untuk menghadapi Dark Triad berikutnya",
+          "efekStat": { "intelligence": 2, "exp": 44 },
+          "flag": "c9_study",
+          "journal": "Mempelajari catatan pertempuran Heart Kingdom untuk menghadapi Dark Triad.",
+          "hasil": "Kau menghabiskan malam membaca catatan pertarungan melawan Dark Triad. Satu pola mulai terlihat, dan kau mencatatnya di buku kecilmu."
+        }
+      ],
+      "onComplete": "dashboard"
+    }
+  ]
+}
