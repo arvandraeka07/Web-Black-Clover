@@ -21,6 +21,19 @@ import { PixelSprite } from '../art/PixelSprite';
 import { canonNpcRole, captainSlugFor, npcIdleSprite, type NpcRole } from '../art/assets';
 import { Modal } from './Modal';
 import { RomanceSection } from './RomanceSection';
+import {
+  BOND_AP_COST,
+  BOND_MAX_SESSIONS,
+  activeChemistry,
+  bondLockReason,
+  bondOf,
+  bondTier,
+  describeRelationshipBonus,
+  displayNameFor,
+  relationshipBonus,
+  relationshipProgress,
+  squadMembers,
+} from '../game/relationships';
 
 export interface RelationshipsPanelProps {
   onClose: () => void;
@@ -125,6 +138,14 @@ export function RelationshipsPanel({ onClose, inline = false }: RelationshipsPan
   };
 
   const legacyEntries = Object.entries(state.relationships);
+  const chemistry = activeChemistry(state);
+  const relBonus = describeRelationshipBonus(relationshipBonus(state));
+  const relProgress = relationshipProgress(state);
+  const members = squadMembers(state);
+  const train = (memberId: string) => {
+    dispatch({ type: 'TRAIN_SQUAD_MEMBER', memberId });
+    play('confirm');
+  };
 
   const cards = [...CANON_CHARACTERS]
     .map((def) => ({
@@ -319,6 +340,120 @@ export function RelationshipsPanel({ onClose, inline = false }: RelationshipsPan
               </li>
             ))}
           </ul>
+
+          <div className="mt-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="section-label">Chemistry</p>
+              <span className="chip">
+                <Icon name="sparkles" size={12} className="text-gold" /> {relProgress.chemistry}/{relProgress.chemistryTotal} aktif
+              </span>
+            </div>
+            <p className="mt-1 text-[11px] leading-relaxed text-steel">
+              Pasangan yang saling melengkapi memberi bonus stat pasif selama salah satu karakternya sudah kamu kenal.
+            </p>
+            {relBonus.length > 0 && (
+              <div className="mt-1.5 flex flex-wrap gap-1">
+                {relBonus.map((line) => (
+                  <span key={line} className="rounded-full border border-gold/50 bg-gold/10 px-1.5 py-0.5 text-[10px] font-semibold text-gold">
+                    {line}
+                  </span>
+                ))}
+              </div>
+            )}
+            <ul className="mt-2 space-y-2">
+              {chemistry.length === 0 && (
+                <li className="panel-soft px-3 py-2 text-[11px] text-steel">
+                  Belum ada pasangan aktif. Temui karakter kanon atau latih anggota pasukan untuk membuka Chemistry.
+                </li>
+              )}
+              {chemistry.map((chem) => (
+                <li key={chem.id} className="panel-soft flex flex-wrap items-start gap-2 px-3 py-2.5">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-magenta/50 bg-magenta/10 text-rose">
+                    <Icon name="heart" size={14} />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[13px] font-bold leading-tight text-silver">{chem.nama}</p>
+                    <p className="mt-0.5 text-[11px] leading-snug text-steel">
+                      {displayNameFor(state, chem.a)} &amp; {displayNameFor(state, chem.b)}
+                    </p>
+                    <p className="mt-1 text-[11px] leading-relaxed text-silver/90">{chem.deskripsi}</p>
+                    <div className="mt-1.5 flex flex-wrap gap-1">
+                      {describeRelationshipBonus(chem.bonus).map((line) => (
+                        <span key={line} className="rounded-full border border-gold/50 bg-gold/10 px-1.5 py-0.5 text-[10px] font-semibold text-gold">
+                          {line}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mt-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="section-label">Squad Members</p>
+              <span className="chip">
+                <Icon name="bolt" size={12} className="text-gold" /> {state.actions.ap}/{state.actions.apMax} AP · latihan {BOND_AP_COST} AP
+              </span>
+            </div>
+            <p className="mt-1 text-[11px] leading-relaxed text-steel">
+              Anggota pasukanmu bisa diajak latihan bersama sekali per tahun untuk mempererat ikatan. Tiap tingkat ikatan memberi
+              bonus stat pasif.
+            </p>
+            {members.length === 0 ? (
+              <p className="panel-soft mt-2 px-3 py-2 text-[11px] text-steel">
+                Gabung pasukan Magic Knights dulu untuk mengenal rekan satu pasukan.
+              </p>
+            ) : (
+              <ul className="mt-2 space-y-2">
+                {members.map((member) => {
+                  const bond = bondOf(state, member.id);
+                  const tier = bondTier(bond.sesi);
+                  const lock = bondLockReason(state, member.id);
+                  return (
+                    <li key={member.id} className="panel-soft flex flex-wrap items-start gap-3 px-3 py-2.5 sm:flex-nowrap">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[3px] border-2 border-rose/40 bg-rose/10 text-rose">
+                        <Icon name="user" size={18} />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <p className="text-[13px] font-bold leading-tight text-silver">{member.nama}</p>
+                          <span className="rounded-full border border-amethyst/60 bg-night/60 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-steel">
+                            {tier.label}
+                          </span>
+                        </div>
+                        <p className="mt-0.5 text-[11px] leading-snug text-steel">{member.peran}</p>
+                        <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-night/80">
+                          <div
+                            className="h-full rounded-full bg-gradient-to-r from-rose to-magenta"
+                            style={{ width: `${Math.min(100, (bond.sesi / BOND_MAX_SESSIONS) * 100)}%` }}
+                          />
+                        </div>
+                        <p className="mt-1 text-[10px] text-steel">
+                          Sesi latihan {bond.sesi}/{BOND_MAX_SESSIONS}
+                        </p>
+                        <p className="mt-1 text-[11px] italic leading-snug text-steel/90">“{member.kutipan}”</p>
+                        {lock && <p className="mt-1 text-[10px] font-semibold text-rose/90">{lock}</p>}
+                      </div>
+                      <div className="flex w-full shrink-0 justify-end sm:w-auto sm:items-center">
+                        <button
+                          type="button"
+                          className="btn-primary !px-3 !py-1.5 !text-xs"
+                          disabled={lock !== null}
+                          title={lock ?? `Latihan bersama ${member.nama} (${BOND_AP_COST} AP)`}
+                          aria-label={`Latihan bersama ${member.nama}`}
+                          onClick={() => train(member.id)}
+                        >
+                          <Icon name="swords" size={13} /> Latih
+                        </button>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
 
           {legacyEntries.length > 0 && (
             <div className="mt-4">

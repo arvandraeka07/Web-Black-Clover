@@ -62,7 +62,8 @@ import { drainVitality, healAtClinic } from './vitality';
 import { emptyWorldState } from './world';
 import { emptyCanonRelations, resolveCanonChoice } from './canon';
 import { choosePartner, courtPartner, emptyRomance, haveChild, marryPartner, trainChild } from './romance';
-import { contractSpirit, emptyParty, partyAssists, partyBonus, setActiveSpirit, setCompanion } from './party';
+import { contractSpirit, emptyParty, partyAssists, setActiveSpirit, setCompanion } from './party';
+import { emptySquadBonds, totalBattleBonus, trainWithMember } from './relationships';
 import { travel } from './travel';
 import { resolveWorldBranchEvent } from './worldEvents';
 import {
@@ -335,7 +336,9 @@ export type GameAction =
   /** Tahap 36 (v30): ikat kontrak dengan roh/iblis yang syaratnya terpenuhi. */
   | { type: 'SPIRIT_CONTRACT'; spiritId: string }
   /** Tahap 36 (v30): aktifkan/istirahatkan roh/iblis yang sudah terikat kontrak. */
-  | { type: 'SPIRIT_SET_ACTIVE'; spiritId: string | null };
+  | { type: 'SPIRIT_SET_ACTIVE'; spiritId: string | null }
+  /** Tahap 37 (v31): latihan bersama anggota pasukan (1 AP, sekali per tahun per anggota). */
+  | { type: 'TRAIN_SQUAD_MEMBER'; memberId: string };
 
 export const DUEL_ENEMY_ID = ENEMIES[0]?.id ?? 'kael';
 export const CHILDHOOD_START_AGE = 0;
@@ -416,6 +419,7 @@ export function createPlaceholderState(): GameState {
     epilogue: null,
     romance: emptyRomance(),
     party: emptyParty(),
+    squadBonds: emptySquadBonds(),
   };
 }
 
@@ -503,6 +507,7 @@ export function createNewGame(
     epilogue: null,
     romance: emptyRomance(),
     party: emptyParty(),
+    squadBonds: emptySquadBonds(),
   };
   return addJournal(state, {
     yang: 'Awal',
@@ -833,7 +838,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
             'exam-duel',
             undefined,
             state.grimoire.jenis,
-            partyBonus(state),
+            totalBattleBonus(state),
             partyAssists(state),
           );
           return {
@@ -1056,6 +1061,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return contractSpirit(state, action.spiritId);
     case 'SPIRIT_SET_ACTIVE':
       return setActiveSpirit(state, action.spiritId);
+    case 'TRAIN_SQUAD_MEMBER':
+      return trainWithMember(state, action.memberId);
     case 'SELL_PROPERTY':
       return sellProperty(state, action.propertyId);
     case 'COURT_PARTNER':

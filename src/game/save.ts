@@ -1,15 +1,16 @@
 import { ATTRIBUTES, FATE_CARDS, NATURES, ORIGINS, PARTY_COMPANIONS, PROPERTIES, SPIRITS } from '../data';
-import type { GameState, PartyState, Phase, SaveEnvelope } from '../types/game';
+import type { GameState, PartyState, Phase, SaveEnvelope, SquadBond } from '../types/game';
 import { AP_MAX, createActionState } from './actions';
 import { CANON_AFFINITY_MAX, CANON_AFFINITY_MIN, emptyCanonRelations } from './canon';
 import { buildEpilogueSummary, emptyLegacy } from './legacy';
 import { emptyParty } from './party';
+import { emptySquadBonds } from './relationships';
 import { emptyRomance } from './romance';
 import { STAT_KEYS } from './progression';
 import { emptyWorldState } from './world';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 30;
+export const SAVE_VERSION = 31;
 
 const VALID_GRIMOIRE_JENIS = ['biasa', 'kegelapan', 'kosong', 'kuno', 'roh', 'suci'];
 const EQUIPMENT_SLOTS = ['weapon', 'zirah', 'sepatu', 'jimat'] as const;
@@ -403,6 +404,33 @@ function validateParty(p: unknown): string | null {
   return null;
 }
 
+/** v31: bersihkan ikatan anggota pasukan dari data lama/rusak. */
+function sanitizeSquadBonds(raw: unknown): Record<string, SquadBond> {
+  if (!isRecord(raw)) return emptySquadBonds();
+  const out: Record<string, SquadBond> = {};
+  for (const [id, value] of Object.entries(raw)) {
+    if (!isRecord(value)) continue;
+    const sesi = value.sesi;
+    if (!isNum(sesi) || sesi < 0) continue;
+    const lastYear = value.lastYear;
+    out[id] = {
+      sesi: Math.floor(sesi),
+      ...(isNum(lastYear) ? { lastYear } : {}),
+    };
+  }
+  return out;
+}
+
+function validateSquadBonds(b: unknown): string | null {
+  if (!isRecord(b)) return 'Data ikatan pasukan tidak valid.';
+  for (const value of Object.values(b)) {
+    if (!isRecord(value)) return 'Ikatan pasukan rusak.';
+    if (!isNum(value.sesi) || !Number.isInteger(value.sesi) || value.sesi < 0) return 'Sesi ikatan tidak valid.';
+    if (value.lastYear !== undefined && !isNum(value.lastYear)) return 'Tahun ikatan tidak valid.';
+  }
+  return null;
+}
+
 /** Validasi bentuk GameState. Mengembalikan pesan error atau null bila valid. */
 export function validateGameState(input: unknown): string | null {
   if (!isRecord(input)) return 'State game tidak valid.';
@@ -474,6 +502,10 @@ export function validateGameState(input: unknown): string | null {
   // v30: party & roh iblis (Tahap 36).
   const partyErr = validateParty(s.party);
   if (partyErr) return partyErr;
+
+  // v31: ikatan anggota pasukan (Tahap 37).
+  const bondsErr = validateSquadBonds(s.squadBonds);
+  if (bondsErr) return bondsErr;
 
   // v13: ringkasan hidup mendiang (null selama masih hidup).
   if (s.epilogue === undefined) return 'Data epilog tidak ditemukan.';
@@ -568,6 +600,7 @@ type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string }
  * - v27 → v28: Chapter 10 (Tahap 34) — `story.chapter` menerima nilai 10 dan catatan jurnal pemberitahuan.
  * - v28 → v29: Chapter 11 (Tahap 35) — `story.chapter` menerima nilai 11 dan catatan jurnal pemberitahuan.
  * - v29 → v30: party & roh iblis (Tahap 36) — `party` kosong (rekan & roh aktif null) dan catatan jurnal.
+ * - v30 → v31: relationships penuh (Tahap 37) — `squadBonds` kosong dan catatan jurnal.
  */
 function migrateState(state: unknown, fromVersion: number): MigrateResult {
   if (fromVersion === SAVE_VERSION) return { ok: true, state };
@@ -823,6 +856,16 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
     });
     journalCounter += 1;
   }
+  if (fromVersion < 31) {
+    journal.push({
+      id: `j${journalCounter + 1}`,
+      yang: 'Relasi',
+      judul: 'Chemistry & Squad Members Tersedia',
+      teks: 'Panel Relationships kini menampilkan Chemistry antar karakter yang sudah dikenal beserta bonus statnya, dan Squad Members pasukanmu bisa diajak latihan bersama (1 AP per tahun) untuk mempererat ikatan.',
+      usia: journalAge,
+    });
+    journalCounter += 1;
+  }
   const base = {
     ...state,
     version: SAVE_VERSION,
@@ -851,6 +894,8 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
     romance: emptyRomance(),
     // v30: party & roh iblis (default kosong untuk simpan lama).
     party: sanitizeParty(state.party),
+    // v31: ikatan anggota pasukan (default kosong untuk simpan lama).
+    squadBonds: sanitizeSquadBonds(state.squadBonds),
     journal,
     journalCounter,
   };

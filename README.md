@@ -1,4 +1,4 @@
-# Black Clover: Kitab Takdirku — Tahap 1
+﻿# Black Clover: Kitab Takdirku — Tahap 1
 
 Prototipe game web fan-made non-komersial berbahasa Indonesia: RPG kehidupan fantasi dengan pembuatan karakter,
 masa bayi 0–5 lalu masa kecil 6–14, upacara grimoire, Chapter 1 (5 adegan), ujian masuk Magic Knights 5 bagian, duel 1v1 bergiliran,
@@ -292,6 +292,16 @@ pertarungan misi mematikan dan duel ujian, serta masing-masing satu bantuan seka
 pertarungan. Save v1–v29 dimigrasi otomatis ke **v30** (`party: { companion: null, spirits: [], activeSpirit: null }`
 plus jurnal "Rekan & Roh Iblis Tersedia"). Tes naik menjadi **582 tes, 54 berkas**.
 
+**Tahap 37 (Relationships penuh, save v31):** panel **Relationships** kini menampilkan seksi **Chemistry** dan **Squad Members**.
+`src/data/chemistry.json` berisi 12 pasangan chemistry (id diselaraskan dengan karakter kanon & anggota pasukan) yang aktif
+begitu salah satu karakternya dikenal (ditemui sebagai karakter kanon atau pernah berlatih). Tiap chemistry memberi bonus stat
+pasif nyata yang digabung dengan bonus `partyBonus` lewat `totalBattleBonus` dan diterapkan di duel ujian serta misi mematikan.
+`src/data/squads.json` tiap anggota kini punya `id`; pemain yang sudah bergabung dengan pasukan bisa mengajak anggotanya
+**Latih** berbiaya 1 AP sekali per tahun (maksimal 5 sesi). Ikatan naik bertahap (Rekan Latihan → Kawan Dekat → Satu Jiwa)
+dan tiap tingkat memberi bonus Max HP +5, Defense +1, Luck +1. Logika murni ada di `src/game/relationships.ts`; aksi
+reducer `TRAIN_SQUAD_MEMBER`; state baru `squadBonds`; save v1–v30 dimigrasi otomatis ke **v31** (plus jurnal
+"Chemistry & Squad Members Tersedia"). Tes naik menjadi **589 tes, 55 berkas**.
+
 Konten pilihan karakter: **95 atribut grimoire** (35 dari daftar referensi + 60 atribut kanon anime/manga), **27 sifat
 (Nature)**, dan **34 garis keturunan** (29 keluarga + 5 garis generik). Semua bisa dilihat di **Ensiklopedia Takdir**
 (peluang, kelangkaan, efek) dari layar pembuatan karakter, layar Grimoire, atau dasbor.
@@ -368,6 +378,9 @@ Perintah lain:
 8c. **Party & Roh** (panel sidebar): pilih rekan seperjuangan yang sudah terbuka (rekan kanon lewat kepercayaan/kedekatan di
    Relationships, rekan pasukan lewat pasukan + pangkat) dan ikat kontrak dengan roh/iblis yang syarat chapternya selesai.
    Rekan aktif & roh aktif memberi bonus stat pasif dan satu tombol bantuan sekali pakai di pertarungan.
+8d. **Relationships** (panel sidebar): relasi karakter kanon dengan dialog bercabang, **Chemistry** (12 pasangan dengan bonus
+   stat pasif setelah salah satu karakternya dikenal), **Squad Members** pasukan pemain dengan tombol **Latih** (1 AP, sekali
+   per tahun, maks. 5 sesi) yang mempererat ikatan dan memberi bonus Max HP/Defense/Luck, serta romansa & keluarga.
 9. Tutup browser lalu buka lagi → tombol **Lanjutkan** di beranda meneruskan dari titik terakhir (autosave setiap perubahan state
    setelah karakter dibuat).
 
@@ -485,10 +498,9 @@ dan belum diuji ada di **[DOKUMENTASI-TAHAP-1.md](./DOKUMENTASI-TAHAP-1.md)**.
 
 ## Batasan
 
-- Fitur yang belum ada: Relationships Chemistry/Squad Members penuh (di luar
-  romansa), Kronik alternatif lanjutan, dan ekonomi lanjutan lain. Career, Market, karier tahunan, pasar lokal, rekan satu pasukan, misi khusus
+- Fitur yang belum ada: Kronik alternatif lanjutan dan ekonomi lanjutan lain. Career, Market, karier tahunan, pasar lokal, rekan satu pasukan, misi khusus
   pasukan (Tahap 15), romansa/keluarga (Tahap 16), Rebirth (Tahap 17), Mode Sandbox (Tahap 23), musik latar (Tahap 24),
-  Property (Tahap 25), Chapter 2 — Misi Pertama (Tahap 26), Chapter 3 — Dungeon (Tahap 27), Chapter 4 — Serangan Ibu Kota (Tahap 28), Chapter 5 — Kuil Bawah Laut (Tahap 29), Chapter 6 — Hutan Penyihir (Tahap 30), Chapter 7 — Royal Knights (Tahap 31), Chapter 8 — Reinkarnasi Elf (Tahap 32), Chapter 9 — Heart Kingdom (Tahap 33), Chapter 10 — Spade Kingdom (Tahap 34), Chapter 11 — Takdir Terakhir (Tahap 35), dan Party &amp; Roh Iblis (Tahap 36) sudah aktif; tidak ada lagi menu sidebar yang terkunci. Grimoire bentuk iblis/“True Magic” dan
+  Property (Tahap 25), Chapter 2 — Misi Pertama (Tahap 26), Chapter 3 — Dungeon (Tahap 27), Chapter 4 — Serangan Ibu Kota (Tahap 28), Chapter 5 — Kuil Bawah Laut (Tahap 29), Chapter 6 — Hutan Penyihir (Tahap 30), Chapter 7 — Royal Knights (Tahap 31), Chapter 8 — Reinkarnasi Elf (Tahap 32), Chapter 9 — Heart Kingdom (Tahap 33), Chapter 10 — Spade Kingdom (Tahap 34), Chapter 11 — Takdir Terakhir (Tahap 35), Party &amp; Roh Iblis (Tahap 36), dan Relationships penuh (Tahap 37) sudah aktif; tidak ada lagi menu sidebar yang terkunci. Grimoire bentuk iblis/“True Magic” dan
   Anti-Sihir hanya tampil sebagai catatan ensiklopedia (tidak dapat dimainkan).
 - Tidak ada backend, akun, iklan, atau transaksi uang nyata. Semua ekonomi memakai Yul dalam game.
 - Font judul Pixelify Sans dan font isi Inter dimuat dari Google Fonts; tanpa internet game tetap berjalan memakai font cadangan.

@@ -1,4 +1,4 @@
-# Revisi Kitab Takdirku ke arah BitGrimoire (Clover Overhaul) — Desain
+﻿# Revisi Kitab Takdirku ke arah BitGrimoire (Clover Overhaul) — Desain
 
 Tanggal: 26 Desember 2026
 Status: disetujui pengguna (26 Des 2026); Tahap 4-6 selesai, Tahap 6.5 (syarat konten §8 nomor 3) selesai,
@@ -75,6 +75,10 @@ Tahap 36 (Party & Roh Iblis: 14 rekan di partyCompanions.json — rekan kanon le
 squad+pangkat — dan 6 roh/iblis di spirits.json lewat flag chapter; bonus stat party + bantuan sekali pakai per
 pertarungan (strike/heal/buff/guard) di startBattle & BattleScreen; panel PartyPanel di sidebar; aksi PARTY_SET_COMPANION,
 SPIRIT_CONTRACT, SPIRIT_SET_ACTIVE; logika murni party.ts; save v30 + migrasi v1-v29; tes 582 tes, 54 berkas) selesai.
+Tahap 37 (Relationships penuh: chemistry.json 12 pasangan bersyarat karakter dikenal + bonus stat gabungan totalBattleBonus;
+Squad Members dari squads.json (id per anggota) dengan aksi TRAIN_SQUAD_MEMBER 1 AP, sekali per tahun, maks. 5 sesi, bonus
+ikatan Max HP/Defense/Luck; seksi baru di RelationshipsPanel; logika murni relationships.ts; save v31 + migrasi v1-v30;
+tes 589 tes, 55 berkas) selesai.
 Sumber: `BitGrimoire_Web_v0.3_Design_and_OpenCode_Prompt.md` (isi: Pembaruan Rancangan v0.4) + keputusan pengguna di sesi ini.
 
 ## 1. Maksud dan alasan

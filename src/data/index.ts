@@ -39,6 +39,7 @@ import racesJson from './races.json';
 import traitsJson from './traits.json';
 import partyCompanionsJson from './partyCompanions.json';
 import spiritsJson from './spirits.json';
+import chemistryJson from './chemistry.json';
 import type {
   ActivityDef,
   AttributeDef,
@@ -46,6 +47,7 @@ import type {
   CanonCharacterDef,
   CareerDef,
   ChapterDef,
+  ChemistryDef,
   ClanDef,
   CodeDef,
   ElementChart,
@@ -136,6 +138,8 @@ export const TRAIT_WEIGHT_TOTAL = TRAITS.reduce((sum, t) => sum + t.weight, 0);
 export const PARTY_COMPANIONS = partyCompanionsJson as unknown as PartyCompanionDef[];
 /** Tahap 36 (v30): roh alam & iblis yang dapat diikat kontrak. */
 export const SPIRITS = spiritsJson as unknown as SpiritDef[];
+/** Tahap 37 (v31): pasangan chemistry antar karakter/anggota pasukan. */
+export const CHEMISTRY = chemistryJson as unknown as ChemistryDef[];
 
 export function getPartyCompanion(id: string): PartyCompanionDef | undefined {
   return PARTY_COMPANIONS.find((c) => c.id === id);

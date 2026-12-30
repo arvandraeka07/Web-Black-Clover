@@ -34,7 +34,8 @@ import { formatEffectSummary } from './progression';
 import { earnedRankIndex, rankIndex, rankName } from './ranks';
 import { weightedIndex } from './rng';
 import { normalizeTimingMultiplier } from './timing';
-import { partyAssists, partyBonus } from './party';
+import { partyAssists } from './party';
+import { totalBattleBonus } from './relationships';
 import { ownedProperties, propertyYearlyHappiness, propertyYearlyIncome } from './property';
 import { locationBonus } from './travel';
 import { drainVitality, yearlyRecovery } from './vitality';
@@ -495,7 +496,7 @@ export function doMission(state: GameState, missionId: string): GameState {
       'lethal-encounter',
       def.id,
       state.grimoire.jenis,
-      partyBonus(state),
+      totalBattleBonus(state),
       partyAssists(state),
     );
     let next: GameState = {

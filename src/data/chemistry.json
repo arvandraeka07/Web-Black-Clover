@@ -10,7 +10,7 @@
   {
     "id": "asta-noelle",
     "a": "asta",
-    "b": "noelle",
+    "b": "noelle-silva",
     "nama": "Ikatan Black Bulls",
     "deskripsi": "Noelle belajar berdiri sendiri di samping Asta yang tak pernah meremehkannya.",
     "bonus": { "maxHp": 15, "defense": 2 }
@@ -18,14 +18,14 @@
   {
     "id": "asta-magna",
     "a": "asta",
-    "b": "magna",
+    "b": "magna-swing",
     "nama": "Kakak dan Adik Seperjuangan",
     "deskripsi": "Magna menganggap Asta adik seperjuangan yang harus dilindungi dan dilatih.",
     "bonus": { "maxHp": 10, "magicPower": 2 }
   },
   {
     "id": "magna-luck",
-    "a": "magna",
+    "a": "magna-swing",
     "b": "luck",
     "nama": "Duo Panas Black Bulls",
     "deskripsi": "Dua petarung Black Bulls yang tak pernah mundur dari tantangan.",
@@ -33,7 +33,7 @@
   },
   {
     "id": "magna-leopold",
-    "a": "magna",
+    "a": "magna-swing",
     "b": "leopold",
     "nama": "Api Membara",
     "deskripsi": "Api Magna dan Leopold saling mengobarkan semangat bertarung.",
@@ -42,7 +42,7 @@
   {
     "id": "vanessa-noelle",
     "a": "vanessa",
-    "b": "noelle",
+    "b": "noelle-silva",
     "nama": "Kekompakan Black Bulls",
     "deskripsi": "Vanessa melindungi Noelle seperti kakak sekaligus mengajaknya berani bersinar.",
     "bonus": { "maxMana": 12, "luck": 2 }
@@ -78,5 +78,21 @@
     "nama": "Rekan Ksatria Muda",
     "deskripsi": "Sol dan Leopold saling menjaga di medan tempur dengan kekuatan dan tanah.",
     "bonus": { "magicPower": 2, "defense": 2 }
+  },
+  {
+    "id": "mimosa-sol",
+    "a": "mimosa",
+    "b": "sol",
+    "nama": "Penyembuh dan Pelindung",
+    "deskripsi": "Sol menahan serangan, Mimosa memulihkan luka; keduanya tak pernah saling tinggal.",
+    "bonus": { "maxHp": 12, "defense": 2 }
+  },
+  {
+    "id": "langris-sekke",
+    "a": "langris",
+    "b": "sekke",
+    "nama": "Ambisi dari Dua Pasukan",
+    "deskripsi": "Langris dan Sekke saling mengasah keberanian demi posisi yang lebih tinggi.",
+    "bonus": { "magicPower": 2, "luck": 2 }
   }
 ]

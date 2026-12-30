@@ -230,9 +230,18 @@ Aksi `PARTY_SET_COMPANION`, `SPIRIT_CONTRACT`, `SPIRIT_SET_ACTIVE`; tombol bantu
 Save v1–v29 dimigrasi otomatis ke v30 dengan `party` kosong (`companion: null, spirits: [], activeSpirit: null`) + jurnal
 "Rekan & Roh Iblis Tersedia".
 
+Tahap 37 melengkapi **Relationships** (`src/data/chemistry.json` 12 pasangan, `src/game/relationships.ts`, seksi baru di
+`src/components/RelationshipsPanel.tsx`, save **v31**): chemistry aktif bila salah satu karakternya dikenal
+(`canonRelations[id].met` atau pernah berlatih sebagai anggota pasukan) dan bonusnya digabung dengan `partyBonus` melalui
+`totalBattleBonus` ke `startBattle` (duel ujian & misi mematikan). Anggota tiap pasukan di `src/data/squads.json` kini punya
+`id`; pemain dengan pasukan bisa memanggil `trainWithMember` (aksi `TRAIN_SQUAD_MEMBER`, 1 AP, sekali per tahun per anggota,
+maksimal 5 sesi) yang menaikkan tingkat ikatan (Rekan Latihan → Kawan Dekat → Satu Jiwa) dan memberi bonus Max HP +5,
+Defense +1, Luck +1 per tingkat, tercatat di jurnal `yang: 'Relasi'`. Save v1–v30 dimigrasi otomatis ke v31 dengan
+`squadBonds` kosong + jurnal "Chemistry & Squad Members Tersedia".
+
 ## 4. Kontrak data & save
 
-- `SAVE_VERSION = 30` (Tahap 36). Sejak Tahap 9 kalender bersifat **tahunan**: `month` selalu 1, `apMax` 12, satu
+- `SAVE_VERSION = 31` (Tahap 37). Sejak Tahap 9 kalender bersifat **tahunan**: `month` selalu 1, `apMax` 12, satu
   giliran = satu tahun (`Akhiri Tahun`), dan `Actions` memakai 12 AP per tahun.
   ```ts
   interface ActionState {
@@ -267,6 +276,12 @@ Save v1–v29 dimigrasi otomatis ke v30 dengan `party` kosong (`companion: null,
     spirits: string[];              // id SpiritDef yang sudah dikontrak (spirits.json)
     activeSpirit: string | null;    // id roh/iblis yang menemani bertarung
   }
+
+  interface SquadBond {                                   // v31 (Tahap 37)
+    sesi: number;                   // 0..5 sesi latihan bersama anggota pasukan
+    lastYear?: number;              // tahun terakhir berlatih (sekali per tahun)
+  }
+  // GameState.squadBonds: Record<memberId, SquadBond> simpan di save v31.
 
   interface BattleAssist {                                // BattleState.assists (opsional)
     id: string;                     // "companion:<id>" | "spirit:<id>"

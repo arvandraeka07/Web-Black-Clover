@@ -452,7 +452,7 @@ describe('Tahap 13 — 3 bos baru & misi mematikan', () => {
 
 describe('Tahap 13 — simpan v15', () => {
   it('v14 → versi terbaru: perlengkapan default kosong, grimoire.jenis default biasa', () => {
-    expect(SAVE_VERSION).toBe(30);
+    expect(SAVE_VERSION).toBe(31);
     const base = createNewGame(INPUT, 7, '2026-01-01T00:00:00.000Z');
     const v14 = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
     v14.version = 14;

@@ -288,6 +288,8 @@ export interface LineageRoll {
 }
 
 export interface SquadMemberDef {
+  /** Id unik anggota (dipakai chemistry & ikatan pasukan). */
+  id: string;
   nama: string;
   peran: string;
   kutipan: string;
@@ -1308,6 +1310,25 @@ export interface CanonRelation {
   reached?: string[];
 }
 
+/** Pasangan chemistry antar karakter (data/chemistry.json) — Tahap 37 (v31). */
+export interface ChemistryDef {
+  id: string;
+  /** Id karakter pertama (id kanon atau id anggota pasukan). */
+  a: string;
+  b: string;
+  nama: string;
+  deskripsi: string;
+  bonus: PartyBonus;
+}
+
+/** Ikatan pemain dengan satu anggota pasukan (Tahap 37, v31). */
+export interface SquadBond {
+  /** Jumlah sesi latihan bersama anggota ini. */
+  sesi: number;
+  /** Indeks tahun terakhir berlatih bersama, agar tidak diulang di tahun yang sama. */
+  lastYear?: number;
+}
+
 export type CanonAttitude = 'suka' | 'netral' | 'tidak-suka';
 
 export type Phase =
@@ -1546,6 +1567,8 @@ export interface GameState {
   romance: RomanceState;
   /** Rekan seperjuangan & roh iblis (Tahap 36 / v30). */
   party: PartyState;
+  /** Ikatan dengan anggota pasukan (Tahap 37 / v31). */
+  squadBonds: Record<string, SquadBond>;
 }
 
 export interface SaveEnvelope {

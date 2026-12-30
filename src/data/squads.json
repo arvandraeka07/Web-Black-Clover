@@ -10,21 +10,25 @@
     "offerRule": "Skor ujian >= 80, atau >= 70 sebagai keluarga kerajaan, atau >= 72 dengan sifat Ambisius.",
     "anggota": [
       {
+        "id": "yuno",
         "nama": "Yuno",
         "peran": "Rookie berbakat",
         "kutipan": "Kalau aku harus jadi yang terbaik, aku akan melakukannya dengan caraku sendiri."
       },
       {
+        "id": "klaus",
         "nama": "Klaus Lunettes",
         "peran": "Mentor disiplin",
         "kutipan": "Aturan ada supaya kita tidak kehilangan arah di medan tempur."
       },
       {
+        "id": "mimosa",
         "nama": "Mimosa Vermillion",
         "peran": "Penyembuh pasukan",
         "kutipan": "Luka seberat apa pun masih punya kesempatan selama aku berdiri."
       },
       {
+        "id": "langris",
         "nama": "Langris Vaude",
         "peran": "Petarung garis depan",
         "kutipan": "Cepat selesai, cepat kembali. Itu saja."
@@ -42,26 +46,31 @@
     "offerRule": "Selalu menjadi pilihan cadangan.",
     "anggota": [
       {
+        "id": "asta",
         "nama": "Asta",
         "peran": "Rookie tanpa mana",
         "kutipan": "Kalau tidak punya sihir, ya berlatih sampai tubuh ini bisa bicara sendiri!"
       },
       {
+        "id": "noelle-silva",
         "nama": "Noelle Silva",
         "peran": "Pengendali air",
         "kutipan": "Jangan salah paham. Aku hanya tidak suka melihat teman terjatuh."
       },
       {
+        "id": "luck",
         "nama": "Luck Voltia",
         "peran": "Petarung kilat",
         "kutipan": "Ayo, cari lawan yang bisa bikin darahku mendidih!"
       },
       {
+        "id": "magna-swing",
         "nama": "Magna Swing",
         "peran": "Penyihir api",
         "kutipan": "Api yang panas itu bukti kerja keras, bukan bakat."
       },
       {
+        "id": "vanessa",
         "nama": "Vanessa Enoteca",
         "peran": "Penyihir benang",
         "kutipan": "Santai saja. Hidup ini terlalu singkat untuk terus tegang."
@@ -79,16 +88,19 @@
     "offerRule": "Skor ujian >= 65 dan berasal dari keluarga kerajaan/bangsawan, atau skor >= 85.",
     "anggota": [
       {
+        "id": "nebra",
         "nama": "Nebra Silva",
         "peran": "Kakak tertua Silva",
         "kutipan": "Standar pasukan ini tidak ditentukan oleh orang biasa."
       },
       {
+        "id": "solid",
         "nama": "Solid Silva",
         "peran": "Anggota bangsawan",
         "kutipan": "Kekuatan mana memang warisan. Gunakan dengan pantas."
       },
       {
+        "id": "silver-eagles-senior",
         "nama": "Knight Senior",
         "peran": "Pengawal upacara",
         "kutipan": "Prosesi kerajaan harus berjalan tanpa cela."
@@ -106,16 +118,19 @@
     "offerRule": "Skor ujian >= 52 dan (sifat Pemberani atau Strength >= 20 atau pilihan strategi menyerang).",
     "anggota": [
       {
+        "id": "leopold",
         "nama": "Leopold Vermillion",
         "peran": "Rookie bersemangat",
         "kutipan": "Kapten akan melihatku berdiri di garis paling depan!"
       },
       {
+        "id": "mereoleona",
         "nama": "Mereoleona Vermillion",
         "peran": "Petarung bara",
         "kutipan": "Keringat di medan latihan lebih jujur daripada sepatah kata pun."
       },
       {
+        "id": "crimson-lions-senior",
         "nama": "Knight Senior",
         "peran": "Pelatih rekrutan",
         "kutipan": "Bara yang baik ditempa berulang kali."
@@ -133,11 +148,13 @@
     "offerRule": "Skor ujian >= 58 dan (sifat Tenang/Penyayang atau Defense >= 16).",
     "anggota": [
       {
+        "id": "sol",
         "nama": "Sol Marron",
         "peran": "Penjaga pertahanan",
         "kutipan": "Tidak ada yang menembus barisan kami selama aku masih bernapas."
       },
       {
+        "id": "blue-rose-senior",
         "nama": "Knight Senior",
         "peran": "Perwira disiplin",
         "kutipan": "Ketertiban adalah bentuk penghormatan pada pasukan."
@@ -155,11 +172,13 @@
     "offerRule": "Skor ujian >= 48 dan (sifat Penyayang atau Intelligence >= 18 atau Luck >= 14).",
     "anggota": [
       {
+        "id": "kirsch",
         "nama": "Kirsch Vermillion",
         "peran": "Wakil kapten",
         "kutipan": "Keindahan sejati lahir dari latihan yang tak terlihat."
       },
       {
+        "id": "coral-peacocks-senior",
         "nama": "Knight Senior",
         "peran": "Ahli sihir dukungan",
         "kutipan": "Setiap kutukan punya irama yang bisa dibaca."
@@ -177,16 +196,19 @@
     "offerRule": "Skor ujian >= 46 dan (Strength >= 18 atau Speed >= 18 atau sifat Pemberani).",
     "anggota": [
       {
+        "id": "en-ringard",
         "nama": "En Ringard",
         "peran": "Perwira pasukan",
         "kutipan": "Cari celahnya, lalu potong sekali selesai."
       },
       {
+        "id": "sekke",
         "nama": "Sekke Bronzazza",
         "peran": "Anggota ambisius",
         "kutipan": "Memang aku hebat, tapi jangan lupa nama Sekke!"
       },
       {
+        "id": "green-mantises-senior",
         "nama": "Knight Senior",
         "peran": "Penjaga markas",
         "kutipan": "Pisau yang tajam selalu dirawat."
@@ -204,11 +226,13 @@
     "offerRule": "Skor ujian >= 42 dan (sifat Ambisius atau Luck >= 12 atau dari keluarga bangsawan).",
     "anggota": [
       {
+        "id": "revchi",
         "nama": "Revchi Salik",
         "peran": "Mantan anggota",
         "kutipan": "Kekuatan tanpa kecerdikan hanya jadi alat orang lain."
       },
       {
+        "id": "purple-orcas-senior",
         "nama": "Knight Senior",
         "peran": "Pencatat rahasia",
         "kutipan": "Tidak semua kebenaran perlu ditulis di papan pengumuman."
@@ -226,11 +250,13 @@
     "offerRule": "Skor ujian >= 46 dan (Intelligence >= 16 atau sifat Tenang atau memilih strategi kreatif).",
     "anggota": [
       {
+        "id": "fragil",
         "nama": "Fragil Tormenta",
         "peran": "Anggota kreatif",
         "kutipan": "Ide aneh hari ini bisa jadi jurus baru besok."
       },
       {
+        "id": "aqua-deer-senior",
         "nama": "Knight Senior",
         "peran": "Perancang formasi",
         "kutipan": "Formasi yang baik seperti gambar: punya ruang bernapas."

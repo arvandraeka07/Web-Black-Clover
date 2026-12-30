@@ -349,10 +349,10 @@ describe('Tahap 35 — Chapter 11: Takdir Terakhir (v29)', () => {
       expect(res.migratedFrom).toBe(28);
       expect(res.state.version).toBe(SAVE_VERSION);
       expect(res.state.story.chapter).toBe(10);
-      expect(res.state.journal).toHaveLength(journalBefore + 2);
-      expect(res.state.journal[res.state.journal.length - 1]!.judul).toBe('Rekan & Roh Iblis Tersedia');
-      expect(res.state.journal[res.state.journal.length - 1]!.yang).toBe('Party');
-      const last = res.state.journal[res.state.journal.length - 2]!;
+      expect(res.state.journal).toHaveLength(journalBefore + 3);
+      expect(res.state.journal[res.state.journal.length - 2]!.judul).toBe('Rekan & Roh Iblis Tersedia');
+      expect(res.state.journal[res.state.journal.length - 2]!.yang).toBe('Party');
+      const last = res.state.journal[res.state.journal.length - 3]!;
       expect(last.judul).toBe('Chapter 11 Tersedia');
       expect(last.yang).toBe('Cerita');
     }
