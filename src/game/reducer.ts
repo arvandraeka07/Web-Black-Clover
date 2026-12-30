@@ -4,6 +4,7 @@ import {
   CHAPTER3,
   CHAPTER4,
   CHAPTER5,
+  CHAPTER6,
   ENEMIES,
   EXAM_DATA,
   getAttribute,
@@ -69,8 +70,9 @@ import { CHAPTER2_CLOVERS, CHAPTER2_DONE_FLAG, CHAPTER2_REWARD } from './chapter
 import { CHAPTER3_CLOVERS, CHAPTER3_DONE_FLAG, CHAPTER3_REWARD } from './chapter3';
 import { CHAPTER4_CLOVERS, CHAPTER4_DONE_FLAG, CHAPTER4_REWARD } from './chapter4';
 import { CHAPTER5_CLOVERS, CHAPTER5_DONE_FLAG, CHAPTER5_REWARD } from './chapter5';
+import { CHAPTER6_CLOVERS, CHAPTER6_DONE_FLAG, CHAPTER6_REWARD } from './chapter6';
 
-type BonusChapterId = 2 | 3 | 4 | 5;
+type BonusChapterId = 2 | 3 | 4 | 5 | 6;
 
 interface BonusChapterConfig {
   flag: string;
@@ -82,7 +84,7 @@ interface BonusChapterConfig {
   doneText: (name: string, rewardText: string) => string;
 }
 
-/** Chapter sampingan (2–5) yang dimulai dari dasbor setelah Chapter 1 selesai. Pilihan bebas selama urutannya terjaga. */
+/** Chapter sampingan (2–6) yang dimulai dari dasbor setelah Chapter 1 selesai. Pilihan bebas selama urutannya terjaga. */
 const BONUS_CHAPTERS: Record<BonusChapterId, BonusChapterConfig> = {
   2: {
     flag: CHAPTER2_DONE_FLAG,
@@ -128,9 +130,21 @@ const BONUS_CHAPTERS: Record<BonusChapterId, BonusChapterConfig> = {
     doneText: (name, rewardText) =>
       `${name} berhasil merebut batu sihir dari Vetto dan menyegel kuil bawah laut, meski kutukan roh iblis membayangi rekan pasukan. Hadiah: ${rewardText}, ${CHAPTER5_CLOVERS} Clover, dan 1 misi pasukan tercatat.`,
   },
+  6: {
+    flag: CHAPTER6_DONE_FLAG,
+    reward: CHAPTER6_REWARD,
+    clovers: CHAPTER6_CLOVERS,
+    startTitle: 'Ekspedisi Hutan Penyihir Dimulai',
+    startText: (name) =>
+      `${name} berangkat bersama pasukan menuju Hutan Penyihir untuk mencari penawar kutukan Vetto dan menghadang invasi Diamond Kingdom.`,
+    doneTitle: 'Hutan Penyihir Ditembus',
+    doneText: (name, rewardText) =>
+      `${name} menahan invasi Diamond Kingdom dan menghadapi Fana beserta roh api Salamander, lalu membawa pulang penawar kutukan dari Ratu Penyihir. Hadiah: ${rewardText}, ${CHAPTER6_CLOVERS} Clover, dan 1 misi pasukan tercatat.`,
+  },
 };
 
-function storyChapterDef(id: 1 | 2 | 3 | 4 | 5) {
+function storyChapterDef(id: 1 | 2 | 3 | 4 | 5 | 6) {
+  if (id === 6) return CHAPTER6;
   if (id === 5) return CHAPTER5;
   if (id === 4) return CHAPTER4;
   if (id === 3) return CHAPTER3;
@@ -143,6 +157,7 @@ const BONUS_CHAPTER_PREREQ: Partial<Record<BonusChapterId, BonusChapterId>> = {
   3: 2,
   4: 3,
   5: 4,
+  6: 5,
 };
 
 /** Mulai chapter sampingan dari dasbor; butuh pasukan, urutan chapter terjaga, dan hadiah sekali saja. */
@@ -184,6 +199,8 @@ export type GameAction =
   | { type: 'START_CHAPTER4' }
   /** Tahap 29: mulai Chapter 5 — Kuil Bawah Laut dari dasbor (butuh Chapter 4 selesai & belum selesai). */
   | { type: 'START_CHAPTER5' }
+  /** Tahap 30: mulai Chapter 6 — Hutan Penyihir dari dasbor (butuh Chapter 5 selesai & belum selesai). */
+  | { type: 'START_CHAPTER6' }
   | { type: 'EXAM_CHOOSE'; optionId: string }
   | { type: 'EXAM_CONTINUE' }
   | { type: 'BATTLE_ACTION'; action: BattleAction }
@@ -606,7 +623,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
 
     // -----------------------------------------------------------------------
-    // Cerita (Chapter 1–5)
+    // Cerita (Chapter 1–6)
     // -----------------------------------------------------------------------
     case 'START_CHAPTER2':
       return startBonusChapter(state, 2);
@@ -616,6 +633,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return startBonusChapter(state, 4);
     case 'START_CHAPTER5':
       return startBonusChapter(state, 5);
+    case 'START_CHAPTER6':
+      return startBonusChapter(state, 6);
     case 'STORY_NEXT': {
       if (state.phase !== 'story' && state.phase !== 'squad') return state;
       const chapter = state.phase === 'squad' ? CHAPTER1 : storyChapterDef(state.story.chapter);

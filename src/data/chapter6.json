@@ -1,0 +1,263 @@
+{
+  "_note": "Chapter 6 orisinal untuk game fan-made: perjalanan ke Hutan Penyihir untuk mencari penawar kutukan, invasi Diamond Kingdom ke desa para penyihir, dan pertarungan melawan Fana beserta roh api Salamander. Detail adegan dan nama rekan adalah tambahan; arc mengikuti roadmap Chapter 6.",
+  "id": 6,
+  "title": "Hutan Penyihir",
+  "subtitle": "Penawar kutukan, invasi Diamond Kingdom, dan Fana",
+  "scenes": [
+    {
+      "id": "c6s1",
+      "title": "Jalan Menuju Hutan Penyihir",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Pasukan meninggalkan markas sebelum matahari terbit. Di utara Kerajaan Clover, hutan cemara yang tertutup kabut menyimpan desa para penyihir — satu-satunya tempat yang mungkin menyimpan penawar kutukan Vetto."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kapten Pasukan",
+          "text": "Hutan itu tidak menyambut orang asing. Para penyihir di dalamnya hidup terpisah dari kerajaan, dan mereka tidak mudah percaya pada Magic Knights."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Lenganku yang terkutuk makin menghitam tiap hari. Kita harus sampai ke desa itu sebelum kutukan mencapai bahuku."
+        },
+        {
+          "type": "thought",
+          "text": "Kami datang untuk meminta bantuan, bukan untuk memaksa. Cara kami masuk akan menentukan sikap mereka."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c6s1-a",
+          "teks": "Ikuti jalur peta tua menuju desa penyihir",
+          "efekStat": { "intelligence": 2, "exp": 28 },
+          "flag": "c6_route",
+          "journal": "Mengikuti jalur peta tua menuju desa para penyihir.",
+          "hasil": "Peta tua itu menandai jembatan akar yang tak terlihat dari jalan utama. Kau memimpin regu melewati rawa tanpa kehilangan arah sekali pun."
+        },
+        {
+          "id": "c6s1-b",
+          "teks": "Bawa persembahan untuk penjaga hutan",
+          "efekStat": { "reputation": 1, "luck": 1, "exp": 28 },
+          "flag": "c6_gift",
+          "journal": "Membawa persembahan untuk penjaga hutan penyihir.",
+          "hasil": "Kau menukar bekal dengan jamu dan garam di pos terluar. Penjaga hutan menerimanya dengan anggukan dingin, lalu membuka jalan setapak."
+        },
+        {
+          "id": "c6s1-c",
+          "teks": "Jaga barisan belakang dari pengintai",
+          "efekStat": { "defense": 2, "exp": 28 },
+          "flag": "c6_guard",
+          "journal": "Menjaga barisan belakang dari pengintai Diamond Kingdom.",
+          "hasil": "Dua kali kau melihat kilat logam di antara pepohonan dan memaksa pengintai itu mundur. Regu tidak pernah tahu seberapa dekat bahaya mengikuti."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c6s2",
+      "title": "Desa Para Penyihir",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Di balik kabut, desa itu berdiri di atas akar raksasa: rumah-rumah kayu melingkar mengelilingi pohon besar yang menjulang hingga menembus awan."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Ratu Penyihir",
+          "text": "Kalangan Magic Knights berani menjejakkan kaki di tanah kami. Katakan alasanmu, atau hutan ini akan menelan kalian."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Kami tidak datang untuk merebut apa pun. Temanku terkena kutukan roh iblis — kami hanya butuh penawar."
+        },
+        {
+          "type": "thought",
+          "text": "Satu kata yang salah bisa membuat kami diusir. Tapi lobi yang buruk juga bisa membuat kutukan itu tak pernah sembuh."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c6s2-a",
+          "teks": "Minta audiensi resmi dengan Ratu Penyihir",
+          "efekStat": { "reputation": 2, "exp": 32 },
+          "flag": "c6_audience",
+          "journal": "Meminta audiensi resmi dengan Ratu Penyihir.",
+          "hasil": "Kau berlutut dan menyebut alasan kedatangan dengan jujur. Ratu Penyihir menatapmu lama, lalu menyuruh para penjaga menurunkan tongkat mereka."
+        },
+        {
+          "id": "c6s2-b",
+          "teks": "Pelajari ukiran segel kutukan di pohon besar",
+          "efekStat": { "intelligence": 2, "exp": 32 },
+          "flag": "c6_etch",
+          "journal": "Mempelajari ukiran segel kutukan di pohon besar desa.",
+          "hasil": "Ukiran itu menunjukkan rantai mana yang menjalar ke jantung. Kau menyalin polanya; para dukun desa terkejut karena kau bisa membacanya."
+        },
+        {
+          "id": "c6s2-c",
+          "teks": "Pasang penjaga di gerbang desa",
+          "efekStat": { "defense": 2, "exp": 32 },
+          "flag": "c6_ward",
+          "journal": "Memasang penjaga di gerbang desa para penyihir.",
+          "hasil": "Kau mengatur dua penjaga bergilir di gerbang akar. Para penyihir menilai kehati-hatianmu sebagai tanda hormat, bukan ketidakpercayaan."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c6s3",
+      "title": "Invasi Diamond Kingdom",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Teriakan penjaga memecah kabut. Di luar gerbang akar, barisan penyihir Diamond Kingdom muncul dari celah pohon dengan jubah baja putih berkilau."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Penyihir Diamond",
+          "text": "Desa penyihir di hutan ini akan kami jadikan batu loncatan untuk menyerang jantung Clover. Menyingkirlah, atau hancur bersama mereka."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Ratu Penyihir",
+          "text": "Kami tidak meminta bantuan kalian, Magic Knights. Tetapi desa ini tidak akan jatuh di depan mata kami sendiri."
+        },
+        {
+          "type": "thought",
+          "text": "Kami datang untuk meminta tolong, sekarang giliran kami yang menolong. Ke mana aku harus bergerak?"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c6s3-a",
+          "teks": "Lindungi warga desa penyihir yang terjebak",
+          "efekStat": { "reputation": 2, "defense": 1, "exp": 34 },
+          "flag": "c6_citizens",
+          "journal": "Melindungi warga desa penyihir yang terjebak saat invasi Diamond Kingdom.",
+          "hasil": "Kau menahan serangan pertama dengan perisai mana hingga anak-anak desa mencapai terowongan akar. Ratu Penyihir melihat itu semua dari atas pohon."
+        },
+        {
+          "id": "c6s3-b",
+          "teks": "Terobos garis depan pasukan Diamond",
+          "efekStat": { "strength": 2, "exp": 34 },
+          "flag": "c6_front",
+          "journal": "Menerobos garis depan pasukan Diamond Kingdom.",
+          "hasil": "Kau menabrak barisan pertama sampai celah terbuka di tengah formasi musuh. Pasukan Diamond terpaksa memecah garisnya untuk mengejarmu."
+        },
+        {
+          "id": "c6s3-c",
+          "teks": "Serang sayap kanan musuh bersama rekan pasukan",
+          "efekStat": { "speed": 1, "magicPower": 1, "exp": 34 },
+          "flag": "c6_flank",
+          "journal": "Menyerang sayap kanan pasukan Diamond bersama rekan pasukan.",
+          "hasil": "Kau dan rekanmu bergerak serentak ke sayap kanan. Mantra kalian bertabrakan di tengah udara dan melumpuhkan barisan musuh saat pasukan Diamond terpecah."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c6s4",
+      "title": "Fana dan Roh Salamander",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Saat pasukan Diamond mulai mundur, dinding api menyambar dari atas pohon. Seekor perempuan muda melayang di sana, erat menggenggam grimoire api dengan roh salamander melilit lengannya."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Fana",
+          "text": "Aku Fana, penyihir api dari Diamond Kingdom. Kalian tidak akan keluar dari hutan ini hidup-hidup."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Api itu... roh salamander! Mantra biasa tidak akan cukup untuk memadamkannya!"
+        },
+        {
+          "type": "narration",
+          "text": "Salamander mengaum, dan cincin api yang mengelilingi desa mulai menyempit. Para penyihir desa berdiri dalam lingkaran, menahan panas dengan sisa mana mereka."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c6s4-a",
+          "teks": "Hadapi Fana langsung dalam duel sihir",
+          "efekStat": { "magicPower": 2, "strength": 1, "exp": 38 },
+          "flag": "c6_fana",
+          "journal": "Menghadapi Fana dalam duel sihir di atas hutan.",
+          "hasil": "Kau menyambut jilatan apinya dengan mantra-mantra balasan. Duel itu menciptakan pusaran panas yang memaksa Fana turun dari atas pohon, tapi ia masih belum menyerah."
+        },
+        {
+          "id": "c6s4-b",
+          "teks": "Padamkan api Salamander dengan sihir air",
+          "efekStat": { "intelligence": 2, "magicPower": 1, "exp": 38 },
+          "flag": "c6_water",
+          "journal": "Menggunakan sihir air untuk menahan api Salamander.",
+          "hasil": "Kau menemukan pola napas Fana dan menyemprotkan air tepat ke celah antara mantra-mantranya. Asap tebal memenuhi mulut desa, dan salamander meraung kesakitan."
+        },
+        {
+          "id": "c6s4-c",
+          "teks": "Bangkitkan ikatan pasukan untuk bertahan bersama",
+          "efekStat": { "defense": 2, "reputation": 1, "exp": 38 },
+          "flag": "c6_bonds",
+          "journal": "Menyatukan pasukan untuk bertahan menghadapi Fana.",
+          "hasil": "Kau berteriak memanggil semua rekan dan semua penyihir desa untuk berdiri dalam satu formasi. Cincin api itu tertahan di perisai mana bersama, dan Fana terdiam melihat tekad mereka."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c6s5",
+      "title": "Penawar dan Kembali ke Markas",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Fana dan pasukan Diamond mundur dari hutan. Di bawah pohon besar, Ratu Penyihir menyerahkan tabung kecil berisi cairan keperakan yang memancarkan cahaya lembut."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Ratu Penyihir",
+          "text": "Ini penawar dari mana pohon ini. Oleskan pada lengannya tiga kali sebelum bulan berganti, dan kutukan itu tidak akan menyebar."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Kau kembali untukku... padahal kutukanku hampir membuat semua orang menjauh."
+        },
+        {
+          "type": "thought",
+          "text": "Kami datang untuk penawar, tetapi kami pulang dengan jauh lebih dari itu."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c6s5-a",
+          "teks": "Terima penawar dan ucapkan terima kasih pada Ratu Penyihir",
+          "efekStat": { "intelligence": 2, "reputation": 1, "exp": 32 },
+          "flag": "c6_cure",
+          "journal": "Menerima penawar kutukan dari Ratu Penyihir.",
+          "hasil": "Kau menerima tabung itu dengan kedua tangan. Ratu Penyihir mengangguk samar — sebuah penghormatan yang katanya jarang ia berikan kepada orang luar."
+        },
+        {
+          "id": "c6s5-b",
+          "teks": "Berjanji melindungi rekan sampai kutukan sembuh",
+          "efekStat": { "reputation": 2, "exp": 32 },
+          "flag": "c6_promise",
+          "journal": "Berjanji menemani rekan sampai kutukannya sembuh.",
+          "hasil": "Kau meletakkan tangan di bahu rekanmu dan berjanji tidak akan membiarkannya menghadapi kutukan itu sendirian. Dia mengangguk dengan mata berkaca."
+        },
+        {
+          "id": "c6s5-c",
+          "teks": "Laporkan hasil ekspedisi ke markas",
+          "efekStat": { "luck": 1, "intelligence": 1, "exp": 32 },
+          "flag": "c6_report",
+          "journal": "Melaporkan hasil ekspedisi Hutan Penyihir ke markas.",
+          "hasil": "Laporanmu memenuhi meja kapten: peta hutan, kelemahan formasi Diamond, dan sifat roh Fana. Semua itu kelak berguna lebih dari yang kau bayangkan."
+        }
+      ],
+      "onComplete": "dashboard"
+    }
+  ]
+}

@@ -1,7 +1,8 @@
-import { CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, CHAPTER5, EXAM_DATA, getAttribute, getChildhoodEvent, getSquad } from '../data';
+import { CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, CHAPTER5, CHAPTER6, EXAM_DATA, getAttribute, getChildhoodEvent, getSquad } from '../data';
 import type { ChapterDef } from '../types/game';
 
-function chapterById(id: 1 | 2 | 3 | 4 | 5): ChapterDef {
+function chapterById(id: 1 | 2 | 3 | 4 | 5 | 6): ChapterDef {
+  if (id === 6) return CHAPTER6;
   if (id === 5) return CHAPTER5;
   if (id === 4) return CHAPTER4;
   if (id === 3) return CHAPTER3;
@@ -85,13 +86,15 @@ export function getHint(state: GameState): HintInfo {
       else if (scene.onComplete === 'squad') text = 'Tekan "Lanjut" untuk melihat tawaran pasukan.';
       else if (scene.onComplete === 'dashboard') {
         text =
-          chapter.id === 5
-            ? 'Tekan "Kembali ke Dasbor" untuk menyelesaikan Kuil Bawah Laut dan menerima hadiah.'
-            : chapter.id === 4
-              ? 'Tekan "Kembali ke Dasbor" untuk menyelesaikan Serangan Ibu Kota dan menerima hadiah.'
-              : chapter.id === 3
-                ? 'Tekan "Kembali ke Dasbor" untuk menyelesaikan eksplorasi Dungeon dan menerima hadiah.'
-                : 'Tekan "Kembali ke Dasbor" untuk menyelesaikan Misi Pertama dan menerima hadiah.';
+          chapter.id === 6
+            ? 'Tekan "Kembali ke Dasbor" untuk menyelesaikan ekspedisi Hutan Penyihir dan menerima hadiah.'
+            : chapter.id === 5
+              ? 'Tekan "Kembali ke Dasbor" untuk menyelesaikan Kuil Bawah Laut dan menerima hadiah.'
+              : chapter.id === 4
+                ? 'Tekan "Kembali ke Dasbor" untuk menyelesaikan Serangan Ibu Kota dan menerima hadiah.'
+                : chapter.id === 3
+                  ? 'Tekan "Kembali ke Dasbor" untuk menyelesaikan eksplorasi Dungeon dan menerima hadiah.'
+                  : 'Tekan "Kembali ke Dasbor" untuk menyelesaikan Misi Pertama dan menerima hadiah.';
       } else text = 'Tekan "Lanjut" untuk melanjutkan ke adegan berikutnya.';
       return { title: 'Lanjutkan Cerita', text };
     }
@@ -143,13 +146,16 @@ export function getHint(state: GameState): HintInfo {
       };
     }
     case 'dashboard': {
+      const chapter6Done = Boolean(state.flags.chapter6Done);
       const chapter5Done = Boolean(state.flags.chapter5Done);
       const chapter4Done = Boolean(state.flags.chapter4Done);
       const chapter3Done = Boolean(state.flags.chapter3Done);
       const chapter2Done = Boolean(state.flags.chapter2Done);
-      const nextChapterText = chapter5Done
+      const nextChapterText = chapter6Done
         ? 'Kamu juga bisa membagikan poin atribut, merencanakan tahun di Actions, menjalankan misi, atau menekan "Akhiri Tahun". Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" — warisannya dibawa ke kehidupan berikutnya.'
-        : chapter4Done
+        : chapter5Done
+          ? 'Chapter 6 — Hutan Penyihir tersedia di kartu "Hutan Penyihir" pada dasbor. Kamu juga bisa membagikan poin atribut, merencanakan tahun di Actions, menjalankan misi, atau menekan "Akhiri Tahun". Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" — warisannya dibawa ke kehidupan berikutnya.'
+          : chapter4Done
           ? 'Chapter 5 — Kuil Bawah Laut tersedia di kartu "Kuil Bawah Laut" pada dasbor. Kamu juga bisa membagikan poin atribut, merencanakan tahun di Actions, menjalankan misi, atau menekan "Akhiri Tahun". Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" — warisannya dibawa ke kehidupan berikutnya.'
           : chapter3Done
             ? 'Chapter 4 — Serangan Ibu Kota tersedia di kartu "Serangan Ibu Kota" pada dasbor. Kamu juga bisa membagikan poin atribut, merencanakan tahun di Actions, menjalankan misi, atau menekan "Akhiri Tahun". Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" — warisannya dibawa ke kehidupan berikutnya.'

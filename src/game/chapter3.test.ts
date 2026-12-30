@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, CHAPTER5, getChapter } from '../data';
+import { CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, CHAPTER5, CHAPTER6, getChapter } from '../data';
 import type { CharacterInput, GameState } from '../types/game';
 import { CHAPTER2_DONE_FLAG } from './chapter2';
 import { CHAPTER3_CLOVERS, CHAPTER3_DONE_FLAG, CHAPTER3_REWARD } from './chapter3';
@@ -56,7 +56,8 @@ describe('Tahap 27 — Chapter 3: Dungeon (v21)', () => {
     expect(getChapter(3)).toBe(CHAPTER3);
     expect(getChapter(4)).toBe(CHAPTER4);
     expect(getChapter(5)).toBe(CHAPTER5);
-    expect(getChapter(6)).toBeUndefined();
+    expect(getChapter(6)).toBe(CHAPTER6);
+    expect(getChapter(7)).toBeUndefined();
     const sceneIds = new Set<string>();
     const choiceIds = new Set<string>();
     for (const scene of CHAPTER3.scenes) {
@@ -228,15 +229,18 @@ describe('Tahap 27 — Chapter 3: Dungeon (v21)', () => {
       expect(res.migratedFrom).toBe(20);
       expect(res.state.version).toBe(SAVE_VERSION);
       expect(res.state.story.chapter).toBe(2);
-      expect(res.state.journal).toHaveLength(journalBefore + 3);
+      expect(res.state.journal).toHaveLength(journalBefore + 4);
+      const fourthLast = res.state.journal[res.state.journal.length - 4]!;
+      expect(fourthLast.judul).toBe('Chapter 3 Tersedia');
+      expect(fourthLast.yang).toBe('Cerita');
       const thirdLast = res.state.journal[res.state.journal.length - 3]!;
-      expect(thirdLast.judul).toBe('Chapter 3 Tersedia');
+      expect(thirdLast.judul).toBe('Chapter 4 Tersedia');
       expect(thirdLast.yang).toBe('Cerita');
       const secondLast = res.state.journal[res.state.journal.length - 2]!;
-      expect(secondLast.judul).toBe('Chapter 4 Tersedia');
+      expect(secondLast.judul).toBe('Chapter 5 Tersedia');
       expect(secondLast.yang).toBe('Cerita');
       const last = res.state.journal[res.state.journal.length - 1]!;
-      expect(last.judul).toBe('Chapter 5 Tersedia');
+      expect(last.judul).toBe('Chapter 6 Tersedia');
       expect(last.yang).toBe('Cerita');
     }
 
@@ -262,7 +266,8 @@ describe('Tahap 27 — Chapter 3: Dungeon (v21)', () => {
     expect(bad({ ...goodStory, chapter: 2 }).ok).toBe(true);
     expect(bad({ ...goodStory, chapter: 4 }).ok).toBe(true);
     expect(bad({ ...goodStory, chapter: 5 }).ok).toBe(true);
-    expect(bad({ ...goodStory, chapter: 6 }).ok).toBe(false);
+    expect(bad({ ...goodStory, chapter: 6 }).ok).toBe(true);
+    expect(bad({ ...goodStory, chapter: 7 }).ok).toBe(false);
     expect(bad({ ...goodStory, chapter: 0 }).ok).toBe(false);
     expect(bad({ ...goodStory, chapter: '3' }).ok).toBe(false);
   });
