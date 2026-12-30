@@ -8,7 +8,7 @@ import { STAT_KEYS } from './progression';
 import { emptyWorldState } from './world';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 22;
+export const SAVE_VERSION = 23;
 
 const VALID_GRIMOIRE_JENIS = ['biasa', 'kegelapan', 'kosong', 'kuno', 'roh', 'suci'];
 const EQUIPMENT_SLOTS = ['weapon', 'zirah', 'sepatu', 'jimat'] as const;
@@ -384,7 +384,7 @@ export function validateGameState(input: unknown): string | null {
 
   if (!isRecord(s.story)) return 'Data cerita tidak valid.';
   const story = s.story as Record<string, unknown>;
-  if (story.chapter !== 1 && story.chapter !== 2 && story.chapter !== 3 && story.chapter !== 4) {
+  if (story.chapter !== 1 && story.chapter !== 2 && story.chapter !== 3 && story.chapter !== 4 && story.chapter !== 5) {
     return 'Chapter cerita tidak dikenal.';
   }
   if (!isNum(story.sceneIndex)) return 'Data adegan cerita tidak valid.';
@@ -489,6 +489,7 @@ type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string }
  * - v19 → v20: Chapter 2 (Tahap 26) — `story.chapter` (default 1 untuk simpan lama) dan catatan jurnal pemberitahuan.
  * - v20 → v21: Chapter 3 (Tahap 27) — `story.chapter` menerima nilai 3 dan catatan jurnal pemberitahuan.
  * - v21 → v22: Chapter 4 (Tahap 28) — `story.chapter` menerima nilai 4 dan catatan jurnal pemberitahuan.
+ * - v22 → v23: Chapter 5 (Tahap 29) — `story.chapter` menerima nilai 5 dan catatan jurnal pemberitahuan.
  */
 function migrateState(state: unknown, fromVersion: number): MigrateResult {
   if (fromVersion === SAVE_VERSION) return { ok: true, state };
@@ -566,7 +567,7 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
   const properties = isValidStringList(actions.properties)
     ? actions.properties.filter((id) => PROPERTIES.some((p) => p.id === id))
     : [];
-  // v20–v22: chapter cerita (simpan lama selalu berada di Chapter 1; chapter 2–4 dipertahankan).
+  // v20–v23: chapter cerita (simpan lama selalu berada di Chapter 1; chapter 2–5 dipertahankan).
   const rawStory = state.story;
   const story =
     rawStory === undefined
@@ -575,7 +576,9 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
         ? {
             ...rawStory,
             chapter:
-              rawStory.chapter === 2 || rawStory.chapter === 3 || rawStory.chapter === 4 ? rawStory.chapter : 1,
+              rawStory.chapter === 2 || rawStory.chapter === 3 || rawStory.chapter === 4 || rawStory.chapter === 5
+                ? rawStory.chapter
+                : 1,
           }
         : rawStory;
   const rawGrimoire = isRecord(state.grimoire) ? state.grimoire : {};
@@ -649,6 +652,16 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
       yang: 'Cerita',
       judul: 'Chapter 4 Tersedia',
       teks: 'Chapter 4 — Serangan Ibu Kota kini tersedia. Setelah menuntaskan Dungeon, hadiri upacara penghargaan di kartu Chapter 4 pada dasbor.',
+      usia: journalAge,
+    });
+    journalCounter += 1;
+  }
+  if (fromVersion < 23) {
+    journal.push({
+      id: `j${journalCounter + 1}`,
+      yang: 'Cerita',
+      judul: 'Chapter 5 Tersedia',
+      teks: 'Chapter 5 — Kuil Bawah Laut kini tersedia. Setelah menggagalkan serangan ibu kota, jelajahi kuil di dasar laut dan hadapi Vetto di kartu Chapter 5 pada dasbor.',
       usia: journalAge,
     });
     journalCounter += 1;

@@ -1,4 +1,4 @@
-import { CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4 } from '../data';
+import { CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, CHAPTER5 } from '../data';
 import { toRoman } from '../game/roman';
 import { isSandbox } from '../game/sandbox';
 import { currentLocationDef, kingdomOf } from '../game/travel';
@@ -30,13 +30,15 @@ export function currentLocation(state: GameState): string {
       return 'Menara Grimoire';
     case 'story': {
       const chapter =
-        state.story.chapter === 4
-          ? CHAPTER4
-          : state.story.chapter === 3
-            ? CHAPTER3
-            : state.story.chapter === 2
-              ? CHAPTER2
-              : CHAPTER1;
+        state.story.chapter === 5
+          ? CHAPTER5
+          : state.story.chapter === 4
+            ? CHAPTER4
+            : state.story.chapter === 3
+              ? CHAPTER3
+              : state.story.chapter === 2
+                ? CHAPTER2
+                : CHAPTER1;
       return chapter.scenes[state.story.sceneIndex]?.title ?? 'Kerajaan Clover';
     }
     case 'exam':

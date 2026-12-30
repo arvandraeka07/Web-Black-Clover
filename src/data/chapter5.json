@@ -1,0 +1,262 @@
+{
+  "_note": "Chapter 5 orisinal untuk game fan-made: perebutan batu sihir di kuil bawah laut, lengan penyihir muda yang terkutuk, dan pertarungan melawan Vetto dari Eye of the Midnight Sun. Detail adegan dan nama rekan adalah tambahan; arc mengikuti roadmap Chapter 5.",
+  "id": 5,
+  "title": "Kuil Bawah Laut",
+  "subtitle": "Perebutan batu sihir, kutukan, dan Vetto",
+  "scenes": [
+    {
+      "id": "c5s1",
+      "title": "Kuil di Dasar Laut",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Kabar dari pesisir sampai ke markas: kuil kuno yang tenggelam di dasar laut telah terbuka, dan batu sihir di dalamnya memancarkan cahaya hingga terlihat dari permukaan."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kapten Pasukan",
+          "text": "Eye of the Midnight Sun juga menuju ke sana. Kita harus mencapai batu sihir lebih dulu dan menyegelnya sebelum mereka memakainya."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Airnya deras dan kuilnya penuh jebakan. Kita butuh rencana sebelum menyelam."
+        },
+        {
+          "type": "thought",
+          "text": "Batu sihir di dasar laut... Kalau sampai jatuh ke tangan yang salah, seluruh kerajaan bisa terancam."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c5s1-a",
+          "teks": "Ikuti peta batu sihir kuno ke lokasi kuil",
+          "efekStat": { "intelligence": 2, "exp": 26 },
+          "flag": "c5_map",
+          "journal": "Mengikuti peta kuno menuju kuil di dasar laut.",
+          "hasil": "Peta batu sihir menunjukkan celah karang yang tersembunyi. Kau menghafal jalurnya sebelum ombak menutupi tanda-tandanya."
+        },
+        {
+          "id": "c5s1-b",
+          "teks": "Bantu nelayan pesisir menyiapkan perahu",
+          "efekStat": { "reputation": 1, "luck": 1, "exp": 26 },
+          "flag": "c5_boat",
+          "journal": "Membantu nelayan pesisir menyiapkan perahu menuju kuil.",
+          "hasil": "Nelayan setempat mengikat perahu terbaik untukmu dan membisikkan arah arus yang aman."
+        },
+        {
+          "id": "c5s1-c",
+          "teks": "Latih jurus air sebelum menyelam",
+          "efekStat": { "magicPower": 2, "exp": 26 },
+          "flag": "c5_water",
+          "journal": "Melatih jurus air di tepi pantai sebelum menyelam.",
+          "hasil": "Kau mengulang gerakan pernapasan mana sampai mantramu stabil di bawah tekanan air."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c5s2",
+      "title": "Pintu Batu Sihir",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Pintu kuil berukir segel bercahaya biru. Di baliknya, koridor panjang dipenuhi rune yang berdenyut seperti jantung."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Segel ini sudah berusia ratusan tahun. Aku tidak yakin kita bisa membukanya tanpa memicu sesuatu."
+        },
+        {
+          "type": "narration",
+          "text": "Dari kegelapan koridor terdengar langkah lain. Eye of the Midnight Sun sudah lebih dulu masuk."
+        },
+        {
+          "type": "thought",
+          "text": "Mereka tidak mungkin membiarkan kami lewat begitu saja. Kita harus cepat dan hati-hati."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c5s2-a",
+          "teks": "Buka segel pintu dengan mana",
+          "efekStat": { "magicPower": 2, "exp": 28 },
+          "flag": "c5_seal",
+          "journal": "Membuka segel pintu kuil dengan mana.",
+          "hasil": "Segel berkedip lalu terbuka perlahan. Koridor gelap itu kini menunggu di depanmu."
+        },
+        {
+          "id": "c5s2-b",
+          "teks": "Periksa ukiran batu sebelum melangkah",
+          "efekStat": { "intelligence": 2, "exp": 28 },
+          "flag": "c5_carving",
+          "journal": "Memeriksa ukiran batu di pintu kuil sebelum melangkah.",
+          "hasil": "Ukiran itu menggambarkan perangkap arus. Kau menandai lantai yang tidak boleh dipijak."
+        },
+        {
+          "id": "c5s2-c",
+          "teks": "Jaga punggung rekan pasukan",
+          "efekStat": { "defense": 2, "exp": 28 },
+          "flag": "c5_rearguard",
+          "journal": "Menjaga punggung rekan pasukan saat memasuki koridor kuil.",
+          "hasil": "Setiap bayangan di koridor kau siagakan. Rekan pasukan melangkah lebih tenang karena tahu kau mengawasi."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c5s3",
+      "title": "Jebakan Arus",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Tak lama setelah pintu tertutup, lantai kuil bergetar. Air laut menyembur dari celah dinding dan mulai mengisi ruang."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Arusnya menarikku! Ada mantra yang menarik siapa pun ke dasar ruang ini!"
+        },
+        {
+          "type": "dialog",
+          "speaker": "Penyihir Bertopeng",
+          "text": "Batu sihir sudah hampir dalam genggaman kami. Kalian terlalu lambat."
+        },
+        {
+          "type": "thought",
+          "text": "Aku tidak bisa mengejar dan menolong sekaligus. Mana yang paling mendesak sekarang?"
+        }
+      ],
+      "choices": [
+        {
+          "id": "c5s3-a",
+          "teks": "Tahan arus dengan benteng mana",
+          "efekStat": { "defense": 2, "exp": 30 },
+          "flag": "c5_current",
+          "journal": "Menahan arus jebakan kuil dengan benteng mana.",
+          "hasil": "Dinding mana menahan laju air tepat sebelum ruang itu tergenang. Kau menahan sampai arus reda."
+        },
+        {
+          "id": "c5s3-b",
+          "teks": "Evakuasi rekan yang terperangkap",
+          "efekStat": { "reputation": 1, "speed": 1, "exp": 30 },
+          "flag": "c5_rescue",
+          "journal": "Mengevakuasi rekan pasukan yang terperangkap arus kuil.",
+          "hasil": "Kau menarik rekan pasukan ke batu yang kering. Dia terbatuk beberapa kali, lalu mengangguk tanda siap lanjut."
+        },
+        {
+          "id": "c5s3-c",
+          "teks": "Lompati celah dan kejar penyihir bertopeng",
+          "efekStat": { "speed": 2, "exp": 30 },
+          "flag": "c5_leap",
+          "journal": "Melompati celah kuil untuk mengejar penyihir bertopeng.",
+          "hasil": "Kau melintasi celah selebar dua tombak dan mendarat di koridor penyihir itu. Tapi dia sudah menghilang di tikungan."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c5s4",
+      "title": "Vetto, Roh Iblis",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Di ruang altar, batu sihir melayang di atas pusaran air. Seekor makhluk berotot dengan tanduk dan aura ungu berdiri di depannya."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Vetto",
+          "text": "Aku sudah menunggu. Kalian akan menjadi hiburan pertama sebelum batu sihir ini menghancurkan kerajaanmu."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Itu Vetto... roh iblis dari Midnight Sun! Kekuatannya jauh di atas kita!"
+        },
+        {
+          "type": "narration",
+          "text": "Vetto mengayunkan tinjunya. Gelombang kejut memecah lantai altar dan memaksa air di sekitarnya berputar."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c5s4-a",
+          "teks": "Serang Vetto dengan jurus terkuatmu",
+          "efekStat": { "magicPower": 2, "strength": 1, "exp": 36 },
+          "flag": "c5_strike",
+          "journal": "Menyerang Vetto dengan jurus terkuat di ruang altar.",
+          "hasil": "Mantramu menghantam lengan Vetto dan membuatnya terpeleset satu langkah. Cukup untuk membuka jalan ke batu sihir."
+        },
+        {
+          "id": "c5s4-b",
+          "teks": "Tahan amukan Vetto agar rekan sempat mundur",
+          "efekStat": { "defense": 2, "reputation": 1, "exp": 36 },
+          "flag": "c5_hold",
+          "journal": "Menahan amukan Vetto agar rekan pasukan sempat mundur.",
+          "hasil": "Kau berlutut menahan pukulan bertubi-tubi, tetapi rekanmu berhasil mencapai tangga. Kau tidak menyesal sedikit pun."
+        },
+        {
+          "id": "c5s4-c",
+          "teks": "Cari kelemahan segel roh iblis",
+          "efekStat": { "intelligence": 2, "luck": 1, "exp": 36 },
+          "flag": "c5_weakness",
+          "journal": "Mencari kelemahan segel yang mengikat roh iblis Vetto.",
+          "hasil": "Di balik aura ungu itu, kau melihat rantai segel bercahaya lemah. Vetto menjerit saat kau mengarahkan mana ke sana."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c5s5",
+      "title": "Batu Sihir dan Kutukan",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Vetto mundur lewat pusaran air, tetapi batu sihir tetap tertinggal di altar. Sementara itu, lengan rekan pasukan menghitam oleh sisa kutukan roh iblis."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Tanganku... terasa panas. Aku bisa merasakan kutukan itu merayap pelan-pelan."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kapten Pasukan",
+          "text": "Segel batu sihir harus segera dibawa ke markas. Kutukan itu akan kami pelajari, jangan sampai menyebar."
+        },
+        {
+          "type": "thought",
+          "text": "Kami menang hari ini, tapi harga yang dibayar belum lunas."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c5s5-a",
+          "teks": "Bawa batu sihir ke markas untuk disegel",
+          "efekStat": { "intelligence": 2, "exp": 30 },
+          "flag": "c5_secure",
+          "journal": "Membawa batu sihir ke markas untuk disegel.",
+          "hasil": "Kau membungkus batu sihir dengan seal berlapis. Cahayanya meredup sampai hanya terlihat tipis di balik kain."
+        },
+        {
+          "id": "c5s5-b",
+          "teks": "Bantu merawat rekan yang lengannya terkutuk",
+          "efekStat": { "reputation": 2, "exp": 30 },
+          "flag": "c5_heal",
+          "journal": "Merawat rekan pasukan yang lengannya terkena kutukan.",
+          "hasil": "Kau mengganti perban di lengan rekanmu dan menemaninya sampai ke ruang perawatan. Dia berjanji akan melunasi itu dengan latihan keras."
+        },
+        {
+          "id": "c5s5-c",
+          "teks": "Jaga altar sampai upacara segel selesai",
+          "efekStat": { "defense": 1, "luck": 1, "exp": 30 },
+          "flag": "c5_altar",
+          "journal": "Berjaga di altar sampai upacara segel tuntas.",
+          "hasil": "Kau berjaga di ambang pintu sampai mantra penutup selesai. Tidak ada lagi yang berani datang dari dasar laut."
+        }
+      ],
+      "onComplete": "dashboard"
+    }
+  ]
+}

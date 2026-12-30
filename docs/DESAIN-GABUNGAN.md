@@ -86,7 +86,7 @@ Semua kelas aksesibilitas lama dipertahankan (kontras AA, fokus terlihat, `aria-
 
 ### 3.4 Tetap terkunci (tidak dianggap fitur)
 
-`Kingdom` dan Chapter 5–11 tetap tampil terkunci dengan label "Belum tersedia". `Equipment` (Tahap 13), `Career` dan
+`Kingdom` dan Chapter 6–11 tetap tampil terkunci dengan label "Belum tersedia". `Equipment` (Tahap 13), `Career` dan
 `Market` (Tahap 15), serta `Romansa`/keluarga (Tahap 16) sudah aktif. Tidak ada tombol mati atau data palsu.
 
 Tahap 16 menambahkan keluarga pada dua panel yang sudah ada: bagian **Romansa** di panel `Relationships` (8 kandidat
@@ -163,9 +163,17 @@ sekali saja (`CHAPTER4_REWARD`: Reputasi +10, EXP +120, Yul +350; `CHAPTER4_CLOV
 `chapter4Done`, jurnal Pencapaian "Serangan Ibu Kota Digagalkan", goal dan roadmap Chapter 4 selesai, dan tidak bisa diulang.
 Save v1–v21 dimigrasi otomatis ke v22 dengan `story.chapter` 1–4 (chapter 2–4 dipertahankan) + jurnal "Chapter 4 Tersedia".
 
+Tahap 29 menambah **Chapter 5 — Kuil Bawah Laut** (`src/data/chapter5.json`, `src/game/chapter5.ts`, save **v23**): setelah
+Chapter 4 selesai, kartu Chapter 5 di dasbor memulai cerita 5 adegan (`c5s1`–`c5s5`) lewat aksi `START_CHAPTER5`
+(`phase: 'story'`, `story.chapter: 5`). Tiap adegan punya 3 pilihan dengan `efekStat`, `flag` (`c5_*`), dan jurnal
+Keputusan; adegan terakhir memakai `onComplete: 'dashboard'` sehingga `STORY_CONTINUE` kembali ke dasbor dengan hadiah
+sekali saja (`CHAPTER5_REWARD`: Reputasi +12, EXP +150, Yul +420; `CHAPTER5_CLOVERS`: 6 Clover; +1 `missionsDone`), flag
+`chapter5Done`, jurnal Pencapaian "Kuil Bawah Laut Tersegel", goal dan roadmap Chapter 5 selesai, dan tidak bisa diulang.
+Save v1–v22 dimigrasi otomatis ke v23 dengan `story.chapter` 1–5 (chapter 2–5 dipertahankan) + jurnal "Chapter 5 Tersedia".
+
 ## 4. Kontrak data & save
 
-- `SAVE_VERSION = 22` (Tahap 28). Sejak Tahap 9 kalender bersifat **tahunan**: `month` selalu 1, `apMax` 12, satu
+- `SAVE_VERSION = 23` (Tahap 29). Sejak Tahap 9 kalender bersifat **tahunan**: `month` selalu 1, `apMax` 12, satu
   giliran = satu tahun (`Akhiri Tahun`), dan `Actions` memakai 12 AP per tahun.
   ```ts
   interface ActionState {
@@ -195,8 +203,8 @@ Save v1–v21 dimigrasi otomatis ke v22 dengan `story.chapter` 1–4 (chapter 2�
     traits?: string[];               // trait permanen yang menumpuk
   }
 
-  interface StoryState {             // chapter v22 (Tahap 28)
-    chapter: 1 | 2 | 3 | 4;          // 1 = Awal Takdir, 2 = Misi Pertama, 3 = Dungeon, 4 = Serangan Ibu Kota
+  interface StoryState {             // chapter v23 (Tahap 29)
+    chapter: 1 | 2 | 3 | 4 | 5;      // 1 = Awal Takdir, 2 = Misi Pertama, 3 = Dungeon, 4 = Serangan Ibu Kota, 5 = Kuil Bawah Laut
     sceneIndex: number;
     revealed: number;
     chosenIndex: number | null;
@@ -204,13 +212,14 @@ Save v1–v21 dimigrasi otomatis ke v22 dengan `story.chapter` 1–4 (chapter 2�
   ```
 - `src/game/actions.ts`: logika murni `createActionState()`, `doActivity()`, `endYear()` (reset AP tahunan, naikkan usia,
   gaji karier, pemulihan vitalitas, peristiwa tahunan), validasi id.
-- `migrateState(raw, fromVersion)`: setiap versi lama 1–21 dinormalkan ke v22 tanpa menghapus data lama. v13→v14 memaksa
+- `migrateState(raw, fromVersion)`: setiap versi lama 1–22 dinormalkan ke v23 tanpa menghapus data lama. v13→v14 memaksa
   kalender tahunan; v14→v16 menambah perlengkapan/karier/pasar; **v16→v17** memberi `romance` kosong dan menambah jurnal
   "Catatan Keluarga Baru"; **v17→v18** mengisi field rebirth default dan menambah jurnal "Rebirth Keluarga Tersedia";
   **v18→v19** mengisi `actions.properties: []` (id asing dibuang) dan menambah jurnal "Properti Tersedia"; **v19→v20**
   mengisi `story.chapter: 1` dan menambah jurnal "Chapter 2 Tersedia"; **v20→v21** mempertahankan `story.chapter` (1–3) dan
-  menambah jurnal "Chapter 3 Tersedia"; **v21→v22** mempertahankan `story.chapter` (1–4) dan menambah jurnal "Chapter 4 Tersedia".
-  `parseSave` menerima v1–v21 (dimigrasi) dan v22; versi > 22 ditolak; `story.chapter` selain 1/2/3/4 ditolak.
+  menambah jurnal "Chapter 3 Tersedia"; **v21→v22** mempertahankan `story.chapter` (1–4) dan menambah jurnal "Chapter 4 Tersedia";
+  **v22→v23** mempertahankan `story.chapter` (1–5) dan menambah jurnal "Chapter 5 Tersedia".
+  `parseSave` menerima v1–v22 (dimigrasi) dan v23; versi > 23 ditolak; `story.chapter` selain 1/2/3/4/5 ditolak.
 - Semua key localStorage dipertahankan: `bcktk:autosave`, `bcktk:slot:1..3`, `bcktk:settings`.
 - Save `kitab-takdirku-Aria (1).json` (v1) wajib bisa diimpor, tampil normal, dan langsung bisa dipakai Actions.
 

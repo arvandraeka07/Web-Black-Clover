@@ -4,6 +4,7 @@ import { ALLOCATABLE_STATS, STAT_LABELS, expToNext, formatEffectSummary } from '
 import { CHAPTER2_CLOVERS, CHAPTER2_DONE_FLAG, CHAPTER2_REWARD } from '../game/chapter2';
 import { CHAPTER3_CLOVERS, CHAPTER3_DONE_FLAG, CHAPTER3_REWARD } from '../game/chapter3';
 import { CHAPTER4_CLOVERS, CHAPTER4_DONE_FLAG, CHAPTER4_REWARD } from '../game/chapter4';
+import { CHAPTER5_CLOVERS, CHAPTER5_DONE_FLAG, CHAPTER5_REWARD } from '../game/chapter5';
 import { toRoman } from '../game/roman';
 import { useGame } from '../state/GameContext';
 import type { StatKey } from '../types/game';
@@ -47,7 +48,6 @@ const ALLOC_PERKS: Record<string, string> = {
 };
 
 const LOCKED_CHAPTERS: { n: number; title: string; core: string }[] = [
-  { n: 5, title: 'Kuil Bawah Laut', core: 'Perebutan batu sihir; lengan Asta terkutuk; Vetto.' },
   { n: 6, title: 'Hutan Penyihir', core: 'Mencari penawar; invasi Diamond Kingdom; Fana.' },
   { n: 7, title: 'Royal Knights', core: 'Turnamen seleksi dan penyerbuan markas musuh; Patry.' },
   { n: 8, title: 'Reinkarnasi Elf', core: 'Para Elf mengambil alih tubuh penyihir; dalang iblis Zagred.' },
@@ -72,7 +72,7 @@ interface BonusChapterCardProps {
   onStart: () => void;
 }
 
-/** Kartu chapter sampingan (Chapter 2–4): mulai dari dasbor, hadiah sekali saja. */
+/** Kartu chapter sampingan (Chapter 2–5): mulai dari dasbor, hadiah sekali saja. */
 function BonusChapterCard({
   homeId,
   kicker,
@@ -157,9 +157,11 @@ export function DashboardScreen({
   const chapter2Done = Boolean(state.flags[CHAPTER2_DONE_FLAG]);
   const chapter3Done = Boolean(state.flags[CHAPTER3_DONE_FLAG]);
   const chapter4Done = Boolean(state.flags[CHAPTER4_DONE_FLAG]);
+  const chapter5Done = Boolean(state.flags[CHAPTER5_DONE_FLAG]);
   const chapter2Rewards = formatEffectSummary(CHAPTER2_REWARD);
   const chapter3Rewards = formatEffectSummary(CHAPTER3_REWARD);
   const chapter4Rewards = formatEffectSummary(CHAPTER4_REWARD);
+  const chapter5Rewards = formatEffectSummary(CHAPTER5_REWARD);
 
   return (
     <div className="space-y-4">
@@ -206,7 +208,7 @@ export function DashboardScreen({
       {/* Peristiwa dunia bercabang (Tahap 7): pilihan mengubah dunia & Kronik alternatif */}
       <WorldEventCard />
 
-      {/* Chapter 2 (Tahap 26), Chapter 3 (Tahap 27), Chapter 4 (Tahap 28): mulai dari dasbor, hadiah sekali saja */}
+      {/* Chapter 2 (Tahap 26), Chapter 3 (Tahap 27), Chapter 4 (Tahap 28), Chapter 5 (Tahap 29): mulai dari dasbor, hadiah sekali saja */}
       <BonusChapterCard
         homeId="chapter2-home-title"
         kicker="Chapter 2 · Misi Pertama"
@@ -236,7 +238,7 @@ export function DashboardScreen({
         idleHeading="Reruntuhan di Perbatasan"
         doneHeading="Eksplorasi Dungeon Selesai"
         idleText="Dungeon kuno terbuka di perbukitan Clover–Diamond. Harta dan persaingan antar-kerajaan menanti, dengan penyihir Diamond Kingdom yang tak mau kalah."
-        doneText="Dungeon berhasil dijelajahi dan Mars terpaksa mundur. Chapter 4 — Serangan Ibu Kota kini terbuka; Chapter 5–11 belum tersedia."
+        doneText="Dungeon berhasil dijelajahi dan Mars terpaksa mundur. Chapter 4 — Serangan Ibu Kota kini terbuka; selesaikan Chapter 4 untuk membuka Chapter 5 — Kuil Bawah Laut."
         rewards={chapter3Rewards}
         clovers={CHAPTER3_CLOVERS}
         done={chapter3Done}
@@ -261,7 +263,7 @@ export function DashboardScreen({
         idleHeading="Upacara di Bawah Ancaman"
         doneHeading="Serangan Ibu Kota Digagalkan"
         idleText="Ibu kota mengundang pasukanmu ke upacara penghargaan. Namun Eye of the Midnight Sun mengintai, siap menyerang saat para kapten berkumpul."
-        doneText="Ibu kota selamat dan penyihir bertopeng mundur. Lanjutkan kehidupan sebagai Magic Knight; Chapter 5–11 belum tersedia."
+        doneText="Ibu kota selamat dan penyihir bertopeng mundur. Chapter 5 — Kuil Bawah Laut kini terbuka; Chapter 6–11 belum tersedia."
         rewards={chapter4Rewards}
         clovers={CHAPTER4_CLOVERS}
         done={chapter4Done}
@@ -277,6 +279,31 @@ export function DashboardScreen({
         onStart={() => {
           play('confirm');
           dispatch({ type: 'START_CHAPTER4' });
+        }}
+      />
+
+      <BonusChapterCard
+        homeId="chapter5-home-title"
+        kicker="Chapter 5 · Kuil Bawah Laut"
+        idleHeading="Batu Sihir di Dasar Laut"
+        doneHeading="Kuil Bawah Laut Tersegel"
+        idleText="Kuil kuno terbuka di dasar laut dan batu sihirnya memancarkan cahaya hingga ke permukaan. Eye of the Midnight Sun sudah menunggu di dalam, dengan Vetto di depan altar."
+        doneText="Batu sihir berhasil diamankan dan Vetto terpaksa mundur, meski kutukan roh iblis masih membayangi rekan pasukan. Lanjutkan kehidupan sebagai Magic Knight; Chapter 6–11 belum tersedia."
+        rewards={chapter5Rewards}
+        clovers={CHAPTER5_CLOVERS}
+        done={chapter5Done}
+        ready={Boolean(squad) && chapter4Done}
+        note={
+          !squad
+            ? 'Butuh pasukan Magic Knights untuk memulai Chapter 5.'
+            : chapter4Done
+              ? `Hadiah ekspedisi diberikan sekali setelah laporan ${squad.name} kembali ke markas.`
+              : 'Selesaikan Chapter 4 — Serangan Ibu Kota terlebih dahulu untuk membuka Chapter 5.'
+        }
+        buttonLabel="Mulai Chapter 5"
+        onStart={() => {
+          play('confirm');
+          dispatch({ type: 'START_CHAPTER5' });
         }}
       />
 
@@ -392,7 +419,7 @@ export function DashboardScreen({
             <p className="section-label">Peta Cerita</p>
             <h2 id="roadmap-title" className="font-display text-2xl leading-tight text-gold">Peta Cerita</h2>
             <p className="mt-1 text-xs leading-relaxed text-steel">
-              Chapter 1–4 sudah dapat dimainkan. Chapter 5–11 belum tersedia; kartu di bawah adalah
+              Chapter 1–5 sudah dapat dimainkan. Chapter 6–11 belum tersedia; kartu di bawah adalah
               gambaran arc yang direncanakan untuk pembaruan berikutnya.
             </p>
             <ol className="mt-3 sm:grid sm:grid-cols-2 sm:gap-2">
@@ -480,6 +507,31 @@ export function DashboardScreen({
                   </div>
                 </div>
               </li>
+              <li
+                className={`mt-2 rounded-xl border px-3 py-2.5 sm:mt-0 sm:col-span-2 ${
+                  chapter5Done ? 'border-gold/50 bg-gold/10' : 'border-gold/40 bg-night/50'
+                }`}
+              >
+                <div className="flex items-start gap-2.5">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-gold/50 bg-gold/15 font-display text-base text-gold">5</span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-sm font-bold text-gold">Kuil Bawah Laut</span>
+                      {chapter5Done ? (
+                        <span className="chip !border-[#7ff0bd]/50 !bg-[#7ff0bd]/10 !px-2 !py-0 !text-[10px] !text-[#c5f0dc]"><Icon name="check" size={10} /> Selesai</span>
+                      ) : chapter4Done ? (
+                        <span className="chip !border-gold/50 !bg-gold/10 !px-2 !py-0 !text-[10px] !text-gold"><Icon name="clover" size={10} /> Tersedia</span>
+                      ) : (
+                        <span className="chip !px-2 !py-0 !text-[10px]"><Icon name="lock" size={10} /> Terkunci</span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 text-[11px] leading-relaxed text-steel">
+                      Perebutan batu sihir di dasar laut; kutukan roh iblis dan Vetto —{' '}
+                      {chapter5Done ? 'selesai.' : chapter4Done ? 'mulai lewat kartu Kuil Bawah Laut di atas.' : 'selesaikan Chapter 4 dulu.'}
+                    </p>
+                  </div>
+                </div>
+              </li>
               {LOCKED_CHAPTERS.map((ch) => (
                 <li key={ch.n} className="mt-2 rounded-xl border border-dashed border-amethyst/50 bg-night/40 px-3 py-2.5 opacity-75 sm:mt-0">
                   <div className="flex items-start gap-2.5">
@@ -551,8 +603,8 @@ export function DashboardScreen({
           <LegacyCard />
           <p className="rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-[11px] leading-relaxed text-steel">
             <Icon name="info" size={12} className="me-1 inline text-gold" />
-            Masih ada ruang untuk berkembang: Chapter 5–11 dan Chemistry/Squad Members penuh belum tersedia.
-            Chapter 2 — Misi Pertama, Chapter 3 — Dungeon, Chapter 4 — Serangan Ibu Kota, romansa, pernikahan, anak &amp; pohon keluarga, karier, pasar lokal, misi khusus
+            Masih ada ruang untuk berkembang: Chapter 6–11 dan Chemistry/Squad Members penuh belum tersedia.
+            Chapter 2 — Misi Pertama, Chapter 3 — Dungeon, Chapter 4 — Serangan Ibu Kota, Chapter 5 — Kuil Bawah Laut, romansa, pernikahan, anak &amp; pohon keluarga, karier, pasar lokal, misi khusus
             pasukan, dan Mode Sandbox (dari beranda) sudah aktif.
           </p>
         </aside>

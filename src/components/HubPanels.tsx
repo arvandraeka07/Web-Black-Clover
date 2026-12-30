@@ -36,6 +36,7 @@ import { rankIndex } from '../game/ranks';
 import { CHAPTER2_DONE_FLAG } from '../game/chapter2';
 import { CHAPTER3_DONE_FLAG } from '../game/chapter3';
 import { CHAPTER4_DONE_FLAG } from '../game/chapter4';
+import { CHAPTER5_DONE_FLAG } from '../game/chapter5';
 
 function goalList(state: GameState): { label: string; done: boolean; locked?: boolean }[] {
   const c = state.character;
@@ -60,7 +61,8 @@ function goalList(state: GameState): { label: string; done: boolean; locked?: bo
     { label: 'Chapter 2 — Misi Pertama', done: Boolean(state.flags[CHAPTER2_DONE_FLAG]) },
     { label: 'Chapter 3 — Dungeon', done: Boolean(state.flags[CHAPTER3_DONE_FLAG]) },
     { label: 'Chapter 4 — Serangan Ibu Kota', done: Boolean(state.flags[CHAPTER4_DONE_FLAG]) },
-    { label: 'Chapter 5–11', done: false, locked: true },
+    { label: 'Chapter 5 — Kuil Bawah Laut', done: Boolean(state.flags[CHAPTER5_DONE_FLAG]) },
+    { label: 'Chapter 6–11', done: false, locked: true },
   ];
 }
 
