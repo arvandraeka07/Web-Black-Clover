@@ -9,6 +9,7 @@ import {
   CHAPTER8,
   CHAPTER9,
   CHAPTER10,
+  CHAPTER11,
   ENEMIES,
   EXAM_DATA,
   getAttribute,
@@ -79,8 +80,9 @@ import { CHAPTER7_CLOVERS, CHAPTER7_DONE_FLAG, CHAPTER7_REWARD } from './chapter
 import { CHAPTER8_CLOVERS, CHAPTER8_DONE_FLAG, CHAPTER8_REWARD } from './chapter8';
 import { CHAPTER9_CLOVERS, CHAPTER9_DONE_FLAG, CHAPTER9_REWARD } from './chapter9';
 import { CHAPTER10_CLOVERS, CHAPTER10_DONE_FLAG, CHAPTER10_REWARD } from './chapter10';
+import { CHAPTER11_CLOVERS, CHAPTER11_DONE_FLAG, CHAPTER11_REWARD } from './chapter11';
 
-type BonusChapterId = 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+type BonusChapterId = 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11;
 
 interface BonusChapterConfig {
   flag: string;
@@ -92,7 +94,7 @@ interface BonusChapterConfig {
   doneText: (name: string, rewardText: string) => string;
 }
 
-/** Chapter sampingan (2–10) yang dimulai dari dasbor setelah Chapter 1 selesai. Pilihan bebas selama urutannya terjaga. */
+/** Chapter sampingan (2–11) yang dimulai dari dasbor setelah Chapter 1 selesai. Pilihan bebas selama urutannya terjaga. */
 const BONUS_CHAPTERS: Record<BonusChapterId, BonusChapterConfig> = {
   2: {
     flag: CHAPTER2_DONE_FLAG,
@@ -193,9 +195,21 @@ const BONUS_CHAPTERS: Record<BonusChapterId, BonusChapterConfig> = {
     doneText: (name, rewardText) =>
       `${name} membebaskan para kapten dari segel kristal dan menghadapi Dante, Vanica, serta Zenon di Spade Kingdom. Hadiah: ${rewardText}, ${CHAPTER10_CLOVERS} Clover, dan 1 misi pasukan tercatat.`,
   },
+  11: {
+    flag: CHAPTER11_DONE_FLAG,
+    reward: CHAPTER11_REWARD,
+    clovers: CHAPTER11_CLOVERS,
+    startTitle: 'Menuju Takdir Terakhir',
+    startText: (name) =>
+      `${name} mengumpulkan para kapten dan menyusup ke istana Kerajaan Clover untuk menghadapi Lucius Zogratis, penulis takdir di balik Dark Triad.`,
+    doneTitle: 'Takdir Terakhir Dituntaskan',
+    doneText: (name, rewardText) =>
+      `${name} mengalahkan Lucius Zogratis di menara takdir dan membebaskan Kerajaan Clover dari takdir yang sudah ditulis. Hadiah: ${rewardText}, ${CHAPTER11_CLOVERS} Clover, dan 1 misi pasukan tercatat.`,
+  },
 };
 
-function storyChapterDef(id: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10) {
+function storyChapterDef(id: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11) {
+  if (id === 11) return CHAPTER11;
   if (id === 10) return CHAPTER10;
   if (id === 9) return CHAPTER9;
   if (id === 8) return CHAPTER8;
@@ -218,6 +232,7 @@ const BONUS_CHAPTER_PREREQ: Partial<Record<BonusChapterId, BonusChapterId>> = {
   8: 7,
   9: 8,
   10: 9,
+  11: 10,
 };
 
 /** Mulai chapter sampingan dari dasbor; butuh pasukan, urutan chapter terjaga, dan hadiah sekali saja. */
@@ -269,6 +284,8 @@ export type GameAction =
   | { type: 'START_CHAPTER9' }
   /** Tahap 34: mulai Chapter 10 — Spade Kingdom dari dasbor (butuh Chapter 9 selesai & belum selesai). */
   | { type: 'START_CHAPTER10' }
+  /** Tahap 35: mulai Chapter 11 — Takdir Terakhir dari dasbor (butuh Chapter 10 selesai & belum selesai). */
+  | { type: 'START_CHAPTER11' }
   | { type: 'EXAM_CHOOSE'; optionId: string }
   | { type: 'EXAM_CONTINUE' }
   | { type: 'BATTLE_ACTION'; action: BattleAction }
@@ -691,7 +708,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
 
     // -----------------------------------------------------------------------
-    // Cerita (Chapter 1–10)
+    // Cerita (Chapter 1–11)
     // -----------------------------------------------------------------------
     case 'START_CHAPTER2':
       return startBonusChapter(state, 2);
@@ -711,6 +728,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return startBonusChapter(state, 9);
     case 'START_CHAPTER10':
       return startBonusChapter(state, 10);
+    case 'START_CHAPTER11':
+      return startBonusChapter(state, 11);
     case 'STORY_NEXT': {
       if (state.phase !== 'story' && state.phase !== 'squad') return state;
       const chapter = state.phase === 'squad' ? CHAPTER1 : storyChapterDef(state.story.chapter);

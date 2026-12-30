@@ -1,7 +1,8 @@
-import { CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, CHAPTER5, CHAPTER6, CHAPTER7, CHAPTER8, CHAPTER9, CHAPTER10, EXAM_DATA, getAttribute, getChildhoodEvent, getSquad } from '../data';
+import { CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, CHAPTER5, CHAPTER6, CHAPTER7, CHAPTER8, CHAPTER9, CHAPTER10, CHAPTER11, EXAM_DATA, getAttribute, getChildhoodEvent, getSquad } from '../data';
 import type { ChapterDef } from '../types/game';
 
-function chapterById(id: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10): ChapterDef {
+function chapterById(id: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11): ChapterDef {
+  if (id === 11) return CHAPTER11;
   if (id === 10) return CHAPTER10;
   if (id === 9) return CHAPTER9;
   if (id === 8) return CHAPTER8;
@@ -90,7 +91,9 @@ export function getHint(state: GameState): HintInfo {
       else if (scene.onComplete === 'squad') text = 'Tekan "Lanjut" untuk melihat tawaran pasukan.';
       else if (scene.onComplete === 'dashboard') {
         text =
-          chapter.id === 10
+          chapter.id === 11
+            ? 'Tekan "Kembali ke Dasbor" untuk menyelesaikan Chapter 11 — Takdir Terakhir dan menerima hadiah.'
+            : chapter.id === 10
             ? 'Tekan "Kembali ke Dasbor" untuk menyelesaikan Chapter 10 — Spade Kingdom dan menerima hadiah.'
             : chapter.id === 9
             ? 'Tekan "Kembali ke Dasbor" untuk menyelesaikan Chapter 9 — Heart Kingdom dan menerima hadiah.'
@@ -158,6 +161,7 @@ export function getHint(state: GameState): HintInfo {
       };
     }
     case 'dashboard': {
+      const chapter11Done = Boolean(state.flags.chapter11Done);
       const chapter10Done = Boolean(state.flags.chapter10Done);
       const chapter9Done = Boolean(state.flags.chapter9Done);
       const chapter8Done = Boolean(state.flags.chapter8Done);
@@ -167,8 +171,10 @@ export function getHint(state: GameState): HintInfo {
       const chapter4Done = Boolean(state.flags.chapter4Done);
       const chapter3Done = Boolean(state.flags.chapter3Done);
       const chapter2Done = Boolean(state.flags.chapter2Done);
-      const nextChapterText = chapter10Done
-        ? 'Kamu juga bisa membagikan poin atribut, merencanakan tahun di Actions, menjalankan misi, atau menekan "Akhiri Tahun". Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" — warisannya dibawa ke kehidupan berikutnya.'
+      const nextChapterText = chapter11Done
+        ? 'Semua chapter cerita sudah selesai. Kamu juga bisa membagikan poin atribut, merencanakan tahun di Actions, menjalankan misi, atau menekan "Akhiri Tahun". Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" — warisannya dibawa ke kehidupan berikutnya.'
+        : chapter10Done
+        ? 'Chapter 11 — Takdir Terakhir tersedia di kartu "Takdir Terakhir" pada dasbor. Kamu juga bisa membagikan poin atribut, merencanakan tahun di Actions, menjalankan misi, atau menekan "Akhiri Tahun". Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" — warisannya dibawa ke kehidupan berikutnya.'
         : chapter9Done
         ? 'Chapter 10 — Spade Kingdom tersedia di kartu "Spade Kingdom" pada dasbor. Kamu juga bisa membagikan poin atribut, merencanakan tahun di Actions, menjalankan misi, atau menekan "Akhiri Tahun". Bila ingin menutup kehidupan, tekan "Pensiunkan Karakter" — warisannya dibawa ke kehidupan berikutnya.'
         : chapter8Done

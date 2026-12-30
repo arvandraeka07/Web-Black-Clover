@@ -267,6 +267,17 @@ Spade Berhasil", goal dan roadmap Chapter 10 selesai, dan tidak bisa diulang. `S
 selesai, dan belum menyelesaikan Chapter 10. Save v1–v27 dimigrasi otomatis ke **v28** (chapter 2–10 dipertahankan, simpan
 lama tetap Chapter 1, plus jurnal "Chapter 10 Tersedia"). Tes naik menjadi **566 tes, 52 berkas**.
 
+**Tahap 35 (Chapter 11 — Takdir Terakhir, save v29):** setelah Chapter 10 selesai, kartu **Chapter 11 · Takdir Terakhir** di
+dasbor membuka cerita 5 adegan (`src/data/chapter11.json`): bayangan Lucius Zogratis di balik Dark Triad, penyusupan gerbang
+istana Kerajaan Clover, konfrontasi dengan Lucius, perang takdir di menara, dan fajar di Kerajaan Clover. Tiap adegan punya 3
+pilihan dengan efek stat, flag cerita (`c11_*`), dan catatan jurnal Keputusan. Menyelesaikan adegan terakhir lewat aksi
+`STORY_CONTINUE` mengembalikan ke dasbor dengan hadiah sekali saja (Reputasi +24, EXP +270, Yul +780, 12 Clover, 1 misi
+pasukan tercatat), flag `chapter11Done`, jurnal Pencapaian "Takdir Terakhir Dituntaskan", goal dan roadmap Chapter 11
+selesai, dan tidak bisa diulang. `StoryState` mendapat `chapter: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11`;
+`START_CHAPTER11` hanya berlaku di dasbor dengan pasukan, Chapter 10 selesai, dan belum menyelesaikan Chapter 11. Save
+v1–v28 dimigrasi otomatis ke **v29** (chapter 2–11 dipertahankan, simpan lama tetap Chapter 1, plus jurnal "Chapter 11
+Tersedia"). Tes naik menjadi **572 tes, 53 berkas**. Semua 11 chapter cerita kini dapat dimainkan.
+
 Konten pilihan karakter: **95 atribut grimoire** (35 dari daftar referensi + 60 atribut kanon anime/manga), **27 sifat
 (Nature)**, dan **34 garis keturunan** (29 keluarga + 5 garis generik). Semua bisa dilihat di **Ensiklopedia Takdir**
 (peluang, kelangkaan, efek) dari layar pembuatan karakter, layar Grimoire, atau dasbor.
@@ -296,7 +307,7 @@ Perintah lain:
 | `npm run dev` | Server pengembangan dengan hot reload. |
 | `npm run build` | Cek tipe TypeScript (`tsc -b`) lalu build produksi ke `dist/`. |
 | `npm run preview` | Menyajikan hasil build `dist/` secara lokal. |
-| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (566 tes, 52 berkas). |
+| `npm test` | Menjalankan seluruh tes Vitest sekali jalan (572 tes, 53 berkas). |
 | `npm run test:watch` | Tes Vitest mode watch. |
 | `node scripts/generate-content.mjs` | Membangkitkan ulang `src/data/attributes.json`, `elements.json`, `natures.json`, `lineages.json` dari tabel konten di skrip. |
 
@@ -334,7 +345,9 @@ Perintah lain:
   tiap adegan 3 pilihan berefek stat/flag/jurnal, lalu kembali ke dasbor dengan hadiah (sekali saja) dan roadmap Chapter 9 selesai.
 7j. **Chapter 10 — Spade Kingdom**: terbuka setelah Chapter 9 selesai; 5 adegan visual novel operasi penyelamatan kapten, penyusupan benteng Spade Kingdom, Dante/Vanica/Zenon, pembebasan segel kristal, dan kepulangan ke Kerajaan Clover,
   tiap adegan 3 pilihan berefek stat/flag/jurnal, lalu kembali ke dasbor dengan hadiah (sekali saja) dan roadmap Chapter 10 selesai.
-8. **Dasbor karakter**: alokasi poin atribut, grimoire & jurus, rapor ujian, roadmap Chapter 2–10 (aktif/selesai) dan Chapter 11 (terkunci), Jurnal Takdir,
+7k. **Chapter 11 — Takdir Terakhir**: terbuka setelah Chapter 10 selesai; 5 adegan visual novel bayangan Lucius Zogratis, penyusupan istana Kerajaan Clover, konfrontasi Lucius, perang takdir, dan fajar di Kerajaan Clover,
+  tiap adegan 3 pilihan berefek stat/flag/jurnal, lalu kembali ke dasbor dengan hadiah (sekali saja) dan roadmap Chapter 11 selesai.
+8. **Dasbor karakter**: alokasi poin atribut, grimoire & jurus, rapor ujian, roadmap Chapter 2–11 (aktif/selesai), Jurnal Takdir,
    simpan/muat 3 slot, ekspor/impor JSON. Rail kanan menampilkan Health, **Kebahagiaan**, EXP, daun grimoire, Clover, dan Yul,
    serta tombol **Kode** untuk menukar kode hadiah (Yul, Clover, Putaran Takdir, Putaran Diberkati).
 8b. **Putaran Takdir** di layar pembuatan karakter: mengacak Asal, Sifat, dan Atribut sekaligus (maks. 3 putaran per karakter).
@@ -346,8 +359,8 @@ Petunjuk kontekstual tersedia lewat tombol **“Langkah Berikutnya”** (ikon �
 ## Penyimpanan
 
 - LocalStorage key: `bcktk:autosave` (otomatis), `bcktk:slot:1`…`bcktk:slot:3` (manual), `bcktk:settings` (pengaturan), `bcktk:legacy` (warisan), `bcktk:sandbox` (simpanan Mode Sandbox terpisah).
-- Format simpan ber-versi. Versi saat ini **v28** (`src/game/save.ts`): simpanan **v1–v27 tetap bisa diimpor** dan otomatis dimigrasi
-  ke v28; v8 mendapat `world` default (lokasi `hage`, kronik kosong, flags, pengaruh faksi, peristiwa dunia terpicu kosong),
+- Format simpan ber-versi. Versi saat ini **v29** (`src/game/save.ts`): simpanan **v1–v28 tetap bisa diimpor** dan otomatis dimigrasi
+  ke v29; v8 mendapat `world` default (lokasi `hage`, kronik kosong, flags, pengaruh faksi, peristiwa dunia terpicu kosong),
   v9 mendapat `canonRelations` kosong, v10 mendapat `world.visitedLocations`, v11 mendapat `actions.pendingWorldEventId: null`,
   v12 mendapat `epilogue: null` dan field warisan baru (`titles`, `heirlooms`, `inheritedYul`, `causeOfDeath`, `ageAtDeath`,
   `chronicleHighlights`), v13 dinormalkan ke kalender tahunan (`month: 1`, `apMax` 12, sisa AP dijepit), v14 mendapat
@@ -363,8 +376,9 @@ Petunjuk kontekstual tersedia lewat tombol **“Langkah Berikutnya”** (ikon �
   plus catatan jurnal "Chapter 6 Tersedia", v24 mendapat `story.chapter` bernilai 1–7 (chapter 2–7 dipertahankan)
   plus catatan jurnal "Chapter 7 Tersedia", v25 mendapat `story.chapter` bernilai 1–8 (chapter 2–8 dipertahankan)
   plus catatan jurnal "Chapter 8 Tersedia", v26 mendapat `story.chapter` bernilai 1–9 (chapter 2–9 dipertahankan)
-  plus catatan jurnal "Chapter 9 Tersedia", serta v27 mendapat `story.chapter` bernilai 1–10 (chapter 2–10 dipertahankan)
-  plus catatan jurnal "Chapter 10 Tersedia"; `story.chapter` divalidasi hanya 1, 2, 3, 4, 5, 6, 7, 8, 9, atau 10.
+  plus catatan jurnal "Chapter 9 Tersedia", v27 mendapat `story.chapter` bernilai 1–10 (chapter 2–10 dipertahankan)
+  plus catatan jurnal "Chapter 10 Tersedia", serta v28 mendapat `story.chapter` bernilai 1–11 (chapter 2–11 dipertahankan)
+  plus catatan jurnal "Chapter 11 Tersedia"; `story.chapter` divalidasi hanya 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, atau 11.
   Data rusak/versi tak dikenal ditolak dengan pesan, bukan crash (`src/game/save.ts`, diuji di `save.test.ts` dan `world.test.ts`).
 - Ekspor/impor JSON tersedia di dialog **Simpan & Muat Game**.
 - Pengaturan: efek suara Web Audio (mute), kurangi animasi (`data-reduce` di `<html>`), tampilkan tombol petunjuk,
@@ -451,10 +465,10 @@ dan belum diuji ada di **[DOKUMENTASI-TAHAP-1.md](./DOKUMENTASI-TAHAP-1.md)**.
 
 ## Batasan
 
-- Fitur yang belum ada: Chapter 11, party/roh iblis, Relationships Chemistry/Squad Members penuh (di luar
+- Fitur yang belum ada: party/roh iblis, Relationships Chemistry/Squad Members penuh (di luar
   romansa), dan Kronik alternatif lanjutan. Career, Market, karier tahunan, pasar lokal, rekan satu pasukan, misi khusus
   pasukan (Tahap 15), romansa/keluarga (Tahap 16), Rebirth (Tahap 17), Mode Sandbox (Tahap 23), musik latar (Tahap 24),
-  Property (Tahap 25), Chapter 2 — Misi Pertama (Tahap 26), Chapter 3 — Dungeon (Tahap 27), Chapter 4 — Serangan Ibu Kota (Tahap 28), Chapter 5 — Kuil Bawah Laut (Tahap 29), Chapter 6 — Hutan Penyihir (Tahap 30), Chapter 7 — Royal Knights (Tahap 31), Chapter 8 — Reinkarnasi Elf (Tahap 32), Chapter 9 — Heart Kingdom (Tahap 33), dan Chapter 10 — Spade Kingdom (Tahap 34) sudah aktif; tidak ada lagi menu sidebar yang terkunci. Grimoire bentuk iblis/“True Magic” dan
+  Property (Tahap 25), Chapter 2 — Misi Pertama (Tahap 26), Chapter 3 — Dungeon (Tahap 27), Chapter 4 — Serangan Ibu Kota (Tahap 28), Chapter 5 — Kuil Bawah Laut (Tahap 29), Chapter 6 — Hutan Penyihir (Tahap 30), Chapter 7 — Royal Knights (Tahap 31), Chapter 8 — Reinkarnasi Elf (Tahap 32), Chapter 9 — Heart Kingdom (Tahap 33), Chapter 10 — Spade Kingdom (Tahap 34), dan Chapter 11 — Takdir Terakhir (Tahap 35) sudah aktif; tidak ada lagi menu sidebar yang terkunci. Grimoire bentuk iblis/“True Magic” dan
   Anti-Sihir hanya tampil sebagai catatan ensiklopedia (tidak dapat dimainkan).
 - Tidak ada backend, akun, iklan, atau transaksi uang nyata. Semua ekonomi memakai Yul dalam game.
 - Font judul Pixelify Sans dan font isi Inter dimuat dari Google Fonts; tanpa internet game tetap berjalan memakai font cadangan.

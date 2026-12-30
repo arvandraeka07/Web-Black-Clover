@@ -10,6 +10,7 @@ import { CHAPTER7_CLOVERS, CHAPTER7_DONE_FLAG, CHAPTER7_REWARD } from '../game/c
 import { CHAPTER8_CLOVERS, CHAPTER8_DONE_FLAG, CHAPTER8_REWARD } from '../game/chapter8';
 import { CHAPTER9_CLOVERS, CHAPTER9_DONE_FLAG, CHAPTER9_REWARD } from '../game/chapter9';
 import { CHAPTER10_CLOVERS, CHAPTER10_DONE_FLAG, CHAPTER10_REWARD } from '../game/chapter10';
+import { CHAPTER11_CLOVERS, CHAPTER11_DONE_FLAG, CHAPTER11_REWARD } from '../game/chapter11';
 import { toRoman } from '../game/roman';
 import { useGame } from '../state/GameContext';
 import type { StatKey } from '../types/game';
@@ -52,10 +53,6 @@ const ALLOC_PERKS: Record<string, string> = {
   luck: '+1 Luck',
 };
 
-const LOCKED_CHAPTERS: { n: number; title: string; core: string }[] = [
-  { n: 11, title: 'Takdir Terakhir', core: 'Ancaman terakhir; Lucius Zogratis.' },
-];
-
 interface BonusChapterCardProps {
   homeId: string;
   kicker: string;
@@ -72,7 +69,7 @@ interface BonusChapterCardProps {
   onStart: () => void;
 }
 
-/** Kartu chapter sampingan (Chapter 2–10): mulai dari dasbor, hadiah sekali saja. */
+/** Kartu chapter sampingan (Chapter 2–11): mulai dari dasbor, hadiah sekali saja. */
 function BonusChapterCard({
   homeId,
   kicker,
@@ -163,6 +160,7 @@ export function DashboardScreen({
   const chapter8Done = Boolean(state.flags[CHAPTER8_DONE_FLAG]);
   const chapter9Done = Boolean(state.flags[CHAPTER9_DONE_FLAG]);
   const chapter10Done = Boolean(state.flags[CHAPTER10_DONE_FLAG]);
+  const chapter11Done = Boolean(state.flags[CHAPTER11_DONE_FLAG]);
   const chapter2Rewards = formatEffectSummary(CHAPTER2_REWARD);
   const chapter3Rewards = formatEffectSummary(CHAPTER3_REWARD);
   const chapter4Rewards = formatEffectSummary(CHAPTER4_REWARD);
@@ -172,6 +170,7 @@ export function DashboardScreen({
   const chapter8Rewards = formatEffectSummary(CHAPTER8_REWARD);
   const chapter9Rewards = formatEffectSummary(CHAPTER9_REWARD);
   const chapter10Rewards = formatEffectSummary(CHAPTER10_REWARD);
+  const chapter11Rewards = formatEffectSummary(CHAPTER11_REWARD);
 
   return (
     <div className="space-y-4">
@@ -218,7 +217,7 @@ export function DashboardScreen({
       {/* Peristiwa dunia bercabang (Tahap 7): pilihan mengubah dunia & Kronik alternatif */}
       <WorldEventCard />
 
-      {/* Chapter 2 (Tahap 26), Chapter 3 (Tahap 27), Chapter 4 (Tahap 28), Chapter 5 (Tahap 29), Chapter 6 (Tahap 30), Chapter 7 (Tahap 31), Chapter 8 (Tahap 32), Chapter 9 (Tahap 33), Chapter 10 (Tahap 34): mulai dari dasbor, hadiah sekali saja */}
+      {/* Chapter 2 (Tahap 26), Chapter 3 (Tahap 27), Chapter 4 (Tahap 28), Chapter 5 (Tahap 29), Chapter 6 (Tahap 30), Chapter 7 (Tahap 31), Chapter 8 (Tahap 32), Chapter 9 (Tahap 33), Chapter 10 (Tahap 34), Chapter 11 (Tahap 35): mulai dari dasbor, hadiah sekali saja */}
       <BonusChapterCard
         homeId="chapter2-home-title"
         kicker="Chapter 2 · Misi Pertama"
@@ -423,7 +422,7 @@ export function DashboardScreen({
         idleHeading="Operasi Penyelamatan"
         doneHeading="Operasi Spade Berhasil"
         idleText="Dark Triad menyekap para kapten Magic Knights di benteng Spade Kingdom. Susupi gerbang bersalju, tahan Dante, Vanica, dan Zenon, lalu bebaskan para kapten sebelum segel iblis menutup benteng."
-        doneText="Para kapten berhasil dibebaskan dari segel kristal dan Dark Triad mundur dari ruang inti istana. Chapter 11 — Takdir Terakhir belum tersedia."
+        doneText="Para kapten berhasil dibebaskan dari segel kristal dan Dark Triad mundur dari ruang inti istana. Chapter 11 — Takdir Terakhir kini terbuka."
         rewards={chapter10Rewards}
         clovers={CHAPTER10_CLOVERS}
         done={chapter10Done}
@@ -439,6 +438,31 @@ export function DashboardScreen({
         onStart={() => {
           play('confirm');
           dispatch({ type: 'START_CHAPTER10' });
+        }}
+      />
+
+      <BonusChapterCard
+        homeId="chapter11-home-title"
+        kicker="Chapter 11 · Takdir Terakhir"
+        idleHeading="Lucius Zogratis"
+        doneHeading="Takdir Terakhir Dituntaskan"
+        idleText="Catatan Spade Kingdom menunjuk pada penulis takdir di balik segalanya: Lucius Zogratis. Kumpulkan para kapten, susupi gerbang istana Kerajaan Clover, lalu hentikan rencananya menulis ulang takdir seluruh kerajaan."
+        doneText="Lucius Zogratis dikalahkan di menara takdir dan fajar kembali menyingsing di Kerajaan Clover. Semua chapter cerita telah selesai."
+        rewards={chapter11Rewards}
+        clovers={CHAPTER11_CLOVERS}
+        done={chapter11Done}
+        ready={Boolean(squad) && chapter10Done}
+        note={
+          !squad
+            ? 'Butuh pasukan Magic Knights untuk memulai Chapter 11.'
+            : chapter10Done
+              ? `Hadiah terakhir diberikan sekali setelah ${squad.name} menuntaskan Takdir Terakhir.`
+              : 'Selesaikan Chapter 10 — Spade Kingdom terlebih dahulu untuk membuka Chapter 11.'
+        }
+        buttonLabel="Mulai Chapter 11"
+        onStart={() => {
+          play('confirm');
+          dispatch({ type: 'START_CHAPTER11' });
         }}
       />
 
@@ -554,8 +578,7 @@ export function DashboardScreen({
             <p className="section-label">Peta Cerita</p>
             <h2 id="roadmap-title" className="font-display text-2xl leading-tight text-gold">Peta Cerita</h2>
             <p className="mt-1 text-xs leading-relaxed text-steel">
-              Chapter 1–10 sudah dapat dimainkan. Chapter 11 belum tersedia; kartu di bawah adalah
-              gambaran arc yang direncanakan untuk pembaruan berikutnya.
+              Chapter 1–11 sudah dapat dimainkan. Semua arc utama cerita telah tersedia.
             </p>
             <ol className="mt-3 sm:grid sm:grid-cols-2 sm:gap-2">
               <li className="rounded-xl border border-gold/50 bg-gold/10 px-3 py-2.5 sm:col-span-2">
@@ -792,20 +815,31 @@ export function DashboardScreen({
                   </div>
                 </div>
               </li>
-              {LOCKED_CHAPTERS.map((ch) => (
-                <li key={ch.n} className="mt-2 rounded-xl border border-dashed border-amethyst/50 bg-night/40 px-3 py-2.5 opacity-75 sm:mt-0">
-                  <div className="flex items-start gap-2.5">
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-amethyst/50 bg-night/60 font-display text-base text-steel">{ch.n}</span>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-sm font-bold text-steel">{ch.title}</span>
-                        <span className="chip !px-2 !py-0 !text-[10px]"><Icon name="lock" size={10} /> Belum tersedia</span>
-                      </div>
-                      <p className="mt-0.5 text-[11px] leading-relaxed text-steel/80">{ch.core}</p>
+              <li
+                className={`mt-2 rounded-xl border px-3 py-2.5 sm:mt-0 sm:col-span-2 ${
+                  chapter11Done ? 'border-gold/50 bg-gold/10' : 'border-gold/40 bg-night/50'
+                }`}
+              >
+                <div className="flex items-start gap-2.5">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-gold/50 bg-gold/15 font-display text-base text-gold">11</span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-sm font-bold text-gold">Takdir Terakhir</span>
+                      {chapter11Done ? (
+                        <span className="chip !border-[#7ff0bd]/50 !bg-[#7ff0bd]/10 !px-2 !py-0 !text-[10px] !text-[#c5f0dc]"><Icon name="check" size={10} /> Selesai</span>
+                      ) : chapter10Done ? (
+                        <span className="chip !border-gold/50 !bg-gold/10 !px-2 !py-0 !text-[10px] !text-gold"><Icon name="clover" size={10} /> Tersedia</span>
+                      ) : (
+                        <span className="chip !px-2 !py-0 !text-[10px]"><Icon name="lock" size={10} /> Terkunci</span>
+                      )}
                     </div>
+                    <p className="mt-0.5 text-[11px] leading-relaxed text-steel">
+                      Ancaman terakhir; Lucius Zogratis —{' '}
+                      {chapter11Done ? 'selesai.' : chapter10Done ? 'mulai lewat kartu Takdir Terakhir di atas.' : 'selesaikan Chapter 10 dulu.'}
+                    </p>
                   </div>
-                </li>
-              ))}
+                </div>
+              </li>
             </ol>
           </section>
         </div>
@@ -863,8 +897,8 @@ export function DashboardScreen({
           <LegacyCard />
           <p className="rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-[11px] leading-relaxed text-steel">
             <Icon name="info" size={12} className="me-1 inline text-gold" />
-            Masih ada ruang untuk berkembang: Chapter 11 dan Chemistry/Squad Members penuh belum tersedia.
-            Chapter 2 — Misi Pertama, Chapter 3 — Dungeon, Chapter 4 — Serangan Ibu Kota, Chapter 5 — Kuil Bawah Laut, Chapter 6 — Hutan Penyihir, Chapter 7 — Royal Knights, Chapter 8 — Reinkarnasi Elf, Chapter 9 — Heart Kingdom, Chapter 10 — Spade Kingdom, romansa, pernikahan, anak &amp; pohon keluarga, karier, pasar lokal, misi khusus
+            Masih ada ruang untuk berkembang: Chemistry/Squad Members penuh belum tersedia.
+            Chapter 2 — Misi Pertama, Chapter 3 — Dungeon, Chapter 4 — Serangan Ibu Kota, Chapter 5 — Kuil Bawah Laut, Chapter 6 — Hutan Penyihir, Chapter 7 — Royal Knights, Chapter 8 — Reinkarnasi Elf, Chapter 9 — Heart Kingdom, Chapter 10 — Spade Kingdom, Chapter 11 — Takdir Terakhir, romansa, pernikahan, anak &amp; pohon keluarga, karier, pasar lokal, misi khusus
             pasukan, dan Mode Sandbox (dari beranda) sudah aktif.
           </p>
         </aside>

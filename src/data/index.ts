@@ -17,6 +17,7 @@ import chapter7Json from './chapter7.json';
 import chapter8Json from './chapter8.json';
 import chapter9Json from './chapter9.json';
 import chapter10Json from './chapter10.json';
+import chapter11Json from './chapter11.json';
 import examJson from './exam.json';
 import enemiesJson from './enemies.json';
 import activitiesJson from './activities.json';
@@ -101,6 +102,8 @@ export const CHAPTER8 = chapter8Json as unknown as ChapterDef;
 export const CHAPTER9 = chapter9Json as unknown as ChapterDef;
 /** Tahap 34: Chapter 10 — Spade Kingdom. */
 export const CHAPTER10 = chapter10Json as unknown as ChapterDef;
+/** Tahap 35: Chapter 11 — Takdir Terakhir. */
+export const CHAPTER11 = chapter11Json as unknown as ChapterDef;
 export const EXAM_DATA = examJson as unknown as ExamData;
 export const ENEMIES = enemiesJson as unknown as EnemyDef[];
 export const ACTIVITIES = activitiesJson as unknown as ActivityDef[];
@@ -227,7 +230,7 @@ export function getEnemy(id: string): EnemyDef | undefined {
   return ENEMIES.find((e) => e.id === id);
 }
 
-/** Chapter cerita berdasarkan id (1–10). */
+/** Chapter cerita berdasarkan id (1–11). */
 export function getChapter(id: number): ChapterDef | undefined {
   if (id === CHAPTER1.id) return CHAPTER1;
   if (id === CHAPTER2.id) return CHAPTER2;
@@ -239,6 +242,7 @@ export function getChapter(id: number): ChapterDef | undefined {
   if (id === CHAPTER8.id) return CHAPTER8;
   if (id === CHAPTER9.id) return CHAPTER9;
   if (id === CHAPTER10.id) return CHAPTER10;
+  if (id === CHAPTER11.id) return CHAPTER11;
   return undefined;
 }
 

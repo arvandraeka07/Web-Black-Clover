@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, CHAPTER5, CHAPTER6, CHAPTER7, CHAPTER8, CHAPTER9, CHAPTER10, getAttribute } from '../data';
+import { CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, CHAPTER5, CHAPTER6, CHAPTER7, CHAPTER8, CHAPTER9, CHAPTER10, CHAPTER11, getAttribute } from '../data';
 import { formatEffectSummary } from '../game/progression';
 import { toRoman } from '../game/roman';
 import { useGame } from '../state/GameContext';
@@ -61,9 +61,15 @@ const SCENE_VARIANT: Record<string, SceneVariant> = {
   c10s3: 'arena',
   c10s4: 'tower',
   c10s5: 'hub',
+  c11s1: 'hub',
+  c11s2: 'tower',
+  c11s3: 'arena',
+  c11s4: 'arena',
+  c11s5: 'village',
 };
 
-function chapterById(id: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10) {
+function chapterById(id: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11) {
+  if (id === 11) return CHAPTER11;
   if (id === 10) return CHAPTER10;
   if (id === 9) return CHAPTER9;
   if (id === 8) return CHAPTER8;

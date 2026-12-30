@@ -652,7 +652,7 @@ export interface ChildhoodState {
 
 export interface StoryState {
   /** Tahap 26–31 (v20–v25): chapter aktif — 1 alur awal, 2 Misi Pertama, 3 Dungeon, 4 Serangan Ibu Kota, 5 Kuil Bawah Laut, 6 Hutan Penyihir, 7 Royal Knights. */
-  chapter: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+  chapter: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11;
   sceneIndex: number;
   revealed: number;
   chosenIndex: number | null;

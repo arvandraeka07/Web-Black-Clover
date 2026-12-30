@@ -1,4 +1,4 @@
-import { CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, CHAPTER5, CHAPTER6, CHAPTER7, CHAPTER8, CHAPTER9, CHAPTER10 } from '../data';
+import { CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, CHAPTER5, CHAPTER6, CHAPTER7, CHAPTER8, CHAPTER9, CHAPTER10, CHAPTER11 } from '../data';
 import { toRoman } from '../game/roman';
 import { isSandbox } from '../game/sandbox';
 import { currentLocationDef, kingdomOf } from '../game/travel';
@@ -30,7 +30,9 @@ export function currentLocation(state: GameState): string {
       return 'Menara Grimoire';
     case 'story': {
       const chapter =
-        state.story.chapter === 10
+        state.story.chapter === 11
+          ? CHAPTER11
+          : state.story.chapter === 10
           ? CHAPTER10
           : state.story.chapter === 9
           ? CHAPTER9

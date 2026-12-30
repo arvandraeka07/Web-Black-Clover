@@ -8,7 +8,7 @@ import { STAT_KEYS } from './progression';
 import { emptyWorldState } from './world';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 28;
+export const SAVE_VERSION = 29;
 
 const VALID_GRIMOIRE_JENIS = ['biasa', 'kegelapan', 'kosong', 'kuno', 'roh', 'suci'];
 const EQUIPMENT_SLOTS = ['weapon', 'zirah', 'sepatu', 'jimat'] as const;
@@ -394,7 +394,8 @@ export function validateGameState(input: unknown): string | null {
     story.chapter !== 7 &&
     story.chapter !== 8 &&
     story.chapter !== 9 &&
-    story.chapter !== 10
+    story.chapter !== 10 &&
+    story.chapter !== 11
   ) {
     return 'Chapter cerita tidak dikenal.';
   }
@@ -506,6 +507,7 @@ type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string }
  * - v25 → v26: Chapter 8 (Tahap 32) — `story.chapter` menerima nilai 8 dan catatan jurnal pemberitahuan.
  * - v26 → v27: Chapter 9 (Tahap 33) — `story.chapter` menerima nilai 9 dan catatan jurnal pemberitahuan.
  * - v27 → v28: Chapter 10 (Tahap 34) — `story.chapter` menerima nilai 10 dan catatan jurnal pemberitahuan.
+ * - v28 → v29: Chapter 11 (Tahap 35) — `story.chapter` menerima nilai 11 dan catatan jurnal pemberitahuan.
  */
 function migrateState(state: unknown, fromVersion: number): MigrateResult {
   if (fromVersion === SAVE_VERSION) return { ok: true, state };
@@ -583,7 +585,7 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
   const properties = isValidStringList(actions.properties)
     ? actions.properties.filter((id) => PROPERTIES.some((p) => p.id === id))
     : [];
-  // v20–v28: chapter cerita (simpan lama selalu berada di Chapter 1; chapter 2–10 dipertahankan).
+  // v20–v29: chapter cerita (simpan lama selalu berada di Chapter 1; chapter 2–11 dipertahankan).
   const rawStory = state.story;
   const story =
     rawStory === undefined
@@ -600,7 +602,8 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
               rawStory.chapter === 7 ||
               rawStory.chapter === 8 ||
               rawStory.chapter === 9 ||
-              rawStory.chapter === 10
+              rawStory.chapter === 10 ||
+              rawStory.chapter === 11
                 ? rawStory.chapter
                 : 1,
           }
@@ -736,6 +739,16 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
       yang: 'Cerita',
       judul: 'Chapter 10 Tersedia',
       teks: 'Chapter 10 — Spade Kingdom kini tersedia. Setelah menahan Dark Triad di Heart Kingdom, susupi benteng Spade Kingdom, bebaskan para kapten, dan hadapi Dante, Vanica, serta Zenon di kartu Chapter 10 pada dasbor.',
+      usia: journalAge,
+    });
+    journalCounter += 1;
+  }
+  if (fromVersion < 29) {
+    journal.push({
+      id: `j${journalCounter + 1}`,
+      yang: 'Cerita',
+      judul: 'Chapter 11 Tersedia',
+      teks: 'Chapter 11 — Takdir Terakhir kini tersedia. Setelah operasi Spade Kingdom, kumpulkan para kapten, susupi istana Kerajaan Clover, dan hadapi Lucius Zogratis di kartu Chapter 11 pada dasbor.',
       usia: journalAge,
     });
     journalCounter += 1;

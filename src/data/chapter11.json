@@ -1,0 +1,263 @@
+{
+  "_note": "Chapter 11 penutup orisinal untuk game fan-made: ancaman terakhir Lucius Zogratis. Detail adegan dan rekan tambahan; arc mengikuti roadmap Chapter 11.",
+  "id": 11,
+  "title": "Takdir Terakhir",
+  "subtitle": "Ancaman terakhir; Lucius Zogratis",
+  "scenes": [
+    {
+      "id": "c11s1",
+      "title": "Bayangan di Balik Dark Triad",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Catatan yang dibawa pulang dari Spade Kingdom menunjuk pada satu nama yang selama ini bersembunyi di balik Dark Triad: Lucius Zogratis, penyihir yang mengendalikan takdir dari balik istana Kerajaan Clover."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kapten Pasukan",
+          "text": "Lucius sudah menunggu di Pusat Takdir. Ia tidak hanya mengincar Kerajaan Clover — ia ingin menulis ulang seluruh takdir manusia."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Kalau dia benar-benar bisa melihat masa depan, bagaimana kita bisa mengalahkannya?"
+        },
+        {
+          "type": "thought",
+          "text": "Lucius membenci takdir yang tidak ia tulis. Kita harus menjadi satu-satunya hal yang tidak bisa ia lihat."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c11s1-a",
+          "teks": "Telusuri catatan Dark Triad untuk mencari celah Lucius",
+          "efekStat": { "intelligence": 2, "exp": 62 },
+          "flag": "c11_clue",
+          "journal": "Menelusuri catatan Dark Triad untuk mencari celah Lucius Zogratis.",
+          "hasil": "Di antara laporan Dante dan Zenon, kau menemukan satu catatan yang sama berulang: Lucius tidak bisa melihat takdir yang dipilih oleh orang yang tidak ia kenal."
+        },
+        {
+          "id": "c11s1-b",
+          "teks": "Kumpulkan para kapten untuk menyusun rencana bersama",
+          "efekStat": { "defense": 1, "reputation": 1, "exp": 62 },
+          "flag": "c11_council",
+          "journal": "Mengumpulkan para kapten untuk menyusun rencana menghadapi Lucius Zogratis.",
+          "hasil": "Para kapten setuju membagi tugas: satu tim menembus istana, satu tim melindungi rakyat, dan satu tim menahan pasukan Lucius di gerbang."
+        },
+        {
+          "id": "c11s1-c",
+          "teks": "Latih teknik baru bersama rekan pasukan semalaman",
+          "efekStat": { "strength": 2, "exp": 62 },
+          "flag": "c11_train",
+          "journal": "Melatih teknik baru bersama rekan pasukan sebelum menghadapi Lucius.",
+          "hasil": "Sampai tengah malam kau berlatih teknik serangan beruntun dengan rekanmu. Ototmu pegal, tetapi gerakanmu kini lebih tajam dari sebelumnya."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c11s2",
+      "title": "Gerbang Istana Takdir",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Menjelang fajar, ibu kota Kerajaan Clover diselimuti kabut emas. Di puncak istana, menara takdir berdenyut seperti jantung raksasa."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Penjaga Istana",
+          "text": "Hanya penulis takdir yang boleh melangkah melewati gerbang ini. Kalian tidak punya nama di dalam buku itu."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Lalu kami akan menulis nama kami sendiri. Ayo, sebelum gerbangnya menutup!"
+        },
+        {
+          "type": "thought",
+          "text": "Setiap detik terasa seperti sudah pernah terjadi. Aku harus bergerak lebih cepat dari takdir yang sudah ditulis."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c11s2-a",
+          "teks": "Susup lewat lorong pelayan istana",
+          "efekStat": { "speed": 2, "exp": 64 },
+          "flag": "c11_tunnel",
+          "journal": "Menyusup lewat lorong pelayan istana menuju menara takdir.",
+          "hasil": "Kau menuntun tim melewati lorong batu yang sempit dan gelap. Langkah kalian nyaris tanpa suara saat melewati dua penjaga yang sedang membelakangi pintu."
+        },
+        {
+          "id": "c11s2-b",
+          "teks": "Terobos alun-alun dalam formasi pasukan",
+          "efekStat": { "defense": 1, "reputation": 1, "exp": 64 },
+          "flag": "c11_formation",
+          "journal": "Menerobos alun-alun istana dalam formasi pasukan.",
+          "hasil": "Formasi kalian rapat dan teratur. Pasukan istana yang melihatnya ragu menyerang, dan keraguan itu cukup untuk merebut jalan utama."
+        },
+        {
+          "id": "c11s2-c",
+          "teks": "Sebar rune pengalih perhatian di gerbang",
+          "efekStat": { "magicPower": 2, "exp": 64 },
+          "flag": "c11_decoy",
+          "journal": "Menyebar rune pengalih perhatian di gerbang istana.",
+          "hasil": "Rune-rune kecil menyala di dinding gerbang dan memantulkan bayangan pasukanmu ke arah lain. Penjaga berlari ke sana, sementara kalian melaju ke menara."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c11s3",
+      "title": "Lucius Zogratis",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Di puncak menara, seorang pria berjubah putih berdiri di depan jam pasir raksasa yang berputar terbalik. Ia tersenyum seolah sudah tahu kalian akan datang."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Lucius Zogratis",
+          "text": "Aku sudah menulis hari ini sejak lama. Kalian menang di sini, lalu kalah di halaman berikutnya. Mau kubacakan?"
+        },
+        {
+          "type": "dialog",
+          "speaker": "Lucius Zogratis",
+          "text": "Takdir tidak bisa melawan takdir. Itulah hukumnya."
+        },
+        {
+          "type": "thought",
+          "text": "Ia mencoba membuatku percaya bahwa semuanya sudah ditentukan. Aku hanya perlu satu langkah yang tidak pernah ia tulis."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c11s3-a",
+          "teks": "Tolak tawaran Lucius dan serang lebih dulu",
+          "efekStat": { "strength": 1, "speed": 1, "exp": 66 },
+          "flag": "c11_defy",
+          "journal": "Menolak tawaran Lucius Zogratis dan menyerang lebih dulu.",
+          "hasil": "Sebelum Lucius selesai bicara, kau sudah berada di depannya. Pedangmu berhenti satu inci dari lehernya — dan untuk pertama kalinya, matanya melebar."
+        },
+        {
+          "id": "c11s3-b",
+          "teks": "Tahan serangan waktu Lucius dengan pertahanan penuh",
+          "efekStat": { "defense": 2, "exp": 66 },
+          "flag": "c11_resist",
+          "journal": "Menahan serangan waktu Lucius Zogratis dengan pertahanan penuh.",
+          "hasil": "Gelombang waktu menekan tubuhmu sampai tulangmu berderak. Kau menanam kaki dan menahan sampai serangan itu habis, lalu berdiri kembali tanpa mundur."
+        },
+        {
+          "id": "c11s3-c",
+          "teks": "Baca alur mana Lucius untuk menemukan celah",
+          "efekStat": { "intelligence": 2, "exp": 66 },
+          "flag": "c11_analyze",
+          "journal": "Membaca alur mana Lucius Zogratis untuk menemukan celah serangannya.",
+          "hasil": "Mana Lucius mengalir mundur setiap kali ia meramal. Kau menghitung ritmenya, dan menemukan jeda setengah detik saat ia tidak bisa melihat apa pun."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c11s4",
+      "title": "Perang Takdir",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Jam pasir raksasa pecah dan waktu di menara terbelah. Lucius memanggil pasukan bayangan dari lembaran takdir yang sudah ia tulis, sementara seluruh istana berguncang."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Lucius Zogratis",
+          "text": "Kalau aku tidak bisa menulis takdirmu, aku akan menghapus halamanmu!"
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Pegang dia! Kami akan menahan pusat ritualnya — lakukan bagianmu!"
+        },
+        {
+          "type": "narration",
+          "text": "Bayangan-bayangan menyerbu dari segala arah. Di tengah kekacauan, satu hal jelas: hanya serangan yang tidak ia duga yang bisa menghentikan pusat ritual itu."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c11s4-a",
+          "teks": "Lindungi rekan yang hampir tertimpa kutukan",
+          "efekStat": { "defense": 1, "reputation": 1, "exp": 68 },
+          "flag": "c11_guardian",
+          "journal": "Melindungi rekan yang hampir tertimpa kutukan Lucius.",
+          "hasil": "Kau melompat di depan rekanmu dan menahan kutukan dengan tubuh sendiri. Kutukan itu pecah, dan rekanmu bangkit dengan mata penuh tekad."
+        },
+        {
+          "id": "c11s4-b",
+          "teks": "Serang pusat ritual dengan seluruh mana",
+          "efekStat": { "magicPower": 2, "exp": 68 },
+          "flag": "c11_ritual",
+          "journal": "Menyerang pusat ritual Lucius dengan seluruh mana.",
+          "hasil": "Seluruh mana yang tersisa kau lepaskan ke arah pusat ritual. Lembaran takdir di udara mengering dan terbakar satu per satu."
+        },
+        {
+          "id": "c11s4-c",
+          "teks": "Putus rantai mana Lucius dengan tebasan cepat",
+          "efekStat": { "speed": 2, "exp": 68 },
+          "flag": "c11_cut",
+          "journal": "Memutus rantai mana Lucius dengan tebasan cepat.",
+          "hasil": "Kau berlari di antara bayangan dan menebas rantai mana yang mengikat Lucius ke menara. Rantai itu putus, dan waktu di sekitarnya kembali berjalan normal."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c11s5",
+      "title": "Fajar di Kerajaan Clover",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Lucius jatuh berlutut di antara pecahan jam pasir. Di luar menara, matahari terbit di atas Kerajaan Clover dan kabut emas akhirnya tersibak."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Lucius Zogratis",
+          "text": "Kalian... benar-benar menulis halaman yang tidak pernah kubaca. Aneh... aku tidak bisa melihat apa yang terjadi setelah ini."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kapten Pasukan",
+          "text": "Masa depan bukan milikmu untuk ditulis, Lucius. Biarkan orang-orang memilihnya sendiri."
+        },
+        {
+          "type": "thought",
+          "text": "Selama ini aku berpikir takdir adalah sesuatu yang menimpaku. Ternyata takdir adalah apa yang kupilih setiap hari."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c11s5-a",
+          "teks": "Bawa Lucius ke pengadilan Magic Parliament",
+          "efekStat": { "reputation": 2, "luck": 1, "exp": 62 },
+          "flag": "c11_justice",
+          "journal": "Membawa Lucius Zogratis ke pengadilan Magic Parliament.",
+          "hasil": "Rantai mana mengikat pergelangan Lucius. Ia dibawa turun dari menara tanpa perlawanan, dan seluruh ibu kota menyaksikan penulis takdir itu menghadapi pengadilan."
+        },
+        {
+          "id": "c11s5-b",
+          "teks": "Segel sisa mana Lucius agar tak kembali",
+          "efekStat": { "magicPower": 2, "exp": 62 },
+          "flag": "c11_seal",
+          "journal": "Menyegel sisa mana Lucius Zogratis agar tak kembali.",
+          "hasil": "Kau menutup celah mana terakhir di bekas pusat ritual dengan segel berlapis. Menara itu kini sunyi, dan takdir yang tertulis di dalamnya telah kosong."
+        },
+        {
+          "id": "c11s5-c",
+          "teks": "Tutup buku catatan takdir dan sambut fajar",
+          "efekStat": { "intelligence": 1, "luck": 1, "exp": 62 },
+          "flag": "c11_dawn",
+          "journal": "Menutup buku catatan takdir dan menyambut fajar di Kerajaan Clover.",
+          "hasil": "Buku catatan takdir terakhir kau tutup perlahan. Di luar, langit berwarna emas, dan untuk pertama kalinya sejak lama, hari esok terasa benar-benar belum ditulis."
+        }
+      ],
+      "onComplete": "dashboard"
+    }
+  ]
+}
