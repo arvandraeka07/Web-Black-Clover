@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, CHAPTER5, CHAPTER6, CHAPTER7, CHAPTER8, CHAPTER9, getChapter } from '../data';
+import { CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, CHAPTER5, CHAPTER6, CHAPTER7, CHAPTER8, CHAPTER9, CHAPTER10, getChapter } from '../data';
 import type { CharacterInput, GameState } from '../types/game';
 import { CHAPTER2_DONE_FLAG } from './chapter2';
 import { CHAPTER3_DONE_FLAG } from './chapter3';
@@ -76,7 +76,8 @@ describe('Tahap 33 — Chapter 9: Heart Kingdom (v27)', () => {
     expect(getChapter(7)).toBe(CHAPTER7);
     expect(getChapter(8)).toBe(CHAPTER8);
     expect(getChapter(9)).toBe(CHAPTER9);
-    expect(getChapter(10)).toBeUndefined();
+    expect(getChapter(10)).toBe(CHAPTER10);
+    expect(getChapter(11)).toBeUndefined();
     const sceneIds = new Set<string>();
     const choiceIds = new Set<string>();
     for (const scene of CHAPTER9.scenes) {
@@ -310,7 +311,7 @@ describe('Tahap 33 — Chapter 9: Heart Kingdom (v27)', () => {
     expect(c8.story.chapter).toBe(8);
   });
 
-  it('simpan v26 dimigrasi ke versi terbaru: story dipertahankan + catatan Chapter 9 Tersedia, chapter 9 valid', () => {
+  it('simpan v26 dimigrasi ke versi terbaru: story dipertahankan + catatan Chapter 9 Tersedia, chapter 10 valid', () => {
     const base = dashAfterChapter8();
     const v26 = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
     v26.version = 26;
@@ -322,9 +323,12 @@ describe('Tahap 33 — Chapter 9: Heart Kingdom (v27)', () => {
       expect(res.migratedFrom).toBe(26);
       expect(res.state.version).toBe(SAVE_VERSION);
       expect(res.state.story.chapter).toBe(8);
-      expect(res.state.journal).toHaveLength(journalBefore + 1);
+      expect(res.state.journal).toHaveLength(journalBefore + 2);
+      const eighthLast = res.state.journal[res.state.journal.length - 2]!;
+      expect(eighthLast.judul).toBe('Chapter 9 Tersedia');
+      expect(eighthLast.yang).toBe('Cerita');
       const last = res.state.journal[res.state.journal.length - 1]!;
-      expect(last.judul).toBe('Chapter 9 Tersedia');
+      expect(last.judul).toBe('Chapter 10 Tersedia');
       expect(last.yang).toBe('Cerita');
     }
 
@@ -341,10 +345,10 @@ describe('Tahap 33 — Chapter 9: Heart Kingdom (v27)', () => {
     expect(parsedDone.ok).toBe(true);
     if (parsedDone.ok) expect(parsedDone.state.flags[CHAPTER9_DONE_FLAG]).toBe(true);
 
-    // Data chapter rusak ditolak; chapter 1–9 valid.
+    // Data chapter rusak ditolak; chapter 1–10 valid.
     const bad = (storyPatch: unknown) =>
       parseSave({ version: SAVE_VERSION, savedAt: 'x', state: { ...base, story: storyPatch } });
-    const goodStory = { chapter: 9, sceneIndex: 0, revealed: 0, chosenIndex: null };
+    const goodStory = { chapter: 10, sceneIndex: 0, revealed: 0, chosenIndex: null };
     expect(bad(goodStory).ok).toBe(true);
     expect(bad({ ...goodStory, chapter: 1 }).ok).toBe(true);
     expect(bad({ ...goodStory, chapter: 2 }).ok).toBe(true);
@@ -354,8 +358,9 @@ describe('Tahap 33 — Chapter 9: Heart Kingdom (v27)', () => {
     expect(bad({ ...goodStory, chapter: 6 }).ok).toBe(true);
     expect(bad({ ...goodStory, chapter: 7 }).ok).toBe(true);
     expect(bad({ ...goodStory, chapter: 8 }).ok).toBe(true);
-    expect(bad({ ...goodStory, chapter: 10 }).ok).toBe(false);
+    expect(bad({ ...goodStory, chapter: 9 }).ok).toBe(true);
+    expect(bad({ ...goodStory, chapter: 11 }).ok).toBe(false);
     expect(bad({ ...goodStory, chapter: 0 }).ok).toBe(false);
-    expect(bad({ ...goodStory, chapter: '9' }).ok).toBe(false);
+    expect(bad({ ...goodStory, chapter: '10' }).ok).toBe(false);
   });
 });

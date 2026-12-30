@@ -1,0 +1,268 @@
+{
+  "_note": "Chapter 10 orisinal untuk game fan-made: operasi penyelamatan para kapten di Spade Kingdom melawan Dark Triad (Dante, Vanica, Zenon). Detail adegan dan rekan adalah tambahan; arc mengikuti roadmap Chapter 10.",
+  "id": 10,
+  "title": "Spade Kingdom",
+  "subtitle": "Operasi penyelamatan kapten melawan Dark Triad",
+  "scenes": [
+    {
+      "id": "c10s1",
+      "title": "Rencana Penyelamatan Kapten",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Dark Triad menculik para kapten Magic Knights dan menyekap mereka di dalam Spade Kingdom. Di ruang peta Heart Kingdom, pasukanmu menyusun operasi penyelamatan yang hanya punya satu kesempatan."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Putri Heart Kingdom",
+          "text": "Spade Kingdom dijaga tiga iblis dan pasukan yang jauh lebih besar dari kita. Kalian harus masuk, menemukan para kapten, lalu keluar sebelum gerbang ditutup."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Kita tidak bisa menyerbu dari satu arah saja. Kita butuh rencana yang membagi perhatian mereka, atau kita semua akan terkepung."
+        },
+        {
+          "type": "thought",
+          "text": "Setiap langkah salah berarti para kapten tidak akan pernah kembali. Aku harus memilih cara menyusup yang paling masuk akal."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c10s1-a",
+          "teks": "Susun rute penyusupan lewat perbatasan utara",
+          "efekStat": { "intelligence": 2, "exp": 54 },
+          "flag": "c10_route",
+          "journal": "Menyusun rute penyusupan lewat perbatasan utara Spade Kingdom.",
+          "hasil": "Kau menandai lembah tersembunyi dan pos patroli yang jarang dilewati. Rute itu sempit, tetapi hampir tidak terlihat dari menara pengawas."
+        },
+        {
+          "id": "c10s1-b",
+          "teks": "Bagi tim menjadi penyusup dan pendukung",
+          "efekStat": { "defense": 1, "reputation": 1, "exp": 54 },
+          "flag": "c10_split",
+          "journal": "Membagi tim menjadi penyusup dan pendukung dalam operasi Spade Kingdom.",
+          "hasil": "Kau membagi tugas dengan jelas. Satu tim masuk ke benteng, satu tim menahan gerbang, dan tidak ada yang bertindak sendirian."
+        },
+        {
+          "id": "c10s1-c",
+          "teks": "Minta bantuan roh penjaga Heart Kingdom",
+          "efekStat": { "magicPower": 2, "exp": 54 },
+          "flag": "c10_spirit",
+          "journal": "Meminta bantuan roh penjaga Heart Kingdom untuk operasi Spade Kingdom.",
+          "hasil": "Roh penjaga air mengalirkan mana ke dalam segel perlindunganmu. Tubuhmu terasa lebih ringan, seolah air sendiri yang mendorong langkahmu."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c10s2",
+      "title": "Gerbang Spade Kingdom",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Benteng Spade Kingdom berdiri di tengah salju abadi. Menara-menara hitamnya menyala biru, dan pasukan berjubah putih berpatroli di sepanjang tembok."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Pasukan Spade",
+          "text": "Tidak ada tamu yang diundang malam ini. Periksa setiap bayangan sebelum gerbang ditutup!"
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Ada celah di antara dua menara. Kita bisa menyelinap lewat jembatan bawah, tetapi kita harus bergerak sebelum patroli berikutnya lewat."
+        },
+        {
+          "type": "thought",
+          "text": "Gerbang ini hanya langkah pertama. Aku harus melewatinya tanpa memicu alarm."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c10s2-a",
+          "teks": "Menyamar di antara pasukan patroli",
+          "efekStat": { "speed": 2, "exp": 56 },
+          "flag": "c10_disguise",
+          "journal": "Menyamar di antara pasukan patroli Spade Kingdom.",
+          "hasil": "Kau menyesuaikan langkah dan arah pandang dengan patroli musuh. Sepuluh langkah, dua puluh langkah, dan tidak ada yang menoleh."
+        },
+        {
+          "id": "c10s2-b",
+          "teks": "Terobos pos penjaga dengan serangan cepat",
+          "efekStat": { "strength": 2, "exp": 56 },
+          "flag": "c10_breach",
+          "journal": "Menerobos pos penjaga Spade Kingdom dengan serangan cepat.",
+          "hasil": "Kau menghantam pos penjaga sebelum terompet alarm sempat dibunyikan. Jembatan bawah kini terbuka, meski hanya untuk beberapa detik."
+        },
+        {
+          "id": "c10s2-c",
+          "teks": "Kunci komunikasi musuh dengan rune",
+          "efekStat": { "intelligence": 2, "exp": 56 },
+          "flag": "c10_jam",
+          "journal": "Mengunci komunikasi musuh dengan rune di gerbang Spade Kingdom.",
+          "hasil": "Rune kecil menempel di tiang menara. Suara perwira musuh terputus-putus, dan pasukan di gerbang mulai saling menunggu perintah."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c10s3",
+      "title": "Tiga Iblis",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Di tengah ruang benteng, tiga sosok berjubah gelap menunggu. Dante bersandar santai, Vanica tersenyum lebar, dan Zenon menatap tanpa ekspresi."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Dante",
+          "text": "Tamu kita akhirnya datang. Aku sudah bosan menunggu — mari kita lihat seberapa besar mana yang kalian bawa."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Vanica",
+          "text": "Jangan cepat mati, ya! Aku ingin melihat kalian mencoba melawan sampai batas terakhir."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Zenon",
+          "text": "Cukup bicara. Habisi mereka dan lanjutkan upacara."
+        },
+        {
+          "type": "thought",
+          "text": "Tiga lawan sekaligus. Aku tidak bisa mengalahkan semuanya — aku hanya perlu menahan mereka cukup lama untuk mencapai ruang para kapten."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c10s3-a",
+          "teks": "Tahan tekanan mana Dante dengan pertahanan",
+          "efekStat": { "defense": 2, "exp": 58 },
+          "flag": "c10_endure",
+          "journal": "Menahan tekanan mana Dante dengan pertahanan.",
+          "hasil": "Gelombang mana Dante menekan tubuhmu hingga lutut bergetar. Kau menanam kaki dan menahan sampai gelombang itu surut."
+        },
+        {
+          "id": "c10s3-b",
+          "teks": "Balas serangan Vanica dengan serangan cepat",
+          "efekStat": { "speed": 2, "exp": 58 },
+          "flag": "c10_counter",
+          "journal": "Membalas serangan Vanica dengan serangan cepat.",
+          "hasil": "Kau menyambut tebasan Vanica dengan serangan balik sebelum ia sempat menarik pedangnya. Senyumnya melebar, tetapi langkahnya mundur satu kali."
+        },
+        {
+          "id": "c10s3-c",
+          "teks": "Baca kelemahan Zenon dan serang celahnya",
+          "efekStat": { "magicPower": 1, "intelligence": 1, "exp": 58 },
+          "flag": "c10_read",
+          "journal": "Membaca kelemahan Zenon dan menyerang celahnya.",
+          "hasil": "Kau memperhatikan mana Zenon mengumpul di satu titik sebelum menyerang. Saat celah itu terbuka, kau melepaskan serangan tepat ke tengahnya."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c10s4",
+      "title": "Ruang Para Kapten",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Di ruang paling bawah benteng, para kapten Magic Knights tergantung di dalam segel kristal. Mana mereka tersedot ke pusat ruangan, tempat sebuah inti iblis berdenyut."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kapten Pasukan",
+          "text": "Kalian... datang juga. Jangan sentuh inti itu terlalu lama — dia terus memanggil iblis baru."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Segel kristalnya terlalu tebal untuk ditebas. Kita butuh cara lain, dan kita tidak punya banyak waktu."
+        },
+        {
+          "type": "narration",
+          "text": "Inti iblis berdenyut semakin cepat. Salah satu segel kristal mulai retak, sementara bayangan iblis baru mulai terbentuk di sudut ruangan."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c10s4-a",
+          "teks": "Hancurkan segel kristal para kapten",
+          "efekStat": { "magicPower": 2, "exp": 60 },
+          "flag": "c10_break",
+          "journal": "Menghancurkan segel kristal para kapten di Spade Kingdom.",
+          "hasil": "Kau mengalirkan mana ke titik retak hingga seluruh segel pecah serentak. Para kapten jatuh berlutut, sadar dan masih hidup."
+        },
+        {
+          "id": "c10s4-b",
+          "teks": "Lindungi kapten yang lemah dari serangan balik",
+          "efekStat": { "defense": 1, "reputation": 1, "exp": 60 },
+          "flag": "c10_guard",
+          "journal": "Melindungi kapten yang lemah dari serangan balik di Spade Kingdom.",
+          "hasil": "Kau berdiri di depan kapten yang belum bisa bergerak dan menahan serangan balik inti iblis. Tidak ada yang tersentuh di belakangmu."
+        },
+        {
+          "id": "c10s4-c",
+          "teks": "Serang pusat kendali iblis di ruang inti",
+          "efekStat": { "strength": 2, "exp": 60 },
+          "flag": "c10_core",
+          "journal": "Menyerang pusat kendali iblis di ruang inti Spade Kingdom.",
+          "hasil": "Kau menghantam inti iblis dengan seluruh tenaga. Denyutnya terhenti, dan bayangan iblis di sudut ruangan langsung buyar."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c10s5",
+      "title": "Kembali dari Spade",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Saat fajar menyingsing di atas salju, gerbang Spade Kingdom mulai retak. Dark Triad menarik diri ke lantai paling atas, sementara para kapten yang selamat berjalan keluar didampingi pasukanmu."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kapten Pasukan",
+          "text": "Operasi ini berhasil karena kalian tidak membiarkan siapa pun tertinggal. Kembalilah dan ceritakan semuanya ke Kerajaan Clover."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Dante",
+          "text": "Kali ini kalian menang. Tapi Spade Kingdom belum selesai dengan Kerajaan Clover."
+        },
+        {
+          "type": "thought",
+          "text": "Dark Triad masih ada, dan ancaman terakhir belum datang. Setidaknya hari ini para kapten pulang."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c10s5-a",
+          "teks": "Bawa semua kapten pulang ke Kerajaan Clover",
+          "efekStat": { "reputation": 2, "luck": 1, "exp": 54 },
+          "flag": "c10_return",
+          "journal": "Membawa semua kapten yang selamat pulang ke Kerajaan Clover.",
+          "hasil": "Kau memastikan setiap kapten mendapat tempat di barisan paling aman. Tidak ada satu pun yang tertinggal di salju Spade Kingdom."
+        },
+        {
+          "id": "c10s5-b",
+          "teks": "Tutup gerbang Spade dengan segel terakhir",
+          "efekStat": { "magicPower": 2, "exp": 54 },
+          "flag": "c10_seal",
+          "journal": "Menutup gerbang Spade Kingdom dengan segel terakhir.",
+          "hasil": "Kau menyalakan segel terakhir di ambang gerbang. Salju dan batu menutup celah itu, menahan pasukan Spade di dalam untuk sementara waktu."
+        },
+        {
+          "id": "c10s5-c",
+          "teks": "Catat kekuatan Dark Triad untuk pertempuran terakhir",
+          "efekStat": { "intelligence": 2, "exp": 54 },
+          "flag": "c10_study",
+          "journal": "Mencatat kekuatan Dark Triad untuk pertempuran terakhir.",
+          "hasil": "Di buku kecilmu, kau menuliskan pola serangan Dante, Vanica, dan Zenon. Catatan itu akan menjadi bekal berharga untuk pertempuran berikutnya."
+        }
+      ],
+      "onComplete": "dashboard"
+    }
+  ]
+}

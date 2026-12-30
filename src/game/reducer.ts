@@ -8,6 +8,7 @@ import {
   CHAPTER7,
   CHAPTER8,
   CHAPTER9,
+  CHAPTER10,
   ENEMIES,
   EXAM_DATA,
   getAttribute,
@@ -77,8 +78,9 @@ import { CHAPTER6_CLOVERS, CHAPTER6_DONE_FLAG, CHAPTER6_REWARD } from './chapter
 import { CHAPTER7_CLOVERS, CHAPTER7_DONE_FLAG, CHAPTER7_REWARD } from './chapter7';
 import { CHAPTER8_CLOVERS, CHAPTER8_DONE_FLAG, CHAPTER8_REWARD } from './chapter8';
 import { CHAPTER9_CLOVERS, CHAPTER9_DONE_FLAG, CHAPTER9_REWARD } from './chapter9';
+import { CHAPTER10_CLOVERS, CHAPTER10_DONE_FLAG, CHAPTER10_REWARD } from './chapter10';
 
-type BonusChapterId = 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+type BonusChapterId = 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 
 interface BonusChapterConfig {
   flag: string;
@@ -90,7 +92,7 @@ interface BonusChapterConfig {
   doneText: (name: string, rewardText: string) => string;
 }
 
-/** Chapter sampingan (2–9) yang dimulai dari dasbor setelah Chapter 1 selesai. Pilihan bebas selama urutannya terjaga. */
+/** Chapter sampingan (2–10) yang dimulai dari dasbor setelah Chapter 1 selesai. Pilihan bebas selama urutannya terjaga. */
 const BONUS_CHAPTERS: Record<BonusChapterId, BonusChapterConfig> = {
   2: {
     flag: CHAPTER2_DONE_FLAG,
@@ -180,9 +182,21 @@ const BONUS_CHAPTERS: Record<BonusChapterId, BonusChapterConfig> = {
     doneText: (name, rewardText) =>
       `${name} menahan serangan Dark Triad dari Spade Kingdom dan melindungi Heart Kingdom bersama para roh penjaga. Hadiah: ${rewardText}, ${CHAPTER9_CLOVERS} Clover, dan 1 misi pasukan tercatat.`,
   },
+  10: {
+    flag: CHAPTER10_DONE_FLAG,
+    reward: CHAPTER10_REWARD,
+    clovers: CHAPTER10_CLOVERS,
+    startTitle: 'Operasi Spade Dimulai',
+    startText: (name) =>
+      `${name} menyusun operasi penyelamatan para kapten dan menyusup ke Spade Kingdom, tempat Dante, Vanica, dan Zenon menunggu.`,
+    doneTitle: 'Operasi Spade Berhasil',
+    doneText: (name, rewardText) =>
+      `${name} membebaskan para kapten dari segel kristal dan menghadapi Dante, Vanica, serta Zenon di Spade Kingdom. Hadiah: ${rewardText}, ${CHAPTER10_CLOVERS} Clover, dan 1 misi pasukan tercatat.`,
+  },
 };
 
-function storyChapterDef(id: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9) {
+function storyChapterDef(id: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10) {
+  if (id === 10) return CHAPTER10;
   if (id === 9) return CHAPTER9;
   if (id === 8) return CHAPTER8;
   if (id === 7) return CHAPTER7;
@@ -203,6 +217,7 @@ const BONUS_CHAPTER_PREREQ: Partial<Record<BonusChapterId, BonusChapterId>> = {
   7: 6,
   8: 7,
   9: 8,
+  10: 9,
 };
 
 /** Mulai chapter sampingan dari dasbor; butuh pasukan, urutan chapter terjaga, dan hadiah sekali saja. */
@@ -252,6 +267,8 @@ export type GameAction =
   | { type: 'START_CHAPTER8' }
   /** Tahap 33: mulai Chapter 9 — Heart Kingdom dari dasbor (butuh Chapter 8 selesai & belum selesai). */
   | { type: 'START_CHAPTER9' }
+  /** Tahap 34: mulai Chapter 10 — Spade Kingdom dari dasbor (butuh Chapter 9 selesai & belum selesai). */
+  | { type: 'START_CHAPTER10' }
   | { type: 'EXAM_CHOOSE'; optionId: string }
   | { type: 'EXAM_CONTINUE' }
   | { type: 'BATTLE_ACTION'; action: BattleAction }
@@ -674,7 +691,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     }
 
     // -----------------------------------------------------------------------
-    // Cerita (Chapter 1–9)
+    // Cerita (Chapter 1–10)
     // -----------------------------------------------------------------------
     case 'START_CHAPTER2':
       return startBonusChapter(state, 2);
@@ -692,6 +709,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return startBonusChapter(state, 8);
     case 'START_CHAPTER9':
       return startBonusChapter(state, 9);
+    case 'START_CHAPTER10':
+      return startBonusChapter(state, 10);
     case 'STORY_NEXT': {
       if (state.phase !== 'story' && state.phase !== 'squad') return state;
       const chapter = state.phase === 'squad' ? CHAPTER1 : storyChapterDef(state.story.chapter);

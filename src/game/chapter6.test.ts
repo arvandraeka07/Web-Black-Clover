@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, CHAPTER5, CHAPTER6, CHAPTER7, CHAPTER8, CHAPTER9, getChapter } from '../data';
+import { CHAPTER1, CHAPTER2, CHAPTER3, CHAPTER4, CHAPTER5, CHAPTER6, CHAPTER7, CHAPTER8, CHAPTER9, CHAPTER10, getChapter } from '../data';
 import type { CharacterInput, GameState } from '../types/game';
 import { CHAPTER2_DONE_FLAG } from './chapter2';
 import { CHAPTER3_DONE_FLAG } from './chapter3';
@@ -70,7 +70,8 @@ describe('Tahap 30 — Chapter 6: Hutan Penyihir (v24)', () => {
     expect(getChapter(7)).toBe(CHAPTER7);
     expect(getChapter(8)).toBe(CHAPTER8);
     expect(getChapter(9)).toBe(CHAPTER9);
-    expect(getChapter(10)).toBeUndefined();
+    expect(getChapter(10)).toBe(CHAPTER10);
+    expect(getChapter(11)).toBeUndefined();
     const sceneIds = new Set<string>();
     const choiceIds = new Set<string>();
     for (const scene of CHAPTER6.scenes) {
@@ -270,18 +271,21 @@ describe('Tahap 30 — Chapter 6: Hutan Penyihir (v24)', () => {
       expect(res.migratedFrom).toBe(23);
       expect(res.state.version).toBe(SAVE_VERSION);
       expect(res.state.story.chapter).toBe(5);
-      expect(res.state.journal).toHaveLength(journalBefore + 4);
-      const secondLast = res.state.journal[res.state.journal.length - 4]!;
+      expect(res.state.journal).toHaveLength(journalBefore + 5);
+      const secondLast = res.state.journal[res.state.journal.length - 5]!;
       expect(secondLast.judul).toBe('Chapter 6 Tersedia');
       expect(secondLast.yang).toBe('Cerita');
-      const seventhLast = res.state.journal[res.state.journal.length - 3]!;
+      const seventhLast = res.state.journal[res.state.journal.length - 4]!;
       expect(seventhLast.judul).toBe('Chapter 7 Tersedia');
       expect(seventhLast.yang).toBe('Cerita');
-      const eighthLast = res.state.journal[res.state.journal.length - 2]!;
+      const eighthLast = res.state.journal[res.state.journal.length - 3]!;
       expect(eighthLast.judul).toBe('Chapter 8 Tersedia');
       expect(eighthLast.yang).toBe('Cerita');
+      const ninthLast = res.state.journal[res.state.journal.length - 2]!;
+      expect(ninthLast.judul).toBe('Chapter 9 Tersedia');
+      expect(ninthLast.yang).toBe('Cerita');
       const last = res.state.journal[res.state.journal.length - 1]!;
-      expect(last.judul).toBe('Chapter 9 Tersedia');
+      expect(last.judul).toBe('Chapter 10 Tersedia');
       expect(last.yang).toBe('Cerita');
     }
 
@@ -311,7 +315,8 @@ describe('Tahap 30 — Chapter 6: Hutan Penyihir (v24)', () => {
     expect(bad({ ...goodStory, chapter: 7 }).ok).toBe(true);
     expect(bad({ ...goodStory, chapter: 8 }).ok).toBe(true);
     expect(bad({ ...goodStory, chapter: 9 }).ok).toBe(true);
-    expect(bad({ ...goodStory, chapter: 10 }).ok).toBe(false);
+    expect(bad({ ...goodStory, chapter: 10 }).ok).toBe(true);
+    expect(bad({ ...goodStory, chapter: 11 }).ok).toBe(false);
     expect(bad({ ...goodStory, chapter: 0 }).ok).toBe(false);
     expect(bad({ ...goodStory, chapter: '6' }).ok).toBe(false);
   });
