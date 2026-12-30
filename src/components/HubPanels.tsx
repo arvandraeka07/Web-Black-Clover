@@ -39,6 +39,7 @@ import { CHAPTER4_DONE_FLAG } from '../game/chapter4';
 import { CHAPTER5_DONE_FLAG } from '../game/chapter5';
 import { CHAPTER6_DONE_FLAG } from '../game/chapter6';
 import { CHAPTER7_DONE_FLAG } from '../game/chapter7';
+import { CHAPTER8_DONE_FLAG } from '../game/chapter8';
 
 function goalList(state: GameState): { label: string; done: boolean; locked?: boolean }[] {
   const c = state.character;
@@ -66,7 +67,8 @@ function goalList(state: GameState): { label: string; done: boolean; locked?: bo
     { label: 'Chapter 5 — Kuil Bawah Laut', done: Boolean(state.flags[CHAPTER5_DONE_FLAG]) },
     { label: 'Chapter 6 — Hutan Penyihir', done: Boolean(state.flags[CHAPTER6_DONE_FLAG]) },
     { label: 'Chapter 7 — Royal Knights', done: Boolean(state.flags[CHAPTER7_DONE_FLAG]) },
-    { label: 'Chapter 8–11', done: false, locked: true },
+    { label: 'Chapter 8 — Reinkarnasi Elf', done: Boolean(state.flags[CHAPTER8_DONE_FLAG]) },
+    { label: 'Chapter 9–11', done: false, locked: true },
   ];
 }
 

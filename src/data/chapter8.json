@@ -1,0 +1,263 @@
+{
+  "_note": "Chapter 8 orisinal untuk game fan-made: para Elf mengambil alih tubuh para penyihir Clover, pertempuran di hutan para Elf, dan terungkapnya iblis Zagred sebagai dalang. Detail adegan dan nama rekan adalah tambahan; arc mengikuti roadmap Chapter 8.",
+  "id": 8,
+  "title": "Reinkarnasi Elf",
+  "subtitle": "Para Elf mengambil alih tubuh penyihir; dalang iblis Zagred",
+  "scenes": [
+    {
+      "id": "c8s1",
+      "title": "Grimoire yang Terbakar",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Sehari setelah penyerbuan markas, langit di atas Kerajaan Clover berubah warna. Grimoire rusak milik Patry bergetar di ruang penyimpanan, dan mana gelap menyembur dari halaman-halamannya."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kapten Royal Knights",
+          "text": "Grimoire itu memicu sesuatu di seluruh kerajaan. Para penyihir dengan tanda elf di dahi mereka mulai terbangun — dan mereka bukan lagi diri mereka sendiri."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Beberapa teman satu pasukan kami ikut berubah. Wajah mereka sama, tetapi mata mereka... tidak mengenali kami."
+        },
+        {
+          "type": "thought",
+          "text": "Mereka bukan musuh. Tubuh-tubuh itu milik rekan kami. Aku harus bisa menahan mereka tanpa menghancurkan apa yang tersisa."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c8s1-a",
+          "teks": "Lindungi warga dari gelombang mana",
+          "efekStat": { "defense": 2, "reputation": 1, "exp": 36 },
+          "flag": "c8_citizens",
+          "journal": "Melindungi warga kota dari gelombang mana reinkarnasi Elf.",
+          "hasil": "Kau berdiri di mulut gang sambil menahan perisai mana. Gelombang itu pecah di depanmu, dan warga di belakangmu berlarian menuju balai kota."
+        },
+        {
+          "id": "c8s1-b",
+          "teks": "Lacak sumber gelombang mana",
+          "efekStat": { "intelligence": 2, "exp": 36 },
+          "flag": "c8_trace",
+          "journal": "Melacak sumber gelombang mana reinkarnasi Elf.",
+          "hasil": "Kau mengikuti getaran mana sampai ke ruang penyimpanan grimoire. Di sana, sisa-sisa segel Patry masih menyala dan menunjuk ke arah utara."
+        },
+        {
+          "id": "c8s1-c",
+          "teks": "Siagakan pasukan di setiap gerbang",
+          "efekStat": { "speed": 2, "exp": 36 },
+          "flag": "c8_alert",
+          "journal": "Menyiagakan pasukan di setiap gerbang ibu kota.",
+          "hasil": "Kau berlari dari gerbang ke gerbang memberi perintah. Sebelum gelombang mana mencapai tembok kedua, setiap pos sudah dalam posisi siaga."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c8s2",
+      "title": "Tubuh yang Diambil Alih",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Di alun-alun, seorang penyihir Clover melayang dengan telinga runcing dan tanda di dahi. Mantranya mengiris udara tanpa arah, seperti sedang mencari sesuatu yang hilang."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Elf",
+          "text": "Berapa lama kami tertidur di dalam tubuh-tubuh ini? Di mana saudara-saudara kami yang lain?"
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kapten Pasukan",
+          "text": "Jangan bunuh mereka. Kalau segel di tubuh itu bisa dilepas, penyihir aslinya mungkin masih hidup."
+        },
+        {
+          "type": "narration",
+          "text": "Gelombang mantra berikutnya sudah melesat. Kau harus memutuskan dalam hitungan detik."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c8s2-a",
+          "teks": "Tahan serangan tanpa melukai tubuh mereka",
+          "efekStat": { "defense": 2, "exp": 42 },
+          "flag": "c8_endure",
+          "journal": "Menahan serangan penyihir yang dirasuki Elf tanpa melukai mereka.",
+          "hasil": "Kau bertahan di bawah hujan mantra, memantulkan serangan ke tanah kosong. Lenganmu lebam, tetapi tidak satu pun tubuh rekanmu yang terluka."
+        },
+        {
+          "id": "c8s2-b",
+          "teks": "Panggil nama rekan untuk membangunkan kesadaran aslinya",
+          "efekStat": { "reputation": 2, "exp": 42 },
+          "flag": "c8_awaken",
+          "journal": "Memanggil nama rekan untuk membangunkan kesadaran aslinya.",
+          "hasil": "Kau meneriakkan nama rekanmu berulang kali. Mata elf itu berkedip, dan untuk sesaat senyum khas temanmu muncul kembali sebelum segel menutupnya lagi."
+        },
+        {
+          "id": "c8s2-c",
+          "teks": "Hancurkan segel sihir di dahi mereka",
+          "efekStat": { "magicPower": 2, "exp": 42 },
+          "flag": "c8_seal",
+          "journal": "Menghancurkan segel sihir di dahi penyihir yang dirasuki Elf.",
+          "hasil": "Kau menusukkan mantra tepat ke tanda di dahi elf itu. Segel retak, dan tubuh yang jatuh ke tanah kembali bernapas sebagai manusia biasa."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c8s3",
+      "title": "Hutan Para Elf",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Jejak mana gelap membawa pasukan ke hutan terlarang di perbatasan utara. Pohon-pohon di sana berdenyut seperti makhluk hidup, dan cahaya bulan menembus celah daun."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Mana di hutan ini berbeda dari yang pernah kurasakan. Seperti ada yang mengawasi dari setiap bayangan."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kapten Royal Knights",
+          "text": "Para Elf berkumpul di jantung hutan. Jika kita tidak menemukan sumber reinkarnasi ini, seluruh kerajaan akan penuh dengan tubuh yang diambil alih."
+        },
+        {
+          "type": "thought",
+          "text": "Kita tidak bisa menyerbu hutan ini sembarangan. Setiap langkah bisa memicu perangkap sihir kuno."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c8s3-a",
+          "teks": "Bagi tugas pencarian jejak elf",
+          "efekStat": { "reputation": 2, "intelligence": 1, "exp": 46 },
+          "flag": "c8_plan",
+          "journal": "Membagi tugas pencarian jejak para Elf di hutan terlarang.",
+          "hasil": "Kau membagi pasukan menjadi tiga tim dengan jalur berbeda. Dari puncak bukit, laporan mulai masuk satu per satu, mempersempit lokasi jantung hutan."
+        },
+        {
+          "id": "c8s3-b",
+          "teks": "Tebas penghalang sihir dengan kekuatan penuh",
+          "efekStat": { "strength": 2, "exp": 46 },
+          "flag": "c8_cleave",
+          "journal": "Menebas penghalang sihir di hutan para Elf.",
+          "hasil": "Kau memukul dinding tak terlihat di antara pepohonan sampai retak. Celah itu cukup lebar untuk dilewati seluruh pasukan sebelum penghalang menutup kembali."
+        },
+        {
+          "id": "c8s3-c",
+          "teks": "Lindungi rombongan dari penyergapan dari belakang",
+          "efekStat": { "defense": 1, "speed": 1, "exp": 46 },
+          "flag": "c8_escort",
+          "journal": "Melindungi rombongan dari penyergapan di hutan para Elf.",
+          "hasil": "Bayangan di belakang rombongan bergerak lebih dulu dari yang kau duga. Kau berbalik tepat waktu dan menahan panah mana yang hampir mengenai rekanmu."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c8s4",
+      "title": "Dalang di Balik Layar",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Di jantung hutan, para Elf berdiri mengelilingi sebuah altar batu. Namun mereka bukan lagi yang tertawa dan memerintah — mereka gemetar, dan bayangan hitam merayap keluar dari grimoire di tengah altar."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Zagred",
+          "text": "Kalian manusia sungguh mudah dikendalikan. Terima kasih telah membuka jalan sampai ke altar ini."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Kapten Royal Knights",
+          "text": "Iblis... jadi inilah dalang di balik semua yang menimpa para Elf. Semua orang, jangan biarkan dia menyentuh grimoire itu!"
+        },
+        {
+          "type": "narration",
+          "text": "Tentakel bayangan melesat dari altar ke segala arah, mencari tubuh baru untuk dijadikan wadah."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c8s4-a",
+          "teks": "Hadang Zagred langsung di depan altar",
+          "efekStat": { "magicPower": 2, "exp": 48 },
+          "flag": "c8_zagred",
+          "journal": "Menghadang iblis Zagred langsung di depan altar batu.",
+          "hasil": "Kau melompat ke depan altar dan melepaskan mantra sekuat tenaga. Tentakel bayangan itu terhenti di tengah jalan, dan Zagred menatapmu dengan rasa penasaran."
+        },
+        {
+          "id": "c8s4-b",
+          "teks": "Lindungi kapten dari tentakel bayangan",
+          "efekStat": { "defense": 2, "reputation": 1, "exp": 48 },
+          "flag": "c8_protect",
+          "journal": "Melindungi kapten dari tentakel bayangan Zagred.",
+          "hasil": "Kau menepis tentakel yang menyasar kaptenmu, lalu berdiri di depannya. Kapten itu sempat terkejut, lalu tersenyum dan menyiapkan mantranya sendiri."
+        },
+        {
+          "id": "c8s4-c",
+          "teks": "Serang altar bersama seluruh pasukan",
+          "efekStat": { "strength": 2, "exp": 48 },
+          "flag": "c8_strike",
+          "journal": "Menyerang altar Zagred bersama seluruh pasukan.",
+          "hasil": "Atas isyaratmu, seluruh pasukan melepaskan mantra serentak. Altar batu itu retak dari segala sisi, dan bayangan Zagred terpaksa menarik diri ke atas."
+        }
+      ],
+      "onComplete": "next"
+    },
+    {
+      "id": "c8s5",
+      "title": "Kembalinya Para Penyihir",
+      "blocks": [
+        {
+          "type": "narration",
+          "text": "Altar hancur, dan bayangan Zagred tersedot kembali ke dalam grimoire yang pecah. Satu per satu, tanda di dahi para Elf memudar dan tubuh-tubuh yang mereka tempati jatuh berlutut sambil mengerang."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Elf",
+          "text": "Kami... hanya ingin hidup lagi di bawah matahari. Maafkan kami karena telah meminjam tubuh kalian."
+        },
+        {
+          "type": "dialog",
+          "speaker": "Rekan Pasukan",
+          "text": "Mereka semua kembali. Para penyihir Clover yang tadi bertarung mati-matian... mereka masih hidup!"
+        },
+        {
+          "type": "thought",
+          "text": "Perang ini belum selesai selama grimoire itu masih ada di dunia. Tapi untuk hari ini, kami berhasil membawa pulang orang-orang kami."
+        }
+      ],
+      "choices": [
+        {
+          "id": "c8s5-a",
+          "teks": "Bantu para penyihir yang baru pulih",
+          "efekStat": { "luck": 1, "defense": 1, "exp": 42 },
+          "flag": "c8_heal",
+          "journal": "Membantu para penyihir yang baru pulih dari reinkarnasi Elf.",
+          "hasil": "Kau menyalurkan sisa mana untuk menstabilkan tubuh yang baru kembali sadar. Pelan-pelan, warna wajah mereka pulih dan napas mereka menjadi teratur."
+        },
+        {
+          "id": "c8s5-b",
+          "teks": "Laporkan pembebasan para penyihir ke kerajaan",
+          "efekStat": { "reputation": 2, "exp": 42 },
+          "flag": "c8_report",
+          "journal": "Melaporkan pembebasan para penyihir Clover ke kerajaan.",
+          "hasil": "Laporanmu dibacakan di aula kerajaan. Nama para penyihir yang selamat disebut satu per satu, dan seluruh istana menyambutnya dengan tepuk tangan."
+        },
+        {
+          "id": "c8s5-c",
+          "teks": "Selidiki pecahan grimoire Zagred",
+          "efekStat": { "intelligence": 2, "exp": 42 },
+          "flag": "c8_study",
+          "journal": "Menyelidiki pecahan grimoire iblis Zagred.",
+          "hasil": "Kau mengumpulkan pecahan grimoire itu ke dalam kotak segel. Salah satu halamannya masih utuh, dan tulisan di sana menyebut nama kerajaan yang belum pernah kau dengar."
+        }
+      ],
+      "onComplete": "dashboard"
+    }
+  ]
+}

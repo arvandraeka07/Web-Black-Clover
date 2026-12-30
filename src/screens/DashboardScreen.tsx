@@ -7,6 +7,7 @@ import { CHAPTER4_CLOVERS, CHAPTER4_DONE_FLAG, CHAPTER4_REWARD } from '../game/c
 import { CHAPTER5_CLOVERS, CHAPTER5_DONE_FLAG, CHAPTER5_REWARD } from '../game/chapter5';
 import { CHAPTER6_CLOVERS, CHAPTER6_DONE_FLAG, CHAPTER6_REWARD } from '../game/chapter6';
 import { CHAPTER7_CLOVERS, CHAPTER7_DONE_FLAG, CHAPTER7_REWARD } from '../game/chapter7';
+import { CHAPTER8_CLOVERS, CHAPTER8_DONE_FLAG, CHAPTER8_REWARD } from '../game/chapter8';
 import { toRoman } from '../game/roman';
 import { useGame } from '../state/GameContext';
 import type { StatKey } from '../types/game';
@@ -50,7 +51,6 @@ const ALLOC_PERKS: Record<string, string> = {
 };
 
 const LOCKED_CHAPTERS: { n: number; title: string; core: string }[] = [
-  { n: 8, title: 'Reinkarnasi Elf', core: 'Para Elf mengambil alih tubuh penyihir; dalang iblis Zagred.' },
   { n: 9, title: 'Heart Kingdom', core: 'Asta diadili, berlatih, lalu diserang Dark Triad.' },
   { n: 10, title: 'Spade Kingdom', core: 'Operasi penyelamatan kapten; Dante, Vanica, Zenon.' },
   { n: 11, title: 'Takdir Terakhir', core: 'Ancaman terakhir; Lucius Zogratis.' },
@@ -72,7 +72,7 @@ interface BonusChapterCardProps {
   onStart: () => void;
 }
 
-/** Kartu chapter sampingan (Chapter 2–7): mulai dari dasbor, hadiah sekali saja. */
+/** Kartu chapter sampingan (Chapter 2–8): mulai dari dasbor, hadiah sekali saja. */
 function BonusChapterCard({
   homeId,
   kicker,
@@ -160,12 +160,14 @@ export function DashboardScreen({
   const chapter5Done = Boolean(state.flags[CHAPTER5_DONE_FLAG]);
   const chapter6Done = Boolean(state.flags[CHAPTER6_DONE_FLAG]);
   const chapter7Done = Boolean(state.flags[CHAPTER7_DONE_FLAG]);
+  const chapter8Done = Boolean(state.flags[CHAPTER8_DONE_FLAG]);
   const chapter2Rewards = formatEffectSummary(CHAPTER2_REWARD);
   const chapter3Rewards = formatEffectSummary(CHAPTER3_REWARD);
   const chapter4Rewards = formatEffectSummary(CHAPTER4_REWARD);
   const chapter5Rewards = formatEffectSummary(CHAPTER5_REWARD);
   const chapter6Rewards = formatEffectSummary(CHAPTER6_REWARD);
   const chapter7Rewards = formatEffectSummary(CHAPTER7_REWARD);
+  const chapter8Rewards = formatEffectSummary(CHAPTER8_REWARD);
 
   return (
     <div className="space-y-4">
@@ -212,7 +214,7 @@ export function DashboardScreen({
       {/* Peristiwa dunia bercabang (Tahap 7): pilihan mengubah dunia & Kronik alternatif */}
       <WorldEventCard />
 
-      {/* Chapter 2 (Tahap 26), Chapter 3 (Tahap 27), Chapter 4 (Tahap 28), Chapter 5 (Tahap 29), Chapter 6 (Tahap 30), Chapter 7 (Tahap 31): mulai dari dasbor, hadiah sekali saja */}
+      {/* Chapter 2 (Tahap 26), Chapter 3 (Tahap 27), Chapter 4 (Tahap 28), Chapter 5 (Tahap 29), Chapter 6 (Tahap 30), Chapter 7 (Tahap 31), Chapter 8 (Tahap 32): mulai dari dasbor, hadiah sekali saja */}
       <BonusChapterCard
         homeId="chapter2-home-title"
         kicker="Chapter 2 · Misi Pertama"
@@ -342,7 +344,7 @@ export function DashboardScreen({
         idleHeading="Seleksi Pasukan Elit"
         doneHeading="Royal Knights Terbentuk"
         idleText="Ibu kota membuka turnamen seleksi pasukan Royal Knights. Yang lolos akan langsung menyerbu markas Eye of the Midnight Sun — tempat Patry dan rahasia grimoire-nya menunggu."
-        doneText="Markas Eye of the Midnight Sun berhasil diserbu dan Patry mundur membawa rahasia grimoire-nya. Chapter 8 — Reinkarnasi Elf belum tersedia."
+        doneText="Markas Eye of the Midnight Sun berhasil diserbu dan Patry mundur membawa rahasia grimoire-nya. Chapter 8 — Reinkarnasi Elf kini terbuka; selesaikan Chapter 8 untuk membuka Chapter 9."
         rewards={chapter7Rewards}
         clovers={CHAPTER7_CLOVERS}
         done={chapter7Done}
@@ -358,6 +360,31 @@ export function DashboardScreen({
         onStart={() => {
           play('confirm');
           dispatch({ type: 'START_CHAPTER7' });
+        }}
+      />
+
+      <BonusChapterCard
+        homeId="chapter8-home-title"
+        kicker="Chapter 8 · Reinkarnasi Elf"
+        idleHeading="Bayangan di Balik Segel"
+        doneHeading="Reinkarnasi Elf Berakhir"
+        idleText="Gelombang mana gelap membangunkan para Elf yang tertidur di tubuh penyihir Clover. Telusuri jejaknya sampai ke hutan terlarang, bebaskan rekan-rekanmu, dan hadapi dalang di balik altar — iblis Zagred."
+        doneText="Para penyihir Clover kembali ke tubuh masing-masing dan grimoire iblis Zagred hancur di altar hutan terlarang. Chapter 9 — Heart Kingdom belum tersedia."
+        rewards={chapter8Rewards}
+        clovers={CHAPTER8_CLOVERS}
+        done={chapter8Done}
+        ready={Boolean(squad) && chapter7Done}
+        note={
+          !squad
+            ? 'Butuh pasukan Magic Knights untuk memulai Chapter 8.'
+            : chapter7Done
+              ? `Hadiah pembebasan diberikan sekali setelah ${squad.name} kembali dari hutan para Elf.`
+              : 'Selesaikan Chapter 7 — Royal Knights terlebih dahulu untuk membuka Chapter 8.'
+        }
+        buttonLabel="Mulai Chapter 8"
+        onStart={() => {
+          play('confirm');
+          dispatch({ type: 'START_CHAPTER8' });
         }}
       />
 
@@ -473,7 +500,7 @@ export function DashboardScreen({
             <p className="section-label">Peta Cerita</p>
             <h2 id="roadmap-title" className="font-display text-2xl leading-tight text-gold">Peta Cerita</h2>
             <p className="mt-1 text-xs leading-relaxed text-steel">
-              Chapter 1–7 sudah dapat dimainkan. Chapter 8–11 belum tersedia; kartu di bawah adalah
+              Chapter 1–8 sudah dapat dimainkan. Chapter 9–11 belum tersedia; kartu di bawah adalah
               gambaran arc yang direncanakan untuk pembaruan berikutnya.
             </p>
             <ol className="mt-3 sm:grid sm:grid-cols-2 sm:gap-2">
@@ -636,6 +663,31 @@ export function DashboardScreen({
                   </div>
                 </div>
               </li>
+              <li
+                className={`mt-2 rounded-xl border px-3 py-2.5 sm:mt-0 sm:col-span-2 ${
+                  chapter8Done ? 'border-gold/50 bg-gold/10' : 'border-gold/40 bg-night/50'
+                }`}
+              >
+                <div className="flex items-start gap-2.5">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-gold/50 bg-gold/15 font-display text-base text-gold">8</span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-sm font-bold text-gold">Reinkarnasi Elf</span>
+                      {chapter8Done ? (
+                        <span className="chip !border-[#7ff0bd]/50 !bg-[#7ff0bd]/10 !px-2 !py-0 !text-[10px] !text-[#c5f0dc]"><Icon name="check" size={10} /> Selesai</span>
+                      ) : chapter7Done ? (
+                        <span className="chip !border-gold/50 !bg-gold/10 !px-2 !py-0 !text-[10px] !text-gold"><Icon name="clover" size={10} /> Tersedia</span>
+                      ) : (
+                        <span className="chip !px-2 !py-0 !text-[10px]"><Icon name="lock" size={10} /> Terkunci</span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 text-[11px] leading-relaxed text-steel">
+                      Para Elf mengambil alih tubuh penyihir; dalang iblis Zagred —{' '}
+                      {chapter8Done ? 'selesai.' : chapter7Done ? 'mulai lewat kartu Reinkarnasi Elf di atas.' : 'selesaikan Chapter 7 dulu.'}
+                    </p>
+                  </div>
+                </div>
+              </li>
               {LOCKED_CHAPTERS.map((ch) => (
                 <li key={ch.n} className="mt-2 rounded-xl border border-dashed border-amethyst/50 bg-night/40 px-3 py-2.5 opacity-75 sm:mt-0">
                   <div className="flex items-start gap-2.5">
@@ -707,8 +759,8 @@ export function DashboardScreen({
           <LegacyCard />
           <p className="rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-[11px] leading-relaxed text-steel">
             <Icon name="info" size={12} className="me-1 inline text-gold" />
-            Masih ada ruang untuk berkembang: Chapter 8–11 dan Chemistry/Squad Members penuh belum tersedia.
-            Chapter 2 — Misi Pertama, Chapter 3 — Dungeon, Chapter 4 — Serangan Ibu Kota, Chapter 5 — Kuil Bawah Laut, Chapter 6 — Hutan Penyihir, Chapter 7 — Royal Knights, romansa, pernikahan, anak &amp; pohon keluarga, karier, pasar lokal, misi khusus
+            Masih ada ruang untuk berkembang: Chapter 9–11 dan Chemistry/Squad Members penuh belum tersedia.
+            Chapter 2 — Misi Pertama, Chapter 3 — Dungeon, Chapter 4 — Serangan Ibu Kota, Chapter 5 — Kuil Bawah Laut, Chapter 6 — Hutan Penyihir, Chapter 7 — Royal Knights, Chapter 8 — Reinkarnasi Elf, romansa, pernikahan, anak &amp; pohon keluarga, karier, pasar lokal, misi khusus
             pasukan, dan Mode Sandbox (dari beranda) sudah aktif.
           </p>
         </aside>
