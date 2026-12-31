@@ -67,6 +67,35 @@ describe('warisan lintas kehidupan', () => {
     expect(legacy.names).toEqual(['B', 'C', 'D', 'E', 'F', 'G', 'H', 'I']);
   });
 
+  it('warisan mempertahankan rebirth, klan, ras, dan trait lintas kehidupan', () => {
+    const base = newState();
+    const prev: LegacyState = {
+      ...emptyLegacy(),
+      lives: 2,
+      names: ['Aria', 'Baku'],
+      rebirths: 2,
+      clanId: 'ashford',
+      raceId: 'manusia',
+      traits: ['mata-mana', 'tubuh-baja'],
+    };
+    const state: GameState = {
+      ...base,
+      phase: 'dashboard',
+      legacy: prev,
+      character: { ...base.character, name: 'Cakra' },
+    };
+    const legacy = legacyFromState(state, 'pensiun');
+    expect(legacy.lives).toBe(3);
+    expect(legacy.rebirths).toBe(2);
+    expect(legacy.clanId).toBe('ashford');
+    expect(legacy.raceId).toBe('manusia');
+    expect(legacy.traits).toEqual(['mata-mana', 'tubuh-baja']);
+    const retired = retireLife(state, 'usia tua');
+    expect(retired.phase).toBe('epilogue');
+    expect(retired.legacy.rebirths).toBe(2);
+    expect(retired.legacy.traits).toEqual(['mata-mana', 'tubuh-baja']);
+  });
+
   it('nama yang sama tidak dicatat dua kali', () => {
     const base = newState();
     const state: GameState = {

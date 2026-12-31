@@ -203,6 +203,14 @@ export function loadLegacy(storage: StorageLike | null): LegacyState {
     const names = Array.isArray(p.names) ? p.names.filter((n): n is string => typeof n === 'string').slice(-8) : [];
     const strings = (v: unknown): string[] =>
       Array.isArray(v) ? v.filter((s): s is string => typeof s === 'string') : [];
+    // v17: pasangan & anak yang diwariskan (hanya entri dengan bentuk minimal yang sah).
+    const children = Array.isArray(p.children)
+      ? p.children.filter((c): c is NonNullable<LegacyState['children']>[number] => {
+          if (!isRecord(c) || typeof c.id !== 'string' || typeof c.name !== 'string') return false;
+          const b = c.bonus;
+          return isRecord(b) && typeof b.maxHp === 'number' && typeof b.maxMana === 'number' && typeof b.magicPower === 'number' && typeof b.luck === 'number';
+        })
+      : [];
     return {
       lives,
       bestRank: typeof p.bestRank === 'string' ? p.bestRank : '',
@@ -215,6 +223,13 @@ export function loadLegacy(storage: StorageLike | null): LegacyState {
       causeOfDeath: typeof p.causeOfDeath === 'string' ? p.causeOfDeath : '',
       ageAtDeath: typeof p.ageAtDeath === 'number' && p.ageAtDeath >= 0 ? p.ageAtDeath : 0,
       chronicleHighlights: strings(p.chronicleHighlights),
+      partnerName: typeof p.partnerName === 'string' ? p.partnerName : undefined,
+      children: children.length > 0 ? children : undefined,
+      // v18: rebirth — klan/ras/trait & jumlah rebirth tidak boleh hilang saat halaman dimuat ulang.
+      rebirths: typeof p.rebirths === 'number' && Number.isInteger(p.rebirths) && p.rebirths >= 0 ? p.rebirths : 0,
+      clanId: typeof p.clanId === 'string' && p.clanId ? p.clanId : null,
+      raceId: typeof p.raceId === 'string' && p.raceId ? p.raceId : null,
+      traits: strings(p.traits),
     };
   } catch {
     return emptyLegacy();

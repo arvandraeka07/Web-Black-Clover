@@ -111,6 +111,12 @@ export function legacyFromState(state: GameState, causeLabel?: string): LegacySt
     chronicleHighlights: highlights,
     partnerName: romance.partnerName ?? prev.partnerName,
     children: children.length > 0 ? children : prev.children,
+    // v18: rebirth menumpuk lintas kehidupan — jumlah rebirth, klan/ras keluarga terakhir,
+    // dan seluruh trait permanen harus ikut ke warisan berikutnya (bukan ter-reset).
+    rebirths: prev.rebirths ?? 0,
+    clanId: prev.clanId ?? null,
+    raceId: prev.raceId ?? null,
+    traits: [...(prev.traits ?? [])],
   };
 }
 
