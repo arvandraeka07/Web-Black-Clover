@@ -93,5 +93,274 @@
     },
     "sumber": "[USULAN]",
     "provisional": true
+  },
+  {
+    "id": "balas-budi-hutan",
+    "judul": "Balas Budi Hutan Penyihir",
+    "ringkasan": "Klan penjaga Hutan Penyihir mengirim utusan ke markas. Mereka mengingat siapa yang pernah membantu mereka menembus hutan.",
+    "pemicuFlag": "hutanAlternatif",
+    "syarat": {
+      "flags": { "hutanAlternatif": true }
+    },
+    "pilihan": [
+      {
+        "teks": "Latih teknik Anti-Sihir bersama Asta di hutan",
+        "ringkasan": "Membuka latihan lanjutan bersama Asta dan mempererat kepercayaannya.",
+        "efek": {
+          "flags": { "hutanLatihan": true },
+          "factionStandings": { "clover": 3 },
+          "canonRelations": [{ "id": "asta", "affinity": 6, "trust": 4 }]
+        }
+      },
+      {
+        "teks": "Antar ramuan hutan ke Sister Lily di Hage",
+        "ringkasan": "Warga Hage dan Sister Lily mengingat kebaikanmu.",
+        "efek": {
+          "flags": { "hutanRamuan": true },
+          "factionStandings": { "clover": 2 },
+          "canonRelations": [{ "id": "sister-lily", "affinity": 5, "trust": 4 }],
+          "playerFlags": ["kenal_warga_hage"]
+        }
+      }
+    ],
+    "hasilPerPilihan": [
+      {
+        "judul": "Latihan Anti-Sihir di Hutan",
+        "teks": "Asta dan pemain berlatih sampai senja di tepi Hutan Penyihir. Kecepatan dan kepercayaan mereka tumbuh bersama, dan kabar latihan itu sampai ke telinga para kapten."
+      },
+      {
+        "judul": "Ramuan untuk Panti Hage",
+        "teks": "Ramuan hutan tiba tepat waktu di Panti Hage. Sister Lily mengucapkan syukur, dan warga desa mulai menyebut nama pemain sebagai pelindung mereka."
+      }
+    ],
+    "fallback": {
+      "judul": "Utusan Hutan Berlalu",
+      "teks": "Utusan Hutan Penyihir datang dan pergi tanpa menemukan pemain yang mereka cari. Bantuan itu akhirnya diberikan kepada rombongan Magic Knight lain."
+    },
+    "sumber": "[USULAN]",
+    "provisional": true
+  },
+  {
+    "id": "jalur-hutan-latihan",
+    "judul": "Jalur Latihan Resmi",
+    "ringkasan": "Latihan di Hutan Penyihir menarik perhatian Markas Besar Magic Knights. Mereka menawarkan jalur resmi bagi mereka yang tekun berlatih.",
+    "pemicuFlag": "hutanLatihan",
+    "syarat": {
+      "flags": { "hutanLatihan": true }
+    },
+    "pilihan": [
+      {
+        "teks": "Jadikan latihan sebagai misi resmi pasukan",
+        "ringkasan": "Membuka izin latihan resmi dan menaikkan pengaruh Clover.",
+        "efek": {
+          "flags": { "hutanMisiResmi": true },
+          "factionStandings": { "clover": 4 },
+          "akses": ["latihan-asta"]
+        }
+      },
+      {
+        "teks": "Rahasiakan latihan agar tidak dibebani aturan",
+        "ringkasan": "Kepercayaan Asta tumbuh, tetapi Markas Besar tidak tahu.",
+        "efek": {
+          "flags": { "hutanRahasia": true },
+          "canonRelations": [{ "id": "asta", "affinity": 4, "trust": 3 }]
+        }
+      }
+    ],
+    "hasilPerPilihan": [
+      {
+        "judul": "Jalur Latihan Resmi Dibuka",
+        "teks": "Markas Besar mengesahkan latihan di Hutan Penyihir sebagai misi resmi. Izin latihan bersama Asta kini diakui semua pasukan."
+      },
+      {
+        "judul": "Janji di Bawah Pepohonan",
+        "teks": "Pemain dan Asta sepakat merahasiakan latihan mereka. Tidak ada catatan resmi, hanya janji yang dipegang erat."
+      }
+    ],
+    "fallback": {
+      "judul": "Tawaran Itu Kedaluwarsa",
+      "teks": "Markas Besar menarik tawaran jalur latihan resmi sebelum pemain sempat menjawab."
+    },
+    "sumber": "[USULAN]",
+    "provisional": true
+  },
+  {
+    "id": "pemilihan-kepala-kerajaan",
+    "judul": "Mimbar Pemilihan Kepala Kerajaan",
+    "ringkasan": "Kerajaan Clover menggelar musyawarah terbuka untuk menentukan arah baru Magic Knights. Suara pemain mulai didengar.",
+    "year": 4,
+    "syarat": {
+      "factionStandings": { "clover": 8 },
+      "canonRelations": [{ "id": "asta", "minTrust": 10, "alive": true }]
+    },
+    "pilihan": [
+      {
+        "teks": "Dukung reformasi Magic Knights untuk rakyat jelata",
+        "ringkasan": "Membuka jalur reformasi kerajaan.",
+        "efek": {
+          "flags": { "reformasiClover": true },
+          "factionStandings": { "clover": 5 }
+        }
+      },
+      {
+        "teks": "Dukung kaum bangsawan agar stabilitas terjaga",
+        "ringkasan": "Mendekatkan diri pada Yuno dan keluarga bangsawan.",
+        "efek": {
+          "flags": { "bangsawanClover": true },
+          "factionStandings": { "clover": 2 },
+          "canonRelations": [{ "id": "yuno", "affinity": 4, "trust": 2 }]
+        }
+      }
+    ],
+    "hasilPerPilihan": [
+      {
+        "judul": "Gelombang Reformasi Dimulai",
+        "teks": "Pidato pemain di mimbar musyawarah menggerakkan hati rakyat jelata. Magic Knights berjanji membuka pintu bagi semua kalangan."
+      },
+      {
+        "judul": "Stabilitas di Tangan Bangsawan",
+        "teks": "Dukungan pemain menguatkan sayap bangsawan. Yuno mengangguk setuju, meski sebagian rakyat jelata merasa suaranya belum terdengar."
+      }
+    ],
+    "fallback": {
+      "judul": "Musyawarah Tanpa Pemain",
+      "teks": "Pemain tidak cukup berpengaruh untuk naik ke mimbar. Keputusan kerajaan diambil tanpa suaranya."
+    },
+    "sumber": "[USULAN]",
+    "provisional": true
+  },
+  {
+    "id": "sidang-raja-baru",
+    "judul": "Sidang Raja Baru",
+    "ringkasan": "Reformasi yang dimulai pemain membuka jalan bagi sidang istana yang menentukan masa depan Magic Knights.",
+    "pemicuFlag": "reformasiClover",
+    "syarat": {
+      "flags": { "reformasiClover": true }
+    },
+    "pilihan": [
+      {
+        "teks": "Usulkan akademi bersama untuk semua calon ksatria",
+        "ringkasan": "Reformasi berlanjut: akses pendidikan sihir meluas.",
+        "efek": {
+          "flags": { "akademiBersama": true },
+          "factionStandings": { "clover": 6 }
+        }
+      },
+      {
+        "teks": "Usulkan ujian ksatria yang lebih adil",
+        "ringkasan": "Aturan ujian diperbaiki tanpa mengubah istana.",
+        "efek": {
+          "flags": { "ujianAdil": true },
+          "factionStandings": { "clover": 3 }
+        }
+      }
+    ],
+    "hasilPerPilihan": [
+      {
+        "judul": "Akademi Bersama Berdiri",
+        "teks": "Istana menyetujui akademi sihir untuk semua kalangan. Anak-anak desa terpencil kini punya jalan menjadi Magic Knight."
+      },
+      {
+        "judul": "Ujian yang Lebih Adil",
+        "teks": "Ujian ksatria kini menilai kerja keras, bukan hanya garis keturunan. Banyak rekrutan baru berterima kasih pada pemain."
+      }
+    ],
+    "fallback": {
+      "judul": "Reformasi Tertunda",
+      "teks": "Tanpa dukungan yang cukup, usulan reformasi pemain tertunda di meja sidang."
+    },
+    "sumber": "[USULAN]",
+    "provisional": true
+  },
+  {
+    "id": "legiun-diamond-menyerang",
+    "judul": "Legiun Diamond Menyerang Perbatasan",
+    "ringkasan": "Pasukan Kerajaan Diamond bergerak ke perbatasan Clover. Magna Swing memanggil mereka yang berani berdiri di garis depan.",
+    "year": 5,
+    "syarat": {
+      "canonRelations": [{ "id": "magna-swing", "minAffinity": 6, "alive": true }]
+    },
+    "pilihan": [
+      {
+        "teks": "Hadang di perbatasan bersama Magna Swing",
+        "ringkasan": "Mempererat ikatan dengan Magna Swing dan menaikkan pengaruh Clover.",
+        "efek": {
+          "flags": { "perbatasanDiamond": true },
+          "factionStandings": { "clover": 4 },
+          "canonRelations": [{ "id": "magna-swing", "affinity": 6, "trust": 4 }]
+        }
+      },
+      {
+        "teks": "Kirim bantuan ke desa-desa dekat perbatasan",
+        "ringkasan": "Warga desa terlindungi; pengaruh Clover naik.",
+        "efek": {
+          "flags": { "desaDiamond": true },
+          "factionStandings": { "clover": 3 },
+          "canonRelations": [{ "id": "sister-lily", "affinity": 3, "trust": 3 }]
+        }
+      }
+    ],
+    "hasilPerPilihan": [
+      {
+        "judul": "Garis Depan Diamond Ditahan",
+        "teks": "Bersama Magna Swing, pemain menahan gelombang legiun Diamond di perbatasan. Api dan tekad mereka menghentikan serangan sebelum masuk lebih jauh."
+      },
+      {
+        "judul": "Desa Perbatasan Selamat",
+        "teks": "Berkat bantuan yang dikirim pemain, desa-desa perbatasan sempat mengungsi. Legiun Diamond mundur setelah menemukan desa kosong."
+      }
+    ],
+    "fallback": {
+      "judul": "Perbatasan Bergolak",
+      "teks": "Legiun Diamond menyerang dan mundur tanpa campur tangan pemain. Garis perbatasan Clover bergeser beberapa mil."
+    },
+    "sumber": "[USULAN]",
+    "provisional": true
+  },
+  {
+    "id": "tawaran-truh-iblis",
+    "judul": "Bisikan dari Kegelapan",
+    "ringkasan": "Sesosok bayangan menawarkan kekuatan iblis kepada mereka yang dianggap kuat. Asta tidak percaya pada tawaran semacam itu.",
+    "year": 6,
+    "syarat": {
+      "factionStandings": { "clover": 10 },
+      "canonRelations": [{ "id": "asta", "minTrust": 15, "alive": true }]
+    },
+    "pilihan": [
+      {
+        "teks": "Tolak dan berpegang pada latihan sendiri",
+        "ringkasan": "Kepercayaan Asta melonjak; pengaruh Clover naik.",
+        "efek": {
+          "flags": { "tolakIblis": true },
+          "factionStandings": { "clover": 4 },
+          "canonRelations": [{ "id": "asta", "affinity": 5, "trust": 5 }]
+        }
+      },
+      {
+        "teks": "Pelajari kekuatan iblis diam-diam",
+        "ringkasan": "Pengetahuan gelap terbuka, tetapi Asta meragukanmu.",
+        "efek": {
+          "flags": { "pelajariIblis": true },
+          "factionStandings": { "clover": -2 },
+          "canonRelations": [{ "id": "asta", "affinity": -3, "trust": -2 }]
+        }
+      }
+    ],
+    "hasilPerPilihan": [
+      {
+        "judul": "Bisikan Itu Ditolak",
+        "teks": "Pemain menolak tawaran iblis dan memilih jalur latihan yang jujur. Asta menyeringai bangga dan berdiri di sampingmu."
+      },
+      {
+        "judul": "Rahasia Kekuatan Gelap",
+        "teks": "Pemain menyimpan rahasia kekuatan iblis yang dipelajarinya. Kekuatan bertambah, tetapi tatapan Asta padamu tidak lagi hangat."
+      }
+    ],
+    "fallback": {
+      "judul": "Bisikan Lenyap",
+      "teks": "Bayangan itu tidak pernah menghubungi pemain. Beberapa malam kemudian, kabar tentang kekuatan iblis baru hanya terdengar sebagai desas-desus."
+    },
+    "sumber": "[USULAN]",
+    "provisional": true
   }
 ]

@@ -302,6 +302,14 @@ dan tiap tingkat memberi bonus Max HP +5, Defense +1, Luck +1. Logika murni ada 
 reducer `TRAIN_SQUAD_MEMBER`; state baru `squadBonds`; save v1–v30 dimigrasi otomatis ke **v31** (plus jurnal
 "Chemistry & Squad Members Tersedia"). Tes naik menjadi **589 tes, 55 berkas**.
 
+**Tahap 38 (Kronik alternatif lanjutan, save v32):** peristiwa dunia bercabang kini berantai. Enam peristiwa baru di
+`src/data/worldEvents.json` (total 8) membuka babak lanjutan dari pilihan sebelumnya — Hutan Penyihir → Balas Budi Hutan
+→ Jalur Latihan Resmi, Reformasi Clover → Sidang Raja Baru, ditambah Mimbar Pemilihan Kepala Kerajaan, Legiun Diamond
+Menyerang Perbatasan, dan Bisikan dari Kegelapan. Tiap pilihan disimpan di `world.branchChoices` (id → indeks) sebagai
+dasar babak berikutnya dan ringkasan **Jalur Alternatif** di panel Kronik Kerajaan (`takenAlternativePaths`,
+`alternativeBranchStats` di `src/game/worldEvents.ts`). Save v1–v31 dimigrasi otomatis ke **v32** (plus jurnal
+"Kronik Alternatif Lanjutan"). Tes naik menjadi **594 tes, 56 berkas**.
+
 Konten pilihan karakter: **95 atribut grimoire** (35 dari daftar referensi + 60 atribut kanon anime/manga), **27 sifat
 (Nature)**, dan **34 garis keturunan** (29 keluarga + 5 garis generik). Semua bisa dilihat di **Ensiklopedia Takdir**
 (peluang, kelangkaan, efek) dari layar pembuatan karakter, layar Grimoire, atau dasbor.
@@ -498,9 +506,9 @@ dan belum diuji ada di **[DOKUMENTASI-TAHAP-1.md](./DOKUMENTASI-TAHAP-1.md)**.
 
 ## Batasan
 
-- Fitur yang belum ada: Kronik alternatif lanjutan dan ekonomi lanjutan lain. Career, Market, karier tahunan, pasar lokal, rekan satu pasukan, misi khusus
+- Fitur yang belum ada: ekonomi lanjutan lain (pasar lanjutan, kepemilikan usaha). Career, Market, karier tahunan, pasar lokal, rekan satu pasukan, misi khusus
   pasukan (Tahap 15), romansa/keluarga (Tahap 16), Rebirth (Tahap 17), Mode Sandbox (Tahap 23), musik latar (Tahap 24),
-  Property (Tahap 25), Chapter 2 — Misi Pertama (Tahap 26), Chapter 3 — Dungeon (Tahap 27), Chapter 4 — Serangan Ibu Kota (Tahap 28), Chapter 5 — Kuil Bawah Laut (Tahap 29), Chapter 6 — Hutan Penyihir (Tahap 30), Chapter 7 — Royal Knights (Tahap 31), Chapter 8 — Reinkarnasi Elf (Tahap 32), Chapter 9 — Heart Kingdom (Tahap 33), Chapter 10 — Spade Kingdom (Tahap 34), Chapter 11 — Takdir Terakhir (Tahap 35), Party &amp; Roh Iblis (Tahap 36), dan Relationships penuh (Tahap 37) sudah aktif; tidak ada lagi menu sidebar yang terkunci. Grimoire bentuk iblis/“True Magic” dan
+  Property (Tahap 25), Chapter 2 — Misi Pertama (Tahap 26), Chapter 3 — Dungeon (Tahap 27), Chapter 4 — Serangan Ibu Kota (Tahap 28), Chapter 5 — Kuil Bawah Laut (Tahap 29), Chapter 6 — Hutan Penyihir (Tahap 30), Chapter 7 — Royal Knights (Tahap 31), Chapter 8 — Reinkarnasi Elf (Tahap 32), Chapter 9 — Heart Kingdom (Tahap 33), Chapter 10 — Spade Kingdom (Tahap 34), Chapter 11 — Takdir Terakhir (Tahap 35), Party &amp; Roh Iblis (Tahap 36), Relationships penuh (Tahap 37), dan Kronik alternatif lanjutan (Tahap 38) sudah aktif; tidak ada lagi menu sidebar yang terkunci. Grimoire bentuk iblis/“True Magic” dan
   Anti-Sihir hanya tampil sebagai catatan ensiklopedia (tidak dapat dimainkan).
 - Tidak ada backend, akun, iklan, atau transaksi uang nyata. Semua ekonomi memakai Yul dalam game.
 - Font judul Pixelify Sans dan font isi Inter dimuat dari Google Fonts; tanpa internet game tetap berjalan memakai font cadangan.

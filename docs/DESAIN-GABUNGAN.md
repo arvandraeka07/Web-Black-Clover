@@ -239,9 +239,17 @@ maksimal 5 sesi) yang menaikkan tingkat ikatan (Rekan Latihan → Kawan Dekat �
 Defense +1, Luck +1 per tingkat, tercatat di jurnal `yang: 'Relasi'`. Save v1–v30 dimigrasi otomatis ke v31 dengan
 `squadBonds` kosong + jurnal "Chemistry & Squad Members Tersedia".
 
+Tahap 38 memperluas **Kronik alternatif** (save **v32**): `worldEvents.json` kini memuat 8 peristiwa bercabang, termasuk
+6 peristiwa baru berantai yang dipicu flag pilihan (`pemicuFlag`) — Balas Budi Hutan Penyihir (`hutanAlternatif`) →
+Jalur Latihan Resmi (`hutanLatihan`), Sidang Raja Baru (`reformasiClover`), ditambah peristiwa kalender Mimbar Pemilihan
+Kepala Kerajaan (tahun 4), Legiun Diamond Menyerang Perbatasan (tahun 5), dan Bisikan dari Kegelapan (tahun 6). Pilihan
+tersimpan di `world.branchChoices`; helper `takenAlternativePaths` dan `alternativeBranchStats` di
+`src/game/worldEvents.ts` dipakai seksi **Jalur Alternatif** di `ChroniclePanel`. Save v1–v31 dimigrasi otomatis ke v32
+dengan `branchChoices` kosong + jurnal "Kronik Alternatif Lanjutan".
+
 ## 4. Kontrak data & save
 
-- `SAVE_VERSION = 31` (Tahap 37). Sejak Tahap 9 kalender bersifat **tahunan**: `month` selalu 1, `apMax` 12, satu
+- `SAVE_VERSION = 32` (Tahap 38). Sejak Tahap 9 kalender bersifat **tahunan**: `month` selalu 1, `apMax` 12, satu
   giliran = satu tahun (`Akhiri Tahun`), dan `Actions` memakai 12 AP per tahun.
   ```ts
   interface ActionState {
@@ -282,6 +290,8 @@ Defense +1, Luck +1 per tingkat, tercatat di jurnal `yang: 'Relasi'`. Save v1–
     lastYear?: number;              // tahun terakhir berlatih (sekali per tahun)
   }
   // GameState.squadBonds: Record<memberId, SquadBond> simpan di save v31.
+
+  // WorldState.branchChoices: Record<eventId, choiceIndex> simpan di save v32 (Tahap 38).
 
   interface BattleAssist {                                // BattleState.assists (opsional)
     id: string;                     // "companion:<id>" | "spirit:<id>"

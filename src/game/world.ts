@@ -32,6 +32,7 @@ export function emptyWorldState(): WorldState {
     flags: {},
     factionStandings: {},
     firedWorldEvents: [],
+    branchChoices: {},
   };
 }
 

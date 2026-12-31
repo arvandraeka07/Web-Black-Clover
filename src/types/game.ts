@@ -1016,6 +1016,8 @@ export interface WorldState {
   flags: Record<string, number | boolean>;
   factionStandings: Record<string, number>;
   firedWorldEvents: string[];
+  /** v32 (Tahap 38): pilihan yang diambil pada tiap peristiwa bercabang (id → indeks pilihan). */
+  branchChoices: Record<string, number>;
 }
 
 export type WorldEventSource = '[BC]' | '[USULAN]' | '[REF]';

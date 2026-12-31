@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+﻿import { describe, expect, it } from 'vitest';
 import { CHEMISTRY, SQUADS, getSquad } from '../data';
 import { startBattle } from './combat';
 import { createNewGame, gameReducer } from './reducer';
@@ -159,7 +159,7 @@ describe('Tahap 37 — Relationships penuh (v31)', () => {
   });
 
   it('save v31: squadBonds tervalidasi, bertahan round-trip, dan migrasi v30 → v31', () => {
-    expect(SAVE_VERSION).toBe(31);
+    expect(SAVE_VERSION).toBe(32);
     let state = withSquad(dash());
     state = trainWithMember(state, 'asta');
     const res = parseSave(serializeState(state));
@@ -180,7 +180,7 @@ describe('Tahap 37 — Relationships penuh (v31)', () => {
       expect(migrated.migratedFrom).toBe(30);
       expect(migrated.state.squadBonds).toEqual(emptySquadBonds());
       expect(migrated.state.version).toBe(SAVE_VERSION);
-      expect(migrated.state.journal[migrated.state.journal.length - 1]!.yang).toBe('Relasi');
+      expect(migrated.state.journal[migrated.state.journal.length - 2]!.yang).toBe('Relasi');
     }
   });
 });

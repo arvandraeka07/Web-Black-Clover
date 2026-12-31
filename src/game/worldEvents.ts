@@ -229,7 +229,14 @@ export function applyWorldChoiceEffects(
     flags: playerFlags,
     canonRelations,
     actions: { ...state.actions, pendingWorldEventId: null },
-    world: { ...world, flags: worldFlags, factionStandings, chronicle, firedWorldEvents },
+    world: {
+      ...world,
+      flags: worldFlags,
+      factionStandings,
+      chronicle,
+      firedWorldEvents,
+      branchChoices: { ...(world.branchChoices ?? {}), [def.id]: choiceIndex },
+    },
   };
   return appendJournal(next, {
     yang: 'Dunia',
@@ -245,6 +252,46 @@ export function resolveWorldBranchEvent(state: GameState, choiceIndex: number): 
   if (!def) return state;
   if (!Number.isInteger(choiceIndex) || !def.pilihan[choiceIndex]) return state;
   return applyWorldChoiceEffects(state, def, choiceIndex);
+}
+
+/** Satu cabang alternatif yang sudah dipilih pemain (untuk ringkasan di panel Kronik). */
+export interface AlternativePath {
+  id: string;
+  judul: string;
+  pilihan: string;
+  tahun: number;
+  teks: string;
+}
+
+/**
+ * Ringkasan jalur alternatif yang sudah tercatat (Tahap 38, v32): urut sesuai pilihan diambil.
+ * Hanya peristiwa yang pilihannya disimpan di `world.branchChoices` yang ditampilkan.
+ */
+export function takenAlternativePaths(state: GameState): AlternativePath[] {
+  const out: AlternativePath[] = [];
+  for (const [id, choiceIndex] of Object.entries(state.world.branchChoices ?? {})) {
+    const def = getWorldBranchEvent(id);
+    if (!def) continue;
+    const choice = def.pilihan[choiceIndex];
+    if (!choice) continue;
+    const hasil = def.hasilPerPilihan?.[choiceIndex];
+    const chronicleEntry = state.world.chronicle.find((e) => e.id === `world-branch-${def.id}-${choiceIndex}`);
+    out.push({
+      id: def.id,
+      judul: hasil?.judul ?? def.judul,
+      pilihan: choice.teks,
+      tahun: chronicleEntry?.tahun ?? state.actions.year,
+      teks: hasil?.teks ?? choice.ringkasan ?? choice.teks,
+    });
+  }
+  return out;
+}
+
+/** Jumlah cabang alternatif yang sudah dipilih dan sisa peristiwa bercabang yang belum terjadi. */
+export function alternativeBranchStats(state: GameState): { taken: number; remaining: number; total: number } {
+  const total = WORLD_BRANCH_EVENTS.length;
+  const taken = Object.keys(state.world.branchChoices ?? {}).filter((id) => Boolean(getWorldBranchEvent(id))).length;
+  return { taken, remaining: Math.max(0, total - taken), total };
 }
 
 function signed(n: number): string {

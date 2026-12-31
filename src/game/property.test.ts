@@ -167,31 +167,31 @@ describe('Tahap 25 — Properti (v19)', () => {
       expect(res.migratedFrom).toBe(18);
       expect(res.state.version).toBe(SAVE_VERSION);
       expect(res.state.actions.properties).toEqual([]);
-      expect(res.state.journal).toHaveLength(journalBefore + 13);
-      expect(res.state.journal[res.state.journal.length - 2]!.judul).toBe('Rekan & Roh Iblis Tersedia');
-      expect(res.state.journal[res.state.journal.length - 2]!.yang).toBe('Party');
-      expect(res.state.journal[res.state.journal.length - 13]!.judul).toBe('Properti Tersedia');
-      expect(res.state.journal[res.state.journal.length - 13]!.yang).toBe('Properti');
-      expect(res.state.journal[res.state.journal.length - 12]!.judul).toBe('Chapter 2 Tersedia');
+      expect(res.state.journal).toHaveLength(journalBefore + 14);
+      expect(res.state.journal[res.state.journal.length - 3]!.judul).toBe('Rekan & Roh Iblis Tersedia');
+      expect(res.state.journal[res.state.journal.length - 3]!.yang).toBe('Party');
+      expect(res.state.journal[res.state.journal.length - 14]!.judul).toBe('Properti Tersedia');
+      expect(res.state.journal[res.state.journal.length - 14]!.yang).toBe('Properti');
+      expect(res.state.journal[res.state.journal.length - 13]!.judul).toBe('Chapter 2 Tersedia');
+      expect(res.state.journal[res.state.journal.length - 13]!.yang).toBe('Cerita');
+      expect(res.state.journal[res.state.journal.length - 12]!.judul).toBe('Chapter 3 Tersedia');
       expect(res.state.journal[res.state.journal.length - 12]!.yang).toBe('Cerita');
-      expect(res.state.journal[res.state.journal.length - 11]!.judul).toBe('Chapter 3 Tersedia');
+      expect(res.state.journal[res.state.journal.length - 11]!.judul).toBe('Chapter 4 Tersedia');
       expect(res.state.journal[res.state.journal.length - 11]!.yang).toBe('Cerita');
-      expect(res.state.journal[res.state.journal.length - 10]!.judul).toBe('Chapter 4 Tersedia');
+      expect(res.state.journal[res.state.journal.length - 10]!.judul).toBe('Chapter 5 Tersedia');
       expect(res.state.journal[res.state.journal.length - 10]!.yang).toBe('Cerita');
-      expect(res.state.journal[res.state.journal.length - 9]!.judul).toBe('Chapter 5 Tersedia');
+      expect(res.state.journal[res.state.journal.length - 9]!.judul).toBe('Chapter 6 Tersedia');
       expect(res.state.journal[res.state.journal.length - 9]!.yang).toBe('Cerita');
-      expect(res.state.journal[res.state.journal.length - 8]!.judul).toBe('Chapter 6 Tersedia');
+      expect(res.state.journal[res.state.journal.length - 8]!.judul).toBe('Chapter 7 Tersedia');
       expect(res.state.journal[res.state.journal.length - 8]!.yang).toBe('Cerita');
-      expect(res.state.journal[res.state.journal.length - 7]!.judul).toBe('Chapter 7 Tersedia');
+      expect(res.state.journal[res.state.journal.length - 7]!.judul).toBe('Chapter 8 Tersedia');
       expect(res.state.journal[res.state.journal.length - 7]!.yang).toBe('Cerita');
-      expect(res.state.journal[res.state.journal.length - 6]!.judul).toBe('Chapter 8 Tersedia');
+      expect(res.state.journal[res.state.journal.length - 6]!.judul).toBe('Chapter 9 Tersedia');
       expect(res.state.journal[res.state.journal.length - 6]!.yang).toBe('Cerita');
-      expect(res.state.journal[res.state.journal.length - 5]!.judul).toBe('Chapter 9 Tersedia');
+      expect(res.state.journal[res.state.journal.length - 5]!.judul).toBe('Chapter 10 Tersedia');
       expect(res.state.journal[res.state.journal.length - 5]!.yang).toBe('Cerita');
-      expect(res.state.journal[res.state.journal.length - 4]!.judul).toBe('Chapter 10 Tersedia');
+      expect(res.state.journal[res.state.journal.length - 4]!.judul).toBe('Chapter 11 Tersedia');
       expect(res.state.journal[res.state.journal.length - 4]!.yang).toBe('Cerita');
-      expect(res.state.journal[res.state.journal.length - 3]!.judul).toBe('Chapter 11 Tersedia');
-      expect(res.state.journal[res.state.journal.length - 3]!.yang).toBe('Cerita');
     }
 
     // Id asing pada simpan lama dibuang, id valid dipertahankan.

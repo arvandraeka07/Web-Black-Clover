@@ -59,6 +59,7 @@ describe('mesin dunia', () => {
       flags: {},
       factionStandings: {},
       firedWorldEvents: [],
+      branchChoices: {},
     });
     expect(INITIAL_LOCATION_ID).toBe('hage');
   });

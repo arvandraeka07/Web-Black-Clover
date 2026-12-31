@@ -10,7 +10,7 @@ import { STAT_KEYS } from './progression';
 import { emptyWorldState } from './world';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 31;
+export const SAVE_VERSION = 32;
 
 const VALID_GRIMOIRE_JENIS = ['biasa', 'kegelapan', 'kosong', 'kuno', 'roh', 'suci'];
 const EQUIPMENT_SLOTS = ['weapon', 'zirah', 'sepatu', 'jimat'] as const;
@@ -284,6 +284,11 @@ function validateWorld(w: unknown): string | null {
   }
   if (!Array.isArray(w.firedWorldEvents) || w.firedWorldEvents.some((id) => typeof id !== 'string')) {
     return 'Daftar peristiwa dunia tidak valid.';
+  }
+  // v32: pilihan peristiwa bercabang yang tersimpan.
+  if (!isRecord(w.branchChoices)) return 'Pilihan kronik alternatif tidak valid.';
+  for (const value of Object.values(w.branchChoices)) {
+    if (!isNum(value) || !Number.isInteger(value) || value < 0) return 'Indeks pilihan kronik alternatif tidak valid.';
   }
   return null;
 }
@@ -601,6 +606,7 @@ type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string }
  * - v28 → v29: Chapter 11 (Tahap 35) — `story.chapter` menerima nilai 11 dan catatan jurnal pemberitahuan.
  * - v29 → v30: party & roh iblis (Tahap 36) — `party` kosong (rekan & roh aktif null) dan catatan jurnal.
  * - v30 → v31: relationships penuh (Tahap 37) — `squadBonds` kosong dan catatan jurnal.
+ * - v31 → v32: kronik alternatif lanjutan (Tahap 38) — `world.branchChoices` kosong dan catatan jurnal.
  */
 function migrateState(state: unknown, fromVersion: number): MigrateResult {
   if (fromVersion === SAVE_VERSION) return { ok: true, state };
@@ -641,7 +647,14 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
   const visitedLocations = Array.isArray(visitedRaw)
     ? visitedRaw.filter((id): id is string => typeof id === 'string')
     : [typeof rawWorld.locationId === 'string' && rawWorld.locationId ? rawWorld.locationId : 'hage'];
-  const world = { ...rawWorld, visitedLocations };
+  const rawBranchChoices = rawWorld.branchChoices;
+  const branchChoices: Record<string, number> = {};
+  if (isRecord(rawBranchChoices)) {
+    for (const [key, value] of Object.entries(rawBranchChoices)) {
+      if (isNum(value) && Number.isInteger(value) && value >= 0) branchChoices[key] = value;
+    }
+  }
+  const world = { ...rawWorld, visitedLocations, branchChoices };
   // v10: relasi karakter kanon (simpan lama mendapat relasi kosong).
   const canonRelations = state.canonRelations === undefined ? emptyCanonRelations() : state.canonRelations;
   // v12: peristiwa dunia bercabang yang tertunda (simpan lama tidak punya).
@@ -862,6 +875,16 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
       yang: 'Relasi',
       judul: 'Chemistry & Squad Members Tersedia',
       teks: 'Panel Relationships kini menampilkan Chemistry antar karakter yang sudah dikenal beserta bonus statnya, dan Squad Members pasukanmu bisa diajak latihan bersama (1 AP per tahun) untuk mempererat ikatan.',
+      usia: journalAge,
+    });
+    journalCounter += 1;
+  }
+  if (fromVersion < 32) {
+    journal.push({
+      id: `j${journalCounter + 1}`,
+      yang: 'Dunia',
+      judul: 'Kronik Alternatif Lanjutan',
+      teks: 'Peristiwa dunia bercabang kini berlanjut: pilihanmu membuka babak lanjutan dan tercatat sebagai Jalur Alternatif di panel Kronik Kerajaan.',
       usia: journalAge,
     });
     journalCounter += 1;

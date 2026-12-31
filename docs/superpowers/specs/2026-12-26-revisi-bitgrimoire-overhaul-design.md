@@ -79,6 +79,9 @@ Tahap 37 (Relationships penuh: chemistry.json 12 pasangan bersyarat karakter dik
 Squad Members dari squads.json (id per anggota) dengan aksi TRAIN_SQUAD_MEMBER 1 AP, sekali per tahun, maks. 5 sesi, bonus
 ikatan Max HP/Defense/Luck; seksi baru di RelationshipsPanel; logika murni relationships.ts; save v31 + migrasi v1-v30;
 tes 589 tes, 55 berkas) selesai.
+Tahap 38 (Kronik alternatif lanjutan: 6 peristiwa bercabang baru berantai di worldEvents.json total 8 — pemicuFlag dari flag
+pilihan, kalender tahun 4–6, fallback; WorldState.branchChoices; takenAlternativePaths/alternativeBranchStats; seksi Jalur
+Alternatif di ChroniclePanel; save v32 + migrasi v1-v31 + jurnal "Kronik Alternatif Lanjutan"; tes 594 tes, 56 berkas) selesai.
 Sumber: `BitGrimoire_Web_v0.3_Design_and_OpenCode_Prompt.md` (isi: Pembaruan Rancangan v0.4) + keputusan pengguna di sesi ini.
 
 ## 1. Maksud dan alasan

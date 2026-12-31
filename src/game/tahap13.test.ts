@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+﻿import { describe, expect, it } from 'vitest';
 import { getAttribute, getEnemy, getMission } from '../data';
 import type { BattleState, Character, CharacterInput, Combatant, GameState } from '../types/game';
 import {
@@ -452,7 +452,7 @@ describe('Tahap 13 — 3 bos baru & misi mematikan', () => {
 
 describe('Tahap 13 — simpan v15', () => {
   it('v14 → versi terbaru: perlengkapan default kosong, grimoire.jenis default biasa', () => {
-    expect(SAVE_VERSION).toBe(31);
+    expect(SAVE_VERSION).toBe(32);
     const base = createNewGame(INPUT, 7, '2026-01-01T00:00:00.000Z');
     const v14 = JSON.parse(JSON.stringify(base)) as Record<string, unknown>;
     v14.version = 14;

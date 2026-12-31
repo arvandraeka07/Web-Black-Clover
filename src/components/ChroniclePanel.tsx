@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { chronicleForDisplay, type ChronicleFilter } from '../game/world';
+import { alternativeBranchStats, takenAlternativePaths } from '../game/worldEvents';
 import { useGame } from '../state/GameContext';
 import type { ChronicleKind } from '../types/game';
 import { Icon } from './Icon';
@@ -36,6 +37,8 @@ export function ChroniclePanel({ onClose, inline = false }: ChroniclePanelProps)
   if (!state) return null;
 
   const entries = chronicleForDisplay(state.world, filter);
+  const paths = takenAlternativePaths(state);
+  const stats = alternativeBranchStats(state);
 
   return (
     <Modal
@@ -63,6 +66,37 @@ export function ChroniclePanel({ onClose, inline = false }: ChroniclePanelProps)
             </button>
           );
         })}
+      </div>
+
+      <div className="mt-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="section-label">Jalur Alternatif</p>
+          <span className="chip">
+            <Icon name="orbit" size={12} className="text-gold" /> {stats.taken}/{stats.total} cabang dipilih
+          </span>
+        </div>
+        {paths.length === 0 ? (
+          <p className="mt-1 text-[11px] leading-relaxed text-steel">
+            Belum ada cabang alternatif yang dipilih. Jawab peristiwa dunia bercabang yang muncul di dasbor untuk membuka
+            jalur cerita lain beserta babak lanjutannya.
+          </p>
+        ) : (
+          <ul className="mt-1.5 space-y-1.5">
+            {paths.map((path) => (
+              <li key={path.id} className="panel-soft px-3 py-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="pixel-pill border-blood/60 bg-blood/15 text-rose">Cabang {path.tahun}</span>
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-steel">{path.judul}</span>
+                </div>
+                <p className="mt-1 text-[11px] font-semibold leading-snug text-silver">Pilihan: {path.pilihan}</p>
+                <p className="mt-0.5 text-[11px] leading-relaxed text-steel">{path.teks}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+        {stats.remaining > 0 && (
+          <p className="mt-1 text-[10px] text-steel">{stats.remaining} peristiwa bercabang lain menunggu tahun yang tepat.</p>
+        )}
       </div>
 
       {entries.length === 0 ? (
