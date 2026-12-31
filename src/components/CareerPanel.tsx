@@ -63,17 +63,17 @@ export function CareerPanel({ onClose, inline = false }: CareerPanelProps) {
       <div className="grid grid-cols-3 gap-2 text-center">
         <div className="stat-tile">
           <p className="text-[10px] uppercase tracking-wider text-steel">Karier</p>
-          <p className="truncate font-display text-lg font-bold text-gold">{current?.name ?? 'Belum ada'}</p>
+          <p className="break-words font-display text-[13px] font-bold leading-tight text-gold sm:text-lg">{current?.name ?? 'Belum ada'}</p>
         </div>
         <div className="stat-tile">
           <p className="text-[10px] uppercase tracking-wider text-steel">Gaji tahunan</p>
-          <p className="font-display text-xl font-bold text-silver">
+          <p className="break-words font-display text-base font-bold leading-tight text-silver sm:text-xl">
             {current ? `${careerSalary(current, state.character.level)} Yul` : '—'}
           </p>
         </div>
         <div className="stat-tile">
           <p className="text-[10px] uppercase tracking-wider text-steel">Lembur tahun ini</p>
-          <p className="font-display text-xl font-bold text-magenta">{overtimeDone ? 'Sudah' : 'Tersedia'}</p>
+          <p className="font-display text-base font-bold leading-tight text-magenta sm:text-xl">{overtimeDone ? 'Sudah' : 'Tersedia'}</p>
         </div>
       </div>
 

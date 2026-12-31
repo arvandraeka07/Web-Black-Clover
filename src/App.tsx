@@ -174,7 +174,7 @@ export default function App() {
   };
 
   const activeNav: PanelKey | 'life' | null =
-    panel ?? (modal === 'journal' ? 'journal' : modal === 'settings' ? 'settings' : null);
+    panel ?? (modal === 'journal' ? 'journal' : modal === 'settings' ? 'settings' : 'life');
 
   const screen =
     state.phase === 'childhood' ? (
@@ -210,7 +210,7 @@ export default function App() {
         showHint={settings.showHints}
       />
 
-      <div className="mx-auto flex w-full max-w-[1640px] items-start gap-3 px-2 py-2.5 sm:px-3">
+      <div className="mx-auto flex w-full max-w-[1640px] items-start gap-3 px-2 py-3 sm:px-3">
         {/* Rail kiri desktop: merek + navigasi datar */}
         <aside
           className="sticky top-[56px] hidden max-h-[calc(100vh-4.25rem)] w-[204px] shrink-0 flex-col overflow-y-auto pb-6 [scrollbar-width:none] lg:flex [&::-webkit-scrollbar]:hidden"
@@ -285,7 +285,7 @@ export default function App() {
                 setNavOpen(false);
               }}
             />
-            <div className="panel p-1.5">
+            <div className="panel shrink-0 p-2">
               <Sidebar active={activeNav} onSelect={onSelect} onNavigate={() => setNavOpen(false)} brand={false} />
             </div>
           </div>

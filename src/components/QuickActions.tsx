@@ -75,16 +75,16 @@ export function QuickActions({ onOpenActions }: { onOpenActions?: () => void }) 
 
   return (
     <section className="panel p-4" aria-labelledby="aksi-title">
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div>
+      <div className="flex flex-col gap-2.5 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
           <p className="section-label">Actions · Kalender Tahunan</p>
           <h2 id="aksi-title" className="font-display text-2xl leading-tight text-gold">Tindakan Tahun Ini</h2>
-          <p className="mt-0.5 text-xs text-steel">
+          <p className="mt-0.5 text-xs leading-relaxed text-steel">
             {calendarLabel(actions)} · Usia {state.character.age} · Pilih tab lalu jalankan aktivitas langsung dari dasbor.
           </p>
         </div>
-        <div className="flex flex-col items-end gap-1">
-          <span className={`chip ${actions.ap > 0 ? '!border-magenta/60 !bg-magenta/10 !text-rose' : ''}`}>
+        <div className="flex shrink-0 flex-wrap items-center gap-1.5 sm:flex-col sm:items-end">
+          <span className={`chip ${actions.ap > 0 ? '!border-rose/60 !bg-magenta/15 !text-rose' : ''}`}>
             <Icon name="bolt" size={12} /> AP {actions.ap}/{actions.apMax}
           </span>
           {onOpenActions && (

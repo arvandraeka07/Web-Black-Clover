@@ -75,7 +75,7 @@ export function PlayerCard({ state, onOpenCharacter }: PlayerCardProps) {
   const origin = getOrigin(c.origin);
   const squad = c.squad ? getSquad(c.squad) : undefined;
   return (
-    <section className="rail-card p-2.5" aria-label="Kartu karakter">
+    <section className="rail-card shrink-0 p-2.5" aria-label="Kartu karakter">
       <div className="flex items-start gap-2.5">
         <button
           type="button"

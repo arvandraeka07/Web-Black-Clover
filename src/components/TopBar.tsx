@@ -109,17 +109,17 @@ export function TopBar({
   const { year, ap, apMax } = state.actions;
   const name = character.name || 'Tanpa Nama';
   return (
-    <header className="sticky top-0 z-30 border-b-2 border-magenta/70 bg-[#07100c]/95">
-      <div className="mx-auto flex w-full max-w-[1640px] items-center gap-1.5 px-1.5 py-1.5 sm:gap-2 sm:px-3">
+    <header className="sticky top-0 z-30 border-b-2 border-magenta/60 bg-[#06100d]/95 shadow-[0_8px_22px_-12px_rgba(0,0,0,0.9)] backdrop-blur-sm">
+      <div className="mx-auto flex w-full max-w-[1640px] items-center gap-1.5 px-1.5 py-2 sm:gap-2 sm:px-3">
         <button type="button" className="btn-icon lg:hidden" onClick={onToggleNav} aria-label="Buka menu navigasi">
           <Icon name="menu" size={16} />
         </button>
 
         <Logo size={36} className="shrink-0 border border-magenta/70" />
         <div className="hidden min-w-0 leading-tight sm:block">
-          <p className="truncate font-display text-[15px] font-semibold leading-none text-silver">{name}</p>
-          <p className="mt-0.5 truncate text-[10px] text-steel">
-            {currentKingdomName(state)} · <span className="text-magenta">{currentLocation(state)}</span>
+          <p className="truncate font-display text-[15px] font-bold leading-none text-gold">{name}</p>
+          <p className="mt-1 truncate text-[10px] text-steel">
+            {currentKingdomName(state)} · <span className="text-rose">{currentLocation(state)}</span>
           </p>
         </div>
 

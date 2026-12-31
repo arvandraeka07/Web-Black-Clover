@@ -83,7 +83,7 @@ export function MarketPanel({ onClose, inline = false }: MarketPanelProps) {
       <div className="grid grid-cols-3 gap-2 text-center">
         <div className="stat-tile">
           <p className="text-[10px] uppercase tracking-wider text-steel">Lokasi</p>
-          <p className="truncate font-display text-lg font-bold text-gold">{locationName(state.world.locationId)}</p>
+          <p className="break-words font-display text-[13px] font-bold leading-tight text-gold sm:text-lg">{locationName(state.world.locationId)}</p>
         </div>
         <div className="stat-tile">
           <p className="text-[10px] uppercase tracking-wider text-steel">Yul</p>

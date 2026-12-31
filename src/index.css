@@ -16,11 +16,14 @@
     @apply min-h-screen font-body text-silver antialiased;
     font-family: Nunito, system-ui, sans-serif;
     color: #eef6f2;
+    /* Latar malam hutan: pendar zamrud di kiri atas, kehangatan emas di kanan atas,
+       dan cahaya lembut dari bawah — tidak ada lagi bidang biru yang datang dari tema lama. */
     background:
-      linear-gradient(#0a1614b0, #0a1614e8),
-      linear-gradient(160deg, transparent 62%, #2f6b45 62%),
-      linear-gradient(200deg, transparent 70%, #3f8556 70%),
-      #6fb7e0 fixed;
+      radial-gradient(1100px 620px at 12% -12%, rgba(47, 143, 116, 0.34), transparent 62%),
+      radial-gradient(820px 520px at 92% -4%, rgba(242, 201, 107, 0.13), transparent 60%),
+      radial-gradient(1000px 760px at 52% 112%, rgba(34, 160, 107, 0.22), transparent 66%),
+      linear-gradient(180deg, #081814 0%, #071310 55%, #050d0b 100%);
+    background-attachment: fixed;
     min-height: 100vh;
     overflow-x: hidden;
   }
@@ -38,7 +41,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid #fff;
+    outline: 2px solid #f2c96b;
     outline-offset: 2px;
   }
 
@@ -82,6 +85,7 @@
      tombol dengan bayangan bawah 3px, judul Pixelify Sans keemasan. */
   .panel {
     @apply rounded-[10px] border-2 border-magenta bg-abyss/95;
+    box-shadow: 0 12px 26px -16px rgba(0, 0, 0, 0.8);
   }
 
   .panel-soft {
@@ -97,15 +101,15 @@
   }
 
   .btn {
-    @apply inline-flex select-none items-center justify-center gap-2 rounded-[6px] border-2 border-amethyst bg-plum px-4 py-2.5 text-sm font-semibold leading-tight text-silver shadow-[0_3px_0_#04100d] transition-colors active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-[6px] border-2 border-amethyst bg-plum px-4 py-2.5 text-sm font-semibold leading-tight text-silver shadow-[0_3px_0_#04100d] transition-[background-color,border-color,color,transform,box-shadow] duration-150 active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-50 disabled:active:translate-y-0;
   }
 
   .btn-primary {
-    @apply btn border-rose bg-magenta font-bold text-white hover:bg-[#2bb37a];
+    @apply btn border-rose bg-magenta font-bold text-white hover:border-[#9ff7cd] hover:bg-[#28b87c];
   }
 
   .btn-gold {
-    @apply btn border-[#ffe28a] bg-[#d9a62e] font-bold text-[#231800] hover:bg-[#e7b53f];
+    @apply btn border-[#ffe28a] bg-[#d9a62e] font-bold text-[#231800] hover:border-[#fff0b8] hover:bg-[#e7b53f];
   }
 
   .btn-ghost {
@@ -113,7 +117,7 @@
   }
 
   .btn-soft {
-    @apply btn border-amethyst/45 bg-abyss/70 font-medium text-silver hover:border-amethyst hover:bg-grape hover:text-white;
+    @apply btn border-amethyst/60 bg-abyss/70 font-medium text-silver hover:border-rose/60 hover:bg-grape hover:text-white;
   }
 
   .btn-danger {
@@ -121,7 +125,7 @@
   }
 
   .btn-icon {
-    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] border-2 border-amethyst bg-plum text-silver shadow-[0_3px_0_#04100d] transition-colors hover:bg-grape hover:text-white active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] border-2 border-amethyst bg-plum text-silver shadow-[0_3px_0_#04100d] transition-[background-color,border-color,color,transform,box-shadow] duration-150 hover:border-rose/50 hover:bg-grape hover:text-white active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .chip {
@@ -129,7 +133,7 @@
   }
 
   .choice-card {
-    @apply relative w-full rounded-[10px] border-2 border-amethyst/45 bg-plum/70 p-4 text-left transition-colors hover:border-amethyst hover:bg-grape active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50;
+    @apply relative w-full rounded-[10px] border-2 border-amethyst/45 bg-plum/70 p-4 text-left transition-[background-color,border-color,transform] duration-150 hover:-translate-y-px hover:border-rose/50 hover:bg-grape active:translate-y-px disabled:cursor-not-allowed disabled:opacity-55;
   }
 
   .parchment {
@@ -149,6 +153,7 @@
     border-style: solid;
     border-image: url('/pixel-assets/ui/panel.png') 8 fill / 8px stretch;
     background-color: #0c1a17;
+    box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.85);
   }
   .panel-gold {
     border-width: 8px;
@@ -223,20 +228,22 @@
   }
 
   .nav-item {
-    @apply flex min-h-[32px] w-full items-center gap-2.5 rounded-[6px] px-2.5 py-1.5 text-left text-[12px] font-semibold text-steel transition-colors hover:bg-grape hover:text-silver disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-steel;
+    @apply flex min-h-[34px] w-full items-center gap-2.5 rounded-[6px] border border-transparent px-2.5 py-1.5 text-left text-[12.5px] font-semibold text-[#b3cbc2] transition-colors hover:border-amethyst/40 hover:bg-grape hover:text-white disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-transparent disabled:hover:bg-transparent disabled:hover:text-steel;
   }
 
   .nav-item-active {
-    @apply bg-[#1f8f66] text-white;
+    @apply border-rose/60 bg-[#1b7a58] text-white shadow-[0_2px_0_#04100d] hover:border-rose/60 hover:bg-[#1e8763] hover:text-white;
   }
 
   /* Kerangka: kartu rail, kartu aksi, feed kisah */
   .rail-card {
     @apply relative overflow-hidden rounded-[10px] border-2 border-magenta bg-abyss/95;
+    background-image: linear-gradient(165deg, rgba(47, 143, 116, 0.14), transparent 46%);
+    box-shadow: 0 12px 26px -16px rgba(0, 0, 0, 0.8);
   }
 
   .action-card {
-    @apply relative flex h-full w-full flex-col gap-2 rounded-[10px] border-2 border-amethyst/40 bg-[#102622] p-3 text-left transition-colors hover:border-amethyst hover:bg-[#143029] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-amethyst/40 disabled:hover:bg-[#102622];
+    @apply relative flex h-full w-full flex-col gap-2 rounded-[10px] border-2 border-amethyst/40 bg-[#102622] p-3 text-left transition-[background-color,border-color,transform] duration-150 hover:-translate-y-px hover:border-rose/50 hover:bg-[#143029] active:translate-y-px disabled:cursor-not-allowed disabled:opacity-55 disabled:hover:translate-y-0 disabled:hover:border-amethyst/40 disabled:hover:bg-[#102622];
   }
 
   .feed-item {

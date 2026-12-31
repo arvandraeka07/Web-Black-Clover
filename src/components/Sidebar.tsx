@@ -99,26 +99,26 @@ export function Sidebar({ active, onSelect, className, onNavigate, brand = true 
   return (
     <nav className={`flex flex-col ${className ?? ''}`} aria-label="Navigasi utama permainan">
       {brand && (
-        <div className="mb-2 border-b border-amethyst pb-2">
+        <div className="mb-3 border-b border-amethyst/60 pb-3">
           <div className="flex items-center gap-2">
-            <Logo size={30} className="shrink-0 border border-magenta/70" />
+            <Logo size={32} className="shrink-0 border border-magenta/70" />
             <div className="min-w-0 leading-none">
-              <p className="truncate font-display text-[19px] font-bold tracking-wide text-silver">KITAB TAKDIRKU</p>
-              <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-magenta">Clover Kingdom · Kalender Tahunan</p>
+              <p className="truncate font-display text-[19px] font-bold tracking-wide text-gold">KITAB TAKDIRKU</p>
+              <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-rose/80">Clover Kingdom · Kalender Tahunan</p>
             </div>
           </div>
-          <div className="mt-2 flex gap-1" aria-hidden="true">
-            <span className="h-1.5 w-5 bg-magenta" />
-            <span className="h-1.5 w-2 bg-gold" />
-            <span className="h-1.5 w-2 bg-amethyst" />
-            <span className="h-1.5 w-2 bg-amethyst" />
+          <div className="mt-2.5 flex gap-1" aria-hidden="true">
+            <span className="h-1.5 w-6 bg-gold" />
+            <span className="h-1.5 w-2.5 bg-magenta" />
+            <span className="h-1.5 w-2.5 bg-amethyst" />
+            <span className="h-1.5 w-2.5 bg-amethyst/60" />
           </div>
         </div>
       )}
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3.5">
         {SECTIONS.map((section) => (
           <div key={section.title}>
-            <p className="mb-1 px-1.5 font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-magenta/90">
+            <p className="mb-1 px-2 font-display text-[10px] font-semibold uppercase tracking-[0.16em] text-gold/85">
               {section.title}
             </p>
             <ul className="space-y-px">
@@ -139,7 +139,7 @@ export function Sidebar({ active, onSelect, className, onNavigate, brand = true 
                       <Icon
                         name={item.icon}
                         size={14}
-                        className={locked ? 'opacity-50' : active === item.key ? 'text-magenta' : 'text-steel'}
+                        className={locked ? 'opacity-50' : active === item.key ? 'text-gold' : 'text-steel'}
                       />
                       <span className="flex-1 truncate">{item.label}</span>
                       {locked && <UiIcon name="lock" size={12} fallbackIcon="lock" className="opacity-50" />}

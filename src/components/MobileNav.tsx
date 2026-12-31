@@ -19,24 +19,26 @@ const ITEMS: { key: NavKey | 'menu'; label: string; icon: IconName }[] = [
 export function MobileNav({ active, onSelect, onOpenMenu }: MobileNavProps) {
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-amethyst/60 bg-abyss/95 lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-amethyst/70 bg-[#07130f] shadow-[0_-10px_24px_-12px_rgba(0,0,0,0.9)] lg:hidden"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       aria-label="Navigasi bawah"
     >
-      <ul className="mx-auto grid max-w-lg grid-cols-5">
+      <ul className="mx-auto grid max-w-lg grid-cols-5 gap-1 px-1.5 pb-1 pt-1.5">
         {ITEMS.map((item) => {
           const isActive = item.key !== 'menu' && active === item.key;
           return (
             <li key={item.key}>
               <button
                 type="button"
-                className={`flex min-h-[56px] w-full flex-col items-center justify-center gap-1 px-1 py-1.5 text-[10px] font-semibold transition-colors ${
-                  isActive ? 'text-magenta' : 'text-steel hover:text-silver'
+                className={`flex min-h-[52px] w-full flex-col items-center justify-center gap-1 rounded-[6px] border px-1 py-1 text-[10px] font-semibold transition-colors ${
+                  isActive
+                    ? 'border-rose/50 bg-[#1b7a58] text-white shadow-[0_2px_0_#04100d]'
+                    : 'border-transparent text-steel hover:bg-grape hover:text-silver'
                 }`}
                 aria-current={isActive ? 'page' : undefined}
                 onClick={() => (item.key === 'menu' ? onOpenMenu() : onSelect(item.key))}
               >
-                <Icon name={item.icon} size={18} />
+                <Icon name={item.icon} size={18} className={isActive ? 'text-gold' : undefined} />
                 <span className="truncate">{item.label}</span>
               </button>
             </li>

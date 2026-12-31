@@ -1,6 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
+  // Hover hanya aktif di perangkat dengan penunjuk sungguhan, agar state hover
+  // tidak menempel setelah tap di layar sentuh.
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {
