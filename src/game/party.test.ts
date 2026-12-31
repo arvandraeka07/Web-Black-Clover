@@ -227,7 +227,7 @@ describe('Tahap 36 — Party & Roh Iblis (v30)', () => {
   });
 
   it('save v30: party & bantuan pertarungan tervalidasi dan bertahan setelah round-trip', () => {
-    expect(SAVE_VERSION).toBe(32);
+    expect(SAVE_VERSION).toBe(34);
     let state = metAsta(dash(), 30, 30);
     state = gameReducer(state, { type: 'PARTY_SET_COMPANION', companionId: 'asta' });
     state = { ...state, flags: { ...state.flags, chapter6Done: true } };
@@ -271,8 +271,8 @@ describe('Tahap 36 — Party & Roh Iblis (v30)', () => {
     if (res.ok) {
       expect(res.migratedFrom).toBe(29);
       expect(res.state.party).toEqual(emptyParty());
-      expect(res.state.journal[res.state.journal.length - 3]!.yang).toBe('Party');
-      expect(res.state.journal[res.state.journal.length - 2]!.yang).toBe('Relasi');
+      expect(res.state.journal[res.state.journal.length - 5]!.yang).toBe('Party');
+      expect(res.state.journal[res.state.journal.length - 4]!.yang).toBe('Relasi');
     }
   });
 });

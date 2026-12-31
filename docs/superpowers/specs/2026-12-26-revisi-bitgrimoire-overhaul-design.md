@@ -82,6 +82,15 @@ tes 589 tes, 55 berkas) selesai.
 Tahap 38 (Kronik alternatif lanjutan: 6 peristiwa bercabang baru berantai di worldEvents.json total 8 — pemicuFlag dari flag
 pilihan, kalender tahun 4–6, fallback; WorldState.branchChoices; takenAlternativePaths/alternativeBranchStats; seksi Jalur
 Alternatif di ChroniclePanel; save v32 + migrasi v1-v31 + jurnal "Kronik Alternatif Lanjutan"; tes 594 tes, 56 berkas) selesai.
+Tahap 39 (Grimoire khusus playable: 14 SPECIAL_GRIMOIRES — Anti-Sihir, 5 bentuk iblis, 8 True Magic — lewat Ritual Grimoire Khusus
+berbasis syarat tanpa undian; jenis iblis/sejati/anti-sihir dengan bonus tempur nyata; specialGrimoires.ts + aksi
+SPECIAL_GRIMOIRE_RITUAL; grimoire.specialId; seksi ritual di panel Grimoire & Skills dan info di CodexModal; save v33 + migrasi
+v1-v32 + jurnal "Grimoire Khusus Tersedia"; tes 600 tes, 57 berkas) selesai.
+Tahap 40 (Ekonomi lanjutan: businesses.json 5 usaha dengan syarat level & reputasi, pendapatan bersih + kebahagiaan tahunan,
+jual kembali 60%; tradeGoods.json 5 komoditas pasar lanjutan dibeli di kota sumber berkuota lalu dijual untung di kota tujuan;
+seksi Usaha & Bisnis di PropertyPanel dan tab Pasar Lokal/Pasar Lanjutan di MarketPanel; business.ts + trade.ts; aksi
+BUY_BUSINESS/SELL_BUSINESS/BUY_TRADE_GOOD/SELL_TRADE_GOOD; actions.businesses/tradeStock/tradeBought; save v34 + migrasi
+v1-v33 + jurnal "Usaha & Pasar Lanjutan Tersedia"; tes 611 tes, 58 berkas) selesai.
 Sumber: `BitGrimoire_Web_v0.3_Design_and_OpenCode_Prompt.md` (isi: Pembaruan Rancangan v0.4) + keputusan pengguna di sesi ini.
 
 ## 1. Maksud dan alasan

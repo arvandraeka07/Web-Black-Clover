@@ -310,6 +310,10 @@ dasar babak berikutnya dan ringkasan **Jalur Alternatif** di panel Kronik Keraja
 `alternativeBranchStats` di `src/game/worldEvents.ts`). Save v1–v31 dimigrasi otomatis ke **v32** (plus jurnal
 "Kronik Alternatif Lanjutan"). Tes naik menjadi **594 tes, 56 berkas**.
 
+**Tahap 39 (Grimoire khusus playable, save v33):** 14 grimoire khusus di `SPECIAL_GRIMOIRES` (Anti-Sihir, 5 bentuk iblis, 8 bentuk True Magic) kini dapat diperoleh lewat **Ritual Grimoire Khusus** di panel Grimoire & Skills setelah grimoire terbuka. Ritual tidak diundi: syarat level, pangkat, statistik, biaya Yul, dan AP ditampilkan per syarat dan hasilnya pasti. Jenis grimoire baru `iblis`, `sejati`, dan `anti-sihir` memberi bonus tempur nyata lewat `GRIMOIRE_JENIS_INFO` (Magic Power, Max Mana, Defense, Luck, atau EXP). Atribut `anti-magic` tetap bukan atribut awal. Logika murni ada di `src/game/specialGrimoires.ts`; aksi reducer `SPECIAL_GRIMOIRE_RITUAL`; state baru `grimoire.specialId`; save v1–v32 dimigrasi otomatis ke **v33** (plus jurnal "Grimoire Khusus Tersedia"). Tes naik menjadi **600 tes, 57 berkas**.
+
+**Tahap 40 (Ekonomi lanjutan, save v34):** dua fitur ekonomi baru. **Usaha** (`src/data/businesses.json`, 5 usaha) dibuka dengan Yul dan syarat level + reputasi, memberi pendapatan bersih (pendapatan kotor dikurangi biaya operasional) dan kebahagiaan tiap Akhiri Tahun, serta dapat dijual kembali sebesar 60% harga beli. **Pasar Lanjutan** (`src/data/tradeGoods.json`, 5 komoditas) dibeli di kota sumber dengan kuota tahunan lalu dijual untung di kota tujuan. Panel Property memuat seksi Usaha & Bisnis; panel Market memiliki tab Pasar Lokal / Pasar Lanjutan. Logika murni ada di `src/game/business.ts` dan `src/game/trade.ts`; aksi reducer `BUY_BUSINESS`, `SELL_BUSINESS`, `BUY_TRADE_GOOD`, `SELL_TRADE_GOOD`; state baru `actions.businesses`, `actions.tradeStock`, `actions.tradeBought`; save v1–v33 dimigrasi otomatis ke **v34** (plus jurnal "Usaha & Pasar Lanjutan Tersedia").
+
 Konten pilihan karakter: **95 atribut grimoire** (35 dari daftar referensi + 60 atribut kanon anime/manga), **27 sifat
 (Nature)**, dan **34 garis keturunan** (29 keluarga + 5 garis generik). Semua bisa dilihat di **Ensiklopedia Takdir**
 (peluang, kelangkaan, efek) dari layar pembuatan karakter, layar Grimoire, atau dasbor.
@@ -506,10 +510,9 @@ dan belum diuji ada di **[DOKUMENTASI-TAHAP-1.md](./DOKUMENTASI-TAHAP-1.md)**.
 
 ## Batasan
 
-- Fitur yang belum ada: ekonomi lanjutan lain (pasar lanjutan, kepemilikan usaha). Career, Market, karier tahunan, pasar lokal, rekan satu pasukan, misi khusus
+- Tidak ada lagi fitur besar yang direncanakan tetapi belum tersedia. Career, Market, karier tahunan, pasar lokal & pasar lanjutan, rekan satu pasukan, misi khusus
   pasukan (Tahap 15), romansa/keluarga (Tahap 16), Rebirth (Tahap 17), Mode Sandbox (Tahap 23), musik latar (Tahap 24),
-  Property (Tahap 25), Chapter 2 — Misi Pertama (Tahap 26), Chapter 3 — Dungeon (Tahap 27), Chapter 4 — Serangan Ibu Kota (Tahap 28), Chapter 5 — Kuil Bawah Laut (Tahap 29), Chapter 6 — Hutan Penyihir (Tahap 30), Chapter 7 — Royal Knights (Tahap 31), Chapter 8 — Reinkarnasi Elf (Tahap 32), Chapter 9 — Heart Kingdom (Tahap 33), Chapter 10 — Spade Kingdom (Tahap 34), Chapter 11 — Takdir Terakhir (Tahap 35), Party &amp; Roh Iblis (Tahap 36), Relationships penuh (Tahap 37), dan Kronik alternatif lanjutan (Tahap 38) sudah aktif; tidak ada lagi menu sidebar yang terkunci. Grimoire bentuk iblis/“True Magic” dan
-  Anti-Sihir hanya tampil sebagai catatan ensiklopedia (tidak dapat dimainkan).
+  Property & usaha (Tahap 25 & 40), Chapter 2 — Misi Pertama (Tahap 26), Chapter 3 — Dungeon (Tahap 27), Chapter 4 — Serangan Ibu Kota (Tahap 28), Chapter 5 — Kuil Bawah Laut (Tahap 29), Chapter 6 — Hutan Penyihir (Tahap 30), Chapter 7 — Royal Knights (Tahap 31), Chapter 8 — Reinkarnasi Elf (Tahap 32), Chapter 9 — Heart Kingdom (Tahap 33), Chapter 10 — Spade Kingdom (Tahap 34), Chapter 11 — Takdir Terakhir (Tahap 35), Party &amp; Roh Iblis (Tahap 36), Relationships penuh (Tahap 37), Kronik alternatif lanjutan (Tahap 38), dan Grimoire khusus lewat ritual (Tahap 39) sudah aktif; tidak ada lagi menu sidebar yang terkunci.
 - Tidak ada backend, akun, iklan, atau transaksi uang nyata. Semua ekonomi memakai Yul dalam game.
 - Font judul Pixelify Sans dan font isi Inter dimuat dari Google Fonts; tanpa internet game tetap berjalan memakai font cadangan.
 - Ikon piksel memakai set open-source **Pixelarticons** (MIT, © Gerrit Halfmann) lewat paket npm `pixelarticons`.

@@ -11,7 +11,9 @@ import {
   SPECIAL_GRIMOIRES,
   getSquad,
 } from '../data';
-import { formatEffectSummary } from '../game/progression';
+import { STAT_LABELS, formatEffectSummary } from '../game/progression';
+import { grimoireJenisInfo } from '../game/grimoire';
+import { rankName } from '../game/ranks';
 import type { Rarity } from '../types/game';
 import { Icon, attributeGradientStyle } from './Icon';
 import { AttributeIcon } from './PixelIcon';
@@ -216,7 +218,7 @@ export function CodexModal({ initialTab = 'grimoire', onClose }: CodexModalProps
 
             {specials.length > 0 && (
               <>
-                <p className="section-label mb-2 mt-5">Grimoire Khusus Kanon — Tidak Dapat Dipilih</p>
+                <p className="section-label mb-2 mt-5">Grimoire Khusus Kanon — Tidak Dapat Dipilih, Diperoleh lewat Ritual</p>
                 <ul className="space-y-2">
                   {specials.map((s) => (
                     <li key={s.id} className="rounded-xl border border-dashed border-magenta/40 bg-night/50 px-3 py-2.5">
@@ -230,7 +232,15 @@ export function CodexModal({ initialTab = 'grimoire', onClose }: CodexModalProps
                             <span className="text-[11px] text-steel">· {s.grimoireName}</span>
                           </div>
                           <p className="mt-0.5 text-[11px] leading-relaxed text-steel">{s.note}</p>
-                          <p className="mt-0.5 text-[10px] text-steel/80">Pemilik: {s.owner}</p>
+                          <p className="mt-0.5 text-[10px] leading-relaxed text-[#c5f0dc]">{grimoireJenisInfo(s.jenis).efek}</p>
+                          <p className="mt-0.5 text-[10px] text-steel/80">
+                            Syarat ritual: Level {s.syarat.minLevel}+ · {rankName(s.syarat.minRank)}+ ·{' '}
+                            {Object.entries(s.syarat.minStats ?? {})
+                              .map(([key, val]) => `${STAT_LABELS[key as keyof typeof STAT_LABELS]} ${val}+`)
+                              .join(' · ')}{' '}
+                            · {s.syarat.costYul} Yul · {s.syarat.apCost} AP{s.attribute ? '' : ' · semua atribut'}
+                          </p>
+                          <p className="mt-0.5 text-[10px] text-steel/80">Pemilik kanon: {s.owner}</p>
                         </div>
                         <RarityChip rarity={s.rarity} />
                       </div>

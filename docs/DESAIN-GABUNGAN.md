@@ -247,9 +247,23 @@ tersimpan di `world.branchChoices`; helper `takenAlternativePaths` dan `alternat
 `src/game/worldEvents.ts` dipakai seksi **Jalur Alternatif** di `ChroniclePanel`. Save v1–v31 dimigrasi otomatis ke v32
 dengan `branchChoices` kosong + jurnal "Kronik Alternatif Lanjutan".
 
+Tahap 39 membuat **grimoire khusus** dapat dimainkan (save **v33**): 14 entri `SPECIAL_GRIMOIRES` (Anti-Sihir, 5 bentuk iblis,
+8 bentuk True Magic) diperoleh lewat Ritual Grimoire Khusus setelah grimoire terbuka dan syarat level, pangkat, statistik, Yul,
+serta AP terpenuhi — tanpa undian. Jenis baru `iblis`, `sejati`, `anti-sihir` di `GRIMOIRE_JENIS_INFO` memberi bonus tempur nyata
+(Magic Power, Max Mana, Defense, Luck, EXP). Logika murni `src/game/specialGrimoires.ts`, aksi `SPECIAL_GRIMOIRE_RITUAL`, state
+`grimoire.specialId`; save v1–v32 dimigrasi otomatis ke v33 dengan jurnal "Grimoire Khusus Tersedia".
+
+Tahap 40 menambah **ekonomi lanjutan** (save **v34**): (1) **Usaha** — `businesses.json` berisi 5 usaha dengan syarat level &
+reputasi, memberi pendapatan bersih (pendapatan kotor dikurangi biaya operasional) dan kebahagiaan tiap Akhiri Tahun, dijual
+kembali 60% harga beli (`src/game/business.ts`); (2) **Pasar Lanjutan** — `tradeGoods.json` berisi 5 komoditas yang dibeli di
+kota sumber dengan kuota tahunan lalu dijual untung di kota tujuan (`src/game/trade.ts`). Panel Property mendapat seksi Usaha &
+Bisnis; panel Market memiliki tab Pasar Lokal / Pasar Lanjutan. State baru `actions.businesses`, `actions.tradeStock`,
+`actions.tradeBought`; aksi `BUY_BUSINESS`, `SELL_BUSINESS`, `BUY_TRADE_GOOD`, `SELL_TRADE_GOOD`; save v1–v33 dimigrasi otomatis
+ke v34 dengan jurnal "Usaha & Pasar Lanjutan Tersedia".
+
 ## 4. Kontrak data & save
 
-- `SAVE_VERSION = 32` (Tahap 38). Sejak Tahap 9 kalender bersifat **tahunan**: `month` selalu 1, `apMax` 12, satu
+- `SAVE_VERSION = 34` (Tahap 40). Sejak Tahap 9 kalender bersifat **tahunan**: `month` selalu 1, `apMax` 12, satu
   giliran = satu tahun (`Akhiri Tahun`), dan `Actions` memakai 12 AP per tahun.
   ```ts
   interface ActionState {
@@ -261,6 +275,9 @@ dengan `branchChoices` kosong + jurnal "Kronik Alternatif Lanjutan".
     careerOvertimeYear: number | null; // v16
     marketBought: Record<string, number>; // v16
     properties: string[]; // v19 (Tahap 25): id properti yang dimiliki
+    businesses: string[]; // v34 (Tahap 40): id usaha yang dimiliki
+    tradeStock: Record<string, number>; // v34: stok komoditas dagang
+    tradeBought: Record<string, number>; // v34: pembelian komoditas tahun berjalan
     // + luka, misi, kode, takdir, perlengkapan, dsb. dari tahap sebelumnya
   }
 

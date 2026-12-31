@@ -1,0 +1,57 @@
+[
+  {
+    "id": "kain-tenun-hage",
+    "name": "Kain Tenun Hage",
+    "deskripsi": "Kain tenun kasar namun awet buatan warga Desa Hage. Dicari pasar kota karena motifnya khas.",
+    "icon": "parchment",
+    "hargaBeli": 25,
+    "hargaJual": 55,
+    "lokasiBeli": ["hage"],
+    "lokasiJual": ["ibu-kota", "markas-golden-dawn"],
+    "batasBeliPerTahun": 3
+  },
+  {
+    "id": "rempah-pelabuhan-raque",
+    "name": "Rempah Pelabuhan Raque",
+    "deskripsi": "Rempah kering hasil pelayaran dari negeri seberang. Aromanya kuat dan harganya melonjak di pedalaman.",
+    "icon": "leaf",
+    "hargaBeli": 40,
+    "hargaJual": 90,
+    "lokasiBeli": ["pelabuhan-raque"],
+    "lokasiJual": ["ibu-kota", "akademi", "istana-spade"],
+    "batasBeliPerTahun": 3
+  },
+  {
+    "id": "kayu-hutan-penyihir",
+    "name": "Kayu Hutan Penyihir",
+    "deskripsi": "Kayu keras bergetah mana dari hutan penyihir. Tidak mudah terbakar dan dicari para pengrajin.",
+    "icon": "leaf",
+    "hargaBeli": 45,
+    "hargaJual": 105,
+    "lokasiBeli": ["hutan-penyihir"],
+    "lokasiJual": ["benteng-diamond", "istana-spade"],
+    "batasBeliPerTahun": 2
+  },
+  {
+    "id": "bijih-benteng-diamond",
+    "name": "Bijih Benteng Diamond",
+    "deskripsi": "Bijih logam bergradasi tinggi dari tambang perbatasan. Diolah menjadi perkakas dan senjata.",
+    "icon": "anvil",
+    "hargaBeli": 60,
+    "hargaJual": 135,
+    "lokasiBeli": ["benteng-diamond"],
+    "lokasiJual": ["akademi", "menara-grimoire"],
+    "batasBeliPerTahun": 2
+  },
+  {
+    "id": "mutiara-kuil-laut",
+    "name": "Mutiara Kuil Bawah Laut",
+    "deskripsi": "Mutiara biru pucat dari dasar kuil bawah laut. Berkilau lembut dan dihargai tinggi oleh kolektor.",
+    "icon": "star",
+    "hargaBeli": 80,
+    "hargaJual": 190,
+    "lokasiBeli": ["kuil-bawah-laut"],
+    "lokasiJual": ["ibu-kota", "istana-heart"],
+    "batasBeliPerTahun": 2
+  }
+]

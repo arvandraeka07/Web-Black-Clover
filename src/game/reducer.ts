@@ -44,6 +44,8 @@ import { grimoireJenisInfo, rollGrimoireJenis } from './grimoire';
 import { buyEquipment, equipItem, sellEquipment, unequipSlot } from './equipment';
 import { buyMarketGood } from './market';
 import { buyProperty, sellProperty } from './property';
+import { buyBusiness, sellBusiness } from './business';
+import { buyTradeGood, sellTradeGood } from './trade';
 import { chooseCareer, doOvertime } from './career';
 import { meetWarga } from './warga';
 import { fateBlessedSpin, fateSpin, toggleFateLock } from './fate';
@@ -64,6 +66,7 @@ import { emptyCanonRelations, resolveCanonChoice } from './canon';
 import { choosePartner, courtPartner, emptyRomance, haveChild, marryPartner, trainChild } from './romance';
 import { contractSpirit, emptyParty, partyAssists, setActiveSpirit, setCompanion } from './party';
 import { emptySquadBonds, totalBattleBonus, trainWithMember } from './relationships';
+import { performSpecialRitual } from './specialGrimoires';
 import { travel } from './travel';
 import { resolveWorldBranchEvent } from './worldEvents';
 import {
@@ -326,6 +329,11 @@ export type GameAction =
   | { type: 'BUY_MARKET_GOOD'; goodId: string }
   | { type: 'BUY_PROPERTY'; propertyId: string }
   | { type: 'SELL_PROPERTY'; propertyId: string }
+  /** Tahap 40 (v34): ekonomi lanjutan — usaha & dagang komoditas. */
+  | { type: 'BUY_BUSINESS'; businessId: string }
+  | { type: 'SELL_BUSINESS'; businessId: string }
+  | { type: 'BUY_TRADE_GOOD'; goodId: string }
+  | { type: 'SELL_TRADE_GOOD'; goodId: string; amount?: number }
   | { type: 'COURT_PARTNER'; partnerId: string }
   | { type: 'CHOOSE_PARTNER'; partnerId: string }
   | { type: 'MARRY_PARTNER' }
@@ -338,7 +346,9 @@ export type GameAction =
   /** Tahap 36 (v30): aktifkan/istirahatkan roh/iblis yang sudah terikat kontrak. */
   | { type: 'SPIRIT_SET_ACTIVE'; spiritId: string | null }
   /** Tahap 37 (v31): latihan bersama anggota pasukan (1 AP, sekali per tahun per anggota). */
-  | { type: 'TRAIN_SQUAD_MEMBER'; memberId: string };
+  | { type: 'TRAIN_SQUAD_MEMBER'; memberId: string }
+  /** Tahap 39 (v33): jalani Ritual Grimoire Khusus (syarat, Yul, dan AP diperiksa). */
+  | { type: 'SPECIAL_GRIMOIRE_RITUAL'; specialId: string };
 
 export const DUEL_ENEMY_ID = ENEMIES[0]?.id ?? 'kael';
 export const CHILDHOOD_START_AGE = 0;
@@ -1063,8 +1073,18 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return setActiveSpirit(state, action.spiritId);
     case 'TRAIN_SQUAD_MEMBER':
       return trainWithMember(state, action.memberId);
+    case 'SPECIAL_GRIMOIRE_RITUAL':
+      return performSpecialRitual(state, action.specialId);
     case 'SELL_PROPERTY':
       return sellProperty(state, action.propertyId);
+    case 'BUY_BUSINESS':
+      return buyBusiness(state, action.businessId);
+    case 'SELL_BUSINESS':
+      return sellBusiness(state, action.businessId);
+    case 'BUY_TRADE_GOOD':
+      return buyTradeGood(state, action.goodId);
+    case 'SELL_TRADE_GOOD':
+      return sellTradeGood(state, action.goodId, action.amount ?? 1);
     case 'COURT_PARTNER':
       return courtPartner(state, action.partnerId);
     case 'CHOOSE_PARTNER':

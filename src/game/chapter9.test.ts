@@ -324,16 +324,16 @@ describe('Tahap 33 — Chapter 9: Heart Kingdom (v27)', () => {
       expect(res.migratedFrom).toBe(26);
       expect(res.state.version).toBe(SAVE_VERSION);
       expect(res.state.story.chapter).toBe(8);
-      expect(res.state.journal).toHaveLength(journalBefore + 6);
-      expect(res.state.journal[res.state.journal.length - 3]!.judul).toBe('Rekan & Roh Iblis Tersedia');
-      expect(res.state.journal[res.state.journal.length - 3]!.yang).toBe('Party');
-      const eighthLast = res.state.journal[res.state.journal.length - 6]!;
+      expect(res.state.journal).toHaveLength(journalBefore + 8);
+      expect(res.state.journal[res.state.journal.length - 5]!.judul).toBe('Rekan & Roh Iblis Tersedia');
+      expect(res.state.journal[res.state.journal.length - 5]!.yang).toBe('Party');
+      const eighthLast = res.state.journal[res.state.journal.length - 8]!;
       expect(eighthLast.judul).toBe('Chapter 9 Tersedia');
       expect(eighthLast.yang).toBe('Cerita');
-      const tenthLast = res.state.journal[res.state.journal.length - 5]!;
+      const tenthLast = res.state.journal[res.state.journal.length - 7]!;
       expect(tenthLast.judul).toBe('Chapter 10 Tersedia');
       expect(tenthLast.yang).toBe('Cerita');
-      const last = res.state.journal[res.state.journal.length - 4]!;
+      const last = res.state.journal[res.state.journal.length - 6]!;
 expect(last.judul).toBe('Chapter 11 Tersedia');
 expect(last.yang).toBe('Cerita');
     }

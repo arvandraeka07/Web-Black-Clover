@@ -472,7 +472,9 @@ export interface CharacterInput {
   attribute: AttributeId;
 }
 
-export type GrimoireJenis = 'biasa' | 'kegelapan' | 'kosong' | 'kuno' | 'roh' | 'suci';
+export type SpecialGrimoireJenis = 'iblis' | 'sejati' | 'anti-sihir';
+
+export type GrimoireJenis = 'biasa' | 'kegelapan' | 'kosong' | 'kuno' | 'roh' | 'suci' | SpecialGrimoireJenis;
 
 export interface Grimoire {
   id: string;
@@ -483,6 +485,8 @@ export interface Grimoire {
   grantedAtAge: number;
   /** Tahap 13 (v15): jenis grimoire khusus yang diundi saat grimoire dibuka. */
   jenis?: GrimoireJenis;
+  /** Tahap 39 (v33): id SPECIAL_GRIMOIRES bila pemain sudah menjalani ritual grimoire khusus. */
+  specialId?: string;
 }
 
 export interface Character {
@@ -866,6 +870,46 @@ export interface PropertyDef {
   reputasi: number;
 }
 
+/** Tahap 40 (v34): syarat membuka usaha. */
+export interface BusinessRequirement {
+  minLevel: number;
+  minReputation: number;
+}
+
+/** Tahap 40 (v34): usaha yang dapat dimiliki dan memberi pendapatan bersih tiap Akhiri Tahun. */
+export interface BusinessDef {
+  id: string;
+  name: string;
+  /** Label kelas usaha untuk UI, mis. "Rintisan" atau "Mapan". */
+  tier: string;
+  deskripsi: string;
+  icon: string;
+  harga: number;
+  /** Pendapatan kotor per tahun sebelum biaya operasional. */
+  pendapatanTahunan: number;
+  /** Biaya operasional per tahun. */
+  biayaTahunan: number;
+  kebahagiaanTahunan: number;
+  reputasi: number;
+  syarat: BusinessRequirement;
+}
+
+/** Tahap 40 (v34): komoditas pasar lanjutan — dibeli di kota sumber, dijual untung di kota tujuan. */
+export interface TradeGoodDef {
+  id: string;
+  name: string;
+  deskripsi: string;
+  icon: string;
+  hargaBeli: number;
+  hargaJual: number;
+  /** Lokasi tempat komoditas ini bisa dibeli. */
+  lokasiBeli: string[];
+  /** Lokasi tempat komoditas ini bisa dijual dengan harga tinggi. */
+  lokasiJual: string[];
+  /** Batas pembelian per tahun per komoditas. */
+  batasBeliPerTahun: number;
+}
+
 /** Hadiah kode (mirip fitur Codes di BitGrimoire). */
 export interface CodeReward {
   spins?: number;
@@ -965,6 +1009,12 @@ export interface ActionState {
   marketBought: Record<string, number>;
   /** Tahap 25 (v19): properti yang dimiliki (id properties.json); memberi pendapatan sewa tiap Akhiri Tahun. */
   properties: string[];
+  /** Tahap 40 (v34): usaha yang dimiliki (id businesses.json); memberi pendapatan bersih tiap Akhiri Tahun. */
+  businesses: string[];
+  /** Tahap 40 (v34): stok komoditas dagang yang belum terjual (id tradeGoods.json → jumlah). */
+  tradeStock: Record<string, number>;
+  /** Tahap 40 (v34): jumlah pembelian komoditas tiap tahun berjalan (direset tiap Akhiri Tahun). */
+  tradeBought: Record<string, number>;
 }
 
 export type EquipmentSlot = 'weapon' | 'zirah' | 'sepatu' | 'jimat';

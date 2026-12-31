@@ -1,4 +1,4 @@
-import { ATTRIBUTES, FATE_CARDS, NATURES, ORIGINS, PARTY_COMPANIONS, PROPERTIES, SPIRITS } from '../data';
+import { ATTRIBUTES, BUSINESSES, FATE_CARDS, NATURES, ORIGINS, PARTY_COMPANIONS, PROPERTIES, SPECIAL_GRIMOIRES, SPIRITS, TRADE_GOODS } from '../data';
 import type { GameState, PartyState, Phase, SaveEnvelope, SquadBond } from '../types/game';
 import { AP_MAX, createActionState } from './actions';
 import { CANON_AFFINITY_MAX, CANON_AFFINITY_MIN, emptyCanonRelations } from './canon';
@@ -10,9 +10,10 @@ import { STAT_KEYS } from './progression';
 import { emptyWorldState } from './world';
 
 /** Versi format simpan saat ini. Naikkan bila struktur GameState berubah. */
-export const SAVE_VERSION = 32;
+export const SAVE_VERSION = 34;
 
-const VALID_GRIMOIRE_JENIS = ['biasa', 'kegelapan', 'kosong', 'kuno', 'roh', 'suci'];
+const VALID_GRIMOIRE_JENIS = ['biasa', 'kegelapan', 'kosong', 'kuno', 'roh', 'suci', 'iblis', 'sejati', 'anti-sihir'];
+const VALID_SPECIAL_GRIMOIRE_IDS = SPECIAL_GRIMOIRES.map((g) => g.id);
 const EQUIPMENT_SLOTS = ['weapon', 'zirah', 'sepatu', 'jimat'] as const;
 
 const VALID_PHASES: Phase[] = [
@@ -166,6 +167,23 @@ function validateActions(a: unknown): string | null {
     a.properties.some((id) => typeof id !== 'string' || !PROPERTIES.some((p) => p.id === id))
   ) {
     return 'Daftar properti tidak valid.';
+  }
+  // v34: usaha & dagang komoditas (Tahap 40).
+  if (
+    !Array.isArray(a.businesses) ||
+    a.businesses.some((id) => typeof id !== 'string' || !BUSINESSES.some((b) => b.id === id))
+  ) {
+    return 'Daftar usaha tidak valid.';
+  }
+  if (!isRecord(a.tradeStock)) return 'Data stok dagang tidak valid.';
+  for (const [key, value] of Object.entries(a.tradeStock)) {
+    if (!TRADE_GOODS.some((g) => g.id === key)) return 'Komoditas dagang tidak dikenal.';
+    if (!isNum(value) || !Number.isInteger(value) || value < 0) return 'Data stok dagang tidak valid.';
+  }
+  if (!isRecord(a.tradeBought)) return 'Data pembelian dagang tidak valid.';
+  for (const [key, value] of Object.entries(a.tradeBought)) {
+    if (!TRADE_GOODS.some((g) => g.id === key)) return 'Komoditas dagang tidak dikenal.';
+    if (!isNum(value) || !Number.isInteger(value) || value < 0) return 'Data pembelian dagang tidak valid.';
   }
   return null;
 }
@@ -476,6 +494,14 @@ export function validateGameState(input: unknown): string | null {
   if (grimoireJenis !== undefined && (typeof grimoireJenis !== 'string' || !VALID_GRIMOIRE_JENIS.includes(grimoireJenis))) {
     return 'Jenis grimoire tidak dikenal.';
   }
+  const grimoireSpecialId = (s.grimoire as Record<string, unknown>).specialId;
+  if (grimoireSpecialId !== undefined && (typeof grimoireSpecialId !== 'string' || !VALID_SPECIAL_GRIMOIRE_IDS.includes(grimoireSpecialId))) {
+    return 'Grimoire khusus tidak dikenal.';
+  }
+  if (grimoireSpecialId !== undefined) {
+    const def = SPECIAL_GRIMOIRES.find((g) => g.id === grimoireSpecialId);
+    if (!def || def.jenis !== grimoireJenis) return 'Jenis grimoire khusus tidak cocok.';
+  }
   if (!isRecord(s.flags)) return 'Data flag tidak valid.';
   if (!isRecord(s.relationships)) return 'Data hubungan tidak valid.';
   if (!isRecord(s.eventHistory)) return 'Riwayat event tidak valid.';
@@ -607,6 +633,9 @@ type MigrateResult = { ok: true; state: unknown } | { ok: false; error: string }
  * - v29 → v30: party & roh iblis (Tahap 36) — `party` kosong (rekan & roh aktif null) dan catatan jurnal.
  * - v30 → v31: relationships penuh (Tahap 37) — `squadBonds` kosong dan catatan jurnal.
  * - v31 → v32: kronik alternatif lanjutan (Tahap 38) — `world.branchChoices` kosong dan catatan jurnal.
+ * - v32 → v33: grimoire khusus (Tahap 39) — `grimoire.specialId` opsional dan catatan jurnal.
+ * - v33 → v34: ekonomi lanjutan (Tahap 40) — `actions.businesses` (default kosong), `actions.tradeStock` &
+ *   `actions.tradeBought` (default kosong) dan catatan jurnal.
  */
 function migrateState(state: unknown, fromVersion: number): MigrateResult {
   if (fromVersion === SAVE_VERSION) return { ok: true, state };
@@ -691,6 +720,24 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
   const properties = isValidStringList(actions.properties)
     ? actions.properties.filter((id) => PROPERTIES.some((p) => p.id === id))
     : [];
+  // v34: usaha & dagang komoditas (default kosong untuk simpan lama; id asing dibuang).
+  const businesses = isValidStringList(actions.businesses)
+    ? actions.businesses.filter((id) => BUSINESSES.some((b) => b.id === id))
+    : [];
+  const tradeStockRaw = isRecord(actions.tradeStock) ? actions.tradeStock : {};
+  const tradeStock: Record<string, number> = {};
+  for (const [key, value] of Object.entries(tradeStockRaw)) {
+    if (TRADE_GOODS.some((g) => g.id === key) && isNum(value) && Number.isInteger(value) && value >= 0) {
+      tradeStock[key] = value;
+    }
+  }
+  const tradeBoughtRaw = isRecord(actions.tradeBought) ? actions.tradeBought : {};
+  const tradeBought: Record<string, number> = {};
+  for (const [key, value] of Object.entries(tradeBoughtRaw)) {
+    if (TRADE_GOODS.some((g) => g.id === key) && isNum(value) && Number.isInteger(value) && value >= 0) {
+      tradeBought[key] = value;
+    }
+  }
   // v20–v29: chapter cerita (simpan lama selalu berada di Chapter 1; chapter 2–11 dipertahankan).
   const rawStory = state.story;
   const story =
@@ -716,12 +763,16 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
         : rawStory;
   const rawGrimoire = isRecord(state.grimoire) ? state.grimoire : {};
   const rawJenis = rawGrimoire.jenis;
+  const rawSpecialId = rawGrimoire.specialId;
+  const specialId =
+    typeof rawSpecialId === 'string' && VALID_SPECIAL_GRIMOIRE_IDS.includes(rawSpecialId) ? rawSpecialId : undefined;
   const grimoire =
     state.grimoire === undefined
       ? state.grimoire
       : {
           ...rawGrimoire,
           jenis: typeof rawJenis === 'string' && VALID_GRIMOIRE_JENIS.includes(rawJenis) ? rawJenis : 'biasa',
+          ...(specialId ? { specialId } : {}),
         };
   // v17/v18: catat di jurnal fitur baru yang mulai dari nol pada simpan lama.
   const migratedJournal = Array.isArray(state.journal) ? state.journal : [];
@@ -889,6 +940,26 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
     });
     journalCounter += 1;
   }
+  if (fromVersion < 33) {
+    journal.push({
+      id: `j${journalCounter + 1}`,
+      yang: 'Pencapaian',
+      judul: 'Grimoire Khusus Tersedia',
+      teks: 'Grimoire bentuk iblis, True Magic, dan Anti-Sihir kini dapat diperoleh lewat Ritual Grimoire Khusus di panel Grimoire & Skills setelah syarat level, pangkat, statistik, Yul, dan AP terpenuhi.',
+      usia: journalAge,
+    });
+    journalCounter += 1;
+  }
+  if (fromVersion < 34) {
+    journal.push({
+      id: `j${journalCounter + 1}`,
+      yang: 'Ekonomi',
+      judul: 'Usaha & Pasar Lanjutan Tersedia',
+      teks: 'Panel Property kini memuat usaha yang memberi pendapatan bersih tiap tahun, dan panel Market memuat Pasar Lanjutan untuk membeli komoditas di kota sumber lalu menjualnya untung di kota tujuan.',
+      usia: journalAge,
+    });
+    journalCounter += 1;
+  }
   const base = {
     ...state,
     version: SAVE_VERSION,
@@ -907,6 +978,9 @@ function migrateState(state: unknown, fromVersion: number): MigrateResult {
       careerOvertimeYear,
       marketBought,
       properties,
+      businesses,
+      tradeStock,
+      tradeBought,
     },
     ...(grimoire === undefined ? {} : { grimoire }),
     ...(story === undefined ? {} : { story }),

@@ -76,6 +76,32 @@ export const GRIMOIRE_JENIS_INFO: Record<GrimoireJenis, GrimoireJenisInfo> = {
     bobot: 6,
     combat: { defense: 3, luck: 2 },
   },
+  // Tahap 39 (v33): jenis lanjutan yang tidak diundi, hanya diperoleh lewat Ritual Grimoire Khusus.
+  iblis: {
+    id: 'iblis',
+    label: 'Grimoire Iblis',
+    deskripsi: 'Sampul hitam kemerahan dengan aura iblis yang berdenyut. Sihir pemiliknya membesar dan menekan lawan.',
+    efek: '+25% Magic Power & +15 Max Mana di pertarungan.',
+    bobot: 0,
+    combat: { magicPowerMult: 1.25, maxMana: 15 },
+  },
+  sejati: {
+    id: 'sejati',
+    label: 'Grimoire Sejati',
+    deskripsi: 'Lembaran grimoire menyatu sempurna dengan inti sihir pemiliknya, mewujudkan "True Magic".',
+    efek: '+20% Magic Power, +10 Max Mana, & +10% EXP dari aktivitas dan misi.',
+    bobot: 0,
+    combat: { magicPowerMult: 1.2, maxMana: 10 },
+    expMult: 1.1,
+  },
+  'anti-sihir': {
+    id: 'anti-sihir',
+    label: 'Grimoire Semanggi Lima Daun',
+    deskripsi: 'Grimoire lima daun berisi iblis Anti-Sihir. Tubuh pemiliknya tegar dan keberuntungannya tajam.',
+    efek: '+6 Defense & +8 Luck di pertarungan.',
+    bobot: 0,
+    combat: { defense: 6, luck: 8 },
+  },
 };
 
 export const GRIMOIRE_JENIS_ORDER: GrimoireJenis[] = ['biasa', 'kegelapan', 'kosong', 'kuno', 'roh', 'suci'];

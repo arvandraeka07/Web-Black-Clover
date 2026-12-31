@@ -29,6 +29,8 @@ import shopJson from './shop.json';
 import careersJson from './careers.json';
 import marketGoodsJson from './marketGoods.json';
 import propertiesJson from './properties.json';
+import businessesJson from './businesses.json';
+import tradeGoodsJson from './tradeGoods.json';
 import worldTimelineJson from './worldTimeline.json';
 import worldLocationsJson from './worldLocations.json';
 import worldEventsJson from './worldEvents.json';
@@ -44,6 +46,7 @@ import type {
   ActivityDef,
   AttributeDef,
   AttributeId,
+  BusinessDef,
   CanonCharacterDef,
   CareerDef,
   ChapterDef,
@@ -67,11 +70,14 @@ import type {
   RaceDef,
   SpiritDef,
   Rarity,
+  SpecialGrimoireJenis,
+  StatKey,
   ShopItemDef,
   SquadDef,
   SquadId,
   TraitDef,
   TrainingDef,
+  TradeGoodDef,
   WorldBranchEventDef,
   WorldEventDef,
   WorldKingdomDef,
@@ -122,6 +128,18 @@ export const CAREERS = careersJson as unknown as CareerDef[];
 export const MARKET_GOODS = marketGoodsJson as unknown as MarketGoodDef[];
 /** Tahap 25 (v19): properti yang bisa dibeli dengan Yul. */
 export const PROPERTIES = propertiesJson as unknown as PropertyDef[];
+/** Tahap 40 (v34): usaha yang bisa dimiliki dan memberi pendapatan bersih tiap Akhiri Tahun. */
+export const BUSINESSES = businessesJson as unknown as BusinessDef[];
+/** Tahap 40 (v34): komoditas pasar lanjutan untuk dibeli di kota sumber dan dijual di kota tujuan. */
+export const TRADE_GOODS = tradeGoodsJson as unknown as TradeGoodDef[];
+
+export function getBusiness(id: string): BusinessDef | undefined {
+  return BUSINESSES.find((b) => b.id === id);
+}
+
+export function getTradeGood(id: string): TradeGoodDef | undefined {
+  return TRADE_GOODS.find((g) => g.id === id);
+}
 export const WORLD_TIMELINE = worldTimelineJson as unknown as WorldEventDef[];
 export const WORLD_BRANCH_EVENTS = worldEventsJson as unknown as WorldBranchEventDef[];
 export const CANON_CHARACTERS = canonCharactersJson as unknown as CanonCharacterDef[];
@@ -169,7 +187,23 @@ export function getWorldBranchEvent(id: string): WorldBranchEventDef | undefined
 /** Seluruh atribut grimoire yang dapat dipilih pemain (95 atribut: 35 referensi + 60 kanon; Anti-Sihir tidak termasuk). */
 export const SELECTABLE_ATTRIBUTES: AttributeId[] = ATTRIBUTES.map((a) => a.id);
 
-/** Grimoire khusus yang hanya tampil di ensiklopedia (tidak dapat diperoleh pemain). */
+export interface SpecialGrimoireRequirement {
+  /** Level karakter minimum. */
+  minLevel: number;
+  /** Indeks pangkat minimum (lihat RANKS). */
+  minRank: number;
+  /** Statistik minimum yang harus dimiliki. */
+  minStats?: Partial<Record<StatKey, number>>;
+  /** Biaya Yul ritual. */
+  costYul: number;
+  /** AP yang dihabiskan. */
+  apCost: number;
+}
+
+/**
+ * Grimoire khusus (Tahap 39, v33): tidak dapat dipilih saat pembuatan karakter, tetapi
+ * dapat diperoleh lewat Ritual Grimoire Khusus setelah grimoire terbuka dan syaratnya terpenuhi.
+ */
 export interface SpecialGrimoire {
   id: string;
   name: string;
@@ -177,6 +211,11 @@ export interface SpecialGrimoire {
   rarity: Rarity;
   owner: string;
   note: string;
+  /** Jenis yang diberikan setelah ritual berhasil. */
+  jenis: SpecialGrimoireJenis;
+  /** Atribut pemilik yang cocok (kosong = semua atribut). */
+  attribute?: AttributeId;
+  syarat: SpecialGrimoireRequirement;
 }
 
 export const SPECIAL_GRIMOIRES: SpecialGrimoire[] = [
@@ -186,22 +225,159 @@ export const SPECIAL_GRIMOIRES: SpecialGrimoire[] = [
     grimoireName: 'Grimoire Semanggi Lima Daun',
     rarity: 'mitos',
     owner: 'Asta',
-    note: 'Grimoire lima daun dengan iblis di dalamnya. Hanya milik Asta — pemain tidak dapat memperoleh atribut ini.',
+    note: 'Grimoire lima daun berisi iblis. Tidak dapat dipilih sebagai atribut awal; dapat diperoleh lewat Ritual Grimoire Khusus oleh pemain dengan pertahanan dan keberuntungan tinggi.',
+    jenis: 'anti-sihir',
+    syarat: { minLevel: 30, minRank: 5, minStats: { defense: 40, luck: 30 }, costYul: 2000, apCost: 3 },
   },
-  { id: 'demon-fire', name: 'Api Iblis', grimoireName: 'Grimoire Iblis Merah', rarity: 'mitos', owner: 'Kanon — tahap lanjut', note: 'Bentuk iblis dari sihir api. Muncul di arc lanjut dan tidak dapat dipilih sebagai atribut awal.' },
-  { id: 'demon-ice', name: 'Es Iblis', grimoireName: 'Grimoire Iblis Es', rarity: 'mitos', owner: 'Kanon — tahap lanjut', note: 'Bentuk iblis dari sihir es. Tidak dapat dipilih sebagai atribut awal.' },
-  { id: 'demon-light', name: 'Cahaya Iblis', grimoireName: 'Grimoire Iblis Cahaya', rarity: 'mitos', owner: 'Kanon — tahap lanjut', note: 'Bentuk iblis dari sihir cahaya. Tidak dapat dipilih sebagai atribut awal.' },
-  { id: 'demon-water', name: 'Air Iblis', grimoireName: 'Grimoire Iblis Air', rarity: 'mitos', owner: 'Kanon — tahap lanjut', note: 'Bentuk iblis dari sihir air. Tidak dapat dipilih sebagai atribut awal.' },
-  { id: 'demon-beast', name: 'Binatang Iblis', grimoireName: 'Grimoire Iblis Binatang', rarity: 'mitos', owner: 'Kanon — tahap lanjut', note: 'Bentuk iblis dari sihir binatang. Tidak dapat dipilih sebagai atribut awal.' },
-  { id: 'true-fire', name: 'Api Sejati', grimoireName: 'Grimoire Api Sejati', rarity: 'legendaris', owner: 'Kanon — tahap lanjut', note: 'Bentuk "True Magic" dari sihir api. Tidak dapat dipilih sebagai atribut awal.' },
-  { id: 'true-water', name: 'Air Sejati', grimoireName: 'Grimoire Air Sejati', rarity: 'legendaris', owner: 'Kanon — tahap lanjut', note: 'Bentuk "True Magic" dari sihir air. Tidak dapat dipilih sebagai atribut awal.' },
-  { id: 'true-wind', name: 'Angin Sejati', grimoireName: 'Grimoire Angin Sejati', rarity: 'legendaris', owner: 'Kanon — tahap lanjut', note: 'Bentuk "True Magic" dari sihir angin. Tidak dapat dipilih sebagai atribut awal.' },
-  { id: 'true-earth', name: 'Tanah Sejati', grimoireName: 'Grimoire Tanah Sejati', rarity: 'legendaris', owner: 'Kanon — tahap lanjut', note: 'Bentuk "True Magic" dari sihir tanah. Tidak dapat dipilih sebagai atribut awal.' },
-  { id: 'true-plant', name: 'Tanaman Sejati', grimoireName: 'Grimoire Tanaman Sejati', rarity: 'legendaris', owner: 'Kanon — tahap lanjut', note: 'Bentuk "True Magic" dari sihir tanaman. Tidak dapat dipilih sebagai atribut awal.' },
-  { id: 'true-lightning', name: 'Petir Sejati', grimoireName: 'Grimoire Petir Sejati', rarity: 'legendaris', owner: 'Kanon — tahap lanjut', note: 'Bentuk "True Magic" dari sihir petir. Tidak dapat dipilih sebagai atribut awal.' },
-  { id: 'true-cotton', name: 'Kapas Sejati', grimoireName: 'Grimoire Kapas Sejati', rarity: 'legendaris', owner: 'Kanon — tahap lanjut', note: 'Bentuk "True Magic" dari sihir kapas. Tidak dapat dipilih sebagai atribut awal.' },
-  { id: 'true-briar', name: 'Duri Sejati', grimoireName: 'Grimoire Duri Sejati', rarity: 'legendaris', owner: 'Kanon — tahap lanjut', note: 'Bentuk "True Magic" dari sihir duri. Tidak dapat dipilih sebagai atribut awal.' },
+  {
+    id: 'demon-fire',
+    name: 'Api Iblis',
+    grimoireName: 'Grimoire Iblis Merah',
+    rarity: 'mitos',
+    owner: 'Kanon — tahap lanjut',
+    note: 'Bentuk iblis dari sihir api. Tidak dapat dipilih saat pembuatan karakter; diperoleh lewat Ritual Grimoire Khusus oleh pemilik atribut api.',
+    jenis: 'iblis',
+    attribute: 'fire',
+    syarat: { minLevel: 15, minRank: 2, minStats: { magicPower: 35 }, costYul: 800, apCost: 2 },
+  },
+  {
+    id: 'demon-ice',
+    name: 'Es Iblis',
+    grimoireName: 'Grimoire Iblis Es',
+    rarity: 'mitos',
+    owner: 'Kanon — tahap lanjut',
+    note: 'Bentuk iblis dari sihir es. Tidak dapat dipilih saat pembuatan karakter; diperoleh lewat Ritual Grimoire Khusus oleh pemilik atribut es.',
+    jenis: 'iblis',
+    attribute: 'ice',
+    syarat: { minLevel: 15, minRank: 2, minStats: { magicPower: 35 }, costYul: 800, apCost: 2 },
+  },
+  {
+    id: 'demon-light',
+    name: 'Cahaya Iblis',
+    grimoireName: 'Grimoire Iblis Cahaya',
+    rarity: 'mitos',
+    owner: 'Kanon — tahap lanjut',
+    note: 'Bentuk iblis dari sihir cahaya. Tidak dapat dipilih saat pembuatan karakter; diperoleh lewat Ritual Grimoire Khusus oleh pemilik atribut cahaya.',
+    jenis: 'iblis',
+    attribute: 'light',
+    syarat: { minLevel: 15, minRank: 2, minStats: { magicPower: 35 }, costYul: 800, apCost: 2 },
+  },
+  {
+    id: 'demon-water',
+    name: 'Air Iblis',
+    grimoireName: 'Grimoire Iblis Air',
+    rarity: 'mitos',
+    owner: 'Kanon — tahap lanjut',
+    note: 'Bentuk iblis dari sihir air. Tidak dapat dipilih saat pembuatan karakter; diperoleh lewat Ritual Grimoire Khusus oleh pemilik atribut air.',
+    jenis: 'iblis',
+    attribute: 'water',
+    syarat: { minLevel: 15, minRank: 2, minStats: { magicPower: 35 }, costYul: 800, apCost: 2 },
+  },
+  {
+    id: 'demon-beast',
+    name: 'Binatang Iblis',
+    grimoireName: 'Grimoire Iblis Binatang',
+    rarity: 'mitos',
+    owner: 'Kanon — tahap lanjut',
+    note: 'Bentuk iblis dari sihir binatang. Tidak dapat dipilih saat pembuatan karakter; diperoleh lewat Ritual Grimoire Khusus oleh pemilik atribut binatang.',
+    jenis: 'iblis',
+    attribute: 'beast',
+    syarat: { minLevel: 15, minRank: 2, minStats: { magicPower: 35 }, costYul: 800, apCost: 2 },
+  },
+  {
+    id: 'true-fire',
+    name: 'Api Sejati',
+    grimoireName: 'Grimoire Api Sejati',
+    rarity: 'legendaris',
+    owner: 'Kanon — tahap lanjut',
+    note: 'Bentuk "True Magic" dari sihir api. Tidak dapat dipilih saat pembuatan karakter; diperoleh lewat Ritual Grimoire Khusus oleh pemilik atribut api.',
+    jenis: 'sejati',
+    attribute: 'fire',
+    syarat: { minLevel: 25, minRank: 4, minStats: { magicPower: 55, intelligence: 30 }, costYul: 1500, apCost: 2 },
+  },
+  {
+    id: 'true-water',
+    name: 'Air Sejati',
+    grimoireName: 'Grimoire Air Sejati',
+    rarity: 'legendaris',
+    owner: 'Kanon — tahap lanjut',
+    note: 'Bentuk "True Magic" dari sihir air. Tidak dapat dipilih saat pembuatan karakter; diperoleh lewat Ritual Grimoire Khusus oleh pemilik atribut air.',
+    jenis: 'sejati',
+    attribute: 'water',
+    syarat: { minLevel: 25, minRank: 4, minStats: { magicPower: 55, intelligence: 30 }, costYul: 1500, apCost: 2 },
+  },
+  {
+    id: 'true-wind',
+    name: 'Angin Sejati',
+    grimoireName: 'Grimoire Angin Sejati',
+    rarity: 'legendaris',
+    owner: 'Kanon — tahap lanjut',
+    note: 'Bentuk "True Magic" dari sihir angin. Tidak dapat dipilih saat pembuatan karakter; diperoleh lewat Ritual Grimoire Khusus oleh pemilik atribut angin.',
+    jenis: 'sejati',
+    attribute: 'wind',
+    syarat: { minLevel: 25, minRank: 4, minStats: { magicPower: 55, intelligence: 30 }, costYul: 1500, apCost: 2 },
+  },
+  {
+    id: 'true-earth',
+    name: 'Tanah Sejati',
+    grimoireName: 'Grimoire Tanah Sejati',
+    rarity: 'legendaris',
+    owner: 'Kanon — tahap lanjut',
+    note: 'Bentuk "True Magic" dari sihir tanah. Tidak dapat dipilih saat pembuatan karakter; diperoleh lewat Ritual Grimoire Khusus oleh pemilik atribut tanah.',
+    jenis: 'sejati',
+    attribute: 'earth',
+    syarat: { minLevel: 25, minRank: 4, minStats: { magicPower: 55, intelligence: 30 }, costYul: 1500, apCost: 2 },
+  },
+  {
+    id: 'true-plant',
+    name: 'Tanaman Sejati',
+    grimoireName: 'Grimoire Tanaman Sejati',
+    rarity: 'legendaris',
+    owner: 'Kanon — tahap lanjut',
+    note: 'Bentuk "True Magic" dari sihir tanaman. Tidak dapat dipilih saat pembuatan karakter; diperoleh lewat Ritual Grimoire Khusus oleh pemilik atribut tanaman.',
+    jenis: 'sejati',
+    attribute: 'plant',
+    syarat: { minLevel: 25, minRank: 4, minStats: { magicPower: 55, intelligence: 30 }, costYul: 1500, apCost: 2 },
+  },
+  {
+    id: 'true-lightning',
+    name: 'Petir Sejati',
+    grimoireName: 'Grimoire Petir Sejati',
+    rarity: 'legendaris',
+    owner: 'Kanon — tahap lanjut',
+    note: 'Bentuk "True Magic" dari sihir petir. Tidak dapat dipilih saat pembuatan karakter; diperoleh lewat Ritual Grimoire Khusus oleh pemilik atribut petir.',
+    jenis: 'sejati',
+    attribute: 'lightning',
+    syarat: { minLevel: 25, minRank: 4, minStats: { magicPower: 55, intelligence: 30 }, costYul: 1500, apCost: 2 },
+  },
+  {
+    id: 'true-cotton',
+    name: 'Kapas Sejati',
+    grimoireName: 'Grimoire Kapas Sejati',
+    rarity: 'legendaris',
+    owner: 'Kanon — tahap lanjut',
+    note: 'Bentuk "True Magic" dari sihir kapas. Tidak dapat dipilih saat pembuatan karakter; diperoleh lewat Ritual Grimoire Khusus oleh pemilik atribut kapas.',
+    jenis: 'sejati',
+    attribute: 'cotton',
+    syarat: { minLevel: 25, minRank: 4, minStats: { magicPower: 55, intelligence: 30 }, costYul: 1500, apCost: 2 },
+  },
+  {
+    id: 'true-briar',
+    name: 'Duri Sejati',
+    grimoireName: 'Grimoire Duri Sejati',
+    rarity: 'legendaris',
+    owner: 'Kanon — tahap lanjut',
+    note: 'Bentuk "True Magic" dari sihir duri. Tidak dapat dipilih saat pembuatan karakter; diperoleh lewat Ritual Grimoire Khusus oleh pemilik atribut duri.',
+    jenis: 'sejati',
+    attribute: 'briar',
+    syarat: { minLevel: 25, minRank: 4, minStats: { magicPower: 55, intelligence: 30 }, costYul: 1500, apCost: 2 },
+  },
 ];
+
+/** Cari grimoire khusus berdasarkan id. */
+export function getSpecialGrimoire(id: string): SpecialGrimoire | undefined {
+  return SPECIAL_GRIMOIRES.find((g) => g.id === id);
+}
 
 /** Total bobot peluang (untuk menampilkan persentase di ensiklopedia). */
 export const ATTRIBUTE_WEIGHT_TOTAL = ATTRIBUTES.reduce((sum, a) => sum + a.weight, 0);

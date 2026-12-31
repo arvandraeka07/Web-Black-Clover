@@ -37,6 +37,7 @@ import { normalizeTimingMultiplier } from './timing';
 import { partyAssists } from './party';
 import { totalBattleBonus } from './relationships';
 import { ownedProperties, propertyYearlyHappiness, propertyYearlyIncome } from './property';
+import { businessYearlyHappiness, businessYearlyIncome, ownedBusinesses } from './business';
 import { locationBonus } from './travel';
 import { drainVitality, yearlyRecovery } from './vitality';
 import { advanceWorldYear, contentRequirementMet, locationAllowed } from './world';
@@ -103,6 +104,9 @@ export function createActionState(): ActionState {
     careerOvertimeYear: null,
     marketBought: {},
     properties: [],
+    businesses: [],
+    tradeStock: {},
+    tradeBought: {},
   };
 }
 
@@ -279,8 +283,12 @@ export function endYear(state: GameState): GameState {
   const propertyIncome = propertyYearlyIncome(state);
   const propertyHappiness = propertyYearlyHappiness(state);
   const ownedPropertyCount = ownedProperties(state).length;
+  // Tahap 40 (v34): usaha memberi pendapatan bersih + kebahagiaan tiap tahun.
+  const businessIncome = businessYearlyIncome(state);
+  const businessHappiness = businessYearlyHappiness(state);
+  const ownedBusinessCount = ownedBusinesses(state).length;
   const afterFamily = withFamily?.levelResult.character ?? state.character;
-  const totalIncome = salary + propertyIncome;
+  const totalIncome = salary + propertyIncome + businessIncome;
   let next: GameState = {
     ...state,
     character: {
@@ -296,7 +304,8 @@ export function endYear(state: GameState): GameState {
       apPurchases: 0,
       careerOvertimeYear: null,
       marketBought: {},
-      happiness: clampHappiness(state.actions.happiness + partnerHappiness + propertyHappiness),
+      tradeBought: {},
+      happiness: clampHappiness(state.actions.happiness + partnerHappiness + propertyHappiness + businessHappiness),
     },
   };
   // Anak yang dilatih tahun ini boleh dilatih lagi tahun depan.
@@ -326,6 +335,13 @@ export function endYear(state: GameState): GameState {
       yang: 'Properti',
       judul: `Pendapatan Properti: ${ownedPropertyCount} properti`,
       teks: `Properti memberi +${propertyIncome} Yul${propertyHappiness > 0 ? ` dan +${propertyHappiness} kebahagiaan` : ''} pada tahun ini.`,
+    });
+  }
+  if (ownedBusinessCount > 0) {
+    next = appendJournal(next, {
+      yang: 'Usaha',
+      judul: `Pendapatan Usaha: ${ownedBusinessCount} usaha`,
+      teks: `Usaha memberi +${businessIncome} Yul bersih${businessHappiness > 0 ? ` dan +${businessHappiness} kebahagiaan` : ''} pada tahun ini.`,
     });
   }
   // Timeline paralel: seluruh peristiwa dunia bertanggal pada tahun yang baru selesai.

@@ -12,6 +12,7 @@ import { AttributeIcon, CaptainPortrait, PixelImage } from './PixelIcon';
 import { PixelSprite } from '../art/PixelSprite';
 import { captainPotretKey, captainSlugFor, captainSprite, grimoireJenisKey } from '../art/assets';
 import { grimoireJenisInfo } from '../game/grimoire';
+import { specialGrimoireOf, specialGrimoiresFor, specialRitualChecks, specialRitualLockReason } from '../game/specialGrimoires';
 import { Modal } from './Modal';
 import { PixelAvatar } from './PixelAvatar';
 import { RarityChip } from './RarityChip';
@@ -89,7 +90,7 @@ export interface HubPanelModalProps {
 
 /** Panel informasi dari navigasi samping: Character, Status, Grimoire, Squad, Relationships, Lineage, Local, Goals, Actions. */
 export function HubPanelModal({ panel, onClose, inline = false, onNavigate }: HubPanelModalProps) {
-  const { state } = useGame();
+  const { state, dispatch } = useGame();
   const [codexTab, setCodexTab] = useState<CodexTab | null>(null);
   if (!state) return null;
   const c = state.character;
@@ -230,6 +231,69 @@ export function HubPanelModal({ panel, onClose, inline = false, onNavigate }: Hu
               <span className="font-semibold text-rose">{grimoireJenisInfo(state.grimoire.jenis).efek}</span>
             </p>
           )}
+          <div className="mb-3 mt-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="section-label">Ritual Grimoire Khusus</p>
+              {specialGrimoireOf(state) && (
+                <span className="chip !border-magenta/60 !bg-magenta/15 !text-rose">
+                  <Icon name="sparkles" size={12} /> {specialGrimoireOf(state)!.name}
+                </span>
+              )}
+            </div>
+            <p className="mt-1 text-[11px] leading-relaxed text-steel">
+              Grimoire bentuk iblis, True Magic, dan Anti-Sihir tidak bisa dipilih saat pembuatan karakter. Penuhi syarat
+              di bawah lalu jalani ritual untuk memperolehnya — hasilnya pasti, tanpa undian.
+            </p>
+            <ul className="mt-2 space-y-2">
+              {specialGrimoiresFor(state).map((sg) => {
+                const checks = specialRitualChecks(state, sg);
+                const lock = specialRitualLockReason(state, sg);
+                const owned = state.grimoire.specialId === sg.id;
+                const info = grimoireJenisInfo(sg.jenis);
+                return (
+                  <li key={sg.id} className="panel-soft px-3 py-2">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-[12px] font-bold text-silver">{sg.grimoireName}</span>
+                      {owned ? (
+                        <span className="chip !border-gold/60 !bg-gold/10 !text-gold">
+                          <Icon name="check" size={11} /> Dimiliki
+                        </span>
+                      ) : (
+                        <span className="chip">{sg.name}</span>
+                      )}
+                      <RarityChip rarity={sg.rarity} />
+                    </div>
+                    <p className="mt-0.5 text-[11px] leading-relaxed text-steel">{sg.note}</p>
+                    <p className="mt-0.5 text-[11px] leading-relaxed text-[#c5f0dc]">{info.efek}</p>
+                    {!owned && (
+                      <>
+                        <div className="mt-1 flex flex-wrap gap-1">
+                          {checks.map((check) => (
+                            <span
+                              key={check.id}
+                              className={`inline-flex items-center gap-1 rounded-[3px] border px-1.5 py-0.5 text-[10px] font-semibold ${check.met ? 'border-emerald/50 bg-emerald/10 text-[#c5f0dc]' : 'border-steel/40 bg-night/50 text-steel'}`}
+                            >
+                              <Icon name={check.met ? 'check' : 'lock'} size={10} /> {check.label}
+                            </span>
+                          ))}
+                        </div>
+                        {lock && <p className="mt-1 text-[10px] font-semibold text-rose/90">{lock}</p>}
+                        <button
+                          type="button"
+                          className="btn-gold mt-1.5 !px-3 !py-1.5 !text-[11px]"
+                          disabled={Boolean(lock)}
+                          title={lock ?? `Jalani ritual ${sg.grimoireName}`}
+                          onClick={() => dispatch({ type: 'SPECIAL_GRIMOIRE_RITUAL', specialId: sg.id })}
+                        >
+                          <Icon name="sparkles" size={13} /> Jalani Ritual ({sg.syarat.apCost} AP · {sg.syarat.costYul} Yul)
+                        </button>
+                      </>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
           <SkillList attribute={c.attribute} level={c.level} mastery={c.skillMastery} />
           <p className="mt-3 rounded-xl border border-amethyst/40 bg-night/50 px-3 py-2 text-[11px] leading-relaxed text-steel">
             <Icon name="info" size={12} className="me-1 inline text-gold" />

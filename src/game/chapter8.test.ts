@@ -303,19 +303,19 @@ describe('Tahap 32 — Chapter 8: Reinkarnasi Elf (v26)', () => {
       expect(res.migratedFrom).toBe(25);
       expect(res.state.version).toBe(SAVE_VERSION);
       expect(res.state.story.chapter).toBe(7);
-      expect(res.state.journal).toHaveLength(journalBefore + 7);
-      expect(res.state.journal[res.state.journal.length - 3]!.judul).toBe('Rekan & Roh Iblis Tersedia');
-      expect(res.state.journal[res.state.journal.length - 3]!.yang).toBe('Party');
-      const eighthLast = res.state.journal[res.state.journal.length - 7]!;
+      expect(res.state.journal).toHaveLength(journalBefore + 9);
+      expect(res.state.journal[res.state.journal.length - 5]!.judul).toBe('Rekan & Roh Iblis Tersedia');
+      expect(res.state.journal[res.state.journal.length - 5]!.yang).toBe('Party');
+      const eighthLast = res.state.journal[res.state.journal.length - 9]!;
       expect(eighthLast.judul).toBe('Chapter 8 Tersedia');
       expect(eighthLast.yang).toBe('Cerita');
-      const ninthLast = res.state.journal[res.state.journal.length - 6]!;
+      const ninthLast = res.state.journal[res.state.journal.length - 8]!;
       expect(ninthLast.judul).toBe('Chapter 9 Tersedia');
       expect(ninthLast.yang).toBe('Cerita');
-      const tenthLast = res.state.journal[res.state.journal.length - 5]!;
+      const tenthLast = res.state.journal[res.state.journal.length - 7]!;
       expect(tenthLast.judul).toBe('Chapter 10 Tersedia');
       expect(tenthLast.yang).toBe('Cerita');
-      const last = res.state.journal[res.state.journal.length - 4]!;
+      const last = res.state.journal[res.state.journal.length - 6]!;
 expect(last.judul).toBe('Chapter 11 Tersedia');
 expect(last.yang).toBe('Cerita');
     }

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "kedai-roti-hage",
+    "name": "Kedai Roti Hage",
+    "tier": "Rintisan",
+    "icon": "food",
+    "deskripsi": "Kedai roti kecil di dekat gereja Desa Hage. Wangi roti hangatnya membuat warga berdecak kagum.",
+    "harga": 900,
+    "pendapatanTahunan": 150,
+    "biayaTahunan": 30,
+    "kebahagiaanTahunan": 1,
+    "reputasi": 1,
+    "syarat": { "minLevel": 16, "minReputation": 10 }
+  },
+  {
+    "id": "kios-pasar-ibu-kota",
+    "name": "Kios Pasar Ibu Kota",
+    "tier": "Berkembang",
+    "icon": "coin",
+    "deskripsi": "Kios di sudut pasar ramai ibu kota. Barang murah meriah, pembeli datang silih berganti.",
+    "harga": 2600,
+    "pendapatanTahunan": 430,
+    "biayaTahunan": 100,
+    "kebahagiaanTahunan": 1,
+    "reputasi": 3,
+    "syarat": { "minLevel": 18, "minReputation": 20 }
+  },
+  {
+    "id": "kedai-ramuan-tabib",
+    "name": "Kedai Ramuan Tabib",
+    "tier": "Berkembang",
+    "icon": "droplet",
+    "deskripsi": "Kedai ramuan herbal yang bekerja sama dengan tabib desa. Pelanggan setianya berasal dari banyak wilayah.",
+    "harga": 5200,
+    "pendapatanTahunan": 840,
+    "biayaTahunan": 190,
+    "kebahagiaanTahunan": 2,
+    "reputasi": 4,
+    "syarat": { "minLevel": 22, "minReputation": 35 }
+  },
+  {
+    "id": "bengkel-sihir",
+    "name": "Bengkel Sihir",
+    "tier": "Mapan",
+    "icon": "flame",
+    "deskripsi": "Bengkel tempat para penyihir menempa perlengkapan sihir. Setiap ranting yang dibakar membuka cara baru mengalirkan mana.",
+    "harga": 11000,
+    "pendapatanTahunan": 1750,
+    "biayaTahunan": 390,
+    "kebahagiaanTahunan": 2,
+    "reputasi": 6,
+    "syarat": { "minLevel": 28, "minReputation": 55 }
+  },
+  {
+    "id": "agen-dagang-pelabuhan",
+    "name": "Agen Dagang Pelabuhan",
+    "tier": "Besar",
+    "icon": "orbit",
+    "deskripsi": "Agen perdagangan yang mengatur lalu lintas kapal dari pelabuhan ke seluruh kerajaan. Namamu dipercaya banyak saudagar.",
+    "harga": 22000,
+    "pendapatanTahunan": 3400,
+    "biayaTahunan": 800,
+    "kebahagiaanTahunan": 3,
+    "reputasi": 9,
+    "syarat": { "minLevel": 35, "minReputation": 85 }
+  }
+]

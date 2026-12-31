@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+﻿import { describe, expect, it } from 'vitest';
 import { WORLD_BRANCH_EVENTS, getWorldBranchEvent } from '../data';
 import { createNewGame } from './reducer';
 import { SAVE_VERSION, parseSave, serializeState } from './save';
@@ -98,7 +98,7 @@ describe('Tahap 38 — Kronik alternatif lanjutan (v32)', () => {
   });
 
   it('save v32: branchChoices tervalidasi, round-trip, dan migrasi v31 → v32', () => {
-    expect(SAVE_VERSION).toBe(32);
+    expect(SAVE_VERSION).toBe(34);
     let state = dashboard();
     state = { ...state, world: { ...state.world, flags: { ...state.world.flags, hutanAlternatif: true } } };
     const pending = advanceWorldBranches(state, undefined, 'tahun');
@@ -121,8 +121,10 @@ describe('Tahap 38 — Kronik alternatif lanjutan (v32)', () => {
       expect(migrated.migratedFrom).toBe(31);
       expect(migrated.state.world.branchChoices).toEqual({});
       expect(migrated.state.version).toBe(SAVE_VERSION);
-      expect(migrated.state.journal[migrated.state.journal.length - 1]!.judul).toBe('Kronik Alternatif Lanjutan');
-      expect(migrated.state.journal[migrated.state.journal.length - 1]!.yang).toBe('Dunia');
+      expect(migrated.state.journal[migrated.state.journal.length - 3]!.judul).toBe('Kronik Alternatif Lanjutan');
+      expect(migrated.state.journal[migrated.state.journal.length - 3]!.yang).toBe('Dunia');
+      expect(migrated.state.journal[migrated.state.journal.length - 2]!.judul).toBe('Grimoire Khusus Tersedia');
+      expect(migrated.state.journal[migrated.state.journal.length - 1]!.judul).toBe('Usaha & Pasar Lanjutan Tersedia');
     }
   });
 });
